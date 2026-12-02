@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC ডকুমেন্ট রিসাইজার ও PDF টুলকিট — AYAT GRAPHICS ZONE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+:root {
+  --bg:#f2f5fb; --surface:#fff; --surface2:#f8faff; --line:#e1e7f3;
+  --ink:#0f172a; --ink2:#475569; --navy:#0b1b36; --navy2:#163360; --gold:#d4a33b; --ok:#059669; --danger:#dc2626;
+  --shadow:0 4px 14px -4px rgba(15,23,42,.12);
+}
+html.dark {
+  --bg:#070d19; --surface:#0f192b; --surface2:#152238; --line:#233452;
+  --ink:#f1f5f9; --ink2:#cbd5e1; --gold:#e8be5a;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif; background:var(--bg); color:var(--ink); padding-bottom:44px; }
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; border:none; border-radius:10px; font-weight:800; transition:all .16s; }
+button:active { transform:scale(.97); }
+.hidden { display:none !important; }
+
+.topbar {
+  position:sticky; top:0; z-index:900; background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fff; padding:11px 18px; border-bottom:3px solid var(--gold);
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.topbar h1 { margin:0; font-size:17px; font-weight:800; }
+.topbar small { display:block; font-size:10.5px; color:#fde68a; letter-spacing:1.4px; text-transform:uppercase; }
+.tb-right { margin-left:auto; display:flex; gap:8px; }
+.tb-btn {
+  padding:7px 13px; border-radius:999px; font-size:12px; font-weight:800;
+  background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.4);
+}
+.tb-btn:hover { background:var(--gold); color:#0b172a; }
+
+.wrap { max-width:1160px; margin:18px auto 0; padding:0 16px; }
+.tabs { display:flex; gap:9px; margin-bottom:16px; flex-wrap:wrap; }
+.tab-btn { padding:10px 16px; font-size:13.5px; background:var(--surface); color:var(--ink2); border:1.5px solid var(--line); box-shadow:var(--shadow); }
+.tab-btn.active { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fde68a; border-color:var(--navy); }
+
+.grid-2col { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); }
+.fg { margin-bottom:11px; }
+label { display:block; font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:4px; }
+input, select { width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface2); color:var(--ink); font-family:inherit; font-size:13.5px; }
+input[type="range"] { padding:4px 0; border:none; background:transparent; }
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+
+.preset-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.p-chip { padding:6px 10px; font-size:11.5px; background:var(--surface2); color:var(--ink); border:1px solid var(--line); border-radius:9px; }
+.p-chip:hover { border-color:var(--gold); }
+
+.btn-main { width:100%; padding:12px; font-size:14px; background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fde68a; margin-top:6px; }
+.btn-dl { width:100%; padding:11px; font-size:13.5px; background:#059669; color:#fff; margin-top:8px; }
+
+.preview-box { text-align:center; }
+.preview-box img, .preview-box canvas { max-width:100%; max-height:420px; border-radius:12px; border:1px solid var(--line); background:#fff; }
+.stat-pill {
+  display:inline-block; padding:6px 13px; border-radius:999px; font-size:12.5px; font-weight:800;
+  background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; margin:10px 0;
+}
+
+/* Multi-Image PDF List */
+.pdf-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:12px; margin-top:14px; }
+.pdf-item { background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:8px; text-align:center; }
+.pdf-item img { width:100%; height:175px; object-fit:contain; background:#fff; border-radius:8px; }
+.pdf-acts { display:flex; gap:5px; justify-content:center; margin-top:7px; }
+.pdf-acts button { padding:4px 8px; font-size:11.5px; background:var(--navy); color:#fde68a; }
+.pdf-acts .del { background:var(--danger); color:#fff; }
+
+#pdfPrintArea { display:none; }
+@media (max-width:860px) { .grid-2col { grid-template-columns:1fr; } }
+@media print {
+  @page { size:A4; margin:8mm; }
+  body { background:#fff !important; padding:0 !important; }
+  .topbar, .wrap { display:none !important; }
+  #pdfPrintArea { display:block !important; }
+  .pdf-page { page-break-after:always; display:flex; align-items:center; justify-content:center; height:278mm; }
+  .pdf-page:last-child { page-break-after:auto; }
+  .pdf-page img { max-width:100%; max-height:100%; object-fit:contain; }
+}
+</style>
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+<style id="hubColorTheme">
+/* ===== Unified customer-hub.html Color Design (Light + Dark · Print Safe) ===== */
+@media screen {
+  :root {
+    --bg:#f4f2ff; --surface:rgba(255,255,255,.84); --surface-solid:#ffffff; --surface2:#f7f6fe; --line:#e6e3f5;
+    --ink:#1a1535; --ink2:#4a4668; --muted:#7a7699;
+    --navy:#120d2e; --navy2:#1d1450; --brand:#6d4aff; --brand-soft:#f0ebff;
+    --gold:#f5b83d; --ok:#10b981; --danger:#ef4444;
+    --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+    --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+    --shadow:0 1px 2px rgba(40,20,120,.05), 0 12px 28px -12px rgba(60,30,160,.22);
+  }
+  html.dark {
+    --bg:#0a0818; --surface:rgba(25,20,52,.80); --surface-solid:#17132f; --surface2:#1e1940; --line:#2c2558;
+    --ink:#f3f1ff; --ink2:#cdc8ee; --muted:#9590c0;
+    --navy:#07051a; --navy2:#140e38; --brand:#9b82ff; --brand-soft:#221b4d;
+    --gold:#ffcc66; --ok:#34d399; --danger:#f87171;
+    --shadow:0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(155,130,255,.15);
+  }
+
+  body {
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(168,85,247,.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(236,72,153,.11), transparent 60%),
+      var(--bg) !important;
+    background-attachment:fixed !important;
+    color:var(--ink) !important;
+  }
+  ::-webkit-scrollbar { width:9px; }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(#a78bfa,#ec4899); border-radius:9px; }
+
+  .topbar {
+    background:linear-gradient(120deg,#2a1373 0%,#5b21b6 52%,#9d174d 100%) !important;
+    border-bottom:3px solid var(--gold) !important;
+    box-shadow:0 14px 36px -14px rgba(91,33,182,.75) !important;
+  }
+  .topbar small { color:#ffe08a !important; }
+  .tb-btn {
+    background:rgba(255,255,255,.14) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.28) !important; backdrop-filter:blur(6px);
+  }
+  .tb-btn:hover { background:var(--grad-gold) !important; color:#2a1a00 !important; border-color:transparent !important; }
+
+  .tab-btn {
+    background:var(--surface) !important; backdrop-filter:blur(12px);
+    color:var(--ink2) !important; border:1.5px solid var(--line) !important; border-radius:14px !important;
+  }
+  .tab-btn:hover { border-color:var(--brand) !important; color:var(--brand) !important; }
+  .tab-btn.active {
+    background:var(--grad-main) !important; color:#fff !important; border-color:transparent !important;
+    box-shadow:0 10px 22px -10px rgba(168,85,247,.9) !important;
+  }
+
+  .card, .panel, .preview-area {
+    background:var(--surface) !important; backdrop-filter:blur(14px);
+    border:1px solid var(--line) !important; border-radius:22px !important; box-shadow:var(--shadow) !important;
+  }
+  input:not([type="range"]), select {
+    border-color:var(--line) !important; background:var(--surface2) !important; color:var(--ink) !important; border-radius:12px !important;
+  }
+  input:focus, select:focus { outline:none; border-color:var(--brand) !important; box-shadow:0 0 0 4px rgba(109,74,255,.16); }
+  input[type="range"] { accent-color:#7c3aed; }
+
+  .p-chip {
+    background:var(--brand-soft) !important; color:var(--brand) !important;
+    border:1px solid rgba(109,74,255,.22) !important; border-radius:10px !important;
+  }
+  .p-chip:hover { background:var(--grad-main) !important; color:#fff !important; border-color:transparent !important; }
+
+  .btn-main, .btn-primary {
+    background:var(--grad-main) !important; color:#fff !important; border-radius:13px !important;
+    box-shadow:0 10px 24px -10px rgba(168,85,247,.9) !important;
+  }
+  .btn-dl, .btn-ok {
+    background:linear-gradient(135deg,#10b981,#059669) !important; color:#fff !important; border-radius:13px !important;
+    box-shadow:0 10px 22px -10px rgba(16,185,129,.8) !important;
+  }
+  .stat-pill { background:var(--brand-soft) !important; color:var(--brand) !important; border-color:rgba(109,74,255,.3) !important; }
+  .pdf-item { background:var(--surface2) !important; border-color:var(--line) !important; border-radius:14px !important; }
+  .pdf-acts button:not(.del) { background:var(--grad-main) !important; color:#fff !important; }
+
+  /* Keep printable photo/ID sheets pure white */
+  .print-sheet, .id-sheet { background:#ffffff !important; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div style="font-size:24px;">🗜️</div>
+  <div>
+    <h1>CSC ডকুমেন্ট রিসাইজার ও PDF টুলকিট</h1>
+    <small>AYAT GRAPHICS ZONE · 100% Offline (No Ads)</small>
+  </div>
+  <div class="tb-right">
+    <a href="dashboard.html" class="tb-btn">🏠 Dashboard</a>
+    <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tRes" onclick="switchTab('res')">📏 ফটো / সিগনেচার KB রিসাইজার</button>
+    <button type="button" class="tab-btn" id="tCln" onclick="switchTab('cln')">✨ স্ক্যান পরিষ্কার (Scan Cleaner)</button>
+    <button type="button" class="tab-btn" id="tPdf" onclick="switchTab('pdf')">📄 একাধিক ছবি → PDF</button>
+  </div>
+
+  <!-- TAB 1: EXACT KB & PIXEL RESIZER -->
+  <section id="secRes" class="grid-2col">
+    <div class="card">
+      <div class="fg"><label>ছবি বা সিগনেচার সিলেক্ট করুন *</label><input type="file" id="resFile" accept="image/*" onchange="loadResImg(event)"></div>
+      <label>⚡ CSC কুইক প্রিসেট (১ ক্লিকে সেট করুন):</label>
+      <div class="preset-row">
+        <button type="button" class="p-chip" onclick="applyPreset(213,213,45,'PAN_Photo')">PAN Photo (213×213, 45KB)</button>
+        <button type="button" class="p-chip" onclick="applyPreset(400,200,18,'PAN_Sign')">PAN Sign (400×200, 18KB)</button>
+        <button type="button" class="p-chip" onclick="applyPreset(300,370,45,'eDistrict_Photo')">e-District (300×370, 45KB)</button>
+        <button type="button" class="p-chip" onclick="applyPreset(1200,1600,180,'Doc_Page')">A4 Doc (<200KB)</button>
+      </div>
+      <div class="g2 fg">
+        <div><label>Width (px)</label><input type="number" id="resW" value="213" placeholder="Auto"></div>
+        <div><label>Height (px)</label><input type="number" id="resH" value="213" placeholder="Auto"></div>
+      </div>
+      <div class="fg"><label>সর্বোচ্চ ফাইল সাইজ (Max KB) *</label><input type="number" id="resKB" value="45" min="5" max="2000"></div>
+      <button type="button" class="btn-main" onclick="runResize()">⚙️ রিসাইজ ও কম্প্রেস করুন</button>
+      <button type="button" class="btn-dl hidden" id="btnResDl" onclick="dlResized()">📥 রিসাইজড ছবি ডাউনলোড (.jpg)</button>
+    </div>
+
+    <div class="card preview-box">
+      <div id="resStat" class="stat-pill">ছবি আপলোড করে প্রিসেট বেছে নিন</div><br>
+      <img id="resPrev" class="hidden" alt="Preview">
+    </div>
+  </section>
+
+  <!-- TAB 2: SCAN CLEANER -->
+  <section id="secCln" class="grid-2col hidden">
+    <div class="card">
+      <div class="fg"><label>কালো / ঝাপসা স্ক্যান ছবি সিলেক্ট করুন *</label><input type="file" id="clnFile" accept="image/*" onchange="loadClnImg(event)"></div>
+      <div class="fg"><label>উজ্জ্বলতা (Brightness): <b id="cBriV">115%</b></label><input type="range" id="cBri" min="60" max="180" value="115" oninput="renderClean()"></div>
+      <div class="fg"><label>কনট্রাস্ট (Contrast): <b id="cConV">135%</b></label><input type="range" id="cCon" min="80" max="250" value="135" oninput="renderClean()"></div>
+      <div class="fg">
+        <label>কালার মোড</label>
+        <select id="cMode" onchange="renderClean()">
+          <option value="color">Color Clean (রঙিন পরিষ্কার)</option>
+          <option value="gray">Grayscale (সাদা-কালো ডকুমেন্ট)</option>
+          <option value="bw">Sharp B&amp;W (জেরক্স স্টাইল)</option>
+        </select>
+      </div>
+      <button type="button" class="btn-main" onclick="rotClean()">🔄 ৯০° ঘোরান (Rotate)</button>
+      <button type="button" class="btn-dl" onclick="dlClean()">📥 পরিষ্কার কপি ডাউনলোড (.jpg)</button>
+    </div>
+    <div class="card preview-box">
+      <canvas id="clnCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- TAB 3: MULTI IMAGE TO PDF -->
+  <section id="secPdf" class="card hidden">
+    <div class="g2" style="align-items:end;">
+      <div>
+        <label>একাধিক ডকুমেন্ট ছবি যোগ করুন (একাধিক সিলেক্ট করা যাবে)</label>
+        <input type="file" id="pdfFiles" accept="image/*" multiple onchange="addPdfImages(event)">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-main" style="margin:0;" onclick="printPdfImages()">🖨️ Save as PDF / Print</button>
+        <button type="button" class="btn-main" style="margin:0;background:#dc2626;color:#fff;flex:0.45;" onclick="pdfImgs=[];renderPdfList()">🗑️ Clear</button>
+      </div>
+    </div>
+    <div id="pdfGrid" class="pdf-grid"></div>
+  </section>
+</main>
+
+<div id="pdfPrintArea"></div>
+
+<script>
+let resOrigImg = null, resOutUrl = "", resName = "resized";
+let clnOrigImg = null, clnRot = 0;
+let pdfImgs = [];
+
+function syncThemeBtn() {
+  const d = document.documentElement.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+
+function switchTab(t) {
+  ["res","cln","pdf"].forEach(k => {
+    document.getElementById("sec" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("hidden", k !== t);
+    document.getElementById("t" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === t);
+  });
+}
+
+// === Resizer ===
+function applyPreset(w, h, kb, name) {
+  document.getElementById("resW").value = w;
+  document.getElementById("resH").value = h;
+  document.getElementById("resKB").value = kb;
+  resName = name;
+  if (resOrigImg) runResize();
+}
+function loadResImg(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => { resOrigImg = img; document.getElementById("resStat").textContent = `মূল ছবি: ${img.width}×${img.height}px (${Math.round(f.size/1024)} KB)`; runResize(); };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+function runResize() {
+  if (!resOrigImg) return;
+  const w = parseInt(document.getElementById("resW").value, 10) || resOrigImg.width;
+  const h = parseInt(document.getElementById("resH").value, 10) || resOrigImg.height;
+  const maxBytes = (parseInt(document.getElementById("resKB").value, 10) || 45) * 1024;
+
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(resOrigImg, 0, 0, w, h);
+
+  let lo = 0.08, hi = 0.96, best = cv.toDataURL("image/jpeg", 0.5);
+  for (let i = 0; i < 10; i++) {
+    const mid = (lo + hi) / 2;
+    const data = cv.toDataURL("image/jpeg", mid);
+    const bytes = Math.round((data.length - 23) * 0.75);
+    if (bytes <= maxBytes) { best = data; lo = mid; } else { hi = mid; }
+  }
+  resOutUrl = best;
+  const finalKB = (Math.round((best.length - 23) * 0.75) / 1024).toFixed(1);
+  const prev = document.getElementById("resPrev");
+  prev.src = best; prev.classList.remove("hidden");
+  document.getElementById("resStat").textContent = `✅ তৈরি হয়েছে: ${w}×${h}px · সাইজ: ${finalKB} KB`;
+  document.getElementById("btnResDl").classList.remove("hidden");
+}
+function dlResized() {
+  if (!resOutUrl) return;
+  const a = document.createElement("a"); a.href = resOutUrl; a.download = `${resName}_${Date.now()}.jpg`; a.click();
+}
+
+// === Scan Cleaner ===
+function loadClnImg(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => { clnOrigImg = img; clnRot = 0; renderClean(); };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+function rotClean() { clnRot = (clnRot + 90) % 360; renderClean(); }
+function renderClean() {
+  if (!clnOrigImg) return;
+  const bri = document.getElementById("cBri").value;
+  const con = document.getElementById("cCon").value;
+  const mode = document.getElementById("cMode").value;
+  document.getElementById("cBriV").textContent = bri + "%";
+  document.getElementById("cConV").textContent = con + "%";
+
+  const cv = document.getElementById("clnCanvas");
+  const swap = clnRot === 90 || clnRot === 270;
+  cv.width = swap ? clnOrigImg.height : clnOrigImg.width;
+  cv.height = swap ? clnOrigImg.width : clnOrigImg.height;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.translate(cv.width / 2, cv.height / 2);
+  ctx.rotate(clnRot * Math.PI / 180);
+  let flt = `brightness(${bri}%) contrast(${con}%)`;
+  if (mode === "gray") flt += " grayscale(100%)";
+  if (mode === "bw") flt += " grayscale(100%) contrast(180%)";
+  ctx.filter = flt;
+  ctx.drawImage(clnOrigImg, -clnOrigImg.width / 2, -clnOrigImg.height / 2);
+  ctx.restore();
+}
+function dlClean() {
+  if (!clnOrigImg) return;
+  const cv = document.getElementById("clnCanvas");
+  const a = document.createElement("a"); a.href = cv.toDataURL("image/jpeg", 0.9); a.download = `Clean_Scan_${Date.now()}.jpg`; a.click();
+}
+
+// === Multi-Image PDF ===
+function addPdfImages(ev) {
+  const files = Array.from(ev.target.files || []);
+  files.forEach(f => {
+    const rd = new FileReader();
+    rd.onload = () => { pdfImgs.push(rd.result); renderPdfList(); };
+    rd.readAsDataURL(f);
+  });
+  ev.target.value = "";
+}
+function movePdf(i, d) {
+  const j = i + d; if (j < 0 || j >= pdfImgs.length) return;
+  const tmp = pdfImgs[i]; pdfImgs[i] = pdfImgs[j]; pdfImgs[j] = tmp;
+  renderPdfList();
+}
+function renderPdfList() {
+  const box = document.getElementById("pdfGrid");
+  if (!pdfImgs.length) { box.innerHTML = `<div style="color:var(--ink2);font-size:13px;">কোনো ছবি যোগ করা হয়নি। উপরে ফাইল সিলেক্ট করুন।</div>`; return; }
+  box.innerHTML = pdfImgs.map((src, i) => `
+    <div class="pdf-item">
+      <div style="font-size:11.5px;font-weight:800;margin-bottom:5px;">Page ${i + 1}</div>
+      <img src="${src}">
+      <div class="pdf-acts">
+        <button type="button" onclick="movePdf(${i},-1)">◀</button>
+        <button type="button" onclick="movePdf(${i},1)">▶</button>
+        <button type="button" class="del" onclick="pdfImgs.splice(${i},1);renderPdfList()">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+function printPdfImages() {
+  if (!pdfImgs.length) return;
+  document.getElementById("pdfPrintArea").innerHTML = pdfImgs.map(s => `<div class="pdf-page"><img src="${s}"></div>`).join("");
+  setTimeout(() => window.print(), 80);
+}
+
+syncThemeBtn();
+renderPdfList();
+</script>
+</body>
+</html>

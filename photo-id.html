@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পাসপোর্ট ফটো ও ID প্রিন্ট মেকার — AYAT GRAPHICS ZONE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+:root {
+  --bg:#f2f5fb; --surface:#fff; --surface2:#f8faff; --line:#e1e7f3;
+  --ink:#0f172a; --ink2:#475569; --navy:#0b1b36; --navy2:#163360; --gold:#d4a33b; --ok:#059669;
+  --shadow:0 4px 14px -4px rgba(15,23,42,.12);
+}
+html.dark {
+  --bg:#070d19; --surface:#0f192b; --surface2:#152238; --line:#233452;
+  --ink:#f1f5f9; --ink2:#cbd5e1; --gold:#e8be5a;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif; background:var(--bg); color:var(--ink); padding-bottom:40px; }
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; border:none; border-radius:10px; font-weight:800; transition:all .16s; }
+button:active { transform:scale(.97); }
+.hidden { display:none !important; }
+
+.topbar {
+  position:sticky; top:0; z-index:900; background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fff; padding:11px 18px; border-bottom:3px solid var(--gold);
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.topbar h1 { margin:0; font-size:17px; font-weight:800; }
+.topbar small { display:block; font-size:10.5px; color:#fde68a; letter-spacing:1.4px; text-transform:uppercase; }
+.tb-right { margin-left:auto; display:flex; gap:8px; }
+.tb-btn {
+  padding:7px 13px; border-radius:999px; font-size:12px; font-weight:800;
+  background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.4);
+}
+.tb-btn:hover { background:var(--gold); color:#0b172a; }
+
+.wrap { max-width:1240px; margin:18px auto 0; padding:0 16px; }
+.tabs { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.tab-btn {
+  padding:11px 18px; font-size:14px; background:var(--surface); color:var(--ink2);
+  border:1.5px solid var(--line); box-shadow:var(--shadow);
+}
+.tab-btn.active { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fde68a; border-color:var(--navy); }
+
+.grid-main { display:grid; grid-template-columns:360px 1fr; gap:18px; align-items:start; }
+.panel {
+  background:var(--surface); border:1px solid var(--line); border-radius:18px;
+  padding:16px; box-shadow:var(--shadow);
+}
+.fg { margin-bottom:12px; }
+label { display:block; font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:4px; }
+input[type="file"], select, input[type="range"], input[type="number"] {
+  width:100%; padding:8px 10px; border-radius:10px; border:1.5px solid var(--line);
+  background:var(--surface2); color:var(--ink); font-family:inherit; font-size:13px;
+}
+input[type="range"] { padding:4px 0; border:none; background:transparent; }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.btn-primary {
+  width:100%; padding:12px; font-size:14px; background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:#fde68a; margin-top:6px;
+}
+.btn-ok { width:100%; padding:11px; font-size:13.5px; background:#059669; color:#fff; margin-top:8px; }
+
+.preview-area {
+  background:var(--surface); border:1px solid var(--line); border-radius:18px;
+  padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; overflow-x:auto;
+}
+.sheet-info { font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:12px; }
+
+/* Printable Sheets */
+.print-sheet {
+  background:#fff; box-shadow:0 14px 36px -12px rgba(0,0,0,.35);
+  border:1px solid #cbd5e1; padding:6mm; display:flex; flex-wrap:wrap;
+  align-content:flex-start; justify-content:center; gap:3mm;
+}
+.sheet-4x6 { width:152.4mm; min-height:101.6mm; }
+.sheet-a4 { width:210mm; min-height:297mm; padding:10mm; }
+.pp-tile {
+  width:35mm; height:45mm; overflow:hidden; position:relative; background:#f8fafc;
+  border:0.3mm solid #94a3b8; flex:none;
+}
+.pp-tile.no-border { border:none; }
+.pp-tile img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.id-sheet {
+  width:210mm; min-height:297mm; background:#fff; padding:15mm 12mm;
+  box-shadow:0 14px 36px -12px rgba(0,0,0,.35); border:1px solid #cbd5e1;
+  display:flex; flex-wrap:wrap; gap:8mm; justify-content:center; align-content:flex-start;
+}
+.id-card-box {
+  width:85.6mm; height:54mm; border:0.35mm dashed #64748b; border-radius:3mm;
+  overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center;
+  position:relative; flex:none;
+}
+.id-card-box.solid-b { border:0.4mm solid #000; }
+.id-card-box.no-b { border:none; }
+.id-card-box img { width:100%; height:100%; object-fit:fill; display:block; }
+.id-placeholder { font-size:12px; color:#94a3b8; font-weight:700; text-align:center; padding:8px; }
+
+@media (max-width:920px) { .grid-main { grid-template-columns:1fr; } }
+@media print {
+  body { background:#fff !important; padding:0 !important; margin:0 !important; }
+  .topbar, .tabs, .panel, .sheet-info { display:none !important; }
+  .wrap, .grid-main, .preview-area { display:block; padding:0; margin:0; border:none; box-shadow:none; background:#fff; overflow:visible; }
+  .print-sheet, .id-sheet { box-shadow:none !important; border:none !important; margin:0 auto !important; }
+}
+</style>
+<style id="pageSizeStyle"></style>
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+<style id="hubColorTheme">
+/* ===== Unified customer-hub.html Color Design (Light + Dark · Print Safe) ===== */
+@media screen {
+  :root {
+    --bg:#f4f2ff; --surface:rgba(255,255,255,.84); --surface-solid:#ffffff; --surface2:#f7f6fe; --line:#e6e3f5;
+    --ink:#1a1535; --ink2:#4a4668; --muted:#7a7699;
+    --navy:#120d2e; --navy2:#1d1450; --brand:#6d4aff; --brand-soft:#f0ebff;
+    --gold:#f5b83d; --ok:#10b981; --danger:#ef4444;
+    --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+    --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+    --shadow:0 1px 2px rgba(40,20,120,.05), 0 12px 28px -12px rgba(60,30,160,.22);
+  }
+  html.dark {
+    --bg:#0a0818; --surface:rgba(25,20,52,.80); --surface-solid:#17132f; --surface2:#1e1940; --line:#2c2558;
+    --ink:#f3f1ff; --ink2:#cdc8ee; --muted:#9590c0;
+    --navy:#07051a; --navy2:#140e38; --brand:#9b82ff; --brand-soft:#221b4d;
+    --gold:#ffcc66; --ok:#34d399; --danger:#f87171;
+    --shadow:0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(155,130,255,.15);
+  }
+
+  body {
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(168,85,247,.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(236,72,153,.11), transparent 60%),
+      var(--bg) !important;
+    background-attachment:fixed !important;
+    color:var(--ink) !important;
+  }
+  ::-webkit-scrollbar { width:9px; }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(#a78bfa,#ec4899); border-radius:9px; }
+
+  .topbar {
+    background:linear-gradient(120deg,#2a1373 0%,#5b21b6 52%,#9d174d 100%) !important;
+    border-bottom:3px solid var(--gold) !important;
+    box-shadow:0 14px 36px -14px rgba(91,33,182,.75) !important;
+  }
+  .topbar small { color:#ffe08a !important; }
+  .tb-btn {
+    background:rgba(255,255,255,.14) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.28) !important; backdrop-filter:blur(6px);
+  }
+  .tb-btn:hover { background:var(--grad-gold) !important; color:#2a1a00 !important; border-color:transparent !important; }
+
+  .tab-btn {
+    background:var(--surface) !important; backdrop-filter:blur(12px);
+    color:var(--ink2) !important; border:1.5px solid var(--line) !important; border-radius:14px !important;
+  }
+  .tab-btn:hover { border-color:var(--brand) !important; color:var(--brand) !important; }
+  .tab-btn.active {
+    background:var(--grad-main) !important; color:#fff !important; border-color:transparent !important;
+    box-shadow:0 10px 22px -10px rgba(168,85,247,.9) !important;
+  }
+
+  .card, .panel, .preview-area {
+    background:var(--surface) !important; backdrop-filter:blur(14px);
+    border:1px solid var(--line) !important; border-radius:22px !important; box-shadow:var(--shadow) !important;
+  }
+  input:not([type="range"]), select {
+    border-color:var(--line) !important; background:var(--surface2) !important; color:var(--ink) !important; border-radius:12px !important;
+  }
+  input:focus, select:focus { outline:none; border-color:var(--brand) !important; box-shadow:0 0 0 4px rgba(109,74,255,.16); }
+  input[type="range"] { accent-color:#7c3aed; }
+
+  .p-chip {
+    background:var(--brand-soft) !important; color:var(--brand) !important;
+    border:1px solid rgba(109,74,255,.22) !important; border-radius:10px !important;
+  }
+  .p-chip:hover { background:var(--grad-main) !important; color:#fff !important; border-color:transparent !important; }
+
+  .btn-main, .btn-primary {
+    background:var(--grad-main) !important; color:#fff !important; border-radius:13px !important;
+    box-shadow:0 10px 24px -10px rgba(168,85,247,.9) !important;
+  }
+  .btn-dl, .btn-ok {
+    background:linear-gradient(135deg,#10b981,#059669) !important; color:#fff !important; border-radius:13px !important;
+    box-shadow:0 10px 22px -10px rgba(16,185,129,.8) !important;
+  }
+  .stat-pill { background:var(--brand-soft) !important; color:var(--brand) !important; border-color:rgba(109,74,255,.3) !important; }
+  .pdf-item { background:var(--surface2) !important; border-color:var(--line) !important; border-radius:14px !important; }
+  .pdf-acts button:not(.del) { background:var(--grad-main) !important; color:#fff !important; }
+
+  /* Keep printable photo/ID sheets pure white */
+  .print-sheet, .id-sheet { background:#ffffff !important; }
+}
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div style="font-size:24px;">📸</div>
+  <div>
+    <h1>পাসপোর্ট ফটো ও ID কার্ড প্রিন্ট মেকার</h1>
+    <small>AYAT GRAPHICS ZONE · 100% Offline Studio</small>
+  </div>
+  <div class="tb-right">
+    <a href="dashboard.html" class="tb-btn">🏠 Dashboard</a>
+    <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabPP" onclick="switchTab('pp')">🪪 পাসপোর্ট ফটো শিট (4×6 / A4)</button>
+    <button type="button" class="tab-btn" id="tabID" onclick="switchTab('id')">💳 স্মার্ট ID কার্ড প্রিন্ট (Aadhaar / PAN / Voter)</button>
+  </div>
+
+  <!-- TAB 1: PASSPORT PHOTO -->
+  <section id="secPP" class="grid-main">
+    <div class="panel">
+      <div class="fg">
+        <label>কাস্টমারের ছবি সিলেক্ট করুন *</label>
+        <input type="file" id="ppFile" accept="image/*" onchange="loadPP(event)">
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>পেপার সাইজ (Paper)</label>
+          <select id="ppPaper" onchange="renderPP()">
+            <option value="4x6">4×6 Photo Paper</option>
+            <option value="a4">A4 Paper</option>
+          </select>
+        </div>
+        <div>
+          <label>কত কপি? (Copies)</label>
+          <select id="ppCopies" onchange="renderPP()">
+            <option value="6">6 কপি</option>
+            <option value="8" selected>8 কপি (4×6 বেস্ট)</option>
+            <option value="12">12 কপি</option>
+            <option value="15">15 কপি</option>
+            <option value="20">20 কপি</option>
+            <option value="30">30 কপি (A4 ফুল)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>ফটো সাইজ (mm)</label>
+          <select id="ppSize" onchange="renderPP()">
+            <option value="35x45">35 × 45 mm (Standard)</option>
+            <option value="30x40">30 × 40 mm (Small/Stamp)</option>
+            <option value="35x35">35 × 35 mm (PAN Square)</option>
+          </select>
+        </div>
+        <div>
+          <label>বর্ডার (Cut Border)</label>
+          <select id="ppBorder" onchange="renderPP()">
+            <option value="1">হালকা বর্ডারসহ</option>
+            <option value="0">বর্ডার ছাড়া</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>জুম (Zoom): <b id="ppZoomVal">100%</b></label>
+        <input type="range" id="ppZoom" min="100" max="200" value="100" oninput="renderPP()">
+      </div>
+      <div class="fg">
+        <label>উজ্জ্বলতা (Brightness): <b id="ppBriVal">100%</b></label>
+        <input type="range" id="ppBri" min="70" max="150" value="100" oninput="renderPP()">
+      </div>
+      <div class="fg">
+        <label>উপরে-নিচে পজিশন (Focus Y): <b id="ppYVal">30%</b></label>
+        <input type="range" id="ppPosY" min="0" max="100" value="30" oninput="renderPP()">
+      </div>
+      <button type="button" class="btn-primary" onclick="printSheet('pp')">🖨️ সরাসরি প্রিন্ট করুন (Print)</button>
+    </div>
+
+    <div class="preview-area">
+      <div class="sheet-info" id="ppInfo">4×6 পেপারে ৮ কপি পাসপোর্ট ফটো (35×45 mm)</div>
+      <div id="ppSheet" class="print-sheet sheet-4x6"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SMART ID CARD PRINT -->
+  <section id="secID" class="grid-main hidden">
+    <div class="panel">
+      <div class="fg">
+        <label>কার্ডের সামনের দিক (Front Side) *</label>
+        <input type="file" id="idFrontFile" accept="image/*" onchange="loadID('front', event)">
+      </div>
+      <div class="fg">
+        <label>কার্ডের পিছনের দিক (Back Side)</label>
+        <input type="file" id="idBackFile" accept="image/*" onchange="loadID('back', event)">
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>কার্ডের সংখ্যা (Sets)</label>
+          <select id="idSets" onchange="renderID()">
+            <option value="1">১ সেট (ফ্রন্ট + ব্যাক)</option>
+            <option value="2">২ সেট</option>
+            <option value="4">৪ সেট (A4 ফুল)</option>
+          </select>
+        </div>
+        <div>
+          <label>বর্ডার স্টাইল</label>
+          <select id="idBorder" onchange="renderID()">
+            <option value="dashed">কাটার দাগ (Dashed)</option>
+            <option value="solid">কালো বর্ডার (Solid)</option>
+            <option value="none">বর্ডার ছাড়া</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>উজ্জ্বলতা ও কনট্রাস্ট (Enhance): <b id="idEnhVal">105%</b></label>
+        <input type="range" id="idEnh" min="80" max="150" value="105" oninput="renderID()">
+      </div>
+      <button type="button" class="btn-primary" onclick="printSheet('id')">🖨️ A4 পেজে ID কার্ড প্রিন্ট করুন</button>
+      <button type="button" class="btn-ok" onclick="clearID()">🔄 নতুন কার্ড (Clear)</button>
+    </div>
+
+    <div class="preview-area">
+      <div class="sheet-info">স্ট্যান্ডার্ড PVC সাইজ: 85.6 mm × 54 mm (A4 পেজে সঠিক মাপে প্রিন্ট হবে)</div>
+      <div id="idSheet" class="id-sheet"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+let ppSrc = "", idFrontSrc = "", idBackSrc = "";
+
+function syncThemeBtn() {
+  const d = document.documentElement.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+
+function switchTab(t) {
+  document.getElementById("secPP").classList.toggle("hidden", t !== "pp");
+  document.getElementById("secID").classList.toggle("hidden", t !== "id");
+  document.getElementById("tabPP").classList.toggle("active", t === "pp");
+  document.getElementById("tabID").classList.toggle("active", t === "id");
+}
+
+function loadPP(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { ppSrc = rd.result; renderPP(); };
+  rd.readAsDataURL(f);
+}
+
+function renderPP() {
+  const paper = document.getElementById("ppPaper").value;
+  const copies = parseInt(document.getElementById("ppCopies").value, 10) || 8;
+  const [w, h] = document.getElementById("ppSize").value.split("x");
+  const border = document.getElementById("ppBorder").value === "1";
+  const zoom = document.getElementById("ppZoom").value;
+  const bri = document.getElementById("ppBri").value;
+  const posY = document.getElementById("ppPosY").value;
+
+  document.getElementById("ppZoomVal").textContent = zoom + "%";
+  document.getElementById("ppBriVal").textContent = bri + "%";
+  document.getElementById("ppYVal").textContent = posY + "%";
+  document.getElementById("ppInfo").textContent = `${paper.toUpperCase()} পেপারে ${copies} কপি ফটো (${w}×${h} mm)`;
+
+  const sheet = document.getElementById("ppSheet");
+  sheet.className = "print-sheet " + (paper === "4x6" ? "sheet-4x6" : "sheet-a4");
+  const imgStyle = `object-position:50% ${posY}%;transform:scale(${zoom/100});filter:brightness(${bri}%);`;
+  let html = "";
+  for (let i = 0; i < copies; i++) {
+    html += `<div class="pp-tile ${border ? '' : 'no-border'}" style="width:${w}mm;height:${h}mm;">` +
+            (ppSrc ? `<img src="${ppSrc}" style="${imgStyle}">` : `<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8;">Photo ${i+1}</div>`) +
+            `</div>`;
+  }
+  sheet.innerHTML = html;
+}
+
+function loadID(side, ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    if (side === "front") idFrontSrc = rd.result; else idBackSrc = rd.result;
+    renderID();
+  };
+  rd.readAsDataURL(f);
+}
+
+function renderID() {
+  const sets = parseInt(document.getElementById("idSets").value, 10) || 1;
+  const bMode = document.getElementById("idBorder").value;
+  const enh = document.getElementById("idEnh").value;
+  document.getElementById("idEnhVal").textContent = enh + "%";
+  const bCls = bMode === "solid" ? "solid-b" : (bMode === "none" ? "no-b" : "");
+  const fStyle = `filter:brightness(${enh}%) contrast(${enh}%);`;
+  let html = "";
+  for (let i = 0; i < sets; i++) {
+    html += `<div class="id-card-box ${bCls}">${idFrontSrc ? `<img src="${idFrontSrc}" style="${fStyle}">` : `<div class="id-placeholder">🪪 Front Side<br>(85.6 × 54 mm)</div>`}</div>`;
+    html += `<div class="id-card-box ${bCls}">${idBackSrc ? `<img src="${idBackSrc}" style="${fStyle}">` : `<div class="id-placeholder">🪪 Back Side<br>(85.6 × 54 mm)</div>`}</div>`;
+  }
+  document.getElementById("idSheet").innerHTML = html;
+}
+
+function clearID() {
+  idFrontSrc = ""; idBackSrc = "";
+  document.getElementById("idFrontFile").value = "";
+  document.getElementById("idBackFile").value = "";
+  renderID();
+}
+
+function printSheet(mode) {
+  const st = document.getElementById("pageSizeStyle");
+  if (mode === "pp" && document.getElementById("ppPaper").value === "4x6") {
+    st.textContent = "@media print { @page { size: 6in 4in; margin: 0; } }";
+  } else {
+    st.textContent = "@media print { @page { size: A4; margin: 0; } }";
+  }
+  window.print();
+}
+
+syncThemeBtn();
+renderPP();
+renderID();
+</script>
+</body>
+</html>

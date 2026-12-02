@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনলাইন চুক্তিনামা / বায়নানামা ফর্ম (Agreement) — AYAT GRAPHICS ZONE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* 1. Theme Tokens & Base */
+:root {
+  --navy:#0b1f3a; --navy2:#143663; --navy3:#1d4a85; --navy-xl:#eef2fa;
+  --gold:#c9a24b; --gold-d:#9a762a; --gold-l:#f8f0d9; --gold-xl:#fcf8ec;
+  --ink:#14213a; --ink2:#46526b; --muted:#8791a5;
+  --line:#e2e5ec; --field:#fff; --bg:#eceff6; --card:#fff;
+  --danger:#c93a45; --ok:#1b8a5a;
+  --shadow:0 2px 4px rgba(11,31,58,.05), 0 18px 40px -14px rgba(11,31,58,.28);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Manrope','Hind Siliguri','Noto Sans Bengali','Segoe UI',Arial,sans-serif;
+  color:var(--ink); margin:0; -webkit-font-smoothing:antialiased; line-height:1.45;
+  background:linear-gradient(180deg,var(--navy) 0,var(--navy) 260px,var(--bg) 260px);
+  padding:26px 12px 56px; min-height:100vh;
+}
+.hidden { display:none !important; }
+button { font-family:inherit; }
+
+/* 2. Form Controls & Fieldsets */
+label { display:block; font-weight:700; margin-bottom:7px; font-size:12.5px; color:var(--ink2); letter-spacing:.2px; }
+label span { color:var(--danger); }
+input[type="text"], input[type="number"], input[type="password"], input[type="date"], input[type="tel"], input[type="search"], select, textarea {
+  width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+  font-size:14.5px; font-family:inherit; font-weight:500; color:var(--ink);
+  background-color:var(--field); transition:border-color .18s, box-shadow .18s;
+  outline:none; box-shadow:0 1px 2px rgba(11,31,58,.04);
+}
+input::placeholder, textarea::placeholder { color:#a8b0c1; font-weight:400; }
+input:hover, select:hover, textarea:hover { border-color:#c5cbd9; }
+input:focus, select:focus, textarea:focus { border-color:var(--navy3); box-shadow:0 0 0 4px rgba(29,74,133,.14); }
+input[readonly] { color:var(--muted); cursor:not-allowed; background-color:#f1f3f8 !important; }
+select {
+  appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:36px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%239a762a'><path d='M5 7l5 6 5-6z'/></svg>");
+  background-repeat:no-repeat; background-position:right 13px center; background-size:14px;
+}
+div[style*="display: flex"] select, div[style*="display:flex"] select {
+  padding-left:9px; padding-right:22px; background-position:right 6px center; background-size:11px;
+}
+.form-group { margin-bottom:16px; }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+fieldset {
+  border:1px solid var(--line); border-top:3px solid var(--gold);
+  border-radius:6px 6px 16px 16px; padding:22px 16px 8px; margin:0 0 20px;
+  background:#fff; min-width:0; box-shadow:0 6px 18px -12px rgba(11,31,58,.25);
+}
+fieldset .grid-2 { padding-bottom:10px; }
+legend {
+  font-weight:800; font-size:12px; padding:6px 16px;
+  color:var(--gold-l) !important; background:var(--navy); border-radius:999px; letter-spacing:.5px;
+}
+
+/* Section Accent Tints */
+#childSection { background:#f3f9f6; border-color:#cfe6da; border-top-color:var(--ok); }
+#obcSection { background:#f4f5fc; border-color:#d6d9f0; border-top-color:#5b64c4; }
+#deathSection { background:#faf5f1; border-color:#ead9cb; border-top-color:#b0703c; }
+#digitalBirthSection { background:#f1f7fc; border-color:#cde0ef; border-top-color:var(--navy3); }
+#samePersonSection { background:#fdfaf2; border-color:#e8d9b0; border-top-color:var(--gold); }
+#ownershipSection { background:#f2f8f8; border-color:#c6dfdf; border-top-color:#1f7a7a; }
+#lostDocSection { background:#fcf4f4; border-color:#ebcccc; border-top-color:#c93a45; }
+#gapCertSection { background:#f5f3fc; border-color:#d8d0f0; border-top-color:#6b4fbb; }
+#addressProofSection { background:#f2f9f5; border-color:#c7e5d6; border-top-color:#1b8a5a; }
+#incomeGenSection { background:#fdf9ef; border-color:#ead9b0; border-top-color:#b8860b; }
+#dobCorrSection { background:#f1f6fc; border-color:#c9ddf2; border-top-color:#1d4a85; }
+#nameChangeSection { background:#fdf5f9; border-color:#eccbe0; border-top-color:#a63474; }
+#unmarriedSection { background:#f2f8fb; border-color:#c7dfeb; border-top-color:#1a759f; }
+#unemploymentSection { background:#faf7f2; border-color:#e8dbc8; border-top-color:#9c6644; }
+#firstJobSection { background:#f2f7f5; border-color:#c9e0d7; border-top-color:#2b6e58; }
+#survivalSection { background:#f8f5fc; border-color:#dfd2f0; border-top-color:#5e3d9c; }
+#rentNocSection { background:#f3f9f9; border-color:#c5e0e0; border-top-color:#14746f; }
+#schoolCorrSection { background:#f2f6fc; border-color:#c8daf2; border-top-color:#2357a6; }
+#rorCorrSection { background:#f2faf6; border-color:#c4e6d4; border-top-color:#158056; }
+#rorNewSection { background:#f1f9f7; border-color:#bfe3d8; border-top-color:#0f766e; }
+#birthCorrSection { background:#f2f7fc; border-color:#c2daf2; border-top-color:#1b62b5; }
+#ishanUdaySection { background:#fdf7ef; border-color:#edd8b8; border-top-color:#c26d18; }
+
+.type-selector {
+  background:var(--gold-xl); border:1px solid #eadcb4; border-left:6px solid var(--gold);
+  border-radius:12px; padding:16px; margin-bottom:20px;
+}
+.type-selector label { color:var(--gold-d); font-size:13px; }
+.type-selector select { font-weight:700; color:var(--navy); border-color:#e3d29c; padding:12px 36px 12px 14px; }
+#birthAppTypeSection { background:var(--navy-xl); border-color:#cdd7ea; border-left-color:var(--navy3); }
+#birthAppTypeSection label { color:var(--navy3); }
+#birthAppTypeSection select { color:var(--navy); border-color:#bccae4; }
+
+.mode-selector {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  border:0; border-left:6px solid var(--gold); border-radius:12px;
+  box-shadow:0 14px 28px -12px rgba(11,31,58,.7);
+}
+.mode-selector label { color:var(--gold); letter-spacing:.5px; }
+.mode-tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+.mode-tab {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:13px 10px; border-radius:12px; border:2px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1); color:#e6edf7; cursor:pointer;
+  font-size:14px; font-weight:800; transition:all .2s;
+}
+.mode-tab small { font-size:11px; font-weight:600; opacity:.85; }
+.mode-tab:hover { background:rgba(255,255,255,.18); }
+.mode-tab.active { background:#fff; color:var(--navy); border-color:var(--gold); box-shadow:0 8px 20px -8px rgba(0,0,0,.45); }
+.mode-tab.active small { color:var(--gold-d); opacity:1; }
+
+.checkbox-group {
+  display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:12px 14px;
+  background:var(--gold-xl); border:1.5px dashed #dcc788; border-radius:12px;
+}
+.checkbox-group input { width:19px; height:19px; accent-color:var(--navy2); flex:none; }
+.checkbox-group label { margin:0; font-size:14px; color:var(--gold-d); cursor:pointer; }
+
+.section-title {
+  counter-increment:sec; display:flex; align-items:center; gap:10px;
+  margin:30px 0 16px; padding:0 0 10px; border:0; border-bottom:1.5px solid var(--line);
+  font-size:16px; font-weight:800; color:var(--navy); position:relative;
+}
+.section-title::before {
+  content:counter(sec); flex:none; width:28px; height:28px; border-radius:50%;
+  background:var(--navy); color:var(--gold); font-size:13px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px var(--gold-l);
+}
+.section-title::after { content:""; position:absolute; left:0; bottom:-1.5px; width:64px; height:3px; background:var(--gold); border-radius:3px; }
+.section-title small { font-size:12px; font-weight:600; color:var(--muted); }
+.party-role-badge {
+  display:inline-block; margin-left:auto; padding:2px 9px; border-radius:999px;
+  background:var(--gold-l); color:var(--gold-d); border:1px solid #dfc57d;
+  font-size:10.5px; font-weight:800; letter-spacing:.4px;
+}
+
+/* 3. Dynamic Row Components (Same Person, Survival, Corrections, Easy Date) */
+.easy-date input { width:100%; font-size:18px; letter-spacing:1px; text-align:center; font-weight:600; }
+.easy-date-hint { min-height:20px; margin-top:4px; font-size:13px; text-align:center; color:#666; }
+.easy-date-hint.ok { color:#1a7f37; font-weight:600; }
+.easy-date-hint.bad { color:#c62828; font-weight:600; }
+
+.m-age-msg { font-size:12.5px; font-weight:700; margin-top:5px; line-height:1.4; border-radius:8px; }
+.m-age-msg.bad { color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:6px 10px; }
+.m-age-msg.ok { color:#15803d; background:#f0fdf4; border:1px solid #bbf7d0; padding:6px 10px; }
+
+.sp-presets { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.sp-preset-btn {
+  background:#f3efe2; color:#0b1f3a; border:1.5px solid #d6bf7c; border-radius:999px;
+  padding:6px 11px; font-size:12px; font-weight:800; cursor:pointer;
+}
+.sp-preset-btn:hover { background:var(--gold); color:#0b1f3a; border-color:var(--gold); }
+
+.sv-card { border:1.5px dashed #a88fd8; border-radius:12px; padding:11px; margin-bottom:10px; background:#fff; }
+.sv-card.primary { border-style:solid; border-color:#5e3d9c; background:#fbf9ff; }
+.sv-card-head { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
+.sv-card-title { font-size:12.5px; font-weight:800; color:#4a2f82; }
+.sv-card-btns { display:flex; gap:4px; align-items:center; }
+.sv-mini-btn { border:none; border-radius:6px; padding:4px 8px; font-size:11.5px; font-weight:800; cursor:pointer; background:#eef2fa; color:#0b1f3a; }
+.sv-mini-btn.del { background:#c0392b; color:#fff; }
+.sv-nocert-lbl {
+  display:flex !important; align-items:center; gap:8px; margin:6px 0 0 !important;
+  padding:7px 10px; background:#fdf6e7; border:1px dashed #d6b669; border-radius:8px;
+  font-size:12px !important; color:#7a5a14 !important; cursor:pointer;
+}
+.sv-nocert-lbl input { width:17px !important; height:17px !important; flex:none; margin:0; accent-color:#5e3d9c; }
+.sv-heir-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; flex-wrap:wrap; padding:8px; border:1px dashed #b39ddb; border-radius:10px; background:#fff; }
+
+.corr-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; flex-wrap:wrap; padding:9px; border:1.5px dashed #9eb8df; border-radius:10px; background:#fff; }
+#rorCorrSection .corr-row { border-color:#8fd1b4; }
+#birthCorrSection .corr-row { border-color:#8cb6e8; }
+
+@keyframes fieldShake {
+  0%, 100% { transform:translateX(0); }
+  25% { transform:translateX(-6px); }
+  50% { transform:translateX(6px); }
+  75% { transform:translateX(-4px); }
+}
+.field-error { border-color:var(--danger) !important; background-color:#fff5f6 !important; box-shadow:0 0 0 4px rgba(201,58,69,.18) !important; }
+.field-shake { animation:fieldShake .36s ease; }
+
+/* 4. Page Shell, Header & Workspace */
+.container {
+  max-width:680px; margin:auto; background:var(--card); border-radius:22px;
+  box-shadow:var(--shadow); padding:0 26px 30px; overflow:hidden; counter-reset:sec;
+}
+.container::after {
+  content:"🔒 আপনার তথ্য নিরাপদে শুধুমাত্র AYAT GRAPHICS ZONE-এ পাঠানো হবে";
+  display:block; text-align:center; font-size:12px; color:var(--muted); margin-top:18px;
+}
+.top-shell, .top-right-controls, .main-workspace, .form-column, .summary-column { display:contents; }
+.live-summary-card { display:none; }
+
+.brand-header {
+  margin:0 -26px 28px; padding:38px 24px 34px; text-align:center; color:#fff;
+  background:radial-gradient(500px 220px at 85% -20%,rgba(201,162,75,.35),transparent 70%), linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+  position:relative; border-bottom:4px solid var(--gold);
+}
+.brand-header::before { content:""; position:absolute; inset:12px; border:1px solid rgba(201,162,75,.45); border-radius:14px; pointer-events:none; }
+.brand-header > * { position:relative; z-index:1; }
+.brand-logo {
+  width:64px; height:64px; margin:0 auto 14px; border-radius:50%;
+  background:linear-gradient(135deg,#e6c872,var(--gold));
+  display:flex; align-items:center; justify-content:center; font-size:28px;
+  box-shadow:0 0 0 5px rgba(201,162,75,.25), 0 12px 24px rgba(0,0,0,.35);
+}
+.brand-header h1 { margin:0; font-family:'Playfair Display',Georgia,serif; font-size:26px; letter-spacing:2px; font-weight:800; color:#fff; }
+.brand-header .sub { margin:8px 0 16px; font-size:11.5px; color:var(--gold); text-transform:uppercase; letter-spacing:4px; font-weight:700; }
+.brand-badge {
+  display:inline-block; background:rgba(255,255,255,.1); border:1px solid rgba(201,162,75,.55);
+  padding:7px 18px; border-radius:999px; font-size:13px; font-weight:600; color:#f3e6bd;
+}
+
+.theme-toggle-btn {
+  position:absolute; top:18px; right:18px; z-index:5;
+  background:rgba(255,255,255,.12); color:#f8e8be; border:1px solid rgba(201,162,75,.6);
+  border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer;
+  display:inline-flex; align-items:center; gap:5px; transition:background .2s, color .2s;
+}
+.theme-toggle-btn:hover { background:var(--gold); color:var(--navy); }
+
+/* Sender Gate & Active Sender Bar */
+body.muhuri-locked .container, body.muhuri-locked .top-progress-track { display:none !important; }
+#muhuriGate {
+  display:none; position:fixed; inset:0; z-index:9800; padding:18px;
+  align-items:center; justify-content:center; overflow-y:auto;
+  background:radial-gradient(700px 360px at 50% 0,rgba(201,162,75,.28),transparent 65%), linear-gradient(160deg,var(--navy) 0%,#071426 100%);
+}
+body.muhuri-locked #muhuriGate, #muhuriGate.open { display:flex !important; }
+.muhuri-card {
+  width:100%; max-width:420px; background:var(--card); border-radius:22px;
+  border-top:5px solid var(--gold); box-shadow:0 34px 70px -18px rgba(0,0,0,.65);
+  padding:34px 26px 26px; text-align:center; position:relative;
+}
+.muhuri-icon {
+  width:66px; height:66px; margin:0 auto 14px; border-radius:50%;
+  background:linear-gradient(135deg,#e6c872,var(--gold));
+  display:flex; align-items:center; justify-content:center; font-size:30px;
+  box-shadow:0 0 0 5px rgba(201,162,75,.25);
+}
+.muhuri-card h2 { margin:0 0 4px; font-family:'Playfair Display',Georgia,serif; font-size:23px; letter-spacing:1.4px; color:var(--navy); }
+.muhuri-card .m-sub { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-d); font-weight:800; margin-bottom:14px; }
+.muhuri-card p { margin:0 0 18px; font-size:14px; color:var(--ink2); line-height:1.55; }
+.muhuri-card input { text-align:center; font-size:16px; font-weight:700; padding:14px 16px; margin-bottom:12px; }
+.muhuri-enter-btn {
+  width:100%; background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);
+  color:#fff; border:none; border-radius:13px; padding:14px 18px; font-size:16px; font-weight:800;
+  cursor:pointer; box-shadow:0 12px 24px -10px rgba(11,31,58,.75);
+}
+.muhuri-enter-btn:hover { filter:brightness(1.07); }
+.muhuri-cancel-btn {
+  width:100%; margin-top:9px; background:transparent; color:var(--ink2);
+  border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; font-size:13.5px; font-weight:700; cursor:pointer;
+}
+.muhuri-err { min-height:18px; margin-top:10px; color:var(--danger); font-size:13px; font-weight:700; }
+.muhuri-note { margin-top:14px; font-size:11.5px; color:var(--muted); }
+
+.muhuri-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  background:linear-gradient(135deg,#f8f2e1,#fcf9f0); border:1.5px solid #e2ca8a;
+  border-left:5px solid var(--gold); border-radius:12px; padding:10px 14px; margin-bottom:16px;
+}
+.muhuri-bar-info { font-size:13.5px; color:var(--navy); font-weight:600; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.muhuri-bar-info b { color:var(--navy); font-weight:800; font-size:14.5px; }
+.muhuri-change-btn { background:var(--navy); color:var(--gold-l); border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+
+/* 5. Progress, Submit Actions & Contact Card */
+.top-progress-track { position:fixed; top:0; left:0; right:0; height:4px; background:rgba(11,31,58,.15); z-index:999; }
+.top-progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--gold),#27d367); transition:width .3s ease; }
+.progress-card { background:#f7f9fc; border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:18px; }
+.progress-meta { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:6px; }
+.progress-meta b { color:var(--ok); }
+.progress-bar-bg { height:8px; background:#e4e8f0; border-radius:999px; overflow:hidden; }
+.progress-bar-in { height:100%; width:0%; background:linear-gradient(90deg,var(--navy3),var(--ok)); border-radius:999px; transition:width .3s ease; }
+
+.btn-submit-main {
+  background:linear-gradient(135deg,#1fa963 0%,#0f7d47 100%); color:#fff; border:none;
+  padding:18px 20px; border-radius:14px; cursor:pointer; font-size:17px; font-weight:800;
+  letter-spacing:.2px; width:100%; margin-top:8px; display:flex; align-items:center;
+  justify-content:center; gap:10px; box-shadow:0 14px 28px -10px rgba(15,125,71,.78);
+  transition:transform .15s, filter .15s;
+}
+.btn-submit-main:hover { transform:translateY(-2px); filter:brightness(1.06); }
+.btn-submit-main:disabled { opacity:.7; cursor:wait; transform:none; }
+.send-hint { text-align:center; color:var(--muted); font-size:12.5px; margin:8px 0 0; }
+
+.alt-send-wrap { margin-top:16px; text-align:center; }
+.alt-toggle-btn {
+  background:transparent; color:var(--muted); border:1px dashed var(--line); border-radius:10px;
+  padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; width:100%;
+  transition:color .2s, border-color .2s, background .2s;
+}
+.alt-toggle-btn:hover { color:var(--ink2); border-color:#b8c2d4; background:#f7f9fc; }
+.alt-send-box { display:none; margin-top:10px; padding:12px; background:#f7f8fb; border:1.5px dashed #cfd6e3; border-radius:14px; text-align:center; }
+.alt-send-box.open { display:block; }
+.alt-send-box.fallback-alert { background:#fff8ec; border-color:#e0b45c; }
+.alt-note { font-size:12px; color:var(--ink2); font-weight:600; margin:0 0 10px; line-height:1.45; }
+.alt-send-box.fallback-alert .alt-note { color:#8a5600; font-weight:700; }
+.alt-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.btn-whatsapp, .btn-copy {
+  padding:11px 12px; border-radius:14px; cursor:pointer; font-size:13.5px; font-weight:700;
+  width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:background .2s, color .2s;
+}
+.btn-whatsapp { background:#eef1f6; color:var(--ink2); border:1.5px solid #cbd3e1; }
+.btn-whatsapp:hover { background:#e2e7f0; color:var(--navy); }
+.alt-send-box.fallback-alert .btn-whatsapp { background:#e6f6ed; color:#0f6b3d; border-color:#8ad1ab; }
+.btn-copy { background:#fff; color:var(--ink2); border:1.5px solid #cbd3e1; }
+.btn-copy:hover { background:#eef1f6; color:var(--navy); }
+
+.contact-card {
+  text-align:center; margin-top:26px; padding:18px 16px;
+  background:linear-gradient(160deg,var(--navy),var(--navy2));
+  border-bottom:4px solid var(--gold); border-radius:14px; color:#fff;
+}
+.contact-card .cc-name { font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:800; letter-spacing:2px; }
+.contact-card .cc-shop { font-size:11px; color:var(--gold); letter-spacing:3px; font-weight:700; margin:3px 0 12px; }
+.contact-card .cc-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.contact-card a {
+  color:#f3e6bd; text-decoration:none; font-size:13px; font-weight:600; padding:7px 14px;
+  border:1px solid rgba(201,162,75,.55); border-radius:999px; transition:background .2s, color .2s;
+}
+.contact-card a:hover { background:var(--gold); color:var(--navy); }
+
+/* 6. Sent Files History Panel */
+.sent-hist-top-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:linear-gradient(135deg,#1b8a5a,#116641); color:#fff;
+  border:1px solid rgba(255,255,255,.25); border-radius:999px;
+  padding:8px 14px; font-size:12.5px; font-weight:800; cursor:pointer;
+  box-shadow:0 6px 16px -6px rgba(17,102,65,.65); transition:filter .18s, transform .15s; white-space:nowrap;
+}
+.sent-hist-top-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.sent-hist-count-pill { background:#fff; color:#0f6b43; border-radius:999px; padding:1px 7px; font-size:11px; font-weight:800; line-height:1.35; }
+
+.sent-history-card {
+  background:var(--card); border:1.5px solid #c9d8ec; border-top:4px solid var(--navy2);
+  border-radius:16px; margin-bottom:20px; overflow:hidden; box-shadow:0 10px 26px -14px rgba(11,31,58,.32);
+}
+.sh-head {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#fff; padding:12px 15px; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; cursor:pointer; user-select:none;
+}
+.sh-head-left { display:flex; align-items:center; gap:8px; min-width:0; }
+.sh-head h3 { margin:0; font-size:14.5px; font-weight:800; color:var(--gold-l); letter-spacing:.2px; }
+.sh-badge { background:var(--gold); color:var(--navy); font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.sh-toggle-btn {
+  background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.26);
+  border-radius:8px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;
+}
+.sh-body { padding:12px 14px; background:#f7f9fc; }
+.sh-body.collapsed { display:none; }
+.sh-filters { display:grid; grid-template-columns:1.35fr 1fr auto; gap:8px; margin-bottom:10px; align-items:center; }
+.sh-filters input { padding:8px 10px !important; font-size:12.5px !important; border-radius:9px !important; height:36px; }
+.sh-clear-btn {
+  background:#fff; color:var(--danger); border:1.5px solid #e6b8bc; border-radius:9px;
+  padding:0 10px; height:36px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+.sh-clear-btn:hover { background:#fff1f2; }
+.sh-note { font-size:11.5px; color:var(--muted); margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.sh-list { max-height:310px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px; }
+.sh-list::-webkit-scrollbar { width:6px; }
+.sh-list::-webkit-scrollbar-thumb { background:#c5cbd9; border-radius:6px; }
+.sh-item {
+  background:#fff; border:1px solid #d9e2ef; border-left:4px solid #1b8a5a;
+  border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:7px;
+  box-shadow:0 2px 6px rgba(11,31,58,.05);
+}
+.sh-item-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.sh-item-name { font-size:14px; font-weight:800; color:var(--navy); line-height:1.3; word-break:break-word; }
+.sh-via { font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap; background:#e8f7ef; color:#0f6b43; border:1px solid #a7dfc1; }
+.sh-via.wa { background:#eef3fc; color:#1d4a85; border-color:#c4d6f2; }
+.sh-rev { display:inline-block; margin-left:5px; padding:1px 6px; border-radius:999px; background:#fef3c7; color:#92400e; border:1px solid #f5d07a; font-size:10px; font-weight:800; vertical-align:middle; }
+.sh-item-meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:11.5px; color:var(--ink2); font-weight:600; }
+.sh-doc-pill { background:#eef3fc; color:#1d4a85; border:1px solid #d4e1f5; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:700; }
+.sh-item-actions { display:flex; flex-wrap:wrap; gap:6px; padding-top:7px; border-top:1px dashed #e6ecf5; }
+.sh-act { border:none; border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+.sh-act-view { background:#eef2fa; color:var(--navy); border:1px solid #cfd9ea; }
+.sh-act-edit { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:var(--gold-l); }
+.sh-act-new { background:#e9f7f0; color:#0f6b43; border:1px solid #a7dfc1; }
+.sh-act-del { background:#fff; color:var(--danger); border:1px solid #f0c2c6; margin-left:auto; }
+.sh-act-del:hover { background:#fee2e2; }
+.sh-empty { text-align:center; color:var(--muted); font-size:12.5px; font-weight:600; padding:18px 10px; background:#fff; border:1px dashed #cbd5e1; border-radius:10px; }
+
+/* 7. Toasts & Modals */
+#toastBox { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:10000; display:flex; flex-direction:column; gap:8px; width:min(92vw,420px); pointer-events:none; }
+.toast {
+  padding:12px 16px; border-radius:12px; color:#fff; font-size:13.5px; font-weight:700;
+  box-shadow:0 14px 30px -8px rgba(0,0,0,.45); display:flex; align-items:center; gap:10px;
+  opacity:0; transform:translateY(14px); transition:opacity .25s, transform .25s; pointer-events:auto;
+}
+.toast.show { opacity:1; transform:none; }
+.toast.ok { background:linear-gradient(135deg,#1b8a5a,#116641); }
+.toast.err { background:linear-gradient(135deg,#c93a45,#992029); }
+.toast.info { background:linear-gradient(135deg,var(--navy2),var(--navy)); }
+
+#reviewModal, #sentViewModal, #waConfirmModal, #thankYouModal {
+  display:none; position:fixed; inset:0; background:rgba(11,31,58,.72);
+  backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:14px;
+}
+#reviewModal { z-index:9500; }
+#waConfirmModal { z-index:9600; }
+#sentViewModal { z-index:9650; }
+#thankYouModal { z-index:9750; background:rgba(8,20,40,.78); backdrop-filter:blur(6px); padding:16px; }
+#reviewModal.open, #sentViewModal.open, #waConfirmModal.open, #thankYouModal.open { display:flex; }
+
+.review-card {
+  background:#fff; width:100%; max-width:520px; max-height:88vh; border-radius:20px;
+  border-top:5px solid var(--gold); box-shadow:0 30px 70px -15px rgba(0,0,0,.6);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.review-head { background:var(--navy); color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; }
+.review-head h3 { margin:0; font-size:16px; color:var(--gold-l); }
+.review-head button { background:transparent; border:none; color:#fff; font-size:20px; cursor:pointer; padding:2px 6px; }
+.review-body { padding:16px 20px; overflow-y:auto; font-size:13.5px; }
+.review-tip { background:var(--gold-xl); border:1px solid #eadcb4; color:var(--gold-d); padding:9px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:12px; }
+.review-table { width:100%; border-collapse:collapse; }
+.review-table tr { border-bottom:1px solid #edf0f6; }
+.review-table tr:last-child { border-bottom:none; }
+.review-table td { padding:8px 6px; vertical-align:top; }
+.review-table td:first-child { width:38%; color:var(--ink2); font-weight:700; font-size:12.5px; }
+.review-table td:last-child { color:var(--navy); font-weight:700; word-break:break-word; }
+.review-foot { padding:14px 20px; background:#f7f9fc; border-top:1px solid var(--line); display:flex; gap:10px; flex-wrap:wrap; }
+.review-foot button { flex:1; min-width:130px; padding:12px 14px; border-radius:12px; font-size:14px; font-weight:800; cursor:pointer; border:none; }
+.btn-rev-edit { background:#fff; color:var(--navy); border:2px solid var(--navy) !important; }
+.btn-rev-send { background:linear-gradient(135deg,#1b8a5a,#116641); color:#fff; box-shadow:0 10px 20px -8px rgba(27,138,90,.7); }
+
+.wac-card {
+  background:var(--card); width:100%; max-width:440px; border-radius:20px;
+  border-top:5px solid var(--gold); box-shadow:0 30px 70px -15px rgba(0,0,0,.6);
+  overflow:hidden; text-align:center;
+}
+.wac-head { background:var(--navy); color:var(--gold-l); padding:15px 18px; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:space-between; }
+.wac-head button { background:transparent; border:none; color:#fff; font-size:19px; cursor:pointer; padding:2px 6px; }
+.wac-body { padding:20px 20px 16px; font-size:14px; color:var(--ink2); line-height:1.6; }
+.wac-body b { color:var(--ink); }
+.wac-badge { display:inline-block; background:#eaf7f0; color:#116e40; border:1px solid #a8dfc0; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:800; margin-bottom:10px; }
+.wac-foot { padding:0 18px 18px; display:flex; flex-direction:column; gap:9px; }
+.wac-btn-direct { width:100%; background:linear-gradient(135deg,#1fa963 0%,#0f7d47 100%); color:#fff; border:none; border-radius:12px; padding:13px 16px; font-size:14.5px; font-weight:800; cursor:pointer; box-shadow:0 10px 20px -8px rgba(15,125,71,.7); }
+.wac-btn-wa { width:100%; background:transparent; color:var(--muted); border:1.5px solid var(--line); border-radius:11px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; }
+.wac-btn-wa:hover { color:var(--ink); border-color:#aeb8ca; }
+
+@keyframes tyPopIn { from { opacity:0; transform:scale(.86) translateY(18px); } to { opacity:1; transform:none; } }
+.ty-card {
+  background:var(--card); width:100%; max-width:520px; border-radius:24px;
+  border-top:6px solid var(--gold); box-shadow:0 36px 80px -16px rgba(0,0,0,.68);
+  overflow:hidden; text-align:center; animation:tyPopIn .32s cubic-bezier(.18,.89,.32,1.18) both;
+}
+.ty-head {
+  background:radial-gradient(420px 180px at 80% -10%,rgba(201,162,75,.35),transparent 70%), linear-gradient(155deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#fff; padding:28px 22px 22px; position:relative; border-bottom:3px solid var(--gold);
+}
+.ty-close-x {
+  position:absolute; top:12px; right:14px; background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22); color:#fff; width:34px; height:34px;
+  border-radius:50%; font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.ty-close-x:hover { background:rgba(255,255,255,.24); }
+.ty-icon {
+  width:76px; height:76px; margin:0 auto 12px; border-radius:50%;
+  background:linear-gradient(135deg,#28c76f,#118a4c); display:flex; align-items:center;
+  justify-content:center; font-size:38px; box-shadow:0 0 0 6px rgba(40,199,111,.24), 0 14px 28px rgba(0,0,0,.35);
+}
+.ty-head h2 { margin:0; font-size:24px; font-weight:800; color:#fff; letter-spacing:.3px; }
+.ty-head .ty-sub { margin:5px 0 0; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.ty-body { padding:24px 24px 18px; }
+.ty-greet { font-size:21px; font-weight:800; color:var(--navy); margin:0 0 12px; line-height:1.35; }
+.ty-greet span { color:#15804f; }
+.ty-msg { font-size:15.5px; color:var(--ink); line-height:1.7; margin:0 0 16px; font-weight:500; }
+.ty-msg b { color:var(--navy); font-weight:800; }
+.ty-meta { background:var(--gold-xl); border:1.5px solid #e6d4a3; border-radius:12px; padding:10px 14px; font-size:13px; color:var(--gold-d); font-weight:700; margin-bottom:16px; line-height:1.5; }
+.ty-sign { display:inline-flex; flex-direction:column; align-items:center; padding:10px 20px; border-radius:12px; background:#f4f7fc; border:1px solid var(--line); margin-bottom:4px; }
+.ty-sign b { font-family:'Playfair Display',Georgia,serif; font-size:16.5px; letter-spacing:1.2px; color:var(--navy); }
+.ty-sign small { font-size:11px; letter-spacing:2px; color:var(--gold-d); font-weight:800; text-transform:uppercase; margin-top:2px; }
+.ty-foot { padding:14px 22px 22px; background:#f7f9fc; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:10px; }
+.ty-btn-ok { width:100%; background:linear-gradient(135deg,#1fa963 0%,#0f7d47 100%); color:#fff; border:none; border-radius:13px; padding:14px 18px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 12px 22px -10px rgba(15,125,71,.75); }
+.ty-btn-ok:hover { filter:brightness(1.06); }
+.ty-foot-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ty-btn-sec { background:#fff; color:var(--navy); border:1.5px solid var(--navy); border-radius:11px; padding:10px 12px; font-size:13px; font-weight:800; cursor:pointer; }
+.ty-btn-new { background:#fff; color:var(--danger); border:1.5px solid var(--danger); border-radius:11px; padding:10px 12px; font-size:13px; font-weight:800; cursor:pointer; }
+
+/* 8. Dark Mode */
+html.dark {
+  --navy:#091529; --navy2:#112647; --navy3:#255599; --navy-xl:#14233d;
+  --gold:#d4af5a; --gold-d:#e8c776; --gold-l:#faecc5; --gold-xl:#1f1c14;
+  --ink:#ebf1fc; --ink2:#b4c3dc; --muted:#8294b3;
+  --line:#253552; --field:#0d1627; --bg:#090f1c; --card:#111b2e;
+  --danger:#e0525e; --ok:#25a66e;
+  --shadow:0 4px 10px rgba(0,0,0,.45), 0 20px 44px -14px rgba(0,0,0,.78);
+}
+html.dark body { background:linear-gradient(180deg,#060d1a 0,#060d1a 260px,var(--bg) 260px); }
+html.dark .container { border:1px solid #1e2d47; }
+html.dark input::placeholder, html.dark textarea::placeholder { color:#5e7191; }
+html.dark input[type="text"], html.dark input[type="number"], html.dark input[type="password"], html.dark input[type="date"], html.dark input[type="tel"], html.dark input[type="search"], html.dark select, html.dark textarea { color-scheme:dark; }
+html.dark input:hover, html.dark select:hover, html.dark textarea:hover { border-color:#3a4f75; }
+html.dark input:focus, html.dark select:focus, html.dark textarea:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(212,175,90,.18); }
+html.dark input[readonly] { background-color:#172236 !important; color:#8fa1be; }
+html.dark #affForm input:not([readonly]):not([type='checkbox']), html.dark #marriageForm input:not([readonly]):not([type='checkbox']) { background-color:var(--field) !important; }
+html.dark fieldset { background:#142036; border-color:#263754; }
+html.dark #childSection { background:#10231c; border-color:#1f4a39; }
+html.dark #obcSection { background:#151930; border-color:#2e3666; }
+html.dark #deathSection { background:#241a14; border-color:#523a29; }
+html.dark #digitalBirthSection { background:#112030; border-color:#244363; }
+html.dark #samePersonSection { background:#211d13; border-color:#544626; }
+html.dark #ownershipSection { background:#102324; border-color:#204c4e; }
+html.dark #lostDocSection { background:#261417; border-color:#592730; }
+html.dark #gapCertSection { background:#1b162e; border-color:#3f326b; }
+html.dark #addressProofSection { background:#10241b; border-color:#20543e; }
+html.dark #incomeGenSection { background:#231e11; border-color:#594a20; }
+html.dark #dobCorrSection { background:#111f33; border-color:#254670; }
+html.dark #nameChangeSection { background:#261421; border-color:#5c284a; }
+html.dark #unmarriedSection { background:#11212b; border-color:#214a63; }
+html.dark #unemploymentSection { background:#241c13; border-color:#543f28; }
+html.dark #firstJobSection { background:#11231d; border-color:#234f40; }
+html.dark #survivalSection { background:#1c152b; border-color:#44306e; }
+html.dark #rentNocSection { background:#102424; border-color:#1f4f4d; }
+html.dark #schoolCorrSection { background:#111d33; border-color:#264575; }
+html.dark #rorCorrSection { background:#0f241c; border-color:#1e5740; }
+html.dark #rorNewSection { background:#0e2421; border-color:#1c524b; }
+html.dark #birthCorrSection { background:#0f1e33; border-color:#23497a; }
+html.dark #ishanUdaySection { background:#241a10; border-color:#5e3e1c; }
+html.dark .type-selector { background:#1f1c14; border-color:#4d4020; }
+html.dark .type-selector select { color:var(--ink); border-color:#594822; background-color:#131c2e; }
+html.dark #birthAppTypeSection { background:#132138; border-color:#26416b; }
+html.dark #birthAppTypeSection label { color:#8eb7f5; }
+html.dark #birthAppTypeSection select { color:var(--ink); border-color:#2d4c7d; background-color:#0e1729; }
+html.dark .mode-selector { background:linear-gradient(135deg,#09162b 0%,#142c52 100%); }
+html.dark .mode-tab.active { background:#1a2c4b; color:#faecc5; border-color:var(--gold); }
+html.dark .mode-tab.active small { color:var(--gold); }
+html.dark .checkbox-group { background:#1f1c14; border-color:#5e4e28; }
+html.dark .section-title { color:#eef3fc; border-bottom-color:#253552; }
+html.dark .party-role-badge { background:#292211; color:var(--gold); border-color:#695424; }
+html.dark .progress-card { background:#152036; border-color:#253552; }
+html.dark .progress-bar-bg { background:#22314d; }
+html.dark .easy-date-hint { color:#96a8c6; }
+html.dark .easy-date-hint.ok { color:#4ade80; }
+html.dark .easy-date-hint.bad { color:#f87171; }
+html.dark .m-age-msg.bad { color:#fca5a5; background:#2b141a; border-color:#7f1d1d; }
+html.dark .m-age-msg.ok { color:#86efac; background:#0f261b; border-color:#166534; }
+html.dark .sp-person { background:#172238 !important; border-color:#8a6c2b !important; }
+html.dark .sp-preset-btn { background:#1b263d; color:#faecc5; border-color:#695528; }
+html.dark .sp-preset-btn:hover { background:#d4af5a; color:#0b1f3a; }
+html.dark .sv-card, html.dark .sv-heir-row { background:#172238 !important; border-color:#4b3878 !important; }
+html.dark .sv-card.primary { background:#1d1936 !important; border-color:#8c6ed6 !important; }
+html.dark .sv-card-title { color:#cbb6fa; }
+html.dark .sv-mini-btn { background:#243554; color:#e6eefc; }
+html.dark .sv-mini-btn.del { background:#c0392b; color:#fff; }
+html.dark .sv-nocert-lbl { background:#231d11; border-color:#695424; color:#ebd088 !important; }
+html.dark .corr-row { background:#172238 !important; border-color:#345080 !important; }
+html.dark #rorCorrSection .corr-row { border-color:#246349 !important; }
+html.dark #birthCorrSection .corr-row { border-color:#2c5a94 !important; }
+html.dark .muhuri-card { border:1px solid #243554; border-top:5px solid var(--gold); }
+html.dark .muhuri-card h2 { color:#fff; }
+html.dark .muhuri-card .m-sub { color:var(--gold); }
+html.dark .muhuri-enter-btn { background:linear-gradient(135deg,#e6c872,var(--gold)); color:#0b1f3a; }
+html.dark .muhuri-bar { background:#1f1c14; border-color:#594822; border-left-color:var(--gold); }
+html.dark .muhuri-bar-info, html.dark .muhuri-bar-info b { color:#faecc5; }
+html.dark .muhuri-change-btn { background:var(--gold); color:#0b1f3a; }
+html.dark .alt-toggle-btn { color:#8fa1be; border-color:#263754; }
+html.dark .alt-toggle-btn:hover { color:#dbe6f7; background:#162238; border-color:#3a5078; }
+html.dark .alt-send-box { background:#0f1829; border-color:#263754; }
+html.dark .alt-send-box.fallback-alert { background:#211a0e; border-color:#8a6a24; }
+html.dark .alt-send-box.fallback-alert .alt-note { color:#f5d382; }
+html.dark .btn-whatsapp, html.dark .btn-copy { background:#162238; color:#c7d4ea; border-color:#2d4063; }
+html.dark .alt-send-box.fallback-alert .btn-whatsapp { background:#102b1f; color:#7ee3b3; border-color:#247350; }
+html.dark #draftNotice, html.dark #postSendBox { background:#10261e !important; border-color:#228a5e !important; color:#dcf5e9 !important; }
+html.dark #postSendBox div { color:#c9e6d8 !important; }
+html.dark .review-card { background:#121c2f; color:var(--ink); }
+html.dark .review-tip { background:#211d13; border-color:#544626; color:#ebd088; }
+html.dark .review-table tr { border-bottom-color:#22314c; }
+html.dark .review-table td:last-child { color:#faecc5; }
+html.dark .review-foot { background:#0e1627; border-top-color:#22314c; }
+html.dark .btn-rev-edit { background:#162238; color:var(--gold-l); border-color:var(--gold) !important; }
+html.dark .wac-badge { background:#102b1f; color:#7ee3b3; border-color:#247350; }
+html.dark .wac-btn-wa { color:#9eb0ce; border-color:#2a3c5c; }
+html.dark .ty-card { border:1px solid #263859; border-top:6px solid var(--gold); }
+html.dark .ty-greet { color:#faecc5; }
+html.dark .ty-greet span { color:#4ade80; }
+html.dark .ty-msg { color:#dbe6f7; }
+html.dark .ty-msg b { color:#faecc5; }
+html.dark .ty-meta { background:#211d13; border-color:#594822; color:#ebd088; }
+html.dark .ty-sign { background:#162238; border-color:#2a3d5e; }
+html.dark .ty-sign b { color:#fff; }
+html.dark .ty-sign small { color:var(--gold); }
+html.dark .ty-foot { background:#0e1627; border-top-color:#22314c; }
+html.dark .ty-btn-sec { background:#162238; color:var(--gold-l); border-color:var(--gold); }
+html.dark .ty-btn-new { background:#241317; color:#ff9aa2; border-color:#c93a45; }
+html.dark .field-error { background-color:#2c1419 !important; border-color:#e0525e !important; }
+html.dark .sent-history-card { border-color:#263858; border-top-color:var(--gold); }
+html.dark .sh-body { background:#0e1729; }
+html.dark .sh-clear-btn { background:#1c1419; border-color:#6b262e; color:#ff9aa2; }
+html.dark .sh-list::-webkit-scrollbar-thumb { background:#2d3f61; }
+html.dark .sh-item { background:#152238; border-color:#263959; border-left-color:#25a66e; }
+html.dark .sh-item-name { color:#faecc5; }
+html.dark .sh-via { background:#102b1f; color:#7ee3b3; border-color:#247350; }
+html.dark .sh-via.wa { background:#182b4d; color:#93c5fd; border-color:#29467a; }
+html.dark .sh-rev { background:#332409; color:#fcd34d; border-color:#785312; }
+html.dark .sh-doc-pill { background:#182b4d; color:#93c5fd; border-color:#29467a; }
+html.dark .sh-item-actions { border-top-color:#243552; }
+html.dark .sh-act-view { background:#1b2a45; color:#dbe6f7; border-color:#304569; }
+html.dark .sh-act-edit { background:linear-gradient(135deg,#e6c872,var(--gold)); color:#0b1f3a; }
+html.dark .sh-act-new { background:#102b1f; color:#7ee3b3; border-color:#247350; }
+html.dark .sh-act-del { background:#241317; color:#ff9aa2; border-color:#6b262e; }
+html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
+
+/* 9. Responsive Layouts */
+@media screen and (max-width:979px) {
+  .sent-hist-top-btn { width:100%; justify-content:center; border-radius:12px; padding:11px 14px; font-size:13.5px; margin-bottom:14px; }
+}
+@media screen and (max-width:640px) {
+  .grid-2 { grid-template-columns:1fr; gap:14px; }
+}
+@media screen and (max-width:560px) {
+  .sh-filters { grid-template-columns:1fr 1fr; }
+  .sh-clear-btn { grid-column:1 / -1; }
+  .sh-act { flex:1 1 auto; justify-content:center; }
+  .sh-act-del { margin-left:0; flex:0 0 auto; }
+}
+@media screen and (max-width:520px) {
+  .alt-actions { grid-template-columns:1fr; }
+}
+@media screen and (max-width:460px) {
+  .ty-foot-row { grid-template-columns:1fr; }
+  .ty-greet { font-size:19px; }
+  .ty-msg { font-size:14.5px; }
+}
+
+/* Desktop 2-Column Workspace (Form Left + Sticky Live Summary Right) */
+@media screen and (min-width:980px) {
+  body { padding:24px 24px 48px; background:linear-gradient(180deg,var(--navy) 0,var(--navy) 210px,var(--bg) 210px); }
+  .container { max-width:1260px; padding:0 28px 32px; border-radius:22px; }
+
+  .top-shell {
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    margin:0 -28px 24px; padding:18px 28px;
+    background:radial-gradient(600px 240px at 85% -20%,rgba(201,162,75,.32),transparent 70%), linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+    border-bottom:4px solid var(--gold); position:relative;
+  }
+  .top-shell::before { content:""; position:absolute; inset:8px; border:1px solid rgba(201,162,75,.35); border-radius:14px; pointer-events:none; }
+  .brand-header { margin:0; padding:0; background:transparent; border:none; display:flex; align-items:center; gap:14px; text-align:left; flex:1; min-width:0; }
+  .brand-header::before, .brand-badge { display:none; }
+  .brand-logo { width:52px; height:52px; margin:0; font-size:24px; flex:none; }
+  .brand-title-wrap { min-width:0; }
+  .brand-header h1 { font-size:22px; letter-spacing:1.6px; line-height:1.15; }
+  .brand-header .sub { margin:4px 0 0; font-size:11px; letter-spacing:3px; }
+
+  .top-right-controls { display:flex; align-items:center; gap:10px; position:relative; z-index:2; flex:none; }
+  .muhuri-bar { margin:0; padding:8px 13px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(201,162,75,.55); }
+  .muhuri-bar-info { color:#f8edd0; font-size:13px; }
+  .muhuri-bar-info b { color:#fff; font-size:13.5px; }
+  .muhuri-change-btn { background:var(--gold); color:var(--navy); border-radius:999px; padding:5px 11px; font-size:11.5px; }
+  .theme-toggle-btn { position:static; padding:8px 14px; font-size:12.5px; }
+
+  .main-workspace { display:grid; grid-template-columns:minmax(0, 1.52fr) minmax(350px, 1fr); gap:24px; align-items:start; }
+  .form-column { display:block; min-width:0; }
+  .summary-column { display:block; position:sticky; top:18px; min-width:0; }
+
+  fieldset .grid-2 { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+  .form-group.grid-2 { grid-template-columns:1fr 1fr; gap:14px; }
+
+  .live-summary-card {
+    display:block; background:var(--card); border:1.5px solid var(--line);
+    border-top:4px solid var(--gold); border-radius:18px;
+    box-shadow:0 14px 32px -16px rgba(11,31,58,.35); overflow:hidden; margin-bottom:16px;
+  }
+  .ls-head { background:var(--navy); color:var(--gold-l); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ls-head h3 { margin:0; font-size:14.5px; font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:6px; }
+  .ls-status { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.14); color:#f3e6bd; white-space:nowrap; }
+  .ls-status.ready { background:#1b8a5a; color:#fff; }
+  .ls-body { padding:10px 14px; max-height:calc(100vh - 430px); min-height:180px; overflow-y:auto; font-size:13px; }
+  .ls-body::-webkit-scrollbar { width:6px; }
+  .ls-body::-webkit-scrollbar-thumb { background:#c5cbd9; border-radius:6px; }
+  .ls-table { width:100%; border-collapse:collapse; }
+  .ls-table tr { border-bottom:1px solid #edf0f6; }
+  .ls-table tr:last-child { border-bottom:none; }
+  .ls-table td { padding:7px 4px; vertical-align:top; line-height:1.4; }
+  .ls-table td:first-child { width:37%; color:var(--ink2); font-weight:700; font-size:12px; }
+  .ls-table td:last-child { color:var(--navy); font-weight:700; word-break:break-word; }
+  .ls-miss { display:inline-block; font-size:11px; font-weight:700; color:#b85d00; background:#fff4e5; border:1px dashed #e6b873; border-radius:6px; padding:1px 7px; }
+
+  .summary-column .progress-card { margin-bottom:14px; }
+  .summary-column .btn-submit-main { margin-top:0; padding:15px 18px; font-size:15.5px; }
+  .summary-column .contact-card { margin-top:16px; padding:14px 12px; }
+  .summary-column .contact-card .cc-name { font-size:16px; }
+  .summary-column .contact-card .cc-links a { font-size:12px; padding:5px 10px; }
+
+  html.dark .top-shell { background:radial-gradient(600px 240px at 85% -20%,rgba(212,175,90,.24),transparent 70%), linear-gradient(160deg,#060d1a 0%,#0f2140 100%); }
+  html.dark .muhuri-bar { background:rgba(255,255,255,.07); border-color:rgba(212,175,90,.45); }
+  html.dark .live-summary-card { border-color:#253552; }
+  html.dark .ls-body::-webkit-scrollbar-thumb { background:#2d3f61; }
+  html.dark .ls-table tr { border-bottom-color:#22314c; }
+  html.dark .ls-table td:last-child { color:#faecc5; }
+  html.dark .ls-miss { background:#261c0e; color:#f5c573; border-color:#6e5020; }
+}
+
+.cust-portal-nav {
+  background:linear-gradient(135deg,#0b1b36,#163360); border-bottom:3px solid #d4a33b;
+  padding:8px 12px; position:sticky; top:0; z-index:920; box-shadow:0 6px 20px -10px rgba(0,0,0,.5);
+}
+.cpn-inner {
+  max-width:1240px; margin:0 auto; display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+}
+.cpn-link {
+  padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800; text-decoration:none;
+  background:rgba(255,255,255,.12); color:#e2e8f0; border:1px solid rgba(255,255,255,.18);
+  transition:all .16s; white-space:nowrap;
+}
+.cpn-link:hover { background:rgba(255,255,255,.24); color:#fff; }
+.cpn-link.active { background:#fde68a; color:#0b172a; border-color:transparent; }
+</style>
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+<style id="smartLook">
+/* ===== Smart Look (শুধু স্ক্রিনের চেহারা; প্রিন্টে প্রভাব নেই) — না চাইলে এই পুরো style ব্লক মুছে দিন ===== */
+@media screen {
+  button { border-radius:10px; box-shadow:none !important; }
+  .type-selector { border-radius:14px; }
+  input[type="text"], input[type="number"], input[type="password"], input[type="date"], input[type="tel"], input[type="search"], select, textarea { border-radius:12px; box-shadow:none; }
+
+  html:not(.dark) { --navy:#111c3a; --navy2:#26336b; --navy3:#4f5fe0; --bg:#f3f5fb; --line:#e4e7f1; --shadow:0 1px 2px rgba(17,28,58,.05), 0 10px 30px -18px rgba(17,28,58,.28); }
+  html:not(.dark) body:not(.locked) { background:var(--bg); }
+  html:not(.dark) input:focus, html:not(.dark) select:focus, html:not(.dark) textarea:focus { border-color:var(--navy3); box-shadow:0 0 0 4px rgba(79,95,224,.16); }
+  html:not(.dark) .type-selector:not(:has(.doc-cat-none)) { box-shadow:var(--shadow); }
+  html:not(.dark) .section-title::after { background:var(--navy3); }
+  html:not(.dark) .section-title::before { background:var(--navy3); color:#fff; }
+
+  html:not(.dark) .type-selector:has(#affidavitType), html:not(.dark) .type-selector:has(#appType) { background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy3); }
+  html:not(.dark) .type-selector:has(#affidavitType) label, html:not(.dark) .type-selector:has(#appType) label { color:var(--navy2); }
+  html:not(.dark) .type-selector select { border-color:#cfd4ef; }
+
+  /* দোকান (index) */
+  html:not(.dark) .app-header { background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
+  html:not(.dark) .app-header::after { display:none; }
+  html:not(.dark) .app-header :is(.app-title, .hdr-contact b) { color:var(--navy); }
+  html:not(.dark) .app-header :is(.hdr-contact span, .hdr-contact a) { color:var(--ink2); }
+  html:not(.dark) .app-header .app-sub { color:#8a6a1f; }
+  html:not(.dark) .app-header button { background:#eef0fd; color:#2f3a9e; border:1px solid #d9ddf8; }
+  html:not(.dark) .form-panel { border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+  html:not(.dark) .paper-badge { background:#fff; color:var(--ink2); border:1px solid var(--line); }
+  html:not(.dark) .fit-toolbar { border-color:var(--line); box-shadow:var(--shadow); }
+  html:not(.dark) .action-container { background:rgba(255,255,255,.95); backdrop-filter:blur(10px); border-top:1px solid var(--line); }
+
+  /* কাস্টমার ফর্ম */
+  html:not(.dark) .container { box-shadow:var(--shadow); }
+  html:not(.dark) .brand-header { background:linear-gradient(135deg,#1b2559,#4f5fe0); border-bottom:none; }
+  html:not(.dark) .brand-header::before { display:none; }
+  html:not(.dark) .btn-submit-main { border-radius:14px; }
+}
+@media screen and (max-width:700px) {
+  .brand-header { padding:22px 16px 18px !important; }
+  .brand-header .brand-logo { width:48px; height:48px; font-size:22px; margin:0 auto 10px; }
+  .brand-header h1 { font-family:'Manrope','Hind Siliguri',sans-serif; font-size:20px; letter-spacing:.6px; }
+  .brand-header .sub { margin:4px 0 10px; letter-spacing:2px; font-size:10.5px; }
+}
+/* --- ছোট ও ঘন ফর্ম --- */
+@media screen {
+  .form-group { margin-bottom:9px; }
+  .grid-2 { gap:8px; }
+  fieldset .grid-2 { padding-bottom:6px; }
+  label { margin-bottom:3px; font-size:12px; }
+  input[type="text"], input[type="number"], input[type="password"], input[type="date"], input[type="tel"], input[type="search"], select, textarea { padding-top:7px; padding-bottom:7px; padding-left:11px; font-size:14px; border-radius:9px; border-width:1px; }
+  .easy-date input { font-size:15px; }
+  .easy-date-hint { min-height:0; margin-top:2px; font-size:12px; }
+  .type-selector { padding:9px 11px !important; border-radius:11px; }
+  .type-selector label { font-size:12px; margin-bottom:5px; }
+  .type-selector select { padding:7px 32px 7px 11px; }
+  .mode-tabs { gap:7px; }
+  .mode-tab { padding:6px 8px !important; border-radius:9px !important; }
+  .mode-tab small { margin-top:0 !important; font-size:10px !important; }
+  .section-title { margin-top:14px !important; margin-bottom:10px !important; padding-bottom:7px !important; font-size:14.5px !important; }
+  .section-title::before { width:22px !important; height:22px !important; font-size:11px !important; }
+  .muhuri-bar, .muhuri-shop-bar, .progress-card { padding:7px 11px !important; margin-bottom:9px !important; }
+  .checkbox-group { padding:8px 11px !important; margin-bottom:9px !important; }
+  h2 { font-size:15px; margin-bottom:10px; }
+  .form-panel { padding:12px; }
+  /* ভারী রঙিন বক্সের বদলে হালকা কার্ড */
+  html:not(.dark) .type-selector.mode-selector { background:#eef0f8; border:1px solid var(--line); box-shadow:none; }
+  html:not(.dark) .mode-selector > label { color:var(--navy2); }
+  html:not(.dark) .mode-tab { background:#fff; border:1px solid #d9ddee; color:var(--ink2); }
+  html:not(.dark) .mode-tab small { color:var(--muted); }
+  html:not(.dark) .mode-tab.active { background:var(--navy3); border-color:var(--navy3); color:#fff; }
+  html:not(.dark) .mode-tab.active small { color:#e3e6ff; }
+  html:not(.dark) .muhuri-shop-bar, html:not(.dark) .container .muhuri-bar { border-radius:11px; }
+}
+@media screen and (max-width:700px) {
+  input[type="text"], input[type="number"], input[type="tel"], input[type="date"], select, textarea { font-size:16px; padding-top:8px; padding-bottom:8px; }
+  .brand-header { padding:14px 12px 12px !important; }
+  .brand-header .brand-logo { display:none; }
+  .brand-header .sub { margin-bottom:7px; }
+  .brand-badge { font-size:11.5px !important; padding:5px 12px !important; }
+}
+@media screen and (max-width:700px) { .easy-date input::placeholder { font-size:13px; letter-spacing:0; } }
+</style>
+
+<style id="custAgExtraCss">
+.fg { margin-bottom:10px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+.lang-box {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  border-left:5px solid var(--gold); border-radius:12px; padding:10px 12px; margin-bottom:12px;
+}
+.lang-box > label { color:var(--gold); font-size:12px; margin-bottom:6px; letter-spacing:.3px; }
+.lang-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.lang-tab {
+  padding:8px 10px; border-radius:9px; font-size:13px; font-weight:800; cursor:pointer;
+  background:rgba(255,255,255,.12); color:#e6edf7; border:1.5px solid rgba(255,255,255,.22);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.lang-tab.active { background:#fff; color:var(--navy); border-color:var(--gold); }
+html:not(.dark) .lang-box { background:#eef0f8; border:1px solid var(--line); border-left:4px solid var(--navy3); }
+html:not(.dark) .lang-box > label { color:var(--navy2); }
+html:not(.dark) .lang-tab { background:#fff; border:1px solid #d9ddee; color:var(--ink2); }
+html:not(.dark) .lang-tab.active { background:var(--navy3); border-color:var(--navy3); color:#fff; }
+html.dark .lang-tab.active { background:#1a2c4b; color:#faecc5; border-color:var(--gold); }
+
+.sec-act-btn {
+  margin-left:auto; background:var(--navy-xl); color:var(--navy); border:1px solid #c9d5ea;
+  padding:4px 10px; font-size:11.5px; border-radius:8px; font-weight:800; cursor:pointer;
+}
+.sec-act-btn:hover { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+html.dark .sec-act-btn { background:#182845; color:var(--gold-l); border-color:#2d436b; }
+
+.chk-row {
+  display:flex; align-items:center; gap:9px; padding:8px 11px; margin-bottom:9px;
+  background:var(--gold-xl); border:1px dashed #d8c07e; border-radius:10px;
+}
+html.dark .chk-row { background:#211c11; border-color:#5c4b22; }
+.chk-row input { width:17px; height:17px; accent-color:var(--navy2); flex:none; margin:0; }
+.chk-row label { margin:0; font-size:12.5px; color:var(--gold-d); cursor:pointer; }
+
+.dyn-row {
+  display:flex; gap:6px; align-items:flex-start; margin-bottom:8px;
+  padding:8px; border:1px dashed #b9c7df; border-radius:10px; background:var(--field);
+}
+.dyn-row textarea, .dyn-row input { flex:1; }
+.co-party-card {
+  border:1.5px dashed #b9c7df; border-left:4px solid var(--gold); border-radius:12px;
+  padding:10px 11px 6px; margin-bottom:10px; background:var(--bg);
+}
+.co-party-head {
+  display:flex; align-items:center; gap:6px; margin-bottom:8px;
+  font-size:12px; font-weight:800; color:var(--navy);
+}
+html.dark .co-party-head { color:var(--gold-l); }
+.step-row {
+  border:1.5px dashed #8bc4a8; border-left:4px solid var(--ok); border-radius:11px;
+  padding:9px 10px 6px; margin-bottom:8px; background:var(--field);
+}
+html.dark .step-row { border-color:#266348; }
+.step-head {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  margin-bottom:6px; font-size:12px; font-weight:800; color:var(--ok);
+}
+.step-sum {
+  font-size:12px; font-weight:700; padding:7px 10px; border-radius:9px;
+  margin:6px 0 9px; background:var(--field); border:1px solid var(--line);
+}
+.step-sum.match { color:var(--ok); border-color:#7fd0a8; background:#eafaf1; }
+.step-sum.warn { color:#b45309; border-color:#e9c46a; background:#fef8e7; }
+html.dark .step-sum.match { background:#0d291d; border-color:#1f6e4b; color:#6ee7b7; }
+html.dark .step-sum.warn { background:#29200b; border-color:#705212; color:#fcd34d; }
+
+.btn-del-mini { background:#c93a45; color:#fff; border:none; padding:6px 10px; font-size:12px; font-weight:800; border-radius:8px; cursor:pointer; flex:none; }
+.btn-add-mini { background:var(--navy); color:var(--gold-l); border:none; padding:7px 12px; font-size:12px; font-weight:800; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+.words-hint { font-size:11.5px; color:var(--ok); font-weight:700; margin-top:3px; min-height:14px; }
+
+#secLand { background:#f2faf6; border-color:#c6e5d5; border-top-color:#158056; }
+#secRent { background:#f2f6fc; border-color:#c9dbf2; border-top-color:#2357a6; }
+#secVehicle { background:#f2f8f8; border-color:#c6dfdf; border-top-color:#1f7a7a; }
+#secLoan { background:#fdf9ef; border-color:#ead9b0; border-top-color:#b8860b; }
+#secCompromise { background:#f7f4fc; border-color:#ddd2f0; border-top-color:#5e3d9c; }
+#secCustom { background:#fdf5f8; border-color:#eccbe0; border-top-color:#a63474; }
+html.dark #secLand { background:#0f231b; border-color:#1e543d; }
+html.dark #secRent { background:#101e33; border-color:#244470; }
+html.dark #secVehicle { background:#102324; border-color:#1f4f4f; }
+html.dark #secLoan { background:#231e11; border-color:#594a20; }
+html.dark #secCompromise { background:#1c152b; border-color:#44306e; }
+html.dark #secCustom { background:#251420; border-color:#5c284a; }
+@media (max-width:640px) { .grid-3 { grid-template-columns:1fr; gap:10px; } }
+</style>
+
+<style id="hubColorTheme">
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+/* ===== Unified customer-hub.html Color Design (Light + Dark) ===== */
+@media screen {
+  :root, html:not(.dark) {
+    --navy:#120d2e; --navy2:#1d1450; --navy3:#6d4aff; --navy-xl:#f0ebff;
+    --brand:#6d4aff; --brand2:#c026d3; --brand-soft:#f0ebff;
+    --gold:#f5b83d; --gold-d:#9a6a0c; --gold-l:#fff6e3; --gold-xl:#fffaf0;
+    --ink:#1a1535; --ink2:#4a4668; --muted:#7a7699;
+    --line:#e6e3f5; --field:#ffffff; --bg:#f4f2ff; --card:rgba(255,255,255,.88);
+    --surface:rgba(255,255,255,.84); --surface-solid:#ffffff; --surface2:#f7f6fe;
+    --danger:#ef4444; --ok:#10b981;
+    --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+    --grad-hero:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d,#5b21b6,#2a1373);
+    --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+    --shadow:0 1px 2px rgba(40,20,120,.05), 0 14px 36px -14px rgba(60,30,160,.25);
+  }
+  html.dark {
+    --navy:#07051a; --navy2:#140e38; --navy3:#9b82ff; --navy-xl:#221b4d;
+    --brand:#9b82ff; --brand2:#e879f9; --brand-soft:#221b4d;
+    --gold:#ffcc66; --gold-d:#ffd98a; --gold-l:#fff3d1; --gold-xl:#2a2010;
+    --ink:#f3f1ff; --ink2:#cdc8ee; --muted:#9590c0;
+    --line:#2c2558; --field:#1e1940; --bg:#0a0818; --card:rgba(23,19,47,.90);
+    --surface:rgba(25,20,52,.80); --surface-solid:#17132f; --surface2:#1e1940;
+    --danger:#f87171; --ok:#34d399;
+    --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+    --grad-hero:linear-gradient(120deg,#1a0c4d,#43188d,#7a1140,#43188d,#1a0c4d);
+    --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+    --shadow:0 10px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(155,130,255,.16);
+  }
+
+  body, html:not(.dark) body:not(.locked), html.dark body {
+    font-family:'Plus Jakarta Sans','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif !important;
+    color:var(--ink) !important;
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(168,85,247,.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(236,72,153,.11), transparent 60%),
+      var(--bg) !important;
+    background-attachment:fixed !important;
+  }
+  ::-webkit-scrollbar { width:9px; }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(#a78bfa,#ec4899) !important; border-radius:9px; }
+
+  /* Sticky Top Portal Navigation Bar */
+  .cust-portal-nav {
+    background:linear-gradient(120deg,#120d2e,#2a1373 55%,#5b21b6) !important;
+    border-bottom:2px solid var(--gold) !important;
+    box-shadow:0 8px 24px -10px rgba(60,20,160,.6) !important;
+  }
+  .cpn-link { background:rgba(255,255,255,.12) !important; color:#ede9fe !important; border:1px solid rgba(255,255,255,.22) !important; }
+  .cpn-link:hover { background:rgba(255,255,255,.24) !important; color:#fff !important; }
+  .cpn-link.active { background:var(--grad-gold) !important; color:#2a1a00 !important; border-color:transparent !important; }
+
+  /* Main Container & Hero / Top Shell */
+  .container {
+    background:var(--card) !important; border:1px solid var(--line) !important;
+    box-shadow:var(--shadow) !important; backdrop-filter:blur(14px);
+  }
+  .brand-header, html:not(.dark) .brand-header, html.dark .brand-header {
+    background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d,#5b21b6,#2a1373) !important;
+    background-size:260% 260% !important;
+    border-bottom:4px solid var(--gold) !important;
+  }
+  @media screen and (min-width:980px) {
+    .top-shell, html.dark .top-shell {
+      background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d) !important;
+      border-bottom:4px solid var(--gold) !important;
+    }
+    .top-shell .brand-header, html:not(.dark) .top-shell .brand-header, html.dark .top-shell .brand-header {
+      background:transparent !important; border-bottom:none !important;
+    }
+  }
+  .brand-logo, .muhuri-icon {
+    background:var(--grad-gold) !important; border-radius:18px !important;
+    box-shadow:0 12px 28px -8px rgba(245,184,61,.85), inset 0 1px 0 rgba(255,255,255,.6) !important;
+  }
+  .brand-header .sub { color:#ffe08a !important; }
+  .brand-badge { background:rgba(255,255,255,.14) !important; border-color:rgba(255,231,168,.4) !important; color:#fff3d1 !important; }
+  .theme-toggle-btn { background:rgba(255,255,255,.15) !important; color:#fff !important; border:1px solid rgba(255,255,255,.3) !important; }
+  .theme-toggle-btn:hover { background:var(--grad-gold) !important; color:#2a1a00 !important; border-color:transparent !important; }
+
+  /* Sender Gate Modal */
+  #muhuriGate {
+    background:
+      radial-gradient(600px 400px at 20% 10%, rgba(168,85,247,.45), transparent 60%),
+      radial-gradient(600px 400px at 85% 90%, rgba(236,72,153,.35), transparent 60%),
+      linear-gradient(160deg,#07041a,#1a0f4a 60%,#2a0e3d) !important;
+  }
+  .muhuri-card { background:var(--surface-solid) !important; border-top:5px solid var(--brand) !important; }
+  .muhuri-card h2 { color:var(--ink) !important; }
+  .muhuri-card .m-sub { color:var(--brand) !important; }
+  .muhuri-enter-btn { background:var(--grad-main) !important; color:#fff !important; box-shadow:0 12px 24px -10px rgba(168,85,247,.85) !important; }
+
+  /* Active Sender Bar */
+  .muhuri-bar { background:var(--gold-soft, #fff6e3) !important; border-color:rgba(245,184,61,.45) !important; border-left-color:var(--gold) !important; }
+  html.dark .muhuri-bar { background:#2a2010 !important; border-color:#6b521f !important; }
+  @media screen and (min-width:980px) {
+    .top-shell .muhuri-bar, html.dark .top-shell .muhuri-bar {
+      background:rgba(255,255,255,.13) !important; border:1px solid rgba(255,231,168,.4) !important;
+    }
+    .top-shell .muhuri-bar-info, .top-shell .muhuri-bar-info b { color:#fff !important; }
+  }
+  .muhuri-change-btn { background:var(--grad-gold) !important; color:#2a1a00 !important; }
+
+  /* Form Elements & Sections */
+  input[type="text"], input[type="number"], input[type="password"], input[type="date"], input[type="tel"], input[type="search"], select, textarea {
+    border-color:var(--line) !important; background-color:var(--surface2) !important; color:var(--ink) !important;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color:var(--brand) !important; background-color:var(--surface-solid) !important;
+    box-shadow:0 0 0 4px rgba(109,74,255,.16) !important;
+  }
+  .section-title { color:var(--ink) !important; border-bottom-color:var(--line) !important; }
+  .section-title::before { background:var(--grad-main) !important; color:#fff !important; box-shadow:0 0 0 3px var(--brand-soft) !important; }
+  .section-title::after { background:var(--grad-main) !important; }
+  fieldset { border-color:var(--line) !important; border-top:3px solid var(--brand) !important; background:var(--surface-solid) !important; }
+  html.dark fieldset { background:#181336 !important; }
+  legend { background:var(--grad-main) !important; color:#fff !important; }
+  .type-selector, html:not(.dark) .type-selector:has(#affidavitType), html:not(.dark) .type-selector:has(#appType) {
+    background:var(--surface2) !important; border:1px solid var(--line) !important; border-left:4px solid var(--brand) !important;
+  }
+  .type-selector label { color:var(--brand) !important; }
+  .checkbox-group, .chk-row { background:var(--gold-soft, #fff6e3) !important; border-color:rgba(245,184,61,.45) !important; }
+  html.dark .checkbox-group, html.dark .chk-row { background:#2a2010 !important; border-color:#6b521f !important; }
+
+  /* Agreement-specific Tabs & Dynamic Buttons */
+  .lang-box, html:not(.dark) .lang-box { background:var(--brand-soft) !important; border:1px solid rgba(109,74,255,.25) !important; border-left:4px solid var(--brand) !important; }
+  .lang-box > label, html:not(.dark) .lang-box > label { color:var(--brand) !important; }
+  .lang-tab, html:not(.dark) .lang-tab { background:var(--surface-solid) !important; color:var(--ink2) !important; border-color:var(--line) !important; }
+  .lang-tab.active, html:not(.dark) .lang-tab.active, html.dark .lang-tab.active { background:var(--grad-main) !important; color:#fff !important; border-color:transparent !important; }
+  .btn-add-mini { background:var(--grad-main) !important; color:#fff !important; }
+  .sec-act-btn { background:var(--brand-soft) !important; color:var(--brand) !important; border-color:rgba(109,74,255,.28) !important; }
+
+  /* Progress Bar, Live Preview, Sent History & Submit CTA */
+  .top-progress-fill, .progress-bar-in { background:var(--grad-main) !important; }
+  .progress-card { background:var(--surface2) !important; border-color:var(--line) !important; }
+  .live-summary-card, .sent-history-card { background:var(--surface-solid) !important; border-color:var(--line) !important; border-top:4px solid var(--brand) !important; }
+  .ls-head, .sh-head, .review-head, .wac-head { background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d) !important; color:#fff !important; }
+  .ls-head h3, .sh-head h3, .review-head h3 { color:#fff !important; }
+  .sh-body { background:var(--surface2) !important; }
+  .sh-item { background:var(--surface-solid) !important; border-color:var(--line) !important; border-left:4px solid var(--brand) !important; }
+  .sh-doc-pill { background:var(--brand-soft) !important; color:var(--brand) !important; border-color:rgba(109,74,255,.22) !important; }
+  .sh-act-edit { background:var(--grad-main) !important; color:#fff !important; }
+  .sh-act-view { background:var(--brand-soft) !important; color:var(--brand) !important; border-color:rgba(109,74,255,.25) !important; }
+  .btn-submit-main, .btn-rev-send, .wac-btn-direct, .ty-btn-ok {
+    background:var(--grad-main) !important; color:#fff !important;
+    box-shadow:0 12px 26px -10px rgba(168,85,247,.9) !important;
+  }
+  .btn-rev-edit, .ty-btn-sec { background:var(--brand-soft) !important; color:var(--brand) !important; border:1.5px solid var(--brand) !important; }
+  .ty-head { background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d) !important; border-bottom:3px solid var(--gold) !important; }
+  .ty-card, .review-card, .wac-card { background:var(--surface-solid) !important; border-top-color:var(--brand) !important; }
+  .review-foot, .ty-foot { background:var(--surface2) !important; border-top-color:var(--line) !important; }
+
+  /* Footer Contact Card — Exact match to customer-hub.html .foot-card */
+  .contact-card {
+    background:
+      radial-gradient(300px 200px at 100% 0%, rgba(236,72,153,.35), transparent 70%),
+      radial-gradient(300px 200px at 0% 100%, rgba(168,85,247,.40), transparent 70%),
+      linear-gradient(135deg,#120d2e,#1d1450) !important;
+    border-bottom:4px solid var(--gold) !important; border-radius:20px !important;
+    box-shadow:0 20px 44px -20px rgba(60,20,160,.75) !important;
+  }
+  .contact-card .cc-name { background:var(--grad-gold); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+  .contact-card .cc-shop { color:#d4ceff !important; }
+  .contact-card a { background:rgba(255,255,255,.14) !important; color:#fff !important; border:1px solid rgba(255,255,255,.26) !important; }
+  .contact-card a:hover { background:var(--grad-gold) !important; color:#2a1a00 !important; border-color:transparent !important; }
+  .toast.info { background:var(--grad-main) !important; }
+}
+</style>
+
+</head>
+<body class="muhuri-locked">
+<div id="muhuriGate" role="dialog" aria-modal="true" aria-labelledby="muhuriGateTitle">
+    <form class="muhuri-card" onsubmit="return submitMuhuriGate(event)">
+        <div class="muhuri-icon">📜</div>
+        <h2 id="muhuriGateTitle">AYAT GRAPHICS ZONE</h2>
+        <div class="m-sub">Sender Entry · প্রেরকের পরিচিতি</div>
+        <p>চুক্তিনামা পাঠানোর আগে অনুগ্রহ করে <b>আপনার নাম</b> লিখে প্রবেশ করুন। এই নামটি দোকানে আপনার কাজের পরিচায়ক হিসেবে দেখাবে।</p>
+        <input type="text" id="muhuriNameInput" placeholder="আপনার নাম লিখুন/Enter Your Name" autocomplete="name" maxlength="80">
+        <button type="submit" class="muhuri-enter-btn">✅ প্রবেশ করুন (Enter Form)</button>
+        <button type="button" id="muhuriCancelBtn" class="muhuri-cancel-btn hidden" onclick="closeMuhuriGate()">বাতিল করুন (Cancel)</button>
+        <div class="muhuri-err" id="muhuriGateErr"></div>
+        <div class="muhuri-note">💡 একবার নাম দিলে আপনার মোবাইলে সেভ হয়ে থাকবে; পরে যেকোনো সময় পরিবর্তন করতে পারবেন।</div>
+    </form>
+</div>
+
+<div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
+
+<nav class="cust-portal-nav">
+  <div class="cpn-inner">
+    <a href="customer-hub.html" class="cpn-link">🏠 হোম মেনু</a>
+    <a href="customer-affidavit.html" class="cpn-link">✒️ Affidavit</a>
+    <a href="customer-marriage.html" class="cpn-link">💍 Marriage</a>
+    <a href="customer-agreement.html" class="cpn-link active">📜 Agreement</a>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="top-shell">
+        <div class="brand-header">
+            <div class="brand-logo" id="brandLogo">📜</div>
+            <div class="brand-title-wrap">
+                <h1>AYAT GRAPHICS ZONE</h1>
+                <div class="sub" id="brandSub">Agreement &amp; Bayna Form</div>
+                <span class="brand-badge">দয়া করে সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন</span>
+            </div>
+        </div>
+        <div class="top-right-controls">
+            <div class="muhuri-bar" id="muhuriBar">
+                <div class="muhuri-bar-info"><span>👤 প্রেরক:</span> <b id="muhuriNameDisplay">—</b></div>
+                <button type="button" class="muhuri-change-btn" onclick="openMuhuriGate(true)">✏️ নাম পরিবর্তন</button>
+            </div>
+            <button type="button" class="sent-hist-top-btn hidden" id="btnTopSentHistory" onclick="jumpToSentHistory()">📂 পাঠানো ফাইল <span class="sent-hist-count-pill" id="topSentCount">0</span></button>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙 ডার্ক</button>
+        </div>
+    </div>
+
+    <div class="main-workspace">
+    <div class="form-column">
+    <section class="sent-history-card hidden" id="sentHistorySection" aria-label="আমার পাঠানো ফাইলসমূহ">
+        <div class="sh-head" onclick="toggleSentHistoryPanel()">
+            <div class="sh-head-left">
+                <h3>📂 আমার পাঠানো চুক্তিনামাসমূহ</h3>
+                <span class="sh-badge" id="sentHistoryBadge">0টি</span>
+            </div>
+            <button type="button" class="sh-toggle-btn" id="sentHistoryToggleBtn" onclick="event.stopPropagation(); toggleSentHistoryPanel()">লুকান ▴</button>
+        </div>
+        <div class="sh-body" id="sentHistoryBody">
+            <div class="sh-filters">
+                <input type="search" id="sentHistSearch" placeholder="🔍 নাম বা চুক্তির ধরণ খুঁজুন..." oninput="renderSentHistory()" autocomplete="off">
+                <input type="date" id="sentHistDate" onchange="renderSentHistory()" title="তারিখ অনুযায়ী খুঁজুন">
+                <button type="button" class="sh-clear-btn hidden" id="sentHistResetBtn" onclick="clearSentHistoryFilters()">✕ রিসেট</button>
+            </div>
+            <div class="sh-note">
+                <span id="sentHistSummaryText">এই ব্রাউজারে সেভ করা আপনার পাঠানো চুক্তিনামাগুলো এখানে দেখাবে।</span>
+            </div>
+            <div class="sh-list" id="sentHistoryList"></div>
+        </div>
+    </section>
+
+    <div id="draftNotice" style="display:none; background:#eef7f2; border:1.5px solid #1b8a5a; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-size:13px; color:#14213a;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div id="draftNoticeText">📝 <b>আগের পূরণ করা তথ্য লোড করা হয়েছে।</b> ভুল থাকলে এডিট করে আবার পাঠাতে পারেন।</div>
+            <button type="button" onclick="clearSavedDraft(true)" style="background:#c93a45; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">🆕 নতুন ফর্ম (Clear)</button>
+        </div>
+    </div>
+
+    <!-- ================= AGREEMENT FORM ================= -->
+    <div id="agForm">
+    <!-- LANGUAGE TOGGLE -->
+    <div class="lang-box">
+      <label>🌐 চুক্তিনামার ভাষা নির্বাচন করুন (Agreement Language)</label>
+      <select id="agLang" class="hidden" onchange="onLangChange()">
+        <option value="bn" selected>বাংলা</option>
+        <option value="en">English</option>
+      </select>
+      <div class="lang-tabs">
+        <button type="button" class="lang-tab active" id="btnLangBn" onclick="setLang('bn')">অ বাংলা (Bangla)</button>
+        <button type="button" class="lang-tab" id="btnLangEn" onclick="setLang('en')">Aa English</button>
+      </div>
+    </div>
+
+    <div class="form-group type-selector">
+      <div class="fg">
+        <label>চুক্তিনামার ধরণ সিলেক্ট করুন (Agreement Type) <span>*</span></label>
+        <select id="agType" onchange="onAgTypeChange()">
+          <option value="ShopRent">1. দোকান / ঘর ভাড়ার চুক্তিনামা (Shop Rent Agreement)</option>
+          <option value="HouseRent">2. বাড়ি / বাসা ভাড়ার চুক্তিনামা (House Rent Agreement)</option>
+          <option value="LandSale">3. জমি / রাবার বাগান বিক্রয় ও বায়না (Land / Rubber Garden Sale)</option>
+          <option value="VehicleSale">4. গাড়ি / বাইক বিক্রয় চুক্তিনামা (Vehicle Sale Agreement)</option>
+          <option value="MoneyLoan">5. টাকা ধার / ঋণ চুক্তিনামা (Money Loan / Handnote)</option>
+          <option value="Compromise">6. আপসনামা / মীমাংসা চুক্তিনামা (Compromise / Apasnama)</option>
+          <option value="Custom">7. অন্যান্য / অংশীদারিত্ব / কাস্টম চুক্তিনামা (Custom Agreement)</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>উপরের শিরোনাম স্টাইল (Heading — English)</label>
+          <select id="agHeaderMode" onchange="onFormChanged()">
+            <option value="Plain">Plain Stamp Paper (শুধু শিরোনাম)</option>
+            <option value="Notary">BEFORE THE NOTARY PUBLIC AT</option>
+          </select>
+        </div>
+        <div>
+          <label>চুক্তির তারিখ (Execution Date) <span>*</span></label>
+          <input type="text" id="agDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this)">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label>স্থান (Execution Place)</label>
+          <input type="text" id="agPlace" value="সোনামুড়া, সিপাহীজলা, ত্রিপুরা">
+        </div>
+        <div>
+          <label>e-Stamp মূল্য ও নম্বর (ঐচ্ছিক)</label>
+          <div style="display:flex;gap:5px;">
+            <input type="text" id="agStampVal" list="stampValList" value="100" placeholder="মূল্য (যেমন: 100)" style="flex:0.95;">
+            <input type="text" id="agStampNo" placeholder="Cert No. (ঐচ্ছিক)" style="flex:1.35;">
+          </div>
+        </div>
+      </div>
+      <div class="chk-row" style="margin-top:10px;margin-bottom:6px;">
+        <input type="checkbox" id="chkAdvocate" onchange="onFormChanged()">
+        <label for="chkAdvocate">নিচে "শনাক্তকারী / অ্যাডভোকেট" স্বাক্ষরের অংশ যুক্ত করুন</label>
+      </div>
+      <div class="chk-row" style="margin-bottom:0;">
+        <input type="checkbox" id="chkShowStampRef" onchange="onFormChanged()">
+        <label for="chkShowStampRef">ডকুমেন্টের উপরে e-Stamp Certificate নম্বর প্রিন্ট করুন (যদি দেওয়া থাকে)</label>
+      </div>
+    </div>
+
+    <!-- PARTY 1 -->
+    <h4 class="section-title">
+      <span id="p1SecLabel">প্রথম পক্ষ (First Party — মালিক / বিক্রেতা)</span>
+      <button type="button" class="sec-act-btn" onclick="swapParties()" title="প্রথম ও দ্বিতীয় পক্ষের তথ্য অদল-বদল করুন">⇄ Swap</button>
+    </h4>
+    <div class="fg">
+      <label>পূর্ণ নাম (Full Name) <span>*</span></label>
+      <input type="text" id="p1_name" placeholder="প্রথম পক্ষের নাম (বাংলা বা ইংরেজিতে লিখুন)">
+    </div>
+    <div class="grid-3 fg">
+      <div>
+        <label>সম্পর্ক</label>
+        <select id="p1_rel">
+          <option value="S/o">পুত্র / S/o</option>
+          <option value="D/o">কন্যা / D/o</option>
+          <option value="W/o">স্ত্রী / W/o</option>
+          <option value="S/o-Late.">পিতা-মৃত / S/o-Late.</option>
+          <option value="W/o-Late.">স্বামী-মৃত / W/o-Late.</option>
+        </select>
+      </div>
+      <div>
+        <label>বাবা / স্বামীর নাম <span>*</span></label>
+        <input type="text" id="p1_guard" placeholder="পিতা বা স্বামীর নাম">
+      </div>
+      <div>
+        <label>বয়স (Age)</label>
+        <input type="number" id="p1_age" placeholder="যেমন: 42" min="18" max="110">
+      </div>
+    </div>
+    <div class="grid-2 fg">
+      <input type="text" id="p1_vill" placeholder="গ্রাম / ওয়ার্ড *" list="villageList">
+      <input type="text" id="p1_po" placeholder="ডাকঘর (P.O.)" list="villageList">
+      <input type="text" id="p1_ps" placeholder="থানা (P.S.) *" list="psList">
+      <select id="p1_dist">
+        <option value="Dhalai">ধলাই (Dhalai)</option>
+        <option value="Gomati">গোমতী (Gomati)</option>
+        <option value="Khowai">খোয়াই (Khowai)</option>
+        <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+        <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+        <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+        <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+        <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+      </select>
+      <input type="text" id="p1_pin" placeholder="পিন কোড (PIN)" maxlength="6">
+      <input type="text" id="p1_prof" placeholder="পেশা (ঐচ্ছিক)">
+    </div>
+    <div id="p1ExtraBox"></div>
+    <div class="fg">
+      <button type="button" class="btn-add-mini" id="btnAddP1" onclick="addCoParty('p1')">➕ আরও প্রথম পক্ষ / বিক্রেতা যোগ করুন</button>
+    </div>
+
+    <!-- PARTY 2 -->
+    <h4 class="section-title">
+      <span id="p2SecLabel">দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া / ক্রেতা)</span>
+      <button type="button" class="sec-act-btn" onclick="copyP1AddressToP2()">📋 ঠিকানা কপি</button>
+    </h4>
+    <div class="fg">
+      <label>পূর্ণ নাম (Full Name) <span>*</span></label>
+      <input type="text" id="p2_name" placeholder="দ্বিতীয় পক্ষের নাম (বাংলা বা ইংরেজিতে লিখুন)">
+    </div>
+    <div class="grid-3 fg">
+      <div>
+        <label>সম্পর্ক</label>
+        <select id="p2_rel">
+          <option value="S/o">পুত্র / S/o</option>
+          <option value="D/o">কন্যা / D/o</option>
+          <option value="W/o">স্ত্রী / W/o</option>
+          <option value="S/o-Late.">পিতা-মৃত / S/o-Late.</option>
+          <option value="W/o-Late.">স্বামী-মৃত / W/o-Late.</option>
+        </select>
+      </div>
+      <div>
+        <label>বাবা / স্বামীর নাম <span>*</span></label>
+        <input type="text" id="p2_guard" placeholder="পিতা বা স্বামীর নাম">
+      </div>
+      <div>
+        <label>বয়স (Age)</label>
+        <input type="number" id="p2_age" placeholder="যেমন: 34" min="18" max="110">
+      </div>
+    </div>
+    <div class="grid-2 fg">
+      <input type="text" id="p2_vill" placeholder="গ্রাম / ওয়ার্ড *" list="villageList">
+      <input type="text" id="p2_po" placeholder="ডাকঘর (P.O.)" list="villageList">
+      <input type="text" id="p2_ps" placeholder="থানা (P.S.) *" list="psList">
+      <select id="p2_dist">
+        <option value="Dhalai">ধলাই (Dhalai)</option>
+        <option value="Gomati">গোমতী (Gomati)</option>
+        <option value="Khowai">খোয়াই (Khowai)</option>
+        <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+        <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+        <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+        <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+        <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+      </select>
+      <input type="text" id="p2_pin" placeholder="পিন কোড (PIN)" maxlength="6">
+      <input type="text" id="p2_prof" placeholder="পেশা (ঐচ্ছিক)">
+    </div>
+    <div id="p2ExtraBox"></div>
+    <div class="fg">
+      <button type="button" class="btn-add-mini" id="btnAddP2" onclick="addCoParty('p2')">➕ আরও দ্বিতীয় পক্ষ / ক্রেতা যোগ করুন</button>
+    </div>
+
+    <!-- AGREEMENT SPECIFIC DETAILS -->
+    <h4 class="section-title">চুক্তির মূল বিবরণ (Agreement Details)</h4>
+
+    <!-- 1 & 2: RENT SECTION -->
+    <fieldset id="secRent">
+      <legend id="rentLegend">দোকান / বাড়ি ভাড়ার তথ্য (Rent Details)</legend>
+      <div class="fg">
+        <label>ভাড়া দেওয়া ঘর / দোকানের ঠিকানা (Premises Address) <span>*</span></label>
+        <input type="text" id="rn_premises" placeholder="যেমন: সোনামুড়া বাজার, কোর্ট সংলগ্ন, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা">
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label id="rnSizeLbl">ঘর / দোকানের বিবরণ (Room / Size)</label>
+          <input type="text" id="rn_size" placeholder="যেমন: ১০ ফুট × ১২ ফুট একটি পাকা দোকান ঘর">
+        </div>
+        <div>
+          <label id="rnPurposeLbl">ব্যবসার / ব্যবহারের ধরণ</label>
+          <input type="text" id="rn_purpose" placeholder="যেমন: জেরক্স, স্টেশনারি ও সিএসসি ব্যবসা">
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>মাসিক ভাড়া (Monthly Rent ₹) <span>*</span></label>
+          <input type="number" id="rn_rent" placeholder="যেমন: 5000" oninput="updateAmountHints()">
+          <div class="words-hint" id="rn_rent_w"></div>
+        </div>
+        <div>
+          <label>জামানত / অগ্রিম (Security Deposit ₹)</label>
+          <input type="number" id="rn_deposit" placeholder="যেমন: 50000" oninput="updateAmountHints()">
+          <div class="words-hint" id="rn_deposit_w"></div>
+        </div>
+      </div>
+      <div class="grid-3 fg">
+        <div>
+          <label>মেয়াদ (মাস)</label>
+          <input type="number" id="rn_months" value="11" min="1" max="120" oninput="calcRentEndDate()">
+        </div>
+        <div>
+          <label>শুরুর তারিখ</label>
+          <input type="text" id="rn_start" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); calcRentEndDate()">
+        </div>
+        <div>
+          <label>শেষের তারিখ</label>
+          <input type="text" id="rn_end" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this)">
+        </div>
+      </div>
+      <div class="grid-3 fg">
+        <div>
+          <label>ভাড়া দেওয়ার তারিখ</label>
+          <input type="text" id="rn_payDay" value="৫" placeholder="যেমন: ৫ / 5th">
+        </div>
+        <div>
+          <label>নোটিশ পিরিয়ড (মাস)</label>
+          <input type="number" id="rn_notice" value="1" min="1" max="12">
+        </div>
+        <div>
+          <label>বিদ্যুৎ বিল (Electricity)</label>
+          <select id="rn_elec">
+            <option value="separate">ভাড়াটিয়া আলাদা দেবেন</option>
+            <option value="included">ভাড়ার মধ্যে অন্তর্ভুক্ত</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chk-row" style="margin-top:8px;">
+        <input type="checkbox" id="rn_useSched" onchange="toggleRentSched()">
+        <label for="rn_useSched">📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
+      </div>
+      <div id="rnSchedWrap" class="hidden" style="margin-top:6px;">
+        <label style="color:var(--navy3);margin-bottom:5px;">📍 জমির তফসিল (Schedule of Property — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="rn_mouja" placeholder="মৌজা (Mouja)">
+          <input type="text" id="rn_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+          <input type="text" id="rn_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+          <select id="rn_dist">
+            <option value="Dhalai">ধলাই (Dhalai)</option>
+            <option value="Gomati">গোমতী (Gomati)</option>
+            <option value="Khowai">খোয়াই (Khowai)</option>
+            <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+            <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+            <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+            <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+            <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+          </select>
+          <input type="text" id="rn_khatian" placeholder="খতিয়ান নং (Khatian No.)">
+          <input type="text" id="rn_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.)">
+          <input type="text" id="rn_area" placeholder="জমির / ঘরের পরিমাণ (Area)">
+          <input type="text" id="rn_schedExtra" placeholder="অন্যান্য বিবরণ (ঐচ্ছিক)">
+        </div>
+        <label style="color:var(--navy3);margin-top:4px;margin-bottom:5px;">🧭 চৌহদ্দি (Four Boundaries — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="rn_north" placeholder="উত্তর (North)">
+          <input type="text" id="rn_south" placeholder="দক্ষিণ (South)">
+          <input type="text" id="rn_east" placeholder="পূর্ব (East)">
+          <input type="text" id="rn_west" placeholder="পশ্চিম (West)">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 3: LAND / RUBBER GARDEN SALE SECTION -->
+    <fieldset id="secLand" class="hidden">
+      <legend>জমি / রাবার বাগান বিক্রয় ও বায়না তথ্য</legend>
+      <div class="grid-2 fg">
+        <div>
+          <label>সম্পত্তির ধরণ (Property Type)</label>
+          <select id="ls_propType">
+            <option value="Land with Rubber Garden">জমি ও রাবার বাগান (Land with Rubber Garden)</option>
+            <option value="Rubber Garden">রাবার বাগান (Rubber Garden)</option>
+            <option value="Land">ভূমি / জমি (Land / Plot)</option>
+            <option value="Homestead Land with House">বাড়ি-ভিটা ও জমি (Homestead Land with House)</option>
+          </select>
+        </div>
+        <div>
+          <label>চুক্তির ধরণ (Deal Type)</label>
+          <select id="ls_dealType" onchange="onLandDealTypeChange()">
+            <option value="bayna">বায়নানামা (অগ্রিম প্রদান — বাকি টাকা পরে)</option>
+            <option value="full">সম্পূর্ণ মূল্য পরিশোধ বিক্রয় চুক্তি (Full Payment)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chk-row" style="margin-bottom:10px;">
+        <input type="checkbox" id="ls_isKhas" onchange="onLandKhasChange()">
+        <label for="ls_isKhas">🏛️ খাস ভূমি (Khas Land — জমির রেজিস্ট্রি দলিল হবে না, শুধু দখল হস্তান্তর)</label>
+      </div>
+      <div class="grid-3 fg">
+        <div>
+          <label>মোট মূল্য (Total Price ₹) <span>*</span></label>
+          <input type="number" id="ls_total" placeholder="যেমন: 500000" oninput="calcLandBalance()">
+          <div class="words-hint" id="ls_total_w"></div>
+        </div>
+        <div>
+          <label>প্রদত্ত / বায়না (Paid ₹) <span>*</span></label>
+          <input type="number" id="ls_paid" placeholder="যেমন: 200000" oninput="calcLandBalance()">
+          <div class="words-hint" id="ls_paid_w"></div>
+        </div>
+        <div>
+          <label>বাকি টাকা (Balance ₹)</label>
+          <input type="number" id="ls_balance" readonly placeholder="অটো">
+          <div class="words-hint" id="ls_balance_w"></div>
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>পেমেন্ট মাধ্যম (Payment Mode)</label>
+          <select id="ls_payMode">
+            <option value="Cash">নগদ (Cash)</option>
+            <option value="Bank Transfer / UPI">ব্যাংক ট্রান্সফার / UPI</option>
+            <option value="Cash & Bank Transfer">নগদ ও ব্যাংক ট্রান্সফার</option>
+            <option value="Cheque">চেক (Cheque)</option>
+          </select>
+        </div>
+        <div id="lsDeadlineWrap">
+          <label id="lsDeadlineLbl">রেজিস্ট্রি / বাকি পরিশোধের শেষ সময়</label>
+          <input type="text" id="ls_deadline" placeholder="যেমন: আগামী ৬ (ছয়) মাসের মধ্যে / ৩১/০৫/২০২৭ তারিখের মধ্যে">
+        </div>
+      </div>
+
+      <div id="lsBaynaPayWrap" class="fg" style="margin-top:4px;">
+        <label style="color:var(--ok);">💳 বায়নানামার বাকি টাকা পরিশোধের নিয়ম (Balance Payment Mode)</label>
+        <select id="ls_balMode" onchange="onLandBalModeChange()">
+          <option value="single">এককালীন পরিশোধ (রেজিস্ট্রি / দখলের সময় এক বারে)</option>
+          <option value="steps">ধাপে ধাপে পরিশোধ (২-৩ বা ততোধিক ধাপে / কিস্তিতে)</option>
+        </select>
+        <div id="lsStepsWrap" class="hidden" style="margin-top:9px;padding:10px;border:1.5px dashed #7cc49f;border-radius:12px;">
+          <label style="color:var(--ok);font-size:12px;margin-bottom:7px;">📅 বাকি টাকা পরিশোধের ধাপসমূহ (২-৩ ধাপে বা যত ধাপ প্রয়োজন)</label>
+          <div id="lsStepsBox"></div>
+          <div id="lsStepsSummary" class="step-sum"></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn-add-mini" onclick="addLandStep()">➕ আরও ধাপ যোগ করুন</button>
+            <button type="button" class="sec-act-btn" style="margin-left:0;padding:7px 11px;font-size:11.5px;" onclick="autoFillLastStep()">✨ শেষ ধাপে বাকি টাকা বসাও</button>
+          </div>
+        </div>
+      </div>
+
+      <label style="color:var(--ok);margin-top:6px;">📍 জমির তফসিল (Schedule of Property)</label>
+      <div class="grid-2 fg">
+        <input type="text" id="ls_mouja" placeholder="মৌজা (Mouja) *">
+        <input type="text" id="ls_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+        <input type="text" id="ls_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+        <select id="ls_dist">
+          <option value="Dhalai">ধলাই (Dhalai)</option>
+          <option value="Gomati">গোমতী (Gomati)</option>
+          <option value="Khowai">খোয়াই (Khowai)</option>
+          <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+          <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+          <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+          <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+          <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+        </select>
+        <input type="text" id="ls_khatian" placeholder="খতিয়ান নং (Khatian No.) *">
+        <input type="text" id="ls_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.) *">
+        <input type="text" id="ls_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি) *">
+        <input type="text" id="ls_extra" placeholder="শ্রেণি / গাছের বিবরণ (যেমন: টিলা শ্রেণি, ২৫০টি রাবার গাছসহ)">
+      </div>
+
+      <label style="color:var(--ok);margin-top:4px;">🧭 চৌহদ্দি (Four Boundaries)</label>
+      <div class="grid-2 fg">
+        <input type="text" id="ls_north" placeholder="উত্তর (North) *">
+        <input type="text" id="ls_south" placeholder="দক্ষিণ (South) *">
+        <input type="text" id="ls_east" placeholder="পূর্ব (East) *">
+        <input type="text" id="ls_west" placeholder="পশ্চিম (West) *">
+      </div>
+    </fieldset>
+
+    <!-- 4: VEHICLE SALE SECTION -->
+    <fieldset id="secVehicle" class="hidden">
+      <legend>গাড়ি / বাইক বিক্রয় তথ্য (Vehicle Details)</legend>
+      <div class="grid-2 fg">
+        <div>
+          <label>গাড়ির ধরণ (Vehicle Type)</label>
+          <select id="vs_vtype">
+            <option value="Motorcycle / Two-Wheeler">মোটরসাইকেল / স্কুটি (Motorcycle)</option>
+            <option value="Motor Car (Four-Wheeler)">মোটর কার / চার চাকা (Motor Car)</option>
+            <option value="Auto Rickshaw / Three-Wheeler">অটো রিকশা (Auto Rickshaw)</option>
+            <option value="E-Rickshaw (Toto)">ই-রিকশা / টোটো (E-Rickshaw)</option>
+            <option value="Commercial / Goods Vehicle">পণ্যবাহী গাড়ি (Commercial Vehicle)</option>
+          </select>
+        </div>
+        <div>
+          <label>কোম্পানি ও মডেল (Make &amp; Model) <span>*</span></label>
+          <input type="text" id="vs_model" placeholder="যেমন: Hero Splendor Plus / Maruti Alto">
+        </div>
+      </div>
+      <div class="grid-3 fg">
+        <div>
+          <label>রেজিস্ট্রেশন নং (Reg No.) <span>*</span></label>
+          <input type="text" id="vs_reg" placeholder="TR07J9217">
+        </div>
+        <div>
+          <label>ইঞ্জিন নং (Engine No.) <span>*</span></label>
+          <input type="text" id="vs_eng" placeholder="Engine No.">
+        </div>
+        <div>
+          <label>চেসিস নং (Chassis No.) <span>*</span></label>
+          <input type="text" id="vs_chs" placeholder="Chassis No.">
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <input type="text" id="vs_color" placeholder="রং ও মডেল সাল (যেমন: কালো, ২০২২)">
+        <input type="text" id="vs_delivTime" placeholder="হস্তান্তরের তারিখ ও সময় (যেমন: ০২/১২/২০২৬ বেলা ১১:৩০ ঘটিকায়)">
+      </div>
+      <div class="fg">
+        <label>বিক্রয় ও মূল্য / কিস্তির ধরণ (Sale / EMI Mode) <span>*</span></label>
+        <select id="vs_dealMode" onchange="toggleVehDealMode()">
+          <option value="cash">নির্ধারিত মূল্যে বিক্রয় (Fixed Sale Price — কিস্তি নেই)</option>
+          <option value="emi_only">শুধুমাত্র কিস্তি (EMI / Finance) হস্তান্তর (কোনো মূল্য নির্ধারণ ছাড়া)</option>
+          <option value="cash_emi">নগদ মূল্য + বাকি কিস্তি (Cash Handover + Remaining EMIs)</option>
+        </select>
+      </div>
+
+      <div id="vsPriceWrap" class="grid-3 fg">
+        <div>
+          <label id="vsTotalLbl">মোট বিক্রয়মূল্য (₹) <span>*</span></label>
+          <input type="number" id="vs_total" placeholder="যেমন: 65000" oninput="calcVehBalance()">
+          <div class="words-hint" id="vs_total_w"></div>
+        </div>
+        <div>
+          <label id="vsPaidLbl">নগদ / পরিশোধ (₹) <span>*</span></label>
+          <input type="number" id="vs_paid" placeholder="যেমন: 65000" oninput="calcVehBalance()">
+          <div class="words-hint" id="vs_paid_w"></div>
+        </div>
+        <div>
+          <label>বাকি টাকা (₹)</label>
+          <input type="number" id="vs_balance" readonly placeholder="অটো">
+          <div class="words-hint" id="vs_balance_w"></div>
+        </div>
+      </div>
+
+      <div id="vsEmiWrap" class="hidden" style="border:1.5px dashed #5ba8a8;border-radius:11px;padding:10px 11px 4px;margin-bottom:10px;">
+        <label style="color:#0f6b6b;font-size:12.5px;margin-bottom:8px;">🏦 ফাইন্যান্স ও কিস্তির তথ্য (Finance &amp; EMI Details)</label>
+        <div class="grid-2 fg">
+          <div>
+            <label>ফাইন্যান্স কোম্পানির নাম <span>*</span></label>
+            <input type="text" id="vs_finComp" list="finCompList" placeholder="যেমন: Hero FinCorp / Bajaj Finance / HDFC Bank">
+          </div>
+          <div>
+            <label>লোন / অ্যাকাউন্ট নম্বর (ঐচ্ছিক)</label>
+            <input type="text" id="vs_loanNo" placeholder="Loan A/c No. (ঐচ্ছিক)">
+          </div>
+        </div>
+        <div class="grid-2 fg">
+          <div>
+            <label>প্রতি কিস্তির টাকা (Monthly EMI ₹) <span>*</span></label>
+            <input type="number" id="vs_emiAmt" placeholder="যেমন: 3500" oninput="updateAmountHints()">
+            <div class="words-hint" id="vs_emiAmt_w"></div>
+          </div>
+          <div>
+            <label>প্রতি মাসের কিস্তির তারিখ (ঐচ্ছিক)</label>
+            <input type="text" id="vs_emiDay" placeholder="যেমন: ৫ তারিখ / 5th of every month">
+          </div>
+        </div>
+        <div class="grid-3 fg">
+          <div>
+            <label>মোট কয়টি কিস্তি <span>*</span></label>
+            <input type="number" id="vs_emiTotal" min="1" placeholder="যেমন: 36" oninput="calcVehEmi()">
+          </div>
+          <div>
+            <label>কয়টি দিয়েছে (Paid) <span>*</span></label>
+            <input type="number" id="vs_emiPaid" min="0" placeholder="যেমন: 12" oninput="calcVehEmi()">
+          </div>
+          <div>
+            <label>কয়টি বাকি আছে (Remaining)</label>
+            <input type="number" id="vs_emiRem" min="0" placeholder="অটো (যেমন: 24)">
+          </div>
+        </div>
+        <div class="fg">
+          <label>বাকি কিস্তি কে পরিশোধ করবেন? (Who will pay remaining EMIs?) <span>*</span></label>
+          <select id="vs_emiPayer">
+            <option value="buyer">দ্বিতীয় পক্ষ / ক্রেতা (Second Party / Buyer)</option>
+            <option value="seller">প্রথম পক্ষ / বিক্রেতা (First Party / Seller)</option>
+            <option value="both">উভয় পক্ষ আলোচনাসাপেক্ষে (Both Parties as mutually agreed)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>নাম ট্রান্সফার (RC Transfer) সময়সীমা</label>
+        <input type="text" id="vs_rcDays" value="৩০ (ত্রিশ) দিন" placeholder="যেমন: ৩০ (ত্রিশ) দিন">
+      </div>
+    </fieldset>
+
+    <!-- 5: MONEY LOAN SECTION -->
+    <fieldset id="secLoan" class="hidden">
+      <legend>টাকা ধার / ঋণ চুক্তির তথ্য (Money Loan)</legend>
+      <div class="grid-2 fg">
+        <div>
+          <label>ঋণের পরিমাণ (Loan Amount ₹) <span>*</span></label>
+          <input type="number" id="ln_amount" placeholder="যেমন: 100000" oninput="updateAmountHints()">
+          <div class="words-hint" id="ln_amount_w"></div>
+        </div>
+        <div>
+          <label>টাকা প্রদানের মাধ্যম</label>
+          <select id="ln_mode">
+            <option value="Cash">নগদ (Cash)</option>
+            <option value="Bank Transfer / UPI">ব্যাংক ট্রান্সফার / UPI</option>
+            <option value="Cheque">চেক (Cheque)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>ঋণের উদ্দেশ্য (Purpose)</label>
+          <input type="text" id="ln_purpose" placeholder="যেমন: পারিবারিক / চিকিৎসা / ব্যবসায়িক প্রয়োজনে">
+        </div>
+        <div>
+          <label>পরিশোধের শেষ তারিখ / সময়সীমা <span>*</span></label>
+          <input type="text" id="ln_dueDate" placeholder="যেমন: আগামী ৬ (ছয়) মাসের মধ্যে / ৩০/০৬/২০২৭ তারিখের মধ্যে">
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>সুদের শর্ত (Interest Clause)</label>
+          <select id="ln_intType" onchange="toggleLoanInt()">
+            <option value="free">বিনা সুদে (Interest-Free Friendly Loan)</option>
+            <option value="rate">নির্দিষ্ট হারে সুদসহ (With Interest)</option>
+          </select>
+        </div>
+        <div id="lnRateWrap" class="hidden">
+          <label>সুদের হার (Rate)</label>
+          <input type="text" id="ln_rate" placeholder="যেমন: বার্ষিক ১২% হারে / 12% per annum">
+        </div>
+      </div>
+      <div class="fg">
+        <label>জামানত / চেক নম্বর (Security / Cheque — ঐচ্ছিক)</label>
+        <input type="text" id="ln_security" placeholder="ঐচ্ছিক — কোনো চেক বা জামানত থাকলে লিখুন">
+      </div>
+    </fieldset>
+
+    <!-- 6: COMPROMISE / APASNAMA SECTION -->
+    <fieldset id="secCompromise" class="hidden">
+      <legend>আপসনামা / মীমাংসার তথ্য (Compromise)</legend>
+      <div class="fg">
+        <label>বিষয় / বিরোধের সংক্ষিপ্ত বিবরণ (Subject / Dispute) <span>*</span></label>
+        <textarea id="cm_dispute" rows="2" placeholder="যেমন: উভয় পক্ষের মধ্যে জমিজমা / পাওনা টাকা / পারিবারিক ভুল বোঝাবুঝি সংক্রান্ত বিরোধ..."></textarea>
+      </div>
+      <div class="fg">
+        <label>সালিশ / মামলা নম্বর (যদি থাকে — ঐচ্ছিক)</label>
+        <input type="text" id="cm_ref" placeholder="যেমন: এলাকার মান্যগণ্য ব্যক্তিবর্গের মধ্যস্থতায় / মামলা নং...">
+      </div>
+      <div class="fg">
+        <label>মীমাংসার শর্তাবলি (Settlement Terms) <span>*</span></label>
+        <div id="cmTermsBox"></div>
+        <button type="button" class="btn-add-mini" onclick="addTermRow('cmTermsBox')">➕ আরও শর্ত যোগ করুন</button>
+      </div>
+    </fieldset>
+
+    <!-- 7: CUSTOM / PARTNERSHIP SECTION -->
+    <fieldset id="secCustom" class="hidden">
+      <legend>কাস্টম / অংশীদারিত্ব চুক্তিনামা (Custom Agreement)</legend>
+      <div class="fg">
+        <label>চুক্তির শিরোনাম (Agreement Title) <span>*</span></label>
+        <input type="text" id="cu_title" value="চুক্তিনামা দলিল" placeholder="যেমন: অংশীদারিত্ব চুক্তিনামা / DEED OF AGREEMENT">
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>১ম পক্ষের পরিচয় (Role 1)</label>
+          <input type="text" id="cu_role1" value="প্রথম পক্ষ">
+        </div>
+        <div>
+          <label>২য় পক্ষের পরিচয় (Role 2)</label>
+          <input type="text" id="cu_role2" value="দ্বিতীয় পক্ষ">
+        </div>
+      </div>
+      <div class="fg">
+        <label>ভূমিকা / উদ্দেশ্য (Opening Recital)</label>
+        <textarea id="cu_recital" rows="2" placeholder="উভয় পক্ষ স্বেচ্ছায় ও স্বজ্ঞানে যৌথ ব্যবসা / নিম্নোক্ত চুক্তিতে আবদ্ধ হতে সম্মত হইয়াছেন..."></textarea>
+      </div>
+      <div class="fg">
+        <label>চুক্তির শর্তসমূহ (Terms &amp; Clauses) <span>*</span></label>
+        <div id="cuClausesBox"></div>
+        <button type="button" class="btn-add-mini" onclick="addTermRow('cuClausesBox')">➕ আরও শর্ত যোগ করুন</button>
+      </div>
+    </fieldset>
+
+    <!-- EXTRA CLAUSES (AVAILABLE FOR ALL TYPES) -->
+    <h4 class="section-title">অতিরিক্ত শর্ত ও সাক্ষী (Extra Clauses &amp; Witnesses)</h4>
+    <div class="fg">
+      <label>অতিরিক্ত কোনো বিশেষ শর্ত যোগ করতে চাইলে (ঐচ্ছিক)</label>
+      <div id="extraClausesBox"></div>
+      <button type="button" class="btn-add-mini" onclick="addTermRow('extraClausesBox', 'বিশেষ শর্ত লিখুন...')">➕ অতিরিক্ত শর্ত যোগ করুন</button>
+    </div>
+
+    <div class="grid-3 fg" style="margin-top:10px;">
+      <div>
+        <label>সাক্ষী ১ (ঐচ্ছিক)</label>
+        <input type="text" id="wit1" placeholder="ফাঁকা রাখলে লাইন থাকবে">
+      </div>
+      <div>
+        <label>সাক্ষী ২ (ঐচ্ছিক)</label>
+        <input type="text" id="wit2" placeholder="ফাঁকা রাখলে লাইন থাকবে">
+      </div>
+      <div>
+        <label>সাক্ষী ৩ (ঐচ্ছিক)</label>
+        <input type="text" id="wit3" placeholder="ফাঁকা রাখলে লাইন থাকবে">
+      </div>
+    </div>
+
+
+    </div><!-- /agForm -->
+
+    <datalist id="villageList">
+      <option value="সোনামুড়া"><option value="সোনাপুর"><option value="উরমাই"><option value="রবীন্দ্রনগর">
+      <option value="মেলাঘর"><option value="কাঠালিয়া"><option value="বক্সনগর"><option value="নলছড়">
+      <option value="ধনপুর"><option value="শোভাপুর"><option value="নিদয়া"><option value="মোহনভোগ">
+      <option value="Sonamura"><option value="Sonapur"><option value="Urmai"><option value="Rabindranagar">
+      <option value="Melaghar"><option value="Kathalia"><option value="Boxanagar"><option value="Nalchar">
+    </datalist>
+    <datalist id="stampValList">
+      <option value="10"><option value="20"><option value="50"><option value="100"><option value="200"><option value="500"><option value="1000">
+    </datalist>
+    <datalist id="finCompList">
+      <option value="Hero FinCorp"><option value="Bajaj Finance"><option value="Mahindra Finance">
+      <option value="HDFC Bank"><option value="TVS Credit"><option value="L&T Finance">
+      <option value="Shriram Finance"><option value="Cholamandalam Investment & Finance">
+      <option value="IndusInd Bank"><option value="Sundaram Finance"><option value="Muthoot Capital">
+      <option value="SBI Auto Loan"><option value="Bandhan Bank">
+    </datalist>
+    <datalist id="psList">
+      <option value="সোনামুড়া"><option value="মেলাঘর"><option value="যাত্রাপুর"><option value="কলমচৌড়া">
+      <option value="বিশালগড়"><option value="বিশ্রামগঞ্জ">
+      <option value="Sonamura"><option value="Melaghar"><option value="Jatrapur"><option value="Kalamchoura">
+    </datalist>
+    </div><!-- /form-column -->
+
+    <div class="summary-column">
+    <div class="live-summary-card" id="liveSummaryCard">
+        <div class="ls-head">
+            <h3>🔍 লাইভ তথ্য প্রিভিউ</h3>
+            <span class="ls-status" id="liveSummaryStatus">পূরণ হচ্ছে...</span>
+        </div>
+        <div class="ls-body">
+            <table class="ls-table"><tbody id="liveSummaryBody"></tbody></table>
+        </div>
+    </div>
+
+    <div class="progress-card">
+        <div class="progress-meta"><span>📊 ফর্ম পূরণের অগ্রগতি</span><b id="progressText">0% সম্পন্ন</b></div>
+        <div class="progress-bar-bg"><div class="progress-bar-in" id="progressBarIn"></div></div>
+    </div>
+
+    <div id="postSendBox" style="display:none; background:#f3f9f6; border:2px solid #1b8a5a; border-radius:14px; padding:14px 16px; margin-bottom:14px; text-align:center;">
+        <div style="color:#1b8a5a; font-weight:800; font-size:15px; margin-bottom:6px;">✅ আপনার তথ্য দোকানে পাঠানো হয়েছে!</div>
+        <div style="font-size:13px; color:#46526b; margin-bottom:12px;">কোনো ভুল ধরা পড়লে নিচের বাটনে ক্লিক করে ফর্ম এডিট করুন এবং আবার পাঠান।</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button type="button" onclick="scrollToEditForm()" style="background:#0b1f3a; color:#f8f0d9; border:none; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; flex:1; min-width:140px;">✏️ ফর্ম এডিট করুন</button>
+            <button type="button" onclick="clearSavedDraft(true)" style="background:#fff; color:#c93a45; border:1.5px solid #c93a45; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; flex:1; min-width:140px;">🆕 নতুন ফর্ম শুরু করুন</button>
+        </div>
+    </div>
+    <button class="btn-submit-main" id="btnSheetSend" onclick="openReviewModal()"><span>🚀</span> যাচাই করে দোকানে পাঠান (Direct Submit)</button>
+    <p class="send-hint" style="margin-top:8px;">✅ সবচেয়ে দ্রুত ও সহজ উপায় — ক্লিক করলে আগে প্রিভিউ দেখাবে, তারপর সরাসরি দোকানে যাবে।</p>
+    <div class="alt-send-wrap" id="altSendWrap">
+        <button type="button" class="alt-toggle-btn" id="altToggleBtn" onclick="toggleAltSendBox()" aria-expanded="false">⚙️ Direct পাঠাতে সমস্যা হলে এখানে ক্লিক করুন (বিকল্প উপায় ▾)</button>
+        <div class="alt-send-box" id="altSendBox">
+            <p class="alt-note" id="altNoteText">⚠️ শুধুমাত্র Direct Submit কাজ না করলেই নিচের ব্যাকআপ অপশন ব্যবহার করুন।</p>
+            <div class="alt-actions">
+                <button type="button" class="btn-whatsapp" onclick="sendToWhatsApp()"><span>📲</span> ব্যাকআপ: WhatsApp-এ পাঠান</button>
+                <button type="button" class="btn-copy" onclick="copyData()">📋 Copy Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-card">
+        <div class="cc-name">ALAM HOSSAIN</div>
+        <div class="cc-shop">AYAT GRAPHICS ZONE</div>
+        <div class="cc-links">
+            <a href="tel:+919436925172">📞 +91 9436925172</a>
+            <a href="https://wa.me/919436925172" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a href="mailto:alamsnmcsc@gmail.com">✉️ alamsnmcsc@gmail.com</a>
+        </div>
+    </div>
+    </div><!-- /summary-column -->
+    </div><!-- /main-workspace -->
+</div>
+
+<div id="toastBox"></div>
+
+<div id="waConfirmModal" onclick="if(event.target===this) closeWaConfirmModal()">
+    <div class="wac-card" role="dialog" aria-modal="true" aria-labelledby="wacTitle">
+        <div class="wac-head">
+            <span id="wacTitle">⚠️ Direct Submit ব্যবহার করুন</span>
+            <button type="button" onclick="closeWaConfirmModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="wac-body">
+            <div class="wac-badge">✅ দোকানের সুপারিশকৃত নিয়ম</div>
+            <p style="margin:0;">দয়া করে WhatsApp-এর বদলে <b>Direct Submit</b> বাটনে তথ্য পাঠান। এতে আপনার তথ্য সরাসরি দোকানের কম্পিউটারে জমা হয় এবং কাজ দ্রুত হয়।<br><br>ইন্টারনেট বা সার্ভার সমস্যায় Direct Submit না গেলেই কেবল WhatsApp ব্যবহার করুন।</p>
+        </div>
+        <div class="wac-foot">
+            <button type="button" class="wac-btn-direct" onclick="switchToDirectSubmit()">🚀 Direct Submit-এ পাঠান (সুপারিশকৃত)</button>
+            <button type="button" class="wac-btn-wa" onclick="proceedSendToWhatsApp()">তবুও WhatsApp-এ পাঠান</button>
+        </div>
+    </div>
+</div>
+
+<div id="reviewModal" onclick="if(event.target===this) closeReviewModal()">
+    <div class="review-card">
+        <div class="review-head">
+            <h3>🔍 পাঠানোর আগে তথ্য যাচাই করুন</h3>
+            <button type="button" onclick="closeReviewModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="review-body">
+            <div class="review-tip">⚠️ বানান, টাকার পরিমাণ ও তারিখ ভালো করে মিলিয়ে নিন। কোনো ভুল থাকলে "এডিট করুন" চাপুন।</div>
+            <table class="review-table"><tbody id="reviewTableBody"></tbody></table>
+        </div>
+        <div class="review-foot">
+            <button type="button" class="btn-rev-edit" onclick="closeReviewModal()">✏️ এডিট করুন</button>
+            <button type="button" class="btn-rev-send" id="btnConfirmSend" onclick="confirmSendToSheet()">✅ সব ঠিক আছে, পাঠান</button>
+        </div>
+    </div>
+</div>
+
+<div id="thankYouModal" onclick="if(event.target===this) closeThankYouModal()">
+    <div class="ty-card" role="dialog" aria-modal="true" aria-labelledby="tyTitle">
+        <div class="ty-head">
+            <button type="button" class="ty-close-x" onclick="closeThankYouModal()" aria-label="Close">✕</button>
+            <div class="ty-icon">🙏</div>
+            <h2 id="tyTitle">অসংখ্য ধন্যবাদ!</h2>
+            <div class="ty-sub">AYAT GRAPHICS ZONE · File Received</div>
+        </div>
+        <div class="ty-body">
+            <div class="ty-greet">প্রিয় <span id="tyUserName">গ্রাহক</span>,</div>
+            <p class="ty-msg" id="tyMessage">আমি <b>Alam Hossain</b>, এই চুক্তিনামাটি পাঠানোর জন্য আপনাকে আন্তরিকভাবে ধন্যবাদ জানাচ্ছি। আপনার তথ্য সফলভাবে <b>AYAT GRAPHICS ZONE</b>-এ পৌঁছে গেছে।</p>
+            <div class="ty-meta" id="tyMetaBox"></div>
+            <div class="ty-sign">
+                <b>ALAM HOSSAIN</b>
+                <small>AYAT GRAPHICS ZONE · SONAMURA</small>
+            </div>
+        </div>
+        <div class="ty-foot">
+            <button type="button" class="ty-btn-ok" onclick="closeThankYouModal()">✅ ঠিক আছে (OK)</button>
+            <button type="button" class="ty-btn-sec" style="width:100%;" onclick="closeThankYouModal(); jumpToSentHistory();">📂 আমার পাঠানো সব ফাইল দেখুন</button>
+            <div class="ty-foot-row">
+                <button type="button" class="ty-btn-sec" onclick="closeThankYouModal(); scrollToEditForm();">✏️ ফর্ম এডিট করুন</button>
+                <button type="button" class="ty-btn-new" onclick="clearSavedDraft(true)">🆕 নতুন ফর্ম শুরু করুন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="sentViewModal" onclick="if(event.target===this) closeSentViewModal()">
+    <div class="review-card" role="dialog" aria-modal="true" aria-labelledby="sentViewTitle">
+        <div class="review-head">
+            <h3 id="sentViewTitle">📄 পাঠানো চুক্তিনামার বিস্তারিত</h3>
+            <button type="button" onclick="closeSentViewModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="review-body">
+            <div class="review-tip" id="sentViewMeta"></div>
+            <table class="review-table"><tbody id="sentViewTableBody"></tbody></table>
+        </div>
+        <div class="review-foot">
+            <button type="button" class="btn-rev-edit" onclick="closeSentViewModal()">বন্ধ করুন</button>
+            <button type="button" class="btn-rev-send" id="sentViewEditBtn">✏️ ফর্মে লোড ও এডিট</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const SHOP_WHATSAPP_NUMBER = "919436925172";
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwsXh37QDHtNg27DaTTWRYTB_5pCI3_Ya8zuDI0csOKneKEUDFiTBYUkQA6UkapKYCI/exec";
+const MUHURI_NAME_KEY = "ayatMuhuriName";
+const CUST_DRAFT_KEY = "ayatCustAgDraft_v2";
+const CUST_SENT_HISTORY_KEY = "ayatCustomerSentHistory_v1";
+
+let _memMuhuriName = "";
+let _isInitializing = true;
+let _appInitialized = false;
+let _revisionCtx = null;
+let _directSubmitFailed = false;
+let _pendingWaText = null;
+
+const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ""; };
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const _escHtml = esc;
+const curLang = () => document.getElementById("agLang").value || "bn";
+
+// === Muhuri / Sender Entry Gate (Shared with Affidavit & Marriage) ===
+function getMuhuriName() {
+  try { const s = (localStorage.getItem(MUHURI_NAME_KEY) || "").trim(); if (s) _memMuhuriName = s; } catch (_) {}
+  return _memMuhuriName;
+}
+function syncMuhuriUI() {
+  const m = getMuhuriName();
+  const disp = document.getElementById("muhuriNameDisplay");
+  if (disp) disp.textContent = m || "—";
+  if (m) {
+    document.body.classList.remove("muhuri-locked");
+    const g = document.getElementById("muhuriGate"); if (g) g.classList.remove("open");
+  } else {
+    document.body.classList.add("muhuri-locked");
+  }
+}
+function openMuhuriGate(allowCancel) {
+  const g = document.getElementById("muhuriGate"), inp = document.getElementById("muhuriNameInput"),
+        err = document.getElementById("muhuriGateErr"), cBtn = document.getElementById("muhuriCancelBtn"), cur = getMuhuriName();
+  if (inp) inp.value = cur;
+  if (err) err.textContent = "";
+  if (cBtn) cBtn.classList.toggle("hidden", !(allowCancel && cur));
+  if (g) g.classList.add("open");
+  setTimeout(() => { if (inp) { inp.focus(); inp.select(); } }, 40);
+}
+function closeMuhuriGate() {
+  if (!getMuhuriName()) return;
+  const g = document.getElementById("muhuriGate"); if (g) g.classList.remove("open");
+}
+function submitMuhuriGate(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const inp = document.getElementById("muhuriNameInput"), err = document.getElementById("muhuriGateErr");
+  const nm = inp ? inp.value.trim() : "";
+  if (nm.length < 2) { if (err) err.textContent = "❌ অনুগ্রহ করে আপনার সঠিক নাম লিখুন (কমপক্ষে ২ অক্ষর)।"; if (inp) inp.focus(); return false; }
+  _memMuhuriName = nm;
+  try { localStorage.setItem(MUHURI_NAME_KEY, nm); } catch (_) {}
+  if (err) err.textContent = "";
+  if (!_appInitialized) bootApp();
+  syncMuhuriUI();
+  updateProgress();
+  showToast("👋 স্বাগতম, " + nm + "!", "ok");
+  return false;
+}
+syncMuhuriUI();
+
+// === Toast & Field Validation Helpers ===
+function showToast(msg, type) {
+  const box = document.getElementById("toastBox");
+  if (!box) { alert(msg); return; }
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "info");
+  el.textContent = msg;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 260); }, 3600);
+}
+function clearFieldErrors() {
+  document.querySelectorAll(".field-error").forEach(e => e.classList.remove("field-error", "field-shake"));
+}
+function reportFieldErrors(badEls) {
+  const seen = new Set(), msgs = [];
+  badEls.forEach(({ el, msg }) => {
+    if (el) { el.classList.add("field-error", "field-shake"); setTimeout(() => el.classList.remove("field-shake"), 450); }
+    if (msg && !seen.has(msg)) { seen.add(msg); msgs.push(msg); }
+  });
+  if (badEls[0] && badEls[0].el) {
+    badEls[0].el.scrollIntoView({ behavior: "smooth", block: "center" });
+    try { badEls[0].el.focus({ preventScroll: true }); } catch (_) {}
+  }
+  showToast("⚠️ পূরণ করুন: " + msgs.slice(0, 3).join(", ") + (msgs.length > 3 ? ` (+আরও ${msgs.length - 3}টি)` : ""), "err");
+}
+
+// === Numbers, Words, Dates ===
+const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+function toBnDigits(s) { return String(s == null ? "" : s).replace(/\d/g, d => BN_DIGITS[+d]); }
+const N2W_EN = {0:'Zero',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten',11:'Eleven',12:'Twelve',13:'Thirteen',14:'Fourteen',15:'Fifteen',16:'Sixteen',17:'Seventeen',18:'Eighteen',19:'Nineteen',20:'Twenty',30:'Thirty',40:'Forty',50:'Fifty',60:'Sixty',70:'Seventy',80:'Eighty',90:'Ninety'};
+function numToEnWords(num) {
+  num = Math.floor(Number(num) || 0);
+  if (num < 0) return ""; if (num === 0) return "Zero"; if (num < 20) return N2W_EN[num];
+  if (num < 100) return N2W_EN[Math.floor(num/10)*10] + (num%10 ? " " + N2W_EN[num%10] : "");
+  if (num < 1000) return N2W_EN[Math.floor(num/100)] + " Hundred" + (num%100 ? " " + numToEnWords(num%100) : "");
+  if (num < 100000) return numToEnWords(Math.floor(num/1000)) + " Thousand" + (num%1000 ? " " + numToEnWords(num%1000) : "");
+  if (num < 10000000) return numToEnWords(Math.floor(num/100000)) + " Lakh" + (num%100000 ? " " + numToEnWords(num%100000) : "");
+  return numToEnWords(Math.floor(num/10000000)) + " Crore" + (num%10000000 ? " " + numToEnWords(num%10000000) : "");
+}
+const N2W_BN = ["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ","বিশ","একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আটাশ","ঊনত্রিশ","ত্রিশ","একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ","চল্লিশ","একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ","পঞ্চাশ","একান্ন","বায়ান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট","একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","ঊনসত্তর","সত্তর","একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি","একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","ঊননব্বই","নব্বই","একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"];
+function numToBnWords(num) {
+  num = Math.floor(Number(num) || 0); if (num < 0) return ""; if (num < 100) return N2W_BN[num];
+  const parts = [];
+  const cr = Math.floor(num/10000000); if (cr) parts.push(numToBnWords(cr) + " কোটি");
+  const lk = Math.floor((num%10000000)/100000); if (lk) parts.push(N2W_BN[lk] + " লক্ষ");
+  const th = Math.floor((num%100000)/1000); if (th) parts.push(N2W_BN[th] + " হাজার");
+  const hd = Math.floor((num%1000)/100); if (hd) parts.push(N2W_BN[hd] + " শত");
+  const rm = num%100; if (rm) parts.push(N2W_BN[rm]);
+  return parts.join(" ");
+}
+function todayDmy() { const d = new Date(), p = n => (n < 10 ? "0" : "") + n; return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`; }
+function formatDmyInput(inp) {
+  const d = inp.value.replace(/\D/g, "").slice(0, 8);
+  let out = d.slice(0, 2); if (d.length > 2) out += "/" + d.slice(2, 4); if (d.length > 4) out += "/" + d.slice(4);
+  inp.value = out; onFormChanged();
+}
+function ordinal(n) { const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function bnStepOrdinal(n) { const m = {1:"১ম",2:"২য়",3:"৩য়",4:"৪র্থ",5:"৫ম",6:"৬ষ্ঠ",7:"৭ম",8:"৮ম",9:"৯ম",10:"১০ম"}; return m[n] || (toBnDigits(n) + "তম"); }
+
+// === Language & Form Interactions ===
+const DEFAULT_SWAPS = [
+  ["agPlace", "সোনামুড়া, সিপাহীজলা, ত্রিপুরা", "Sonamura, Sepahijala, Tripura"],
+  ["ls_subdiv", "সোনামুড়া", "Sonamura"], ["rn_subdiv", "সোনামুড়া", "Sonamura"],
+  ["rn_payDay", "৫", "5th"], ["vs_rcDays", "৩০ (ত্রিশ) দিন", "30 (thirty) days"],
+  ["cu_title", "চুক্তিনামা দলিল", "DEED OF AGREEMENT"], ["cu_role1", "প্রথম পক্ষ", "FIRST PARTY"], ["cu_role2", "দ্বিতীয় পক্ষ", "SECOND PARTY"]
+];
+function setLang(lang, silent) {
+  document.getElementById("agLang").value = lang;
+  document.getElementById("btnLangBn").classList.toggle("active", lang === "bn");
+  document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+  if (!silent) {
+    DEFAULT_SWAPS.forEach(([id, bnDef, enDef]) => {
+      const el = document.getElementById(id); if (!el) return;
+      if (lang === "bn" && el.value.trim() === enDef) el.value = bnDef;
+      if (lang === "en" && el.value.trim() === bnDef) el.value = enDef;
+    });
+  }
+  updateAmountHints(); updateLandStepsWords(); onFormChanged();
+}
+function onLangChange() { setLang(curLang()); }
+
+const ROLE_LABELS = {
+  ShopRent:    ["প্রথম পক্ষ (First Party — দোকান মালিক)",      "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
+  HouseRent:   ["প্রথম পক্ষ (First Party — বাড়ির মালিক)",     "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
+  LandSale:    ["প্রথম পক্ষ (First Party — বিক্রেতা / Seller)", "দ্বিতীয় পক্ষ (Second Party — ক্রেতা / Buyer)"],
+  VehicleSale: ["প্রথম পক্ষ (First Party — গাড়ির বিক্রেতা)",   "দ্বিতীয় পক্ষ (Second Party — গাড়ির ক্রেতা)"],
+  MoneyLoan:   ["প্রথম পক্ষ (First Party — ঋণদাতা / Lender)",  "দ্বিতীয় পক্ষ (Second Party — ঋণগ্রহীতা / Borrower)"],
+  Compromise:  ["প্রথম পক্ষ (First Party)",                    "দ্বিতীয় পক্ষ (Second Party)"],
+  Custom:      ["প্রথম পক্ষ (First Party)",                    "দ্বিতীয় পক্ষ (Second Party)"]
+};
+const ADD_PARTY_LABELS = {
+  ShopRent:    ["➕ আরও দোকান মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
+  HouseRent:   ["➕ আরও বাড়ির মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
+  LandSale:    ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
+  VehicleSale: ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
+  MoneyLoan:   ["➕ আরও ঋণদাতা যোগ করুন", "➕ আরও ঋণগ্রহীতা যোগ করুন"],
+  Compromise:  ["➕ আরও প্রথম পক্ষ যোগ করুন", "➕ আরও দ্বিতীয় পক্ষ যোগ করুন"],
+  Custom:      ["➕ আরও প্রথম পক্ষ যোগ করুন", "➕ আরও দ্বিতীয় পক্ষ যোগ করুন"]
+};
+
+function onAgTypeChange() {
+  const t = document.getElementById("agType").value;
+  document.getElementById("p1SecLabel").textContent = ROLE_LABELS[t][0];
+  document.getElementById("p2SecLabel").textContent = ROLE_LABELS[t][1];
+  const b1 = document.getElementById("btnAddP1"), b2 = document.getElementById("btnAddP2");
+  if (b1 && ADD_PARTY_LABELS[t]) b1.textContent = ADD_PARTY_LABELS[t][0];
+  if (b2 && ADD_PARTY_LABELS[t]) b2.textContent = ADD_PARTY_LABELS[t][1];
+  const isRent = t === "ShopRent" || t === "HouseRent";
+  document.getElementById("secRent").classList.toggle("hidden", !isRent);
+  document.getElementById("secLand").classList.toggle("hidden", t !== "LandSale");
+  document.getElementById("secVehicle").classList.toggle("hidden", t !== "VehicleSale");
+  document.getElementById("secLoan").classList.toggle("hidden", t !== "MoneyLoan");
+  document.getElementById("secCompromise").classList.toggle("hidden", t !== "Compromise");
+  document.getElementById("secCustom").classList.toggle("hidden", t !== "Custom");
+  if (isRent) {
+    document.getElementById("rentLegend").textContent = t === "ShopRent" ? "দোকান ভাড়ার তথ্য (Shop Rent Details)" : "বাড়ি ভাড়ার তথ্য (House Rent Details)";
+    document.getElementById("rnPurposeLbl").textContent = t === "ShopRent" ? "ব্যবসার ধরণ (Business Purpose)" : "ব্যবহারের ধরণ (Residential Purpose)";
+  }
+  onFormChanged();
+}
+function toggleLoanInt() { document.getElementById("lnRateWrap").classList.toggle("hidden", document.getElementById("ln_intType").value !== "rate"); onFormChanged(); }
+function onLandKhasChange() {
+  const isKhas = document.getElementById("ls_isKhas").checked;
+  const lbl = document.getElementById("lsDeadlineLbl"), kh = document.getElementById("ls_khatian");
+  if (lbl) lbl.textContent = isKhas ? "বাকি পরিশোধ ও দখল হস্তান্তরের শেষ সময়" : "রেজিস্ট্রি / বাকি পরিশোধের শেষ সময়";
+  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.) *";
+  onFormChanged();
+}
+function onLandDealTypeChange() {
+  const isBayna = val("ls_dealType") !== "full";
+  const bw = document.getElementById("lsBaynaPayWrap"); if (bw) bw.classList.toggle("hidden", !isBayna);
+  onLandBalModeChange();
+}
+function onLandBalModeChange() {
+  const isSteps = val("ls_dealType") !== "full" && val("ls_balMode") === "steps";
+  const sw = document.getElementById("lsStepsWrap"); if (sw) sw.classList.toggle("hidden", !isSteps);
+  if (isSteps && !document.querySelectorAll("#lsStepsBox .step-row").length) { addLandStep({}, true); addLandStep({}, true); }
+  updateLandStepsSummary(); onFormChanged();
+}
+function toggleRentSched() { document.getElementById("rnSchedWrap").classList.toggle("hidden", !document.getElementById("rn_useSched").checked); onFormChanged(); }
+function toggleVehDealMode() {
+  const m = document.getElementById("vs_dealMode").value;
+  document.getElementById("vsPriceWrap").classList.toggle("hidden", m === "emi_only");
+  document.getElementById("vsEmiWrap").classList.toggle("hidden", m === "cash");
+  const tl = document.getElementById("vsTotalLbl"), pl = document.getElementById("vsPaidLbl");
+  if (tl) tl.innerHTML = (m === "cash_emi" ? 'নগদ নির্ধারিত মূল্য (Cash Part ₹)' : 'মোট বিক্রয়মূল্য (₹)') + ' <span>*</span>';
+  if (pl) pl.innerHTML = (m === "cash_emi" ? 'প্রদত্ত নগদ (Paid Now ₹)' : 'নগদ / পরিশোধ (₹)') + ' <span>*</span>';
+  onFormChanged();
+}
+function calcVehEmi() {
+  const tot = parseInt(val("vs_emiTotal"), 10), pd = parseInt(val("vs_emiPaid"), 10);
+  if (!isNaN(tot) && !isNaN(pd)) document.getElementById("vs_emiRem").value = Math.max(0, tot - pd);
+  onFormChanged();
+}
+function updateAmountHints() {
+  const isBn = curLang() === "bn";
+  [["rn_rent","rn_rent_w"],["rn_deposit","rn_deposit_w"],["ls_total","ls_total_w"],["ls_paid","ls_paid_w"],["ls_balance","ls_balance_w"],["vs_total","vs_total_w"],["vs_paid","vs_paid_w"],["vs_balance","vs_balance_w"],["vs_emiAmt","vs_emiAmt_w"],["ln_amount","ln_amount_w"]].forEach(([id, wid]) => {
+    const v = val(id), w = document.getElementById(wid); if (!w) return;
+    w.textContent = (v && !isNaN(v)) ? (isBn ? numToBnWords(v) + " টাকা মাত্র" : "Rupees " + numToEnWords(v) + " only") : "";
+  });
+}
+function calcLandBalance() {
+  const t = Number(val("ls_total")) || 0, p = Number(val("ls_paid")) || 0;
+  document.getElementById("ls_balance").value = (val("ls_total") || val("ls_paid")) ? Math.max(0, t - p) : "";
+  updateAmountHints(); updateLandStepsSummary(); onFormChanged();
+}
+function calcVehBalance() {
+  const t = Number(val("vs_total")) || 0, p = Number(val("vs_paid")) || 0;
+  document.getElementById("vs_balance").value = (val("vs_total") || val("vs_paid")) ? Math.max(0, t - p) : "";
+  updateAmountHints(); onFormChanged();
+}
+function calcRentEndDate() {
+  const s = val("rn_start"), m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s), mons = parseInt(val("rn_months"), 10);
+  if (!m || !mons) return;
+  const dt = new Date(+m[3], +m[2] - 1, +m[1]); dt.setMonth(dt.getMonth() + mons); dt.setDate(dt.getDate() - 1);
+  const pad = n => (n < 10 ? "0" : "") + n;
+  document.getElementById("rn_end").value = `${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
+  onFormChanged();
+}
+function copyP1AddressToP2() {
+  ["vill","po","ps","dist","pin"].forEach(k => document.getElementById("p2_" + k).value = document.getElementById("p1_" + k).value);
+  onFormChanged(); showToast("📋 প্রথম পক্ষের ঠিকানা দ্বিতীয় পক্ষে কপি হয়েছে!", "ok");
+}
+
+// === Dynamic Term Rows ===
+function addTermRow(boxId, placeholder, text) {
+  const box = document.getElementById(boxId);
+  const row = document.createElement("div"); row.className = "dyn-row";
+  row.innerHTML = `<textarea rows="2" placeholder="${esc(placeholder || 'শর্ত লিখুন...')}" oninput="onFormChanged()"></textarea><button type="button" class="btn-del-mini" onclick="removeTermRow(this)" title="বাদ দিন">✕</button>`;
+  row.querySelector("textarea").value = text || "";
+  box.appendChild(row); onFormChanged();
+}
+function removeTermRow(btn) { btn.closest(".dyn-row").remove(); onFormChanged(); }
+function getTermRows(boxId) { return Array.from(document.querySelectorAll(`#${boxId} textarea`)).map(t => t.value.trim()).filter(Boolean); }
+function setTermRows(boxId, arr, placeholder) { const b = document.getElementById(boxId); b.innerHTML = ""; (arr || []).forEach(t => addTermRow(boxId, placeholder, t)); }
+
+// === Dynamic Bayna Steps ===
+function addLandStep(data, silent) {
+  const box = document.getElementById("lsStepsBox"); if (!box) return;
+  const d = data || {};
+  const row = document.createElement("div"); row.className = "step-row";
+  row.innerHTML = `
+    <div class="step-head"><span class="st-lbl"></span><button type="button" class="btn-del-mini" style="padding:3px 8px;font-size:11px;" onclick="removeLandStep(this)" title="বাদ দিন">✕</button></div>
+    <div class="grid-2 fg" style="margin-bottom:6px;">
+      <div><input type="number" class="st-amt" placeholder="টাকার পরিমাণ (₹) *" oninput="onLandStepInput(this)"><div class="words-hint st-amt-w"></div></div>
+      <div><input type="text" class="st-due" placeholder="তারিখ / সময়সীমা (যেমন: ৩১/০১/২০২৭-এর মধ্যে)" oninput="onFormChanged()"></div>
+    </div>
+    <div><input type="text" class="st-note" placeholder="মন্তব্য / শর্ত (ঐচ্ছিক)" oninput="onFormChanged()"></div>`;
+  row.querySelector(".st-amt").value = d.amt != null ? d.amt : "";
+  row.querySelector(".st-due").value = d.due || "";
+  row.querySelector(".st-note").value = d.note || "";
+  box.appendChild(row);
+  renumberLandSteps(); updateLandStepsWords(); updateLandStepsSummary();
+  if (!silent) onFormChanged();
+}
+function removeLandStep(btn) { btn.closest(".step-row").remove(); renumberLandSteps(); updateLandStepsSummary(); onFormChanged(); }
+function renumberLandSteps() { document.querySelectorAll("#lsStepsBox .step-row").forEach((r, i) => { const l = r.querySelector(".st-lbl"); if (l) l.textContent = `${bnStepOrdinal(i + 1)} ধাপ (${ordinal(i + 1)} Step)`; }); }
+function onLandStepInput() { updateLandStepsWords(); updateLandStepsSummary(); onFormChanged(); }
+function updateLandStepsWords() {
+  const isBn = curLang() === "bn";
+  document.querySelectorAll("#lsStepsBox .step-row").forEach(r => {
+    const v = r.querySelector(".st-amt").value.trim(), w = r.querySelector(".st-amt-w"); if (!w) return;
+    w.textContent = (v && !isNaN(v)) ? (isBn ? numToBnWords(v) + " টাকা মাত্র" : "Rupees " + numToEnWords(v) + " only") : "";
+  });
+}
+function getLandSteps() {
+  return Array.from(document.querySelectorAll("#lsStepsBox .step-row")).map(r => ({
+    amt: r.querySelector(".st-amt").value.trim(), due: r.querySelector(".st-due").value.trim(), note: r.querySelector(".st-note").value.trim()
+  }));
+}
+function setLandSteps(arr) { const b = document.getElementById("lsStepsBox"); if (!b) return; b.innerHTML = ""; (arr || []).forEach(x => addLandStep(x, true)); updateLandStepsWords(); updateLandStepsSummary(); }
+function updateLandStepsSummary() {
+  const el = document.getElementById("lsStepsSummary"); if (!el) return;
+  const bal = Number(val("ls_balance")) || 0, sum = getLandSteps().reduce((a, s) => a + (Number(s.amt) || 0), 0), diff = bal - sum;
+  el.classList.remove("match", "warn");
+  if (!bal && !sum) { el.textContent = "উপরে মোট মূল্য ও অগ্রিম বসালে এখানে বাকি টাকার হিসাব মিলিয়ে দেখাবে।"; return; }
+  const bt = "₹" + bal.toLocaleString("en-IN"), st = "₹" + sum.toLocaleString("en-IN");
+  if (diff === 0 && bal > 0) { el.classList.add("match"); el.textContent = `✅ হিসাব মিলেছে! মোট বাকি: ${bt} | ধাপগুলোর যোগফল: ${st}`; }
+  else if (diff > 0) { el.classList.add("warn"); el.textContent = `⚠️ মোট বাকি: ${bt} | ধাপগুলোর যোগফল: ${st} (আরও ₹${diff.toLocaleString("en-IN")} বসানো বাকি)`; }
+  else { el.classList.add("warn"); el.textContent = `⚠️ মোট বাকি: ${bt} | ধাপগুলোর যোগফল: ${st} (₹${Math.abs(diff).toLocaleString("en-IN")} বেশি হয়েছে)`; }
+}
+function autoFillLastStep() {
+  if (!document.querySelectorAll("#lsStepsBox .step-row").length) addLandStep({}, true);
+  const rows = Array.from(document.querySelectorAll("#lsStepsBox .step-row"));
+  const bal = Number(val("ls_balance")) || 0;
+  if (!bal) { showToast("⚠️ আগে মোট মূল্য ও বায়না (প্রদত্ত টাকা) লিখুন।", "err"); return; }
+  let prev = 0; for (let i = 0; i < rows.length - 1; i++) prev += Number(rows[i].querySelector(".st-amt").value) || 0;
+  const rem = Math.max(0, bal - prev);
+  rows[rows.length - 1].querySelector(".st-amt").value = rem;
+  updateLandStepsWords(); updateLandStepsSummary(); onFormChanged();
+  showToast(`✨ শেষ ধাপে বাকি ₹${rem.toLocaleString("en-IN")} বসানো হয়েছে!`, "ok");
+}
+
+// === Multiple Co-Parties (Same Father & Address support) ===
+function addCoParty(pre, data) {
+  const box = document.getElementById(pre + "ExtraBox"); if (!box) return;
+  const d = data || {}, hasData = !!(data && Object.keys(data).length), sameFA = hasData ? !!d.sameFA : false;
+  const card = document.createElement("div"); card.className = "co-party-card"; card.dataset.pre = pre;
+  card.innerHTML = `
+    <div class="co-party-head">
+      <span class="cp-title"></span>
+      <button type="button" class="sec-act-btn cp-copy-btn" onclick="copyMainAddrToCo(this)">📋 ঠিকানা কপি</button>
+      <button type="button" class="btn-del-mini" style="padding:3px 8px;font-size:11px;" onclick="removeCoParty(this)">✕</button>
+    </div>
+    <div class="chk-row" style="padding:5px 9px;margin-bottom:8px;">
+      <input type="checkbox" class="cp-same-fa" onchange="toggleCoSameFA(this)">
+      <label style="font-size:11.5px;margin:0;cursor:pointer;" onclick="this.previousElementSibling.click()">পিতা ও ঠিকানা ১ম জনের মতো একই (Same Father &amp; Address)</label>
+    </div>
+    <div class="grid-3 fg" style="margin-bottom:7px;">
+      <div style="grid-column:span 2;"><input type="text" class="cp-name cp-tc" placeholder="পূর্ণ নাম (Full Name) *"></div>
+      <div><input type="number" class="cp-age" placeholder="বয়স" min="18" max="110"></div>
+    </div>
+    <div class="fg" style="margin-bottom:7px;"><input type="text" class="cp-prof cp-tc" placeholder="পেশা (ঐচ্ছিক)"></div>
+    <div class="cp-fa-wrap">
+      <div class="grid-2 fg" style="margin-bottom:7px;">
+        <select class="cp-rel"><option value="S/o">পুত্র / S/o</option><option value="D/o">কন্যা / D/o</option><option value="W/o">স্ত্রী / W/o</option><option value="S/o-Late.">পিতা-মৃত / S/o-Late.</option><option value="W/o-Late.">স্বামী-মৃত / W/o-Late.</option></select>
+        <input type="text" class="cp-guard cp-tc" placeholder="বাবা / স্বামীর নাম *">
+      </div>
+      <div class="grid-2 fg" style="margin-bottom:4px;">
+        <input type="text" class="cp-vill cp-tc" placeholder="গ্রাম / ওয়ার্ড *" list="villageList">
+        <input type="text" class="cp-po cp-tc" placeholder="ডাকঘর (P.O.)" list="villageList">
+        <input type="text" class="cp-ps cp-tc" placeholder="থানা (P.S.) *" list="psList">
+        <select class="cp-dist"><option value="Dhalai">ধলাই (Dhalai)</option><option value="Gomati">গোমতী (Gomati)</option><option value="Khowai">খোয়াই (Khowai)</option><option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option><option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option><option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option><option value="Unakoti">ঊনকোটি (Unakoti)</option><option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option></select>
+        <input type="text" class="cp-pin" placeholder="পিন কোড (PIN)" maxlength="6">
+      </div>
+    </div>`;
+  card.querySelector(".cp-same-fa").checked = sameFA;
+  card.querySelector(".cp-name").value = d.name || "";
+  card.querySelector(".cp-rel").value = hasData ? (d.rel || "S/o") : (val(pre + "_rel") || "S/o");
+  card.querySelector(".cp-guard").value = hasData ? (d.guard || "") : "";
+  card.querySelector(".cp-age").value = d.age || "";
+  card.querySelector(".cp-vill").value = hasData ? (d.vill || "") : val(pre + "_vill");
+  card.querySelector(".cp-po").value = hasData ? (d.po || "") : val(pre + "_po");
+  card.querySelector(".cp-ps").value = hasData ? (d.ps || "") : val(pre + "_ps");
+  card.querySelector(".cp-dist").value = hasData ? (d.dist || "Sepahijala") : (val(pre + "_dist") || "Sepahijala");
+  card.querySelector(".cp-pin").value = hasData ? (d.pin || "") : val(pre + "_pin");
+  card.querySelector(".cp-prof").value = d.prof || "";
+  box.appendChild(card);
+  applyCoSameFAVisual(card); renumberCoParties(pre); onFormChanged();
+}
+function applyCoSameFAVisual(card) {
+  const on = card.querySelector(".cp-same-fa").checked;
+  card.querySelector(".cp-fa-wrap").classList.toggle("hidden", on);
+  card.querySelector(".cp-copy-btn").classList.toggle("hidden", on);
+}
+function toggleCoSameFA(chk) {
+  const card = chk.closest(".co-party-card"); if (!card) return;
+  const pre = card.dataset.pre || "p1";
+  if (chk.checked) {
+    card.querySelector(".cp-rel").value = val(pre + "_rel") || "S/o";
+    card.querySelector(".cp-guard").value = val(pre + "_guard");
+    ["vill","po","ps","dist","pin"].forEach(k => card.querySelector(".cp-" + k).value = document.getElementById(pre + "_" + k).value);
+  }
+  applyCoSameFAVisual(card); onFormChanged();
+}
+function removeCoParty(btn) { const c = btn.closest(".co-party-card"), p = c ? c.dataset.pre : "p1"; if (c) c.remove(); renumberCoParties(p); onFormChanged(); }
+function copyMainAddrToCo(btn) {
+  const c = btn.closest(".co-party-card"); if (!c) return;
+  const pre = c.dataset.pre || "p1";
+  ["vill","po","ps","dist","pin"].forEach(k => c.querySelector(".cp-" + k).value = document.getElementById(pre + "_" + k).value);
+  onFormChanged(); showToast("📋 মূল ঠিকানা কপি হয়েছে!", "ok");
+}
+function renumberCoParties(pre) {
+  const lbl = pre === "p1" ? "প্রথম পক্ষ" : "দ্বিতীয় পক্ষ";
+  document.querySelectorAll(`#${pre}ExtraBox .co-party-card`).forEach((c, i) => { const t = c.querySelector(".cp-title"); if (t) t.textContent = `${lbl} #${toBnDigits(i + 2)}`; });
+}
+function getCoParties(pre) {
+  return Array.from(document.querySelectorAll(`#${pre}ExtraBox .co-party-card`)).map(c => {
+    const sameFA = !!c.querySelector(".cp-same-fa").checked;
+    return {
+      sameFA,
+      name: c.querySelector(".cp-name").value.trim(),
+      rel: sameFA ? (val(pre + "_rel") || "S/o") : c.querySelector(".cp-rel").value,
+      guard: sameFA ? val(pre + "_guard") : c.querySelector(".cp-guard").value.trim(),
+      age: c.querySelector(".cp-age").value.trim(),
+      vill: sameFA ? val(pre + "_vill") : c.querySelector(".cp-vill").value.trim(),
+      po: sameFA ? val(pre + "_po") : c.querySelector(".cp-po").value.trim(),
+      ps: sameFA ? val(pre + "_ps") : c.querySelector(".cp-ps").value.trim(),
+      dist: sameFA ? (val(pre + "_dist") || "Sepahijala") : c.querySelector(".cp-dist").value,
+      pin: sameFA ? val(pre + "_pin") : c.querySelector(".cp-pin").value.trim(),
+      prof: c.querySelector(".cp-prof").value.trim()
+    };
+  });
+}
+function setCoParties(pre, arr) { const b = document.getElementById(pre + "ExtraBox"); if (!b) return; b.innerHTML = ""; (arr || []).forEach(x => addCoParty(pre, x)); }
+function swapParties() {
+  const p1Ex = getCoParties("p1"), p2Ex = getCoParties("p2");
+  ["name","rel","guard","age","vill","po","ps","dist","pin","prof"].forEach(k => {
+    const a = document.getElementById("p1_" + k), b = document.getElementById("p2_" + k);
+    const tmp = a.value; a.value = b.value; b.value = tmp;
+  });
+  setCoParties("p1", p2Ex); setCoParties("p2", p1Ex);
+  onFormChanged(); showToast("⇄ প্রথম ও দ্বিতীয় পক্ষ অদল-বদল হয়েছে!", "info");
+}
+
+// === State Capture, Apply, Encode (100% compatible with Shop agreement.html) ===
+function captureCustomerFormState() {
+  const fields = {}, checks = {};
+  document.querySelectorAll("#agForm input, #agForm select, #agForm textarea").forEach(el => {
+    if (!el.id) return;
+    if (el.type === "checkbox") checks[el.id] = el.checked;
+    else fields[el.id] = el.value;
+  });
+  return {
+    docKind: "agreement",
+    docMode: "agreement",
+    v: 1,
+    muhuriName: getMuhuriName(),
+    lang: curLang(),
+    fields, checks,
+    p1Extras: getCoParties("p1"),
+    p2Extras: getCoParties("p2"),
+    landSteps: getLandSteps(),
+    cmTerms: getTermRows("cmTermsBox"),
+    cuClauses: getTermRows("cuClausesBox"),
+    extraClauses: getTermRows("extraClausesBox"),
+    revisionCtx: isCurrentFormRevision() ? _revisionCtx : null
+  };
+}
+function applyCustomerFormState(st) {
+  if (!st || !st.fields) return false;
+  const prevInit = _isInitializing; _isInitializing = true;
+  for (const id in st.fields) {
+    const el = document.getElementById(id);
+    if (el && el.type !== "checkbox") {
+      if (id === "agHeaderMode" && st.fields[id] === "JM1st") el.value = "Notary";
+      else el.value = st.fields[id];
+    }
+  }
+  for (const id in (st.checks || {})) {
+    const el = document.getElementById(id);
+    if (el && el.type === "checkbox") el.checked = !!st.checks[id];
+  }
+  setCoParties("p1", st.p1Extras || []);
+  setCoParties("p2", st.p2Extras || []);
+  setLandSteps(st.landSteps || []);
+  setTermRows("cmTermsBox", (st.cmTerms && st.cmTerms.length) ? st.cmTerms : [""], "মীমাংসার শর্ত লিখুন...");
+  setTermRows("cuClausesBox", (st.cuClauses && st.cuClauses.length) ? st.cuClauses : [""], "চুক্তির শর্ত লিখুন...");
+  setTermRows("extraClausesBox", st.extraClauses || [], "বিশেষ শর্ত লিখুন...");
+  setLang(st.lang || (st.fields && st.fields.agLang) || "bn", true);
+  onAgTypeChange(); onLandKhasChange(); onLandDealTypeChange(); toggleRentSched(); toggleVehDealMode(); toggleLoanInt();
+  updateAmountHints(); updateLandStepsWords(); updateLandStepsSummary();
+  _isInitializing = prevInit;
+  return true;
+}
+function encodeAgState(st) {
+  const clean = Object.assign({}, st);
+  delete clean.revisionCtx;
+  clean.docKind = "agreement";
+  clean.muhuriName = getMuhuriName();
+  return "AG1:" + btoa(encodeURIComponent(JSON.stringify(clean)));
+}
+
+// === Progress & Live Summary ===
+function buildSummaryRows(showMissing) {
+  const rows = [], missHtml = '<span class="ls-miss">বাকি আছে</span>';
+  const addR = (k, v, req) => {
+    if (v) rows.push(`<tr><td>${_escHtml(k)}</td><td>${_escHtml(v)}</td></tr>`);
+    else if (showMissing && req) rows.push(`<tr><td>${_escHtml(k)}</td><td>${missHtml}</td></tr>`);
+  };
+  const tSel = document.getElementById("agType");
+  const tLbl = tSel.options[tSel.selectedIndex].text.replace(/^\d+\.\s*/, "");
+  addR("প্রেরকের নাম", getMuhuriName(), true);
+  addR("চুক্তির ভাষা", curLang() === "en" ? "English" : "বাংলা");
+  addR("চুক্তির ধরণ", tLbl);
+  addR("তারিখ", val("agDate"), true);
+  const c1 = getCoParties("p1").length, c2 = getCoParties("p2").length;
+  addR("১ম পক্ষ", val("p1_name") ? `${val("p1_name")}${val("p1_guard") ? " (" + val("p1_rel") + " " + val("p1_guard") + ")" : ""}${c1 ? " [+" + c1 + " জন]" : ""}` : "", true);
+  addR("১ম পক্ষের ঠিকানা", val("p1_vill") ? `${val("p1_vill")}${val("p1_ps") ? ", P.S. " + val("p1_ps") : ""}` : "", true);
+  addR("২য় পক্ষ", val("p2_name") ? `${val("p2_name")}${val("p2_guard") ? " (" + val("p2_rel") + " " + val("p2_guard") + ")" : ""}${c2 ? " [+" + c2 + " জন]" : ""}` : "", true);
+  addR("২য় পক্ষের ঠিকানা", val("p2_vill") ? `${val("p2_vill")}${val("p2_ps") ? ", P.S. " + val("p2_ps") : ""}` : "", true);
+
+  const t = val("agType");
+  if (t === "ShopRent" || t === "HouseRent") {
+    addR("ভাড়ার ঠিকানা", val("rn_premises"), true);
+    addR("মাসিক ভাড়া", val("rn_rent") ? `₹${val("rn_rent")}` + (val("rn_deposit") ? ` · জামানত ₹${val("rn_deposit")}` : "") : "", true);
+  } else if (t === "LandSale") {
+    addR("সম্পত্তি", val("ls_propType") + (document.getElementById("ls_isKhas").checked ? " (খাস ভূমি)" : ""));
+    addR("মূল্য ও বায়না", val("ls_total") ? `মোট ₹${val("ls_total")} · প্রদত্ত ₹${val("ls_paid") || 0} · বাকি ₹${val("ls_balance") || 0}` : "", true);
+    if (val("ls_dealType") !== "full" && val("ls_balMode") === "steps") {
+      const st = getLandSteps().filter(x => x.amt || x.due);
+      addR("ধাপে ধাপে বাকি", st.length ? `${st.length}টি ধাপে পরিশোধ` : "", true);
+    }
+    addR("মৌজা / দাগ / পরিমাণ", (val("ls_mouja") || val("ls_dag")) ? `${val("ls_mouja") || "—"} · দাগ ${val("ls_dag") || "—"} · ${val("ls_area") || ""}` : "", true);
+  } else if (t === "VehicleSale") {
+    addR("গাড়ি ও নম্বর", (val("vs_model") || val("vs_reg")) ? `${val("vs_model") || "—"} (${val("vs_reg").toUpperCase() || "—"})` : "", true);
+    if (val("vs_dealMode") !== "emi_only") addR("বিক্রয়মূল্য", val("vs_total") ? `মোট ₹${val("vs_total")} · প্রদত্ত ₹${val("vs_paid") || 0}` : "", true);
+    if (val("vs_dealMode") !== "cash") addR("ফাইন্যান্স / কিস্তি", val("vs_finComp") ? `${val("vs_finComp")} · বাকি ${val("vs_emiRem") || "—"}টি (₹${val("vs_emiAmt") || "—"})` : "", true);
+  } else if (t === "MoneyLoan") {
+    addR("ঋণের পরিমাণ", val("ln_amount") ? `₹${val("ln_amount")} (${val("ln_dueDate") || "—"})` : "", true);
+  } else if (t === "Compromise") {
+    addR("বিরোধের বিষয়", val("cm_dispute"), true);
+  } else if (t === "Custom") {
+    addR("শিরোনাম", val("cu_title"), true);
+  }
+  return rows.join("");
+}
+
+function updateProgress() {
+  if (_isInitializing) return;
+  let total = 0, filled = 0;
+  const chk = ok => { total++; if (ok) filled++; };
+  chk(val("p1_name")); chk(val("p1_guard")); chk(val("p1_vill")); chk(val("p1_ps"));
+  chk(val("p2_name")); chk(val("p2_guard")); chk(val("p2_vill")); chk(val("p2_ps"));
+  const t = val("agType");
+  if (t === "ShopRent" || t === "HouseRent") { chk(val("rn_premises")); chk(val("rn_rent")); }
+  else if (t === "LandSale") { chk(val("ls_total")); chk(val("ls_paid")); chk(val("ls_mouja")); chk(val("ls_dag")); chk(val("ls_area")); }
+  else if (t === "VehicleSale") { chk(val("vs_model")); chk(val("vs_reg")); chk(val("vs_eng")); chk(val("vs_chs")); }
+  else if (t === "MoneyLoan") { chk(val("ln_amount")); chk(val("ln_dueDate")); }
+  else if (t === "Compromise") { chk(val("cm_dispute")); }
+  else if (t === "Custom") { chk(val("cu_title")); }
+
+  const pct = total ? Math.round((filled / total) * 100) : 0;
+  const bar = document.getElementById("progressBarIn"), txt = document.getElementById("progressText"), topF = document.getElementById("topProgressFill");
+  if (bar) bar.style.width = pct + "%";
+  if (topF) topF.style.width = pct + "%";
+  if (txt) txt.textContent = pct === 100 ? "✅ 100% সম্পন্ন — পাঠাতে প্রস্তুত!" : `${pct}% সম্পন্ন (${filled}/${total})`;
+  const body = document.getElementById("liveSummaryBody"), st = document.getElementById("liveSummaryStatus");
+  if (body) body.innerHTML = buildSummaryRows(true);
+  if (st) { st.textContent = pct === 100 ? "✅ সম্পূর্ণ প্রস্তুত" : `${pct}% পূরণ হয়েছে`; st.className = "ls-status" + (pct === 100 ? " ready" : ""); }
+}
+
+function onFormChanged() {
+  if (_isInitializing) return;
+  saveCustomerDraft();
+  updateProgress();
+}
+
+// === Validation & Payload Collection ===
+function collectAgreementData() {
+  clearFieldErrors();
+  const bad = [];
+  const addB = (id, msg) => { const el = document.getElementById(id); if (el) bad.push({ el, msg }); };
+  if (!val("p1_name")) addB("p1_name", "১ম পক্ষের নাম");
+  if (!val("p1_guard")) addB("p1_guard", "১ম পক্ষের পিতা/স্বামীর নাম");
+  if (!val("p1_vill")) addB("p1_vill", "১ম পক্ষের গ্রাম");
+  if (!val("p1_ps")) addB("p1_ps", "১ম পক্ষের থানা");
+  if (!val("p2_name")) addB("p2_name", "২য় পক্ষের নাম");
+  if (!val("p2_guard")) addB("p2_guard", "২য় পক্ষের পিতা/স্বামীর নাম");
+  if (!val("p2_vill")) addB("p2_vill", "২য় পক্ষের গ্রাম");
+  if (!val("p2_ps")) addB("p2_ps", "২য় পক্ষের থানা");
+  const t = val("agType");
+  if (t === "ShopRent" || t === "HouseRent") {
+    if (!val("rn_premises")) addB("rn_premises", "ভাড়ার ঠিকানা");
+    if (!val("rn_rent")) addB("rn_rent", "মাসিক ভাড়া");
+  } else if (t === "LandSale") {
+    if (!val("ls_total")) addB("ls_total", "মোট মূল্য");
+    if (!val("ls_paid")) addB("ls_paid", "প্রদত্ত / বায়না");
+    if (!val("ls_mouja")) addB("ls_mouja", "মৌজা");
+    if (!val("ls_dag")) addB("ls_dag", "দাগ নং");
+    if (!val("ls_area")) addB("ls_area", "জমির পরিমাণ");
+  } else if (t === "VehicleSale") {
+    if (!val("vs_model")) addB("vs_model", "গাড়ির মডেল");
+    if (!val("vs_reg")) addB("vs_reg", "Reg No.");
+  } else if (t === "MoneyLoan") {
+    if (!val("ln_amount")) addB("ln_amount", "ঋণের পরিমাণ");
+    if (!val("ln_dueDate")) addB("ln_dueDate", "পরিশোধের সময়সীমা");
+  } else if (t === "Compromise") {
+    if (!val("cm_dispute")) addB("cm_dispute", "বিরোধের বিবরণ");
+  }
+  if (bad.length) { reportFieldErrors(bad); return null; }
+
+  const st = captureCustomerFormState();
+  const code = encodeAgState(st);
+  const tLbl = document.getElementById("agType").options[document.getElementById("agType").selectedIndex].text.replace(/^\d+\.\s*/, "");
+  const lines = [
+    `*📜 Agreement Data For AYAT GRAPHICS ZONE*`,
+    `*Sent By:* ${getMuhuriName()}`,
+    `*Agreement:* ${tLbl} (${curLang() === "bn" ? "বাংলা" : "English"})`,
+    `*Date:* ${val("agDate") || todayDmy()}`,
+    `*1st Party:* ${val("p1_name")} (${val("p1_rel")} ${val("p1_guard")}, ${val("p1_vill")}, P.S. ${val("p1_ps")})` + (st.p1Extras.length ? ` [+${st.p1Extras.length}]` : ""),
+    `*2nd Party:* ${val("p2_name")} (${val("p2_rel")} ${val("p2_guard")}, ${val("p2_vill")}, P.S. ${val("p2_ps")})` + (st.p2Extras.length ? ` [+${st.p2Extras.length}]` : ""),
+    val("ls_total") ? `*Price:* Total ₹${val("ls_total")} | Paid ₹${val("ls_paid")} | Balance ₹${val("ls_balance") || 0}` : "",
+    val("rn_rent") ? `*Rent:* ₹${val("rn_rent")}/month | Deposit ₹${val("rn_deposit") || 0}` : "",
+    val("vs_reg") ? `*Vehicle:* ${val("vs_model")} (${val("vs_reg").toUpperCase()})` : "",
+    `\n🔒 *দোকানের ব্যবহারের জন্য*\nCODE:[${code}]`
+  ].filter(Boolean);
+  return { text: lines.join("\n"), code, state: st, tLbl };
+}
+
+// === Revision Detection ===
+function _normStr(s) { return String(s || "").replace(/\s*\[(?:সংশোধিত|Revised)\]/ig, "").toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]+/g, " ").trim(); }
+function _namesRelated(a, b) {
+  const na = _normStr(a), nb = _normStr(b);
+  if (!na || !nb) return false; if (na === nb) return true;
+  const wa = na.split(" ").filter(w => w.length >= 3), wb = new Set(nb.split(" ").filter(w => w.length >= 3));
+  return wa.some(w => wb.has(w));
+}
+function buildRevisionCtx() {
+  return { docMode: "agreement", docType: val("agType"), baseName: `${val("p1_name")} ↔ ${val("p2_name")}` };
+}
+function isCurrentFormRevision() {
+  if (!_revisionCtx) return false;
+  const cur = buildRevisionCtx();
+  if (cur.docType !== _revisionCtx.docType) return false;
+  return _namesRelated(cur.baseName, _revisionCtx.baseName);
+}
+function syncSubmitBtnState() {
+  const btn = document.getElementById("btnSheetSend"), isRev = isCurrentFormRevision();
+  if (btn && !btn.disabled) {
+    btn.innerHTML = isRev ? "<span>🔄</span> যাচাই করে সংশোধিত তথ্য পাঠান (Revised)" : "<span>🚀</span> যাচাই করে দোকানে পাঠান (Direct Submit)";
+  }
+  const psb = document.getElementById("postSendBox");
+  if (psb && !isRev && psb.style.display === "block") psb.style.display = "none";
+}
+
+// === Direct Submit + Hidden WhatsApp Backup + Modals ===
+function openAltSendBox(isFallbackAlert) {
+  const box = document.getElementById("altSendBox"), btn = document.getElementById("altToggleBtn"), note = document.getElementById("altNoteText");
+  if (!box) return;
+  box.classList.add("open");
+  if (btn) { btn.setAttribute("aria-expanded", "true"); btn.textContent = "⚙️ বিকল্প উপায় লুকান ▴"; }
+  if (isFallbackAlert) {
+    box.classList.add("fallback-alert");
+    if (note) note.textContent = "⚠️ Direct Submit-এ নেটওয়ার্ক সমস্যা হয়েছে। এখন নিচের WhatsApp বাটনে ক্লিক করে পাঠাতে পারেন।";
+  }
+}
+function closeAltSendBox() {
+  const box = document.getElementById("altSendBox"), btn = document.getElementById("altToggleBtn"), note = document.getElementById("altNoteText");
+  if (!box) return;
+  box.classList.remove("open", "fallback-alert");
+  if (btn) { btn.setAttribute("aria-expanded", "false"); btn.textContent = "⚙️ Direct পাঠাতে সমস্যা হলে এখানে ক্লিক করুন (বিকল্প উপায় ▾)"; }
+  if (note) note.textContent = "⚠️ শুধুমাত্র Direct Submit কাজ না করলেই নিচের ব্যাকআপ অপশন ব্যবহার করুন।";
+}
+function toggleAltSendBox() {
+  const box = document.getElementById("altSendBox"); if (!box) return;
+  if (box.classList.contains("open")) closeAltSendBox(); else openAltSendBox(false);
+}
+
+let _pendingCollected = null;
+function openReviewModal() {
+  if (!getMuhuriName()) { openMuhuriGate(false); showToast("⚠️ আগে আপনার নাম লিখুন।", "err"); return; }
+  const col = collectAgreementData(); if (!col) return;
+  _pendingCollected = col;
+  document.getElementById("reviewTableBody").innerHTML = buildSummaryRows(false);
+  const isRev = isCurrentFormRevision();
+  const tip = document.querySelector("#reviewModal .review-tip"), cBtn = document.getElementById("btnConfirmSend");
+  if (tip) tip.textContent = isRev ? "🔄 এটি সংশোধিত চুক্তিনামা (Revised) হিসেবে দোকানে যাবে। বানান ও টাকার অঙ্ক মিলিয়ে নিন।" : "⚠️ বানান, টাকার পরিমাণ ও তারিখ ভালো করে মিলিয়ে নিন। ভুল থাকলে \"এডিট করুন\" চাপুন।";
+  if (cBtn) cBtn.textContent = isRev ? "✅ সংশোধিত তথ্য পাঠান (Revised)" : "✅ সব ঠিক আছে, পাঠান";
+  document.getElementById("reviewModal").classList.add("open");
+}
+function closeReviewModal() { document.getElementById("reviewModal").classList.remove("open"); }
+
+async function confirmSendToSheet() {
+  const col = _pendingCollected || collectAgreementData(); if (!col) return;
+  const btn = document.getElementById("btnConfirmSend"), mainBtn = document.getElementById("btnSheetSend");
+  btn.disabled = true; btn.textContent = "⏳ পাঠানো হচ্ছে...";
+  if (mainBtn) mainBtn.disabled = true;
+
+  const baseName = `${val("p1_name")} ↔ ${val("p2_name")}`;
+  const isResend = isCurrentFormRevision();
+  const payload = {
+    name: isResend ? (baseName + " [Revised]") : baseName,
+    docType: "Agreement - " + val("agType"),
+    muhuriName: getMuhuriName(),
+    code: col.code
+  };
+  try {
+    const res = await fetch(SHEET_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    _directSubmitFailed = false;
+    closeAltSendBox();
+    saveToSentHistory({ via: "Direct", revised: isResend });
+    _revisionCtx = buildRevisionCtx();
+    try { localStorage.removeItem(CUST_DRAFT_KEY); } catch (_) {}
+    closeReviewModal();
+    const psb = document.getElementById("postSendBox"); if (psb) psb.style.display = "block";
+    openThankYouModal(isResend, false);
+    showToast(isResend ? "✅ সংশোধিত চুক্তিনামা (Revised) আবার দোকানে পাঠানো হয়েছে!" : "✅ আপনার চুক্তিনামা সফলভাবে AYAT GRAPHICS ZONE-এ পৌঁছে গেছে!", "ok");
+  } catch (_) {
+    _directSubmitFailed = true;
+    closeReviewModal();
+    openAltSendBox(true);
+    const aw = document.getElementById("altSendWrap"); if (aw) aw.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("❌ Direct পাঠাতে সমস্যা হয়েছে। নিচে ব্যাকআপ WhatsApp অপশন খুলে দেওয়া হয়েছে।", "err");
+  } finally {
+    btn.disabled = false; btn.textContent = "✅ সব ঠিক আছে, পাঠান";
+    if (mainBtn) mainBtn.disabled = false;
+    syncSubmitBtnState();
+  }
+}
+
+function sendToWhatsApp() {
+  if (!getMuhuriName()) { openMuhuriGate(false); showToast("⚠️ আগে আপনার নাম লিখুন।", "err"); return; }
+  const col = collectAgreementData(); if (!col) return;
+  _pendingWaText = col.text;
+  if (_directSubmitFailed) { proceedSendToWhatsApp(); return; }
+  document.getElementById("waConfirmModal").classList.add("open");
+}
+function closeWaConfirmModal() { document.getElementById("waConfirmModal").classList.remove("open"); }
+function switchToDirectSubmit() { closeWaConfirmModal(); openReviewModal(); }
+function proceedSendToWhatsApp() {
+  closeWaConfirmModal();
+  const txt = _pendingWaText || (collectAgreementData() || {}).text;
+  _pendingWaText = null;
+  if (!txt) return;
+  const isRev = isCurrentFormRevision();
+  saveToSentHistory({ via: "WhatsApp", revised: isRev });
+  _revisionCtx = buildRevisionCtx();
+  try { localStorage.removeItem(CUST_DRAFT_KEY); } catch (_) {}
+  syncSubmitBtnState();
+  window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`, "_blank");
+  openThankYouModal(isRev, true);
+}
+function copyData() {
+  const col = collectAgreementData(); if (!col) return;
+  navigator.clipboard.writeText(col.text).then(() => showToast("📋 আপনার চুক্তিনামার তথ্য কপি হয়েছে!", "ok"))
+    .catch(() => showToast("❌ কপি করা যায়নি।", "err"));
+}
+
+function openThankYouModal(isResend, viaWa) {
+  const appName = `${val("p1_name")} ↔ ${val("p2_name")}`;
+  const sender = getMuhuriName() || appName || "সম্মানিত গ্রাহক";
+  const tSel = document.getElementById("agType");
+  const docLabel = tSel.options[tSel.selectedIndex].text.replace(/^\d+\.\s*/, "");
+  document.getElementById("tyUserName").textContent = sender;
+  document.getElementById("tyMessage").innerHTML = viaWa
+    ? `আমি <b>Alam Hossain</b>, WhatsApp-এর মাধ্যমে চুক্তিনামাটি পাঠানোর জন্য আপনাকে আন্তরিকভাবে ধন্যবাদ জানাচ্ছি। <b>AYAT GRAPHICS ZONE</b>-এর পক্ষ থেকে আপনার কাজটি দ্রুত সম্পন্ন করার চেষ্টা করা হবে।`
+    : (isResend
+      ? `আমি <b>Alam Hossain</b>, সংশোধিত চুক্তিনামাটি পাঠানোর জন্য আপনাকে আন্তরিকভাবে ধন্যবাদ জানাচ্ছি। আপনার আপডেট করা তথ্য সফলভাবে <b>AYAT GRAPHICS ZONE</b>-এ পৌঁছে গেছে।`
+      : `আমি <b>Alam Hossain</b>, চুক্তিনামাটি পাঠানোর জন্য আপনাকে আন্তরিকভাবে ধন্যবাদ জানাচ্ছি। আপনার তথ্য সফলভাবে <b>AYAT GRAPHICS ZONE</b>-এ পৌঁছে গেছে।`);
+  document.getElementById("tyMetaBox").innerHTML = `📄 ডকুমেন্ট: ${_escHtml(docLabel)} (${curLang() === "bn" ? "বাংলা" : "English"})<br>👤 পক্ষসমূহ: ${_escHtml(appName)}`;
+  document.getElementById("thankYouModal").classList.add("open");
+}
+function closeThankYouModal() { document.getElementById("thankYouModal").classList.remove("open"); }
+
+// === Auto-Save Draft & Sent Files History ===
+function saveCustomerDraft() {
+  if (_isInitializing) return;
+  try {
+    if (_revisionCtx && !isCurrentFormRevision()) _revisionCtx = null;
+    syncSubmitBtnState();
+    localStorage.setItem(CUST_DRAFT_KEY, JSON.stringify(captureCustomerFormState()));
+  } catch (_) {}
+}
+function restoreCustomerDraft() {
+  try {
+    const raw = localStorage.getItem(CUST_DRAFT_KEY); if (!raw) { syncSubmitBtnState(); return; }
+    const st = JSON.parse(raw); if (!st || !st.fields) { syncSubmitBtnState(); return; }
+    if (!(st.fields.p1_name && st.fields.p1_name.trim()) && !(st.fields.p2_name && st.fields.p2_name.trim())) { syncSubmitBtnState(); return; }
+    applyCustomerFormState(st);
+    _revisionCtx = st.revisionCtx || null;
+    syncSubmitBtnState();
+    const dn = document.getElementById("draftNotice"), dnt = document.getElementById("draftNoticeText");
+    if (dn) dn.style.display = "block";
+    if (dnt) dnt.innerHTML = isCurrentFormRevision() ? "✏️ <b>সংশোধনের জন্য লোড করা চুক্তিনামাটি রয়েছে।</b> এডিট শেষে পাঠালে <b>Revised</b> হিসেবে যাবে।" : "📝 <b>আগের অসম্পূর্ণ খসড়া লোড করা হয়েছে।</b> পূরণ শেষ করে দোকানে পাঠান।";
+  } catch (_) {}
+}
+function getSentHistory() { try { const a = JSON.parse(localStorage.getItem(CUST_SENT_HISTORY_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+function writeSentHistory(arr) { try { localStorage.setItem(CUST_SENT_HISTORY_KEY, JSON.stringify(arr.slice(0, 200))); } catch (_) {} }
+function formatLocalDateTime(ts) {
+  const dt = new Date(ts), p = n => (n < 10 ? "0" : "") + n, MONS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let h = dt.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return { isoDate: `${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())}`, display: `${p(dt.getDate())} ${MONS[dt.getMonth()]} ${dt.getFullYear()}, ${p(h)}:${p(dt.getMinutes())} ${ap}` };
+}
+function extractSummaryPairs() {
+  const tmp = document.createElement("tbody"); tmp.innerHTML = buildSummaryRows(false);
+  return Array.from(tmp.querySelectorAll("tr")).map(tr => { const tds = tr.querySelectorAll("td"); return [tds[0]?.textContent || "", tds[1]?.textContent || ""]; });
+}
+function saveToSentHistory(opts) {
+  opts = opts || {};
+  try {
+    const appName = `${val("p1_name")} ↔ ${val("p2_name")}`;
+    const tSel = document.getElementById("agType");
+    const docLabel = tSel.options[tSel.selectedIndex].text.replace(/^\d+\.\s*/, "");
+    const nowTs = Date.now(), dtInfo = formatLocalDateTime(nowTs);
+    const list = getSentHistory();
+    list.unshift({
+      id: "sh_" + nowTs + "_" + Math.random().toString(36).slice(2, 6),
+      ts: nowTs, isoDate: dtInfo.isoDate, dateDisplay: dtInfo.display,
+      name: appName, docMode: "agreement", docType: "Agreement - " + val("agType"),
+      docLabel: docLabel, sender: getMuhuriName(), via: opts.via || "Direct",
+      revised: !!opts.revised, summary: extractSummaryPairs(), state: captureCustomerFormState()
+    });
+    writeSentHistory(list); renderSentHistory();
+  } catch (_) {}
+}
+function toggleSentHistoryPanel(forceOpen) {
+  const body = document.getElementById("sentHistoryBody"), btn = document.getElementById("sentHistoryToggleBtn");
+  if (!body || !btn) return;
+  const open = (forceOpen === true) ? true : (forceOpen === false ? false : body.classList.contains("collapsed"));
+  body.classList.toggle("collapsed", !open);
+  btn.textContent = open ? "লুকান ▴" : "দেখুন ▾";
+}
+function jumpToSentHistory() { toggleSentHistoryPanel(true); document.getElementById("sentHistorySection")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function clearSentHistoryFilters() { document.getElementById("sentHistSearch").value = ""; document.getElementById("sentHistDate").value = ""; renderSentHistory(); }
+function renderSentHistory() {
+  const all = getSentHistory().filter(x => x && x.docMode === "agreement");
+  document.getElementById("topSentCount").textContent = String(all.length);
+  document.getElementById("sentHistoryBadge").textContent = all.length + "টি ফাইল";
+  document.getElementById("sentHistorySection").classList.toggle("hidden", all.length === 0);
+  document.getElementById("btnTopSentHistory").classList.toggle("hidden", all.length === 0);
+  if (!all.length) return;
+  const q = val("sentHistSearch").toLowerCase(), df = val("sentHistDate"), hasF = Boolean(q || df);
+  document.getElementById("sentHistResetBtn").classList.toggle("hidden", !hasF);
+  const filtered = all.filter(it => (!df || it.isoDate === df) && (!q || ((it.name||"")+" "+(it.docLabel||"")+" "+(it.dateDisplay||"")).toLowerCase().includes(q)));
+  document.getElementById("sentHistSummaryText").textContent = hasF ? `মোট ${all.length}টির মধ্যে ${filtered.length}টি ফাইল পাওয়া গেছে` : `এই ব্রাউজারে সেভ করা আপনার পাঠানো ${all.length}টি চুক্তিনামা`;
+  const box = document.getElementById("sentHistoryList"); box.innerHTML = "";
+  if (!filtered.length) { box.innerHTML = '<div class="sh-empty">কোনো পাঠানো ফাইল পাওয়া যায়নি।</div>'; return; }
+  filtered.forEach(it => {
+    const card = document.createElement("div"); card.className = "sh-item"; const isWa = it.via === "WhatsApp";
+    card.innerHTML = `
+      <div class="sh-item-top"><div class="sh-item-name">${_escHtml(it.name)}${it.revised ? '<span class="sh-rev">সংশোধিত</span>' : ""}</div><span class="sh-via ${isWa ? "wa" : ""}">${isWa ? "📲 WhatsApp" : "✅ Direct"}</span></div>
+      <div class="sh-item-meta"><span class="sh-doc-pill">${_escHtml(it.docLabel)}</span><span>🕒 ${_escHtml(it.dateDisplay)}</span></div>
+      <div class="sh-item-actions">
+        <button type="button" class="sh-act sh-act-view" data-act="view">👁️ দেখুন</button>
+        <button type="button" class="sh-act sh-act-edit" data-act="edit">✏️ এডিট ও Resend</button>
+        <button type="button" class="sh-act sh-act-del" data-act="del" title="মুছুন">🗑️</button>
+      </div>`;
+    card.querySelector('[data-act="view"]').onclick = () => viewSentHistoryItem(it.id);
+    card.querySelector('[data-act="edit"]').onclick = () => loadSentHistoryToEdit(it.id);
+    card.querySelector('[data-act="del"]').onclick = () => deleteSentHistoryItem(it.id);
+    box.appendChild(card);
+  });
+}
+function viewSentHistoryItem(id) {
+  const it = getSentHistory().find(x => x.id === id); if (!it) return;
+  document.getElementById("sentViewMeta").innerHTML = `📄 <b>${_escHtml(it.docLabel)}</b> · 🕒 ${_escHtml(it.dateDisplay)} · ${it.via === "WhatsApp" ? "📲 WhatsApp" : "✅ Direct Submit"}`;
+  const pairs = Array.isArray(it.summary) && it.summary.length ? it.summary : [["পক্ষসমূহ", it.name], ["ধরণ", it.docLabel]];
+  document.getElementById("sentViewTableBody").innerHTML = pairs.map(([k, v]) => `<tr><td>${_escHtml(k)}</td><td>${_escHtml(v)}</td></tr>`).join("");
+  document.getElementById("sentViewEditBtn").onclick = () => { closeSentViewModal(); loadSentHistoryToEdit(id); };
+  document.getElementById("sentViewModal").classList.add("open");
+}
+function closeSentViewModal() { document.getElementById("sentViewModal").classList.remove("open"); }
+function loadSentHistoryToEdit(id) {
+  const it = getSentHistory().find(x => x.id === id);
+  if (!it || !it.state) { showToast("❌ ফাইলের ডাটা লোড করা যায়নি।", "err"); return; }
+  applyCustomerFormState(it.state);
+  _revisionCtx = buildRevisionCtx();
+  syncSubmitBtnState(); saveCustomerDraft(); updateProgress();
+  document.getElementById("draftNotice").style.display = "block";
+  document.getElementById("draftNoticeText").innerHTML = `✏️ <b>${_escHtml(it.name)}</b>-এর পাঠানো চুক্তিনামা সংশোধনের জন্য লোড করা হয়েছে। এডিট করে পাঠালে <b>Revised</b> হিসেবে যাবে।`;
+  document.getElementById("postSendBox").style.display = "none";
+  toggleSentHistoryPanel(false); scrollToEditForm();
+  showToast("✏️ ফাইলটি ফর্মে লোড হয়েছে! সংশোধন করে Resend করুন।", "ok");
+}
+function deleteSentHistoryItem(id) {
+  if (!confirm("তালিকা থেকে এই পাঠানো ফাইলটি মুছতে চান?")) return;
+  writeSentHistory(getSentHistory().filter(x => x.id !== id));
+  renderSentHistory(); showToast("🗑️ ফাইলটি মুছে ফেলা হয়েছে।", "info");
+}
+function scrollToEditForm() { document.getElementById("agForm")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function clearSavedDraft(ask) {
+  if (ask && !confirm("ফর্মের সব তথ্য মুছে নতুন চুক্তিনামা শুরু করতে চান?")) return;
+  _revisionCtx = null; try { localStorage.removeItem(CUST_DRAFT_KEY); } catch (_) {}
+  location.reload();
+}
+
+// === Theme & Smart Title Case ===
+function syncThemeBtn() {
+  const d = document.documentElement.classList.contains("dark");
+  const b = document.getElementById("themeToggleBtn"); if (b) b.textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+const UPPER_IDS = new Set(["vs_reg","vs_eng","vs_chs","agStampNo","vs_loanNo"]);
+const TC_IDS = new Set(["p1_name","p1_guard","p1_vill","p1_po","p1_ps","p1_prof","p2_name","p2_guard","p2_vill","p2_po","p2_ps","p2_prof","ls_mouja","ls_tehsil","ls_subdiv","ls_north","ls_south","ls_east","ls_west","rn_mouja","rn_tehsil","rn_subdiv","rn_north","rn_south","rn_east","rn_west","wit1","wit2","wit3"]);
+function toTC(s) { return String(s).replace(/[A-Za-z]+/g, w => ["PO","PS","PIN","CS","RS","TK","DTO","RTO","CSC","UPI","RC","TSECL"].includes(w.toUpperCase()) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()); }
+document.addEventListener("input", e => {
+  const el = e.target; if (!el) return;
+  if (el.classList && el.classList.contains("field-error")) el.classList.remove("field-error");
+  if (el.id && UPPER_IDS.has(el.id)) { const u = el.value.toUpperCase(); if (u !== el.value) { const s = el.selectionStart; el.value = u; try { el.setSelectionRange(s, s); } catch(_){} } }
+  else if ((el.id && TC_IDS.has(el.id)) || (el.classList && el.classList.contains("cp-tc"))) { const tc = toTC(el.value); if (tc !== el.value) { const s = el.selectionStart; el.value = tc; try { el.setSelectionRange(s, s); } catch(_){} } }
+  if (el.closest && el.closest("#agForm")) onFormChanged();
+});
+document.addEventListener("change", e => { if (e.target && e.target.closest("#agForm")) onFormChanged(); });
+
+// === Boot ===
+function bootApp() {
+  if (_appInitialized) return;
+  _appInitialized = true;
+  _isInitializing = true;
+  syncThemeBtn();
+  document.getElementById("agDate").value = todayDmy();
+  setTermRows("cmTermsBox", [""], "মীমাংসার শর্ত লিখুন...");
+  setTermRows("cuClausesBox", [""], "চুক্তির শর্ত লিখুন...");
+  setLang("bn", true);
+  onLandKhasChange();
+  onLandDealTypeChange();
+  toggleRentSched();
+  toggleVehDealMode();
+  onAgTypeChange();
+  restoreCustomerDraft();
+  _isInitializing = false;
+  renderSentHistory();
+  updateProgress();
+  syncMuhuriUI();
+  if (!getMuhuriName()) { const mi = document.getElementById("muhuriNameInput"); if (mi) setTimeout(() => mi.focus(), 60); }
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
+else bootApp();
+window.addEventListener("load", bootApp);
+</script>
+</body>
+</html>

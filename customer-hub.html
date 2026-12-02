@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYAT GRAPHICS ZONE — অনলাইন ফর্ম পোর্টাল (Affidavit, Marriage, Agreement)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root{
+  --bg:#f4f2ff; --surface:rgba(255,255,255,.8); --surface-solid:#fff; --surface2:#f7f6fe; --line:#e6e3f5;
+  --ink:#1a1535; --ink2:#4a4668; --muted:#7a7699;
+  --navy:#120d2e; --navy2:#1d1450;
+  --brand:#6d4aff; --brand-soft:#f0ebff;
+  --gold:#f5b83d; --gold-soft:#fff6e3;
+  --ok:#10b981; --ok-soft:#e8fbf3;
+  --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+  --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+  --shadow:0 1px 2px rgba(40,20,120,.05),0 10px 28px -12px rgba(60,30,160,.22);
+  --shadow-md:0 10px 24px -6px rgba(60,30,160,.18),0 30px 60px -24px rgba(109,74,255,.4);
+}
+html.dark{
+  --bg:#0a0818; --surface:rgba(25,20,52,.75); --surface-solid:#17132f; --surface2:#1e1940; --line:#2c2558;
+  --ink:#f3f1ff; --ink2:#cdc8ee; --muted:#9590c0;
+  --navy:#07051a; --navy2:#140e38;
+  --brand:#9b82ff; --brand-soft:#221b4d;
+  --gold:#ffcc66; --gold-soft:#2a2010; --ok:#34d399; --ok-soft:#0d2a22;
+  --shadow:0 6px 18px rgba(0,0,0,.45);
+  --shadow-md:0 20px 50px -14px rgba(0,0,0,.7),0 0 0 1px rgba(155,130,255,.18);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  color:var(--ink);line-height:1.5;min-height:100vh;padding-bottom:40px;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 500px at 100% 0%,rgba(168,85,247,.14),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(236,72,153,.10),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;transition:all .2s ease}
+button:active{transform:scale(.96)}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#a78bfa,#ec4899);border-radius:9px}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;text-align:center;color:#fff;padding:24px 18px 70px;
+  background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d,#5b21b6,#2a1373);background-size:300% 300%;
+  animation:heroFlow 14s ease infinite;border-radius:0 0 36px 36px;
+  box-shadow:0 26px 60px -24px rgba(91,33,182,.75);
+}
+@keyframes heroFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero::before{
+  content:"";position:absolute;width:380px;height:380px;right:-100px;top:-160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,204,102,.5),transparent 65%);animation:orb 9s ease-in-out infinite;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);
+}
+@keyframes orb{50%{transform:translate(-50px,30px) scale(1.12)}}
+.hero>*{position:relative;z-index:1}
+.top-tools{max-width:960px;margin:0 auto 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.shop-pill{
+  font-size:11.5px;font-weight:700;color:#ffe7a8;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,231,168,.35);padding:6px 13px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.theme-btn{
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);
+  padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;backdrop-filter:blur(6px);
+}
+.theme-btn:hover{background:rgba(255,255,255,.26)}
+.logo-circle{
+  width:70px;height:70px;margin:0 auto 12px;border-radius:22px;background:var(--grad-gold);
+  display:flex;align-items:center;justify-content:center;font-size:34px;
+  box-shadow:0 14px 34px -8px rgba(245,184,61,.85),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:logoPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse{50%{transform:translateY(-4px);box-shadow:0 18px 40px -6px rgba(245,184,61,1),inset 0 1px 0 rgba(255,255,255,.6)}}
+.hero h1{
+  margin:0;font-size:28px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 18px rgba(0,0,0,.25);
+}
+.hero p{margin:8px auto 0;font-size:14px;color:#ece6ff;max-width:560px}
+
+/* ===== Main wrap ===== */
+.wrap{max-width:960px;margin:-42px auto 0;padding:0 16px;position:relative;z-index:2}
+
+/* ===== Sender card ===== */
+.sender-card{
+  background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;
+  padding:16px 18px;box-shadow:var(--shadow-md);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.sender-card .s-lbl{font-size:13px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.sender-card input{
+  flex:1 1 200px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--surface2);color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:all .2s;
+}
+.sender-card input:focus{border-color:var(--brand);background:var(--surface-solid);box-shadow:0 0 0 5px rgba(109,74,255,.14)}
+.sender-hint{font-size:11.5px;color:var(--ok);font-weight:800}
+
+/* ===== Section heading ===== */
+.sec-heading{font-size:17px;font-weight:800;color:var(--ink);margin:0 0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-heading::after{content:"";display:inline-block;width:40px;height:4px;border-radius:4px;background:var(--grad-main);margin-left:4px}
+
+/* ===== Service cards ===== */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.srv-card{
+  position:relative;overflow:hidden;isolation:isolate;background:var(--surface);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:24px;padding:24px 20px 20px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:12px;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.srv-card:nth-child(2){animation-delay:.08s}
+.srv-card:nth-child(3){animation-delay:.16s}
+/* top color line */
+.srv-card::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#60a5fa,#6d4aff)}
+.srv-card:nth-child(2)::after{background:linear-gradient(90deg,#fb7185,#db2777)}
+.srv-card:nth-child(3)::after{background:var(--grad-gold)}
+/* glowing border on hover */
+.srv-card::before{
+  content:"";position:absolute;inset:0;border-radius:24px;padding:1.5px;background:var(--grad-main);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .3s;z-index:-1;
+}
+.srv-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-md)}
+.srv-card:hover::before{opacity:1}
+.srv-ico{
+  width:60px;height:60px;border-radius:19px;display:flex;align-items:center;justify-content:center;
+  font-size:29px;color:#fff;box-shadow:0 14px 26px -10px rgba(40,20,120,.6);transition:transform .35s;
+}
+.srv-card:hover .srv-ico{transform:rotate(-8deg) scale(1.1)}
+.c-blue{background:linear-gradient(135deg,#60a5fa,#4f46e5)}
+.c-rose{background:linear-gradient(135deg,#fb7185,#db2777)}
+.c-gold{background:linear-gradient(135deg,#fcd34d,#f59e0b)}
+.srv-tag{
+  position:absolute;top:20px;right:18px;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;
+  background:var(--ok-soft);color:var(--ok);
+}
+.srv-card h2{margin:0;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25}
+.srv-card .en-sub{font-size:11.5px;font-weight:700;color:var(--brand);margin-top:3px}
+.srv-card p{margin:0;font-size:12.8px;color:var(--ink2);line-height:1.6;flex:1}
+.srv-cta{
+  margin-top:4px;padding:12px 14px;border-radius:14px;font-size:13.5px;font-weight:800;text-align:center;
+  background:var(--grad-main);background-size:200% 200%;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:all .3s;
+  box-shadow:0 10px 22px -10px rgba(168,85,247,.9);
+}
+.srv-card:hover .srv-cta{background-position:100% 0;box-shadow:0 14px 28px -8px rgba(236,72,153,.8)}
+
+/* ===== Checklist panel ===== */
+.info-panel{
+  background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;
+  padding:20px;box-shadow:var(--shadow);margin-bottom:22px;animation:rise .55s .2s cubic-bezier(.2,.8,.2,1) both;
+}
+.chk-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chk-tab{
+  padding:8px 15px;border-radius:999px;font-size:12px;font-weight:800;
+  background:var(--surface2);color:var(--ink2);border:1px solid var(--line);
+}
+.chk-tab:hover{border-color:var(--brand);color:var(--brand)}
+.chk-tab.active{background:var(--grad-main);color:#fff;border-color:transparent;box-shadow:0 6px 16px -6px rgba(168,85,247,.85)}
+.chk-body{
+  background:var(--surface2);border:1.5px dashed var(--brand);border-radius:16px;
+  padding:15px 17px;font-size:13.5px;line-height:1.8;color:var(--ink);white-space:pre-wrap;
+}
+
+/* ===== Footer contact ===== */
+.foot-card{
+  position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:20px 22px;
+  background:
+    radial-gradient(300px 200px at 100% 0%,rgba(236,72,153,.35),transparent 70%),
+    radial-gradient(300px 200px at 0% 100%,rgba(168,85,247,.4),transparent 70%),
+    linear-gradient(135deg,var(--navy),var(--navy2));
+  box-shadow:0 24px 50px -22px rgba(60,20,160,.8);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.foot-card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad-gold)}
+.foot-card b{
+  display:block;font-size:15.5px;font-weight:800;margin-bottom:3px;
+  background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.foot-card small{font-size:12px;color:#d4ceff}
+.foot-btns{display:flex;gap:8px;flex-wrap:wrap}
+.f-btn{
+  padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:800;transition:all .2s;
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(6px);
+}
+.f-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.f-btn.wa{background:linear-gradient(135deg,#22c55e,#059669);border-color:transparent;box-shadow:0 10px 22px -8px rgba(16,185,129,.9)}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:780px){
+  .menu-grid{grid-template-columns:1fr}
+  .hero{padding:20px 14px 62px;border-radius:0 0 26px 26px}
+  .hero h1{font-size:22px}
+  .top-tools{justify-content:center}
+  .foot-card{justify-content:center;text-align:center}
+}
+</style>
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top-tools">
+    <span class="shop-pill">📍 Near Sonamura Court, Tripura</span>
+    <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
+  </div>
+  <div class="logo-circle">🏛️</div>
+  <h1>AYAT GRAPHICS ZONE</h1>
+  <p>অনলাইন ডকুমেন্ট ফর্ম পোর্টাল — আপনার প্রয়োজনীয় ফর্মটি বেছে নিয়ে সঠিক তথ্য পাঠান, দোকানে গিয়েই ঝটপট প্রিন্ট নিন।</p>
+</header>
+
+<main class="wrap">
+  <!-- Sender / Muhuri Name -->
+  <section class="sender-card">
+    <div class="s-lbl">👤 প্রেরকের / মুহুরীর নাম (ঐচ্ছিক):</div>
+    <input type="text" id="senderName" placeholder="আপনার নাম লিখুন (যেমন: Muhuri / Customer Name)" oninput="saveSender()">
+    <span class="sender-hint" id="senderSaved"></span>
+  </section>
+
+  <!-- 3 Separate Form Menus -->
+  <h2 class="sec-heading">📂 কোন ফর্মটি পূরণ করতে চান? (Select Form)</h2>
+  <section class="menu-grid">
+    <a href="customer-affidavit.html" class="srv-card">
+      <span class="srv-tag">২৪টি ফরম্যাট</span>
+      <div class="srv-ico c-blue">✒️</div>
+      <div>
+        <h2>Affidavit (অ্যাফিডেভিট)</h2>
+        <div class="en-sub">Notary &amp; 1st Class Magistrate</div>
+      </div>
+      <p>জন্ম/মৃত্যু সার্টিফিকেট, নাম সংশোধন, ROR, PRTC, OBC, Survival, স্কুল সার্টিফিকেট সংশোধনসহ ২৪ রকমের অ্যাফিডেভিট ফর্ম।</p>
+      <div class="srv-cta">📝 অ্যাফিডেভিট ফর্ম খুলুন →</div>
+    </a>
+
+    <a href="customer-marriage.html" class="srv-card">
+      <span class="srv-tag">বয়স অটো-চেক</span>
+      <div class="srv-ico c-rose">💍</div>
+      <div>
+        <h2>Marriage Declaration</h2>
+        <div class="en-sub">ম্যারেজ ডিক্লারেশন ফর্ম</div>
+      </div>
+      <p>বর (২১+) ও কনের (১৮+) সম্পূর্ণ তথ্য, বিয়ের তারিখ, ধর্ম ও সাক্ষীদের তথ্যসহ নির্ভুল ম্যারেজ ডিক্লারেশন ফর্ম।</p>
+      <div class="srv-cta">💍 ম্যারেজ ফর্ম খুলুন →</div>
+    </a>
+
+    <a href="customer-agreement.html" class="srv-card">
+      <span class="srv-tag">বাংলা + English</span>
+      <div class="srv-ico c-gold">📜</div>
+      <div>
+        <h2>Agreement (চুক্তিনামা)</h2>
+        <div class="en-sub">ভাড়া · জমি/রাবার বাগান · গাড়ি · ঋণ</div>
+      </div>
+      <p>দোকান/বাড়ি ভাড়া, জমি ও রাবার বাগান বিক্রয়/বায়না (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি বিক্রয় (কিস্তিসহ), ঋণ ও আপসনামা।</p>
+      <div class="srv-cta">📜 চুক্তিনামা ফর্ম খুলুন →</div>
+    </a>
+  </section>
+
+  <!-- Required Documents Quick Guide -->
+  <section class="info-panel">
+    <h2 class="sec-heading">📋 দোকানে আসার আগে কী কী কাগজপত্র আনবেন?</h2>
+    <div class="chk-tabs" id="chkTabs"></div>
+    <div class="chk-body" id="chkBody"></div>
+  </section>
+
+  <!-- Shop Contact -->
+  <footer class="foot-card">
+    <div>
+      <b>AYAT GRAPHICS ZONE (Alam Hossain)</b>
+      <small>Near Sonamura Court, Sepahijala, Tripura · ✉️ alamsnmcsc@gmail.com</small>
+    </div>
+    <div class="foot-btns">
+      <a href="tel:+919436925172" class="f-btn">📞 কল করুন</a>
+      <a href="https://wa.me/919436925172" target="_blank" rel="noopener" class="f-btn wa">💬 WhatsApp</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+const DOCS = [
+  { key:"aff", label:"অ্যাফিডেভিট", text:"• আবেদনকারীর Aadhaar Card ও Voter ID\n• যে কাগজে ভুল/সংশোধন (যেমন Birth Cert, School Admit, ROR) তার কপি\n• বাবা/মায়ের পরিচয়পত্র (জন্ম বা Survival-এর ক্ষেত্রে)" },
+  { key:"mar", label:"ম্যারেজ ডিক্লারেশন", text:"• বর (বয়স ২১+) ও কনের (বয়স ১৮+) Aadhaar Card ও Voter ID\n• বয়সের প্রমাণপত্র (Birth Certificate / Madhyamik Admit / PAN)\n• ২ কপি যৌথ (Joint) পাসপোর্ট ফটো\n• ৩ থেকে ৫ জন সাক্ষীর পরিচয়পত্র" },
+  { key:"agr", label:"চুক্তিনামা / বায়না", text:"• ১ম পক্ষ (বিক্রেতা/মালিক) ও ২য় পক্ষ (ক্রেতা/ভাড়াটিয়া)-এর সঠিক নাম, পিতার নাম ও ঠিকানা\n• জমি/রাবার বাগানের পর্চা (খতিয়ান, দাগ নং, পরিমাণ) ও ৪ দিকের চৌহদ্দি\n• গাড়ির ক্ষেত্রে RC কপি ও ফাইন্যান্স কিস্তির বিবরণ\n• ২–৩ জন সাক্ষী ও e-Stamp পেপার (আমাদের দোকানেই পাওয়া যাবে)" },
+  { key:"csc", label:"PRTC / PAN / OBC", text:"• Aadhaar Card, Voter ID ও রেশন কার্ড\n• জমির পর্চা (Khatian) ও Panchayat ROR কপি\n• ২ কপি পাসপোর্ট সাইজ ফটো ও চালু মোবাইল নম্বর" }
+];
+let _curDoc = "aff";
+
+function renderDocs() {
+  document.getElementById("chkTabs").innerHTML = DOCS.map(d =>
+    `<button type="button" class="chk-tab ${d.key === _curDoc ? 'active' : ''}" onclick="_curDoc='${d.key}';renderDocs()">${d.label}</button>`
+  ).join("");
+  document.getElementById("chkBody").textContent = (DOCS.find(d => d.key === _curDoc) || DOCS[0]).text;
+}
+
+function saveSender() {
+  const v = document.getElementById("senderName").value.trim();
+  try { localStorage.setItem("ayatMuhuriName", v); } catch (_) {}
+  document.getElementById("senderSaved").textContent = v ? "✅ সেভ হয়েছে" : "";
+}
+function loadSender() {
+  try {
+    const v = localStorage.getItem("ayatMuhuriName") || "";
+    if (v) { document.getElementById("senderName").value = v; document.getElementById("senderSaved").textContent = "✅ সেভ আছে"; }
+  } catch (_) {}
+}
+
+function syncThemeBtn() {
+  const d = document.documentElement.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+
+syncThemeBtn();
+loadSender();
+renderDocs();
+</script>
+</body>
+</html>

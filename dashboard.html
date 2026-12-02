@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYAT GRAPHICS ZONE — Shop Command Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root{
+  --bg:#f4f2ff; --surface:rgba(255,255,255,.80); --surface-solid:#fff; --surface2:#f7f6fe; --line:#e6e3f5;
+  --ink:#1a1535; --ink2:#4a4668; --muted:#7a7699;
+  --sidebar:#120d2e; --sidebar2:#1d1450; --sidebar-line:rgba(255,255,255,.08);
+  --brand:#6d4aff; --brand2:#c026d3; --brand-soft:#f0ebff;
+  --gold:#f5b83d; --gold-soft:#fff6e3; --gold-ink:#9a6a0c;
+  --ok:#10b981; --ok-soft:#e8fbf3; --warn:#f59e0b; --warn-soft:#fff7e6; --danger:#ef4444;
+  --grad-main:linear-gradient(135deg,#6d4aff 0%,#a855f7 50%,#ec4899 100%);
+  --grad-gold:linear-gradient(135deg,#ffe08a,#f5b83d 55%,#e8902a);
+  --grad-cyan:linear-gradient(135deg,#0ea5e9,#6366f1);
+  --radius:20px;
+  --shadow-sm:0 1px 2px rgba(40,20,120,.05),0 8px 24px -12px rgba(60,30,160,.18);
+  --shadow-md:0 10px 24px -6px rgba(60,30,160,.18),0 30px 60px -24px rgba(109,74,255,.35);
+}
+html.dark{
+  --bg:#0a0818; --surface:rgba(25,20,52,.74); --surface-solid:#17132f; --surface2:#1e1940; --line:#2c2558;
+  --ink:#f3f1ff; --ink2:#cdc8ee; --muted:#9590c0;
+  --sidebar:#07051a; --sidebar2:#140e38;
+  --brand:#9b82ff; --brand-soft:#221b4d;
+  --gold:#ffcc66; --gold-soft:#2a2010; --gold-ink:#ffd98a;
+  --ok:#34d399; --ok-soft:#0d2a22; --warn:#fbbf24; --warn-soft:#2b210a; --danger:#f87171;
+  --shadow-sm:0 4px 14px rgba(0,0,0,.4);
+  --shadow-md:0 20px 50px -14px rgba(0,0,0,.7),0 0 0 1px rgba(155,130,255,.15);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Plus Jakarta Sans','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 100% 0%,rgba(168,85,247,.16),transparent 60%),
+    radial-gradient(700px 500px at 20% 100%,rgba(236,72,153,.10),transparent 60%),
+    radial-gradient(600px 400px at 60% 40%,rgba(56,189,248,.08),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;transition:all .2s ease}
+button:active{transform:scale(.96)}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#a78bfa,#ec4899);border-radius:9px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  width:264px;flex:none;position:fixed;top:0;left:0;bottom:0;z-index:900;
+  background:
+    radial-gradient(300px 260px at 0% 0%,rgba(168,85,247,.35),transparent 70%),
+    radial-gradient(260px 240px at 100% 100%,rgba(236,72,153,.22),transparent 70%),
+    linear-gradient(180deg,var(--sidebar),var(--sidebar2));
+  color:#e4e0ff;border-right:1px solid var(--sidebar-line);
+  display:flex;flex-direction:column;padding:18px 14px;transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sb-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 8px 16px;border-bottom:1px solid var(--sidebar-line);margin-bottom:12px}
+.sb-logo{
+  width:46px;height:46px;border-radius:15px;flex:none;background:var(--grad-gold);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 10px 26px -6px rgba(245,184,61,.7),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:logoPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse{50%{box-shadow:0 10px 34px -4px rgba(245,184,61,.95),inset 0 1px 0 rgba(255,255,255,.6)}}
+.sb-title{font-weight:800;font-size:15.5px;letter-spacing:.6px;color:#fff;line-height:1.2;text-align:center}
+.sb-sub{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;line-height:1.4;text-align:center;
+  background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sb-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#8a83c2;padding:12px 12px 6px}
+.sb-nav{display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex:1;padding-right:2px}
+.sb-nav::-webkit-scrollbar{width:4px}
+.sb-link{
+  position:relative;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;
+  font-size:13.5px;font-weight:600;color:#c9c3ef;transition:all .2s;border:1px solid transparent;
+}
+.sb-link:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(3px)}
+.sb-link.active{
+  background:linear-gradient(135deg,rgba(109,74,255,.55),rgba(192,38,211,.35));
+  color:#fff;border-color:rgba(255,255,255,.14);box-shadow:0 8px 22px -8px rgba(168,85,247,.8);
+}
+.sb-link.active::before{content:"";position:absolute;left:-14px;top:20%;bottom:20%;width:4px;border-radius:0 4px 4px 0;background:var(--grad-gold)}
+.sb-link .ico{width:24px;text-align:center;font-size:16px;flex:none}
+.sb-pill{margin-left:auto;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--grad-gold);color:#2a1a00}
+.sb-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--sidebar-line);display:flex;flex-direction:column;gap:8px}
+.sb-backup-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sb-mini-btn{
+  padding:6px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#d6d1f7;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.sb-mini-btn:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,224,138,.45)}
+.sb-shop-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 10px;font-size:11px;color:#cfc9f2;
+  text-align:center;line-height:1.5;
+}
+.sb-shop-card b{display:block;font-size:13px;margin-bottom:4px;letter-spacing:.4px;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sb-shop-card a{color:#e4e0ff;transition:color .2s}
+.sb-shop-card a:hover{color:#ffe08a}
+.sb-contact-line{margin:2px 0;word-break:break-word}
+.sb-addr-line{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.09);font-size:10.5px;color:#bdb6e6;line-height:1.45}
+.sb-overlay{display:none;position:fixed;inset:0;z-index:850;background:rgba(10,6,30,.6);backdrop-filter:blur(4px)}
+.sb-overlay.open{display:block}
+
+/* ===== Main / Topbar ===== */
+.main-area{margin-left:264px;flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:800;background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);padding:12px 26px;display:flex;align-items:center;gap:12px;
+}
+html.dark .topbar{background:rgba(14,11,34,.72)}
+.menu-toggle{display:none;width:40px;height:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:18px}
+.search-wrap{position:relative;flex:1;max-width:440px}
+.search-wrap input{
+  width:100%;padding:10px 16px 10px 40px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface2);color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:all .2s;
+}
+.search-wrap input:focus{border-color:var(--brand);background:var(--surface-solid);box-shadow:0 0 0 5px rgba(109,74,255,.14)}
+.search-wrap::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.7}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clock-chip{
+  background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:5px 13px;
+  text-align:right;line-height:1.25;font-size:11px;color:var(--muted);
+}
+.clock-chip b{display:block;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon-btn{
+  padding:8px 13px;border-radius:12px;font-size:12.5px;font-weight:700;background:var(--surface-solid);
+  border:1px solid var(--line);color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.icon-btn.primary{background:var(--grad-main);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(168,85,247,.8)}
+.icon-btn.primary:hover{color:#fff;filter:brightness(1.08);box-shadow:0 12px 26px -8px rgba(168,85,247,.95)}
+.lang-pill{
+  padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;
+  background:var(--brand-soft);border:1px solid rgba(109,74,255,.28);color:var(--brand);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.lang-pill:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-1px)}
+
+.content{max-width:1320px;width:100%;margin:0 auto;padding:24px 26px 52px}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:28px 32px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(120deg,#2a1373,#5b21b6,#9d174d,#5b21b6,#2a1373);background-size:300% 300%;
+  animation:heroFlow 14s ease infinite;box-shadow:0 26px 60px -24px rgba(91,33,182,.75);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+@keyframes heroFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero::before{
+  content:"";position:absolute;width:340px;height:340px;right:-80px;top:-140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,204,102,.55),transparent 65%);animation:orb 9s ease-in-out infinite;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;border:1px solid rgba(255,255,255,.16);
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:linear-gradient(90deg,transparent,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);
+}
+@keyframes orb{50%{transform:translate(-40px,30px) scale(1.1)}}
+.hero>*{position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:#ffe7a8;background:rgba(255,255,255,.12);border:1px solid rgba(255,231,168,.35);
+  padding:5px 12px;border-radius:999px;margin-bottom:10px;backdrop-filter:blur(6px);
+}
+.hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.3px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.hero p{margin:7px 0 0;font-size:13.8px;color:#e9e3ff;max-width:620px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-btn{padding:11px 18px;border-radius:14px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px;transition:all .2s}
+.hero-btn.gold{background:var(--grad-gold);color:#2a1a00;box-shadow:0 10px 24px -8px rgba(245,184,61,.85)}
+.hero-btn.gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(245,184,61,1)}
+.hero-btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.hero-btn.glass:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+
+/* ===== KPI ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.kpi-card{
+  position:relative;overflow:hidden;background:var(--surface);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:var(--radius);padding:17px 20px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .25s,box-shadow .25s;
+}
+.kpi-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad-main)}
+.kpi-card:nth-child(2)::before{background:var(--grad-gold)}
+.kpi-card:nth-child(3)::before{background:linear-gradient(90deg,#10b981,#06b6d4)}
+.kpi-card:nth-child(4)::before{background:linear-gradient(90deg,#f43f5e,#f59e0b)}
+.kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.kpi-lbl{font-size:12px;font-weight:700;color:var(--muted)}
+.kpi-val{font-size:29px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,var(--ink),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi-sub{font-size:11px;font-weight:700;color:var(--ok);margin-top:4px}
+.kpi-ico{width:50px;height:50px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 12px 24px -10px rgba(40,20,120,.55)}
+.g-blue{background:linear-gradient(135deg,#60a5fa,#4f46e5)}
+.g-gold{background:linear-gradient(135deg,#fcd34d,#f59e0b)}
+.g-emerald{background:linear-gradient(135deg,#34d399,#0d9488)}
+.g-rose{background:linear-gradient(135deg,#fb7185,#db2777)}
+.g-violet{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.g-cyan{background:linear-gradient(135deg,#22d3ee,#2563eb)}
+
+/* ===== Premium Top CSC & Government Portals Showcase ===== */
+.portals-showcase{
+  position:relative;overflow:hidden;background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:26px;padding:22px 24px 24px;margin-bottom:28px;
+  box-shadow:var(--shadow-sm);
+}
+.portals-showcase::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#0ea5e9,#6d4aff,#a855f7,#ec4899,#f5b83d);
+}
+.ps-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.ps-title-wrap{display:flex;align-items:center;gap:12px}
+.ps-icon{
+  width:46px;height:46px;border-radius:15px;background:var(--grad-cyan);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;
+  box-shadow:0 10px 24px -10px rgba(14,165,233,.75);
+}
+.ps-title-wrap h2{margin:0;font-size:18.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ps-count-badge{
+  font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand);
+}
+.ps-title-wrap p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.ps-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.portal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.portal-chip{
+  position:relative;display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:16px;
+  background:var(--surface-solid);border:1.5px solid var(--line);color:var(--ink);
+  transition:all .24s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 8px -4px rgba(40,20,120,.08);
+}
+html.dark .portal-chip{background:var(--surface2)}
+.portal-chip:hover{
+  border-color:var(--brand);transform:translateY(-3px);
+  box-shadow:0 14px 28px -12px rgba(109,74,255,.45);
+}
+.portal-chip a{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.p-ico-badge{
+  width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:var(--brand-soft);border:1px solid rgba(109,74,255,.16);transition:transform .25s,background .25s;
+}
+.portal-chip:hover .p-ico-badge{transform:scale(1.08) rotate(-5deg);background:var(--grad-main);color:#fff;border-color:transparent}
+.p-info{min-width:0;flex:1}
+.p-txt{display:block;font-size:13.2px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.p-host{display:block;font-size:10.5px;font-weight:600;color:var(--muted);font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.p-arrow{
+  font-size:14px;font-weight:800;color:var(--muted);opacity:.55;transition:all .2s;flex:none;
+}
+.portal-chip:hover .p-arrow{color:var(--brand);opacity:1;transform:translate(2px,-2px)}
+.p-ctrl-bar{
+  display:none;align-items:center;gap:5px;padding-top:9px;margin-top:9px;
+  border-top:1px dashed var(--line);width:100%;
+}
+.p-ctrl-btn{
+  flex:1;height:30px;border-radius:9px;font-size:12px;font-weight:800;
+  background:var(--surface2);color:var(--ink2);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+}
+.p-ctrl-btn:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.p-ctrl-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.p-ctrl-btn.p-edit:hover{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-ink)}
+.p-ctrl-btn.p-del{color:var(--danger);background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.22)}
+.p-ctrl-btn.p-del:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.manage-portals .portal-chip{
+  flex-direction:column;align-items:stretch;gap:0;
+  border-style:dashed;border-color:var(--brand);cursor:grab;
+}
+.manage-portals .portal-chip:active{cursor:grabbing}
+.manage-portals .portal-chip a{width:100%}
+.manage-portals .p-ctrl-bar{display:flex}
+.manage-portals .p-arrow{display:none}
+.manage-hint{
+  display:none;margin:-8px 0 14px;padding:8px 13px;border-radius:12px;font-size:12px;font-weight:700;
+  background:var(--brand-soft);color:var(--brand);border:1px dashed rgba(109,74,255,.35);
+}
+.manage-portals .manage-hint{display:flex;align-items:center;gap:7px}
+.portal-chip.dragging,.tool-card.dragging{opacity:.42;transform:scale(.97)}
+.portal-chip.drag-over,.tool-card.drag-over{
+  border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(245,184,61,.45)!important;transform:translateY(-3px);
+}
+
+/* ===== Section heading ===== */
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 16px}
+.sec-title-box h2{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.sec-title-box h2::after{content:"";display:inline-block;width:40px;height:4px;border-radius:4px;background:var(--grad-main);margin-left:6px}
+.sec-title-box p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Tool cards ===== */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool-card{
+  position:relative;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);
+  border-radius:22px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;
+  transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s;isolation:isolate;
+}
+.tool-card::before{
+  content:"";position:absolute;inset:-1px;border-radius:22px;padding:1.5px;background:var(--grad-main);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .3s;z-index:-1;
+}
+.tool-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.tool-card:hover::before{opacity:1}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tc-ico{width:54px;height:54px;border-radius:17px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;color:#fff;box-shadow:0 12px 24px -10px rgba(40,20,120,.6);transition:transform .35s}
+.tool-card:hover .tc-ico{transform:rotate(-8deg) scale(1.08)}
+.tc-status{font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.tc-title{margin:0;font-size:16px;font-weight:800;color:var(--ink);line-height:1.3}
+.tc-sub{font-size:11.5px;font-weight:700;color:var(--brand);font-family:ui-monospace,monospace;margin-top:3px;opacity:.85}
+.tc-desc{margin:0;font-size:12.8px;color:var(--ink2);line-height:1.6;flex:1}
+.tc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tc-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--brand-soft);color:var(--brand);border:1px solid transparent}
+.tc-foot{display:flex;gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.tc-open{
+  flex:1;padding:10px 12px;border-radius:13px;font-size:13px;font-weight:800;text-align:center;
+  background:var(--grad-main);background-size:200% 200%;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .3s;
+  box-shadow:0 8px 20px -10px rgba(168,85,247,.9);
+}
+.tc-open:hover{background-position:100% 0;box-shadow:0 12px 26px -8px rgba(236,72,153,.8)}
+.tc-mv,.tc-edit{display:none}
+.tools-grid.reorder-tools .tc-mv{
+  width:34px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);
+  color:var(--ink2);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+}
+.tools-grid.reorder-tools .tc-mv:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.tools-grid.reorder-tools .tc-mv:disabled{opacity:.32;cursor:not-allowed;transform:none}
+.tools-grid.reorder-tools .tc-edit{
+  width:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);
+  color:var(--ink2);font-size:15px;display:inline-flex;align-items:center;justify-content:center;
+}
+.tools-grid.reorder-tools .tc-edit:hover{border-color:var(--brand);color:var(--brand);transform:rotate(60deg)}
+.tools-grid.reorder-tools .tool-card{border-style:dashed;border-color:var(--brand);cursor:grab}
+.tools-grid.reorder-tools .tool-card:active{cursor:grabbing}
+.tools-reorder-hint{
+  display:none;margin:-4px 0 14px;padding:8px 13px;border-radius:12px;font-size:12px;font-weight:700;
+  background:var(--brand-soft);color:var(--brand);border:1px dashed rgba(109,74,255,.35);
+}
+.tools-reorder-hint.show{display:flex;align-items:center;gap:7px}
+.tool-gear-btn{
+  padding:8px 10px;border-radius:12px;font-size:14px;line-height:1;
+  background:transparent;border:1px solid transparent;color:var(--muted);opacity:.55;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.tool-gear-btn:hover{opacity:1;background:var(--surface-solid);border-color:var(--line);color:var(--brand)}
+.tool-gear-btn.active{
+  opacity:1;font-size:12.5px;font-weight:800;padding:8px 13px;
+  background:var(--brand-soft);border-color:var(--brand);color:var(--brand);
+}
+
+/* ===== Customer portal strip ===== */
+.cust-banner{
+  position:relative;overflow:hidden;border-radius:26px;padding:24px;color:#fff;margin-top:28px;
+  background:
+    radial-gradient(400px 220px at 100% 0%,rgba(253,230,138,.25),transparent 65%),
+    linear-gradient(135deg,#064e3b,#047857 55%,#0e7490);
+  box-shadow:0 24px 50px -22px rgba(4,120,87,.8);
+}
+.cb-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cb-head h2{margin:0;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.cb-head p{margin:4px 0 0;font-size:12.5px;color:#d1fae5}
+.cust-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cc-item{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);
+  border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:all .25s;
+}
+.cc-item:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+.cc-top{display:flex;align-items:center;gap:10px}
+.cc-ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.cc-item b{display:block;font-size:13.5px;color:#fff;line-height:1.25}
+.cc-item small{display:block;font-size:11px;color:#a7f3d0;font-family:ui-monospace,monospace}
+.cc-btns{display:flex;gap:6px;margin-top:auto}
+.cc-btn{flex:1;padding:8px;border-radius:10px;font-size:11.5px;font-weight:800;text-align:center;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.24);transition:all .2s}
+.cc-btn:hover{background:rgba(255,255,255,.3)}
+.cc-btn.solid{background:var(--grad-gold);color:#2a1a00;border-color:transparent}
+
+/* ===== Modals ===== */
+.modal-bg{display:none;position:fixed;inset:0;z-index:9500;padding:14px;background:rgba(12,6,36,.6);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.modal-bg.open{display:flex;animation:fadeIn .2s ease}
+.modal-box{
+  background:var(--surface-solid);width:100%;max-width:560px;max-height:88vh;border-radius:24px;border:1px solid var(--line);
+  box-shadow:0 40px 90px -20px rgba(30,10,90,.7);display:flex;flex-direction:column;overflow:hidden;animation:popIn .28s cubic-bezier(.3,1.4,.5,1);
+}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}}
+.modal-head{padding:16px 20px;background:var(--grad-main);color:#fff;display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{margin:0;font-size:15.5px;font-weight:800}
+.modal-head button{background:rgba(255,255,255,.18);color:#fff;font-size:15px;width:32px;height:32px;border-radius:10px}
+.modal-head button:hover{background:rgba(255,255,255,.32);transform:rotate(90deg)}
+.modal-body{padding:18px 20px;overflow-y:auto}
+.modal-foot{padding:12px 20px;background:var(--surface2);border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.modal-body .modal-foot{margin:12px -20px -18px!important}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13.5px;outline:none;transition:all .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--brand);background:var(--surface-solid);box-shadow:0 0 0 4px rgba(109,74,255,.12)}
+.chk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chk-tab{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.chk-tab:hover{border-color:var(--brand);color:var(--brand)}
+.chk-tab.active{background:var(--grad-main);color:#fff;border-color:transparent;box-shadow:0 6px 16px -6px rgba(168,85,247,.8)}
+.chk-preview{background:var(--surface2);border:1.5px dashed var(--brand);border-radius:15px;padding:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.7;color:var(--ink)}
+
+/* ===== Lock screen ===== */
+#lockOverlay{
+  display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:18px;
+  background:
+    radial-gradient(600px 400px at 20% 10%,rgba(168,85,247,.45),transparent 60%),
+    radial-gradient(600px 400px at 85% 90%,rgba(236,72,153,.35),transparent 60%),
+    linear-gradient(160deg,#07041a,#1a0f4a 60%,#2a0e3d);
+}
+#lockOverlay.open{display:flex}
+.lock-box{
+  width:100%;max-width:390px;background:rgba(255,255,255,.07);backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:36px 26px 26px;text-align:center;color:#fff;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.7);animation:popIn .4s cubic-bezier(.3,1.4,.5,1);
+}
+.lock-box h3{margin:10px 0 6px;letter-spacing:1.5px;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lock-box p{font-size:13px;color:#d4ceff;margin:0 0 20px}
+.lock-box input{width:100%;padding:14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(5,3,20,.55);color:#fff;text-align:center;font-size:17px;letter-spacing:4px;outline:none;margin-bottom:12px;transition:all .2s}
+.lock-box input:focus{border-color:#c4b5fd;box-shadow:0 0 0 5px rgba(168,85,247,.25)}
+.lock-box .btn-unlock{width:100%;padding:14px;border-radius:14px;background:var(--grad-main);color:#fff;font-size:15px;font-weight:800;box-shadow:0 12px 28px -10px rgba(236,72,153,.9)}
+.lock-box .btn-unlock:hover{filter:brightness(1.1)}
+#lockErr{color:#fda4af;font-size:12.5px;font-weight:700;min-height:18px;margin-top:8px}
+
+/* ===== Toast ===== */
+#toastBox{position:fixed;bottom:22px;right:22px;z-index:10000;display:flex;flex-direction:column;gap:8px;max-width:90vw;pointer-events:none}
+.toast{padding:12px 18px;border-radius:14px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 16px 34px -10px rgba(0,0,0,.5);opacity:0;transform:translateX(30px);transition:all .3s cubic-bezier(.3,1.4,.5,1)}
+.toast.show{opacity:1;transform:none}
+.toast.ok{background:linear-gradient(135deg,#10b981,#0d9488)}
+.toast.err{background:linear-gradient(135deg,#f43f5e,#be123c)}
+.toast.info{background:var(--grad-main)}
+
+/* ===== Entrance animation ===== */
+.hero,.kpi-card,.portals-showcase,.tool-card,.cust-banner{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.kpi-card:nth-child(2){animation-delay:.05s}.kpi-card:nth-child(3){animation-delay:.1s}.kpi-card:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Responsive ===== */
+@media (max-width:1240px){.portal-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1180px){.tools-grid,.cust-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .main-area{margin-left:0}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .portal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .topbar{padding:10px 12px}
+  .clock-chip{display:none}
+  .content{padding:14px 12px 40px}
+  .hero{padding:22px 20px}
+  .hero h1{font-size:21px}
+  .kpi-val{font-size:24px}
+  .portals-showcase{padding:16px}
+  .portal-grid,.tools-grid,.cust-cards{grid-template-columns:1fr}
+}
+</style>
+
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <form class="lock-box" onsubmit="return doUnlock(event)">
+    <div style="font-size:38px;">🔒</div>
+    <h3>AYAT GRAPHICS ZONE</h3>
+    <p data-i18n="lockDesc">Screen is locked. Enter shop password to continue.</p>
+    <input type="password" id="hubPass" placeholder="Password" autocomplete="current-password">
+    <button type="submit" class="btn-unlock" id="btnUnlockTxt">🔓 Unlock Dashboard</button>
+    <div id="lockErr"></div>
+  </form>
+</div>
+
+<div class="sb-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+
+<!-- LEFT NAVIGATION SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">🏛️</div>
+    <div>
+      <div class="sb-title">AYAT GRAPHICS ZONE</div>
+      <div class="sb-sub">CSC · Xerox · Affidavit · Agreement</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-label" data-i18n="sbMain">MAIN MENU</div>
+    <a href="#top" class="sb-link active" onclick="closeSidebar()"><span class="ico">🏠</span> <span data-i18n="navHome">Dashboard Home</span></a>
+    <a href="#portalsSec" class="sb-link" onclick="closeSidebar()"><span class="ico">🌐</span> <span data-i18n="navPortals">CSC &amp; Govt Portals</span> <span class="sb-pill" id="sbPortalCnt">12</span></a>
+    <a href="#shopToolsSec" class="sb-link" onclick="closeSidebar()"><span class="ico">🧰</span> <span data-i18n="navTools">Shop Tools</span> <span class="sb-pill" id="sbToolCnt">7</span></a>
+    <a href="#custPortalSec" class="sb-link" onclick="closeSidebar()"><span class="ico">📲</span> <span data-i18n="navCust">Customer Portal</span></a>
+
+    <div class="sb-label" data-i18n="sbDirect">DIRECT SHOP TOOLS</div>
+    <div id="sbDirectTools"></div>
+
+    <div class="sb-label" data-i18n="sbCustMenu">CUSTOMER FORMS</div>
+    <a href="customer-hub.html" target="_blank" class="sb-link"><span class="ico">🌟</span> <span data-i18n="lnkCHub">Customer Menu Hub</span></a>
+    <a href="customer-affidavit.html" target="_blank" class="sb-link"><span class="ico">✒️</span> <span data-i18n="lnkCAff">Customer Affidavit</span></a>
+    <a href="customer-marriage.html" target="_blank" class="sb-link"><span class="ico">💍</span> <span data-i18n="lnkCMar">Customer Marriage</span></a>
+    <a href="customer-agreement.html" target="_blank" class="sb-link"><span class="ico">📜</span> <span data-i18n="lnkCAgr">Customer Agreement</span></a>
+  </nav>
+
+  <div class="sb-foot">
+    <div class="sb-backup-row">
+      <button type="button" class="sb-mini-btn" onclick="exportHubBackup()"><span data-i18n="btnBackup">📥 Backup</span></button>
+      <button type="button" class="sb-mini-btn" onclick="document.getElementById('hubRestoreFile').click()"><span data-i18n="btnRestore">📤 Restore</span></button>
+      <input type="file" id="hubRestoreFile" accept=".json,application/json" class="hidden" onchange="importHubBackup(event)">
+    </div>
+    <div class="sb-shop-card">
+      <b>ALAM HOSSAIN</b>
+      <div class="sb-contact-line"><a href="tel:+919436925172">📞 +91 9436925172</a></div>
+      <div class="sb-contact-line"><a href="mailto:alamsnmcsc@gmail.com">✉️ alamsnmcsc@gmail.com</a></div>
+      <div class="sb-addr-line">📍 Near Sonamura Court, Sonamura, Sepahijala, Tripura, Pin-799131</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT AREA -->
+<div class="main-area" id="top">
+  <header class="topbar">
+    <button type="button" class="menu-toggle" onclick="openSidebar()">☰</button>
+    <div class="search-wrap">
+      <input type="search" id="hubSearch" placeholder="Search tools or portals (e.g. Agreement, PAN, Photo, CSC)..." oninput="filterHub()">
+    </div>
+    <div class="top-right">
+      <div class="clock-chip" id="liveClock"><b>--:-- --</b><span>Loading...</span></div>
+      <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()" title="Switch Language (English / বাংলা)">🌐 বাংলা</button>
+      <button type="button" class="icon-btn" onclick="openChecklistModal()" id="btnChecklistTop">📋 Checklist</button>
+      <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+      <button type="button" class="icon-btn primary" onclick="openLock()">🔒 Lock</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Hero Command Banner -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge" data-i18n="heroBadge">✨ All-in-One Modular Shop Suite</div>
+        <h1 id="greetingText">Welcome, Alam Hossain</h1>
+        <p data-i18n="heroSub">CSC services, Xerox, Notary Affidavits, Agreements, Passport Photo Print &amp; Order Ledger — every tool organized in one fast command hub.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="customer-hub.html" target="_blank" class="hero-btn gold" data-i18n="heroOpenPortal">📲 Open Customer Portal</a>
+        <button type="button" class="hero-btn glass" onclick="shareHubWA()" data-i18n="heroShareWA">💬 Share Portal Link</button>
+      </div>
+    </section>
+
+    <!-- Live KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-lbl" data-i18n="kpiAffLbl">Affidavit &amp; Marriage</div>
+          <div class="kpi-val" id="kpiAff">0</div>
+          <div class="kpi-sub" id="kpiAffToday">Today: 0</div>
+        </div>
+        <div class="kpi-ico g-blue">📑</div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-lbl" data-i18n="kpiAgLbl">Saved Agreements</div>
+          <div class="kpi-val" id="kpiAg">0</div>
+          <div class="kpi-sub" id="kpiAgToday">Today: 0</div>
+        </div>
+        <div class="kpi-ico g-gold">📜</div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-lbl" data-i18n="kpiOrdLbl">Active CSC Orders</div>
+          <div class="kpi-val" id="kpiOrd">0</div>
+          <div class="kpi-sub" id="kpiOrdSub">Total Orders: 0</div>
+        </div>
+        <div class="kpi-ico g-emerald">📒</div>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-lbl" data-i18n="kpiDueLbl">Total Pending Due</div>
+          <div class="kpi-val" id="kpiDue">₹0</div>
+          <div class="kpi-sub" style="color:var(--warn);" id="kpiDueSub">All dues settled</div>
+        </div>
+        <div class="kpi-ico g-rose">💰</div>
+      </div>
+    </section>
+
+    <!-- PROMINENT TOP SECTION: CSC & GOVERNMENT PORTALS -->
+    <section class="portals-showcase" id="portalsSec">
+      <div class="ps-head">
+        <div class="ps-title-wrap">
+          <div class="ps-icon">🌐</div>
+          <div>
+            <h2><span data-i18n="portalsTitle">CSC &amp; Government Portals</span> <span class="ps-count-badge" id="portalCountBadge">12 Portals</span></h2>
+            <p data-i18n="portalsSub">One-click quick access to daily CSC, e-District, Land, PAN, Aadhaar &amp; Citizen portals</p>
+          </div>
+        </div>
+        <div class="ps-actions">
+          <button type="button" class="icon-btn" id="btnManagePortals" onclick="toggleManagePortals()">⚙️ Edit / Move</button>
+          <button type="button" class="icon-btn primary" onclick="openPortalModal()" data-i18n="btnAddPortal">➕ Add Portal</button>
+        </div>
+      </div>
+      <div class="manage-hint" data-i18n="portalManageHint">💡 Drag &amp; drop cards or click ◀ / ▶ to move, ✏️ to edit website, 🗑️ to delete.</div>
+      <div class="portal-grid" id="portalGrid"></div>
+    </section>
+
+    <!-- Shop Tools Bento Section -->
+    <div class="sec-row" id="shopToolsSec">
+      <div class="sec-title-box">
+        <h2 data-i18n="toolsTitle">🧰 Shop Tools Suite</h2>
+        <p data-i18n="toolsSub">Modular standalone tools — fast, lightweight, and easy to maintain</p>
+      </div>
+      <div class="sec-actions">
+        <button type="button" class="icon-btn" onclick="openChecklistModal()" data-i18n="btnDocChecklist">📋 Document Checklist</button>
+        <button type="button" class="icon-btn primary hidden" id="btnAddTool" onclick="openToolModal()" data-i18n="btnAddTool">➕ Add Tool</button>
+        <button type="button" class="tool-gear-btn" id="btnReorderTools" onclick="toggleReorderTools()" title="Edit / Reorder Shop Tools" aria-label="Edit Shop Tools">⚙️</button>
+      </div>
+    </div>
+    <div class="tools-reorder-hint" id="toolsReorderHint" data-i18n="toolsReorderHint">💡 Drag &amp; drop tool cards or use ◀ / ▶ to reorder, ⚙️ to edit or delete, and ➕ to add a new tool.</div>
+    <section class="tools-grid" id="toolsGrid"></section>
+
+    <!-- Customer Portal Hub Strip -->
+    <section class="cust-banner" id="custPortalSec">
+      <div class="cb-head">
+        <div>
+          <h2 data-i18n="custTitle">📲 Customer &amp; Muhuri Online Portal</h2>
+          <p data-i18n="custSub">Share the common menu or direct form links with customers &amp; muhuris via WhatsApp</p>
+        </div>
+        <button type="button" class="hero-btn gold" style="padding:8px 14px;font-size:12.5px;" onclick="copyUrl('customer-hub.html')" data-i18n="btnCopyHub">📋 Copy Menu Link</button>
+      </div>
+      <div class="cust-cards">
+        <div class="cc-item" data-search="customer hub menu portal common কাস্টমার হোম মেনু">
+          <div class="cc-top">
+            <div class="cc-ico">🌟</div>
+            <div><b data-i18n="ccHubTitle">Customer Menu Hub</b><small>customer-hub.html</small></div>
+          </div>
+          <div class="cc-btns">
+            <a href="customer-hub.html" target="_blank" class="cc-btn solid" data-i18n="btnOpen">Open</a>
+            <button type="button" class="cc-btn" onclick="copyUrl('customer-hub.html')" data-i18n="btnCopy">Copy</button>
+            <button type="button" class="cc-btn" onclick="shareUrlWA('customer-hub.html', 'AYAT GRAPHICS ZONE — Online Form Portal (Affidavit, Marriage & Agreement)')">WA</button>
+          </div>
+        </div>
+        <div class="cc-item" data-search="affidavit customer form অ্যাফিডেভিট ফর্ম">
+          <div class="cc-top">
+            <div class="cc-ico">✒️</div>
+            <div><b data-i18n="ccAffTitle">Affidavit Form</b><small>customer-affidavit.html</small></div>
+          </div>
+          <div class="cc-btns">
+            <a href="customer-affidavit.html" target="_blank" class="cc-btn solid" data-i18n="btnOpen">Open</a>
+            <button type="button" class="cc-btn" onclick="copyUrl('customer-affidavit.html')" data-i18n="btnCopy">Copy</button>
+            <button type="button" class="cc-btn" onclick="shareUrlWA('customer-affidavit.html', 'Online Affidavit Form — AYAT GRAPHICS ZONE')">WA</button>
+          </div>
+        </div>
+        <div class="cc-item" data-search="marriage declaration customer form ম্যারেজ ডিক্লারেশন">
+          <div class="cc-top">
+            <div class="cc-ico">💍</div>
+            <div><b data-i18n="ccMarTitle">Marriage Declaration</b><small>customer-marriage.html</small></div>
+          </div>
+          <div class="cc-btns">
+            <a href="customer-marriage.html" target="_blank" class="cc-btn solid" data-i18n="btnOpen">Open</a>
+            <button type="button" class="cc-btn" onclick="copyUrl('customer-marriage.html')" data-i18n="btnCopy">Copy</button>
+            <button type="button" class="cc-btn" onclick="shareUrlWA('customer-marriage.html', 'Online Marriage Declaration Form — AYAT GRAPHICS ZONE')">WA</button>
+          </div>
+        </div>
+        <div class="cc-item" data-search="agreement customer form চুক্তিনামা বায়নানামা ফর্ম">
+          <div class="cc-top">
+            <div class="cc-ico">📜</div>
+            <div><b data-i18n="ccAgrTitle">Agreement Form</b><small>customer-agreement.html</small></div>
+          </div>
+          <div class="cc-btns">
+            <a href="customer-agreement.html" target="_blank" class="cc-btn solid" data-i18n="btnOpen">Open</a>
+            <button type="button" class="cc-btn" onclick="copyUrl('customer-agreement.html')" data-i18n="btnCopy">Copy</button>
+            <button type="button" class="cc-btn" onclick="shareUrlWA('customer-agreement.html', 'Online Agreement Form — AYAT GRAPHICS ZONE')">WA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal: Document Checklist -->
+<div class="modal-bg" id="checklistModal" onclick="if(event.target===this) closeModal('checklistModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="chkModalTitle">📋 Document Checklist (1-Click WhatsApp)</h3>
+      <button type="button" onclick="closeModal('checklistModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chk-tabs" id="chkTabs"></div>
+      <div class="chk-preview" id="chkPreview"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="icon-btn" onclick="copyChecklist()" data-i18n="btnCopyText">📋 Copy Text</button>
+      <button type="button" class="icon-btn primary" style="background:#059669;color:#fff;" onclick="sendChecklistWA()" data-i18n="btnSendWA">💬 Send on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add/Edit Tool -->
+<div class="modal-bg" id="toolModal" onclick="if(event.target===this) closeModal('toolModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="toolModalTitle">🛠️ Tool Settings</h3>
+      <button type="button" onclick="closeModal('toolModal')">✕</button>
+    </div>
+    <form class="modal-body" onsubmit="return saveToolModal(event)">
+      <input type="hidden" id="tmId">
+      <div class="fg"><label data-i18n="lblIcon">Icon (Emoji)</label><input type="text" id="tmIcon" placeholder="e.g. 📸" maxlength="4"></div>
+      <div class="fg"><label data-i18n="lblToolName">Tool Name *</label><input type="text" id="tmTitle" required></div>
+      <div class="fg"><label data-i18n="lblToolDesc">Short Description</label><textarea id="tmDesc" rows="2"></textarea></div>
+      <div class="fg"><label data-i18n="lblToolUrl">File Name or URL *</label><input type="text" id="tmUrl" required placeholder="e.g. photo-id.html"></div>
+      <div class="fg"><label data-i18n="lblToolTags">Tags (comma separated, optional)</label><input type="text" id="tmTags" placeholder="e.g. 4x6 Photo, PVC ID"></div>
+      <div class="fg">
+        <label data-i18n="lblColor">Color Theme</label>
+        <select id="tmGrad">
+          <option value="g-blue">Royal Blue</option>
+          <option value="g-gold">Champagne Gold</option>
+          <option value="g-emerald">Emerald Green</option>
+          <option value="g-violet">Indigo Violet</option>
+          <option value="g-cyan">Ocean Cyan</option>
+          <option value="g-rose">Crimson Rose</option>
+        </select>
+      </div>
+      <div class="modal-foot" style="margin:12px -18px -16px;">
+        <button type="button" class="icon-btn" id="tmDelBtn" style="color:var(--danger);margin-right:auto;" onclick="deleteCurrentTool()" data-i18n="btnDelete">🗑️ Delete</button>
+        <button type="button" class="icon-btn" onclick="closeModal('toolModal')" data-i18n="btnCancel">Cancel</button>
+        <button type="submit" class="icon-btn primary" data-i18n="btnSave">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Add / Edit Portal -->
+<div class="modal-bg" id="portalModal" onclick="if(event.target===this) closeModal('portalModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="portalModalTitle">🌐 Add New Portal Link</h3>
+      <button type="button" onclick="closeModal('portalModal')">✕</button>
+    </div>
+    <form class="modal-body" onsubmit="return savePortalModal(event)">
+      <input type="hidden" id="pmId">
+      <div class="fg"><label data-i18n="lblIcon">Icon (Emoji)</label><input type="text" id="pmIcon" value="🔗" maxlength="4"></div>
+      <div class="fg"><label data-i18n="lblPortalName">Portal Name *</label><input type="text" id="pmName" required placeholder="e.g. PM-KISAN"></div>
+      <div class="fg"><label data-i18n="lblPortalUrl">Website URL *</label><input type="url" id="pmUrl" required placeholder="https://..."></div>
+      <div class="modal-foot" style="margin:12px -18px -16px;">
+        <button type="button" class="icon-btn" id="pmDelBtn" style="color:var(--danger);margin-right:auto;" onclick="deleteCurrentPortal()" data-i18n="btnDelete">🗑️ Delete</button>
+        <button type="button" class="icon-btn" onclick="closeModal('portalModal')" data-i18n="btnCancel">Cancel</button>
+        <button type="submit" class="icon-btn primary" id="pmSaveBtn">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastBox"></div>
+
+<script>
+const PASS_HASH = "feb5c7b065f6a847ec8feed2d4fa26f80e9a2dc531b8ca7bc039c3375b4f8bf4";
+const TOOLS_KEY = "ayatHubTools_v4";
+const PORTALS_KEY = "ayatHubPortals_v1";
+const LANG_KEY = "ayatHubLang_v1";
+
+let _lang = (function(){
+  try { return localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en"; } catch (_) { return "en"; }
+})();
+
+const I18N = {
+  en: {
+    lockDesc:"Screen is locked. Enter shop password to continue.",
+    btnUnlock:"🔓 Unlock Dashboard",
+    sbMain:"MAIN MENU", navHome:"Dashboard Home", navPortals:"CSC & Govt Portals", navTools:"Shop Tools", navCust:"Customer Portal",
+    sbDirect:"DIRECT SHOP TOOLS", lnkAff:"Affidavit Pro", lnkMar:"Marriage Declaration", lnkAgr:"Agreement Drafting",
+    lnkPhoto:"Photo & ID Print", lnkDoc:"CSC Resizer & PDF", lnkApp:"Application Writer", lnkOrd:"Orders & Due Ledger",
+    sbCustMenu:"CUSTOMER FORMS", lnkCHub:"Customer Menu Hub", lnkCAff:"Customer Affidavit", lnkCMar:"Customer Marriage", lnkCAgr:"Customer Agreement",
+    btnBackup:"📥 Backup", btnRestore:"📤 Restore",
+    searchPh:"Search tools or portals (e.g. Agreement, PAN, Photo, CSC)...",
+    btnChecklistTop:"📋 Checklist", themeLight:"☀️ Light", themeDark:"🌙 Dark", langBtn:"🌐 বাংলা",
+    heroBadge:"✨ All-in-One Modular Shop Suite",
+    heroSub:"CSC services, Xerox, Notary Affidavits, Agreements, Passport Photo Print & Order Ledger — every tool organized in one fast command hub.",
+    heroOpenPortal:"📲 Open Customer Portal", heroShareWA:"💬 Share Portal Link",
+    greetM:"Good Morning", greetA:"Good Afternoon", greetE:"Good Evening",
+    kpiAffLbl:"Affidavit & Marriage", kpiAgLbl:"Saved Agreements", kpiOrdLbl:"Active CSC Orders", kpiDueLbl:"Total Pending Due",
+    todayPrefix:"Today: ", totalOrdersPrefix:"Total Orders: ", duePending:"Pending dues to collect", dueClear:"All dues settled",
+    portalsTitle:"CSC & Government Portals", portalsSub:"One-click quick access to daily CSC, e-District, Land, PAN, Aadhaar & Citizen portals",
+    portalCountWord:"Portals", btnEdit:"⚙️ Edit / Move", btnDone:"✅ Done", btnAddPortal:"➕ Add Portal", portalManageHint:"💡 Drag & drop cards or click ◀ / ▶ to move, ✏️ to edit website, 🗑️ to delete.", btnReorderTools:"⚙️", btnReorderToolsTip:"Edit / Reorder Shop Tools", toolsReorderHint:"💡 Drag & drop tool cards or use ◀ / ▶ to reorder, ⚙️ to edit or delete, and ➕ to add a new tool.",
+    toolsTitle:"🧰 Shop Tools Suite", toolsSub:"Modular standalone tools — fast, lightweight, and easy to maintain",
+    btnDocChecklist:"📋 Document Checklist", btnAddTool:"➕ Add Tool",
+    statusLive:"● Active", btnOpenTool:"🚀 Launch Tool",
+    custTitle:"📲 Customer & Muhuri Online Portal", custSub:"Share the common menu or direct form links with customers & muhuris via WhatsApp",
+    btnCopyHub:"📋 Copy Menu Link", ccHubTitle:"Customer Menu Hub", ccAffTitle:"Affidavit Form", ccMarTitle:"Marriage Declaration", ccAgrTitle:"Agreement Form",
+    btnOpen:"Open", btnCopy:"Copy",
+    chkModalTitle:"📋 Document Checklist (1-Click WhatsApp)", btnCopyText:"📋 Copy Text", btnSendWA:"💬 Send on WhatsApp",
+    tmEditTitle:"⚙️ Edit Tool", tmAddTitle:"➕ Add New Tool",
+    lblIcon:"Icon (Emoji)", lblToolName:"Tool Name *", lblToolDesc:"Short Description", lblToolUrl:"File Name or URL *",
+    lblToolTags:"Tags (comma separated, optional)", lblColor:"Color Theme",
+    btnDelete:"🗑️ Delete", btnCancel:"Cancel", btnSave:"💾 Save",
+    pmTitle:"🌐 Add New Portal Link", pmEditTitle:"✏️ Edit Portal Website", lblPortalName:"Portal Name *", lblPortalUrl:"Website URL *", btnAdd:"💾 Add Link", toastPortalUpd:"✅ Portal website updated!", confirmDelPortal:"Remove this portal link?",
+    toastCopied:"📋 Link copied!", toastCopyErr:"❌ Unable to copy link.", toastPortalDel:"🗑️ Portal removed.",
+    toastPortalAdd:"✅ New portal link added!", toastToolSave:"✅ Tool saved!", toastToolDel:"🗑️ Tool deleted.",
+    toastChkCopy:"📋 Checklist copied!", toastBakOk:"📥 Backup downloaded!", toastResOk:"📤 Backup restored!",
+    toastBadJson:"❌ Invalid JSON file.", toastUnlocked:"🔓 Dashboard unlocked!", lockErr:"❌ Wrong password!",
+    confirmDelTool:"Delete this tool card?",
+    waShareText:"Click the link below to fill and submit your details online:"
+  },
+  bn: {
+    lockDesc:"স্ক্রিন লক করা আছে। দোকানের পাসওয়ার্ড দিন।",
+    btnUnlock:"🔓 ড্যাশবোর্ড আনলক করুন",
+    sbMain:"মূল মেনু", navHome:"ড্যাশবোর্ড হোম", navPortals:"CSC ও সরকারি পোর্টাল", navTools:"দোকানের টুলস", navCust:"কাস্টমার পোর্টাল",
+    sbDirect:"ডাইরেক্ট শপ টুলস", lnkAff:"Affidavit Pro", lnkMar:"Marriage Declaration", lnkAgr:"Agreement Drafting",
+    lnkPhoto:"Photo & ID Print", lnkDoc:"CSC Resizer & PDF", lnkApp:"দরখাস্ত জেনারেটর", lnkOrd:"অর্ডার ও বাকি খাতা",
+    sbCustMenu:"কাস্টমার মেনু", lnkCHub:"কাস্টমার হোম মেনু", lnkCAff:"কাস্টমার অ্যাফিডেভিট", lnkCMar:"কাস্টমার ম্যারেজ", lnkCAgr:"কাস্টমার চুক্তিনামা",
+    btnBackup:"📥 ব্যাকআপ", btnRestore:"📤 রিস্টোর",
+    searchPh:"টুল বা পোর্টাল খুঁজুন (যেমন: Agreement, PAN, Photo, CSC)...",
+    btnChecklistTop:"📋 চেকলিস্ট", themeLight:"☀️ লাইট", themeDark:"🌙 ডার্ক", langBtn:"🌐 English",
+    heroBadge:"✨ অল-ইন-ওয়ান মডিউলার শপ স্যুইট",
+    heroSub:"জেরক্স, CSC, নোটারি অ্যাফিডেভিট, চুক্তিনামা, ফটো প্রিন্ট ও অর্ডার হিসাব—প্রতিটি কাজের আলাদা ও হালকা টুল এক ড্যাশবোর্ডেই।",
+    heroOpenPortal:"📲 কাস্টমার পোর্টাল খুলুন", heroShareWA:"💬 WhatsApp-এ লিংক পাঠান",
+    greetM:"সুপ্রভাত", greetA:"শুভ অপরাহ্ন", greetE:"শুভ সন্ধ্যা",
+    kpiAffLbl:"অ্যাফিডেভিট ও ম্যারেজ", kpiAgLbl:"সেভ করা চুক্তিনামা", kpiOrdLbl:"চলমান CSC অর্ডার", kpiDueLbl:"মোট বাকি টাকা (Due)",
+    todayPrefix:"আজকের কাজ: ", totalOrdersPrefix:"মোট অর্ডার: ", duePending:"বাকি আদায় বাকি আছে", dueClear:"কোনো বাকি নেই",
+    portalsTitle:"CSC ও সরকারি পোর্টাল", portalsSub:"প্রতিদিনের CSC, e-District, জমির পর্চা, PAN, Aadhaar ও নাগরিক পোর্টালে ১ ক্লিকে প্রবেশ করুন",
+    portalCountWord:"টি পোর্টাল", btnEdit:"⚙️ এডিট / সরান", btnDone:"✅ সম্পন্ন", btnAddPortal:"➕ নতুন পোর্টাল", portalManageHint:"💡 কার্ড টেনে অথবা ◀ / ▶ বাটনে ক্লিক করে আগে-পরে নিন, ✏️ দিয়ে ওয়েবসাইট এডিট করুন।", btnReorderTools:"⚙️", btnReorderToolsTip:"টুল এডিট ও সাজান", toolsReorderHint:"💡 টুল কার্ড টেনে অথবা ◀ / ▶ বাটনে আগে-পরে নিন, ⚙️ দিয়ে এডিট/ডিলিট এবং ➕ দিয়ে নতুন টুল যোগ করুন।",
+    toolsTitle:"🧰 দোকানের কাজের টুলস (Shop Tools)", toolsSub:"প্রতিটি টুল আলাদা ছোট ফাইল—সহজেই আপডেট ও মেইনটেন করা যায়",
+    btnDocChecklist:"📋 কাগজপত্রের চেকলিস্ট", btnAddTool:"➕ নতুন টুল যোগ",
+    statusLive:"● চালু আছে", btnOpenTool:"🚀 ওপেন করুন",
+    custTitle:"📲 কাস্টমার ও মুহুরী অনলাইন পোর্টাল", custSub:"কাস্টমার বা মুহুরীদের সরাসরি কমন মেনু অথবা নির্দিষ্ট ফর্মের লিংক WhatsApp-এ পাঠান",
+    btnCopyHub:"📋 মেইন মেনু লিংক কপি", ccHubTitle:"কাস্টমার কমন মেনু", ccAffTitle:"Affidavit ফর্ম", ccMarTitle:"Marriage Declaration", ccAgrTitle:"Agreement ফর্ম",
+    btnOpen:"খুলুন", btnCopy:"কপি",
+    chkModalTitle:"📋 ডকুমেন্ট চেকলিস্ট (১-ক্লিক WhatsApp)", btnCopyText:"📋 কপি করুন", btnSendWA:"💬 WhatsApp-এ পাঠান",
+    tmEditTitle:"⚙️ টুল এডিট করুন", tmAddTitle:"➕ নতুন টুল যোগ করুন",
+    lblIcon:"আইকন (Emoji)", lblToolName:"টুলের নাম *", lblToolDesc:"সংক্ষিপ্ত বিবরণ", lblToolUrl:"ফাইলের নাম বা লিংক *",
+    lblToolTags:"ট্যাগ (কমা দিয়ে, ঐচ্ছিক)", lblColor:"রঙ (Color Theme)",
+    btnDelete:"🗑️ মুছুন", btnCancel:"বাতিল", btnSave:"💾 সেভ",
+    pmTitle:"🌐 নতুন পোর্টাল লিংক যোগ", pmEditTitle:"✏️ পোর্টাল ওয়েবসাইট এডিট করুন", lblPortalName:"পোর্টালের নাম *", lblPortalUrl:"ওয়েবসাইট লিংক (URL) *", btnAdd:"💾 যুক্ত করুন", toastPortalUpd:"✅ পোর্টাল ওয়েবসাইট আপডেট হয়েছে!", confirmDelPortal:"এই পোর্টাল লিংকটি মুছতে চান?",
+    toastCopied:"📋 লিংক কপি হয়েছে!", toastCopyErr:"❌ লিংক কপি করা যায়নি।", toastPortalDel:"🗑️ পোর্টাল লিংক মুছে ফেলা হয়েছে।",
+    toastPortalAdd:"✅ নতুন পোর্টাল লিংক যুক্ত হয়েছে!", toastToolSave:"✅ টুল সেভ হয়েছে!", toastToolDel:"🗑️ টুল মুছে ফেলা হয়েছে।",
+    toastChkCopy:"📋 চেকলিস্ট কপি হয়েছে!", toastBakOk:"📥 ব্যাকআপ ডাউনলোড হয়েছে!", toastResOk:"📤 ব্যাকআপ রিস্টোর হয়েছে!",
+    toastBadJson:"❌ সঠিক JSON ফাইল নয়।", toastUnlocked:"🔓 আনলক হয়েছে!", lockErr:"❌ ভুল পাসওয়ার্ড!",
+    confirmDelTool:"এই টুল কার্ডটি মুছতে চান?",
+    waShareText:"নিচের লিংকে ক্লিক করে আপনার তথ্য পূরণ করে পাঠান:"
+  }
+};
+
+function t(k) { return (I18N[_lang] && I18N[_lang][k]) || I18N.en[k] || k; }
+
+const DEFAULT_TOOLS = [
+  {
+    id:"affidavit", icon:"📑", grad:"g-blue",
+    title:"Notary Affidavit Pro", titleBn:"Notary Affidavit Pro",
+    desc:"24 Notary & 1st Class Magistrate affidavit formats (Birth, Death, ROR, Survival, OBC), Online auto-fill, A4 print & Word.",
+    descBn:"২৪ রকমের Notary / 1st Class অ্যাফিডেভিট (জন্ম, মৃত্যু, ROR, Survival, OBC), অনলাইন লিস্ট অটো-ফিল, A4 প্রিন্ট ও Word।",
+    url:"affidavit.html", tags:["24 Formats","Online Receive","A4 / Word"]
+  },
+  {
+    id:"marriage", icon:"💍", grad:"g-rose",
+    title:"Marriage Declaration Pro", titleBn:"Marriage Declaration Pro",
+    desc:"Groom & Bride versions, automatic legal age validation, Online auto-fill, photo box A4 2-page print & Word export.",
+    descBn:"বর ও কনের ভার্সন, বয়স অটো-চেক, অনলাইন লিস্ট অটো-ফিল, ফটো বক্সসহ A4 ২-পেজ ম্যারেজ ডিক্লারেশন প্রিন্ট ও Word।",
+    url:"marriage.html", tags:["Groom / Bride","Online Receive","A4 / Word"]
+  },
+  {
+    id:"agreement", icon:"📜", grad:"g-gold",
+    title:"Agreement & Stamp Drafting", titleBn:"চুক্তিনামা ও স্ট্যাম্প ড্রাফটিং",
+    desc:"Bilingual (EN + বাংলা) Rent, Land/Rubber Garden (Khas & step-wise Bayna), Vehicle EMI, Money Loan & Compromise deeds.",
+    descBn:"বাংলা ও ইংরেজিতে দোকান/বাড়ি ভাড়া, জমি/রাবার বাগান (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি কিস্তি, ঋণ ও আপসনামা।",
+    url:"agreement.html", tags:["EN + বাংলা","Online Receive","Stamp 5cm"]
+  },
+  {
+    id:"photo_id", icon:"📸", grad:"g-violet",
+    title:"Passport Photo & ID Print", titleBn:"পাসপোর্ট ফটো ও ID প্রিন্ট মেকার",
+    desc:"Arrange passport photos on 4×6 or A4 sheets and print Aadhaar, Voter & PAN cards in standard PVC dimensions offline.",
+    descBn:"Photoshop ছাড়াই 4×6 বা A4 পেজে পাসপোর্ট ফটো সাজানো এবং আধার/ভোটার/প্যান কার্ডের ফ্রন্ট-ব্যাক স্ট্যান্ডার্ড PVC মাপে প্রিন্ট।",
+    url:"photo-id.html", tags:["4×6 / A4 Photo","Smart ID PVC","Offline"]
+  },
+  {
+    id:"doc_tools", icon:"🗜️", grad:"g-cyan",
+    title:"CSC Resizer & PDF Toolkit", titleBn:"CSC ডকুমেন্ট রিসাইজার ও PDF টুলকিট",
+    desc:"Resize photo & signature to exact PAN/e-District KB & pixel specs, whiten dark scans, and merge images into PDF.",
+    descBn:"PAN/e-District-এর নির্দিষ্ট KB ও পিক্সেলে ফটো-সিগনেচার রিসাইজ, কালো স্ক্যান সাদা করা ও একাধিক ছবি থেকে PDF।",
+    url:"doc-tools.html", tags:["PAN 213×213","Exact KB","Scan Clean"]
+  },
+  {
+    id:"application", icon:"✍️", grad:"g-emerald",
+    title:"Application Letter Generator", titleBn:"বাংলা ও ইংরেজি দরখাস্ত জেনারেটর",
+    desc:"Ready templates for Bank KYC/ATM, Panchayat/BDO/SDM, TSECL meter, School TC/Leave & custom letters in A4 & Word.",
+    descBn:"ব্যাংক KYC/ATM, পঞ্চায়েত/BDO/SDM, TSECL বিদ্যুৎ মিটার, স্কুল TC/ছুটি ও কাস্টম দরখাস্ত ১ ক্লিকে A4 প্রিন্ট ও Word।",
+    url:"application.html", tags:["EN + বাংলা","Bank / BDO / TSECL","A4 / Word"]
+  },
+  {
+    id:"orders", icon:"📒", grad:"g-rose",
+    title:"CSC Orders & Due Ledger", titleBn:"CSC অর্ডার, বাকি খাতা ও ক্যাশ মেমো",
+    desc:"Track PAN, PRTC & Birth/Death order statuses, customer pending dues, 1-click WhatsApp reminders & printable cash memos.",
+    descBn:"PAN, PRTC, Birth/Death কাজের স্ট্যাটাস, বাকি টাকার হিসাব, ১-ক্লিক WhatsApp রিমাইন্ডার ও প্রিন্টেবল ক্যাশ মেমো।",
+    url:"orders.html", tags:["Due Tracker","WhatsApp Alert","Cash Memo"]
+  }
+];
+
+const DEFAULT_PORTALS = [
+  { id:"csc", icon:"🏛️", name:"Digital Seva (CSC)", url:"https://digitalseva.csc.gov.in/" },
+  { id:"edist", icon:"📄", name:"e-District Portal", url:"https://edistrict.tripura.gov.in/" },
+  { id:"jami", icon:"🗺️", name:"Jamipariseva (Land)", url:"https://jami.tripura.gov.in/" },
+  { id:"crs", icon:"👶", name:"CRS Birth & Death", url:"https://dc.crsorgi.gov.in/" },
+  { id:"shcil", icon:"🧾", name:"SHCIL e-Stamp", url:"https://www.shcilestamp.com/" },
+  { id:"uidai", icon:"🪪", name:"myAadhaar (UIDAI)", url:"https://myaadhaar.uidai.gov.in/" },
+  { id:"voter", icon:"🗳️", name:"Voter Service Portal", url:"https://voters.eci.gov.in/" },
+  { id:"utipan", icon:"💳", name:"UTIITSL PAN", url:"https://www.pan.utiitsl.com/" },
+  { id:"nsdlpan", icon:"💳", name:"Protean (NSDL) PAN", url:"https://www.onlineservices.nsdl.com/" },
+  { id:"parivahan", icon:"🚗", name:"Parivahan Sewa", url:"https://parivahan.gov.in/" },
+  { id:"nsp", icon:"🎓", name:"NSP Scholarship", url:"https://scholarships.gov.in/" },
+  { id:"passport", icon:"🛂", name:"Passport Seva", url:"https://www.passportindia.gov.in/" }
+];
+
+const CHECKLISTS = [
+  {
+    key:"PRTC", label:"PRTC", labelBn:"PRTC",
+    text:"*📋 Required Documents for PRTC:*\n\n1. Applicant's Aadhaar Card & Voter ID Card\n2. Birth Certificate / School Certificate\n3. Panchayat ROR Copy\n4. Land Record (Khatian) or House Deed\n5. Ration Card & Parent's PRTC (if available)\n6. 2 Passport Size Photos\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 PRTC (বাসিন্দা সনদ) বানাতে প্রয়োজনীয় কাগজপত্র:*\n\n1. আবেদনকারীর Aadhaar Card ও Voter ID Card\n2. Birth Certificate / স্কুল সার্টিফিকেট\n3. Panchayat ROR কপি\n4. জমির পর্চা (Khatian) বা বাড়ির দলিল\n5. রেশন কার্ড ও বাবা/মায়ের PRTC (যদি থাকে)\n6. ২ কপি পাসপোর্ট ফটো\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  },
+  {
+    key:"Birth", label:"Birth Certificate", labelBn:"জন্ম সার্টিফিকেট",
+    text:"*📋 Required Documents for Birth Certificate:*\n\n1. Father & Mother's Aadhaar Card & Voter ID\n2. Old Birth Certificate / Hospital Discharge Slip\n3. Panchayat ROR Copy\n4. School Certificate / Admit Card (for adults)\n5. Notary / 1st Class Affidavit (prepared at shop)\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 Birth Certificate বানাতে প্রয়োজনীয় কাগজপত্র:*\n\n1. বাবা ও মায়ের Aadhaar Card ও Voter ID\n2. পুরনো Birth Certificate / হাসপাতাল ডিসচার্জ কপি\n3. Panchayat ROR কপি\n4. স্কুল সার্টিফিকেট / Admit Card (বয়স্কদের ক্ষেত্রে)\n5. Notary / 1st Class Affidavit (দোকানেই তৈরি হবে)\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  },
+  {
+    key:"OBC", label:"OBC / NCL", labelBn:"OBC / NCL",
+    text:"*📋 Required Documents for Central OBC / NCL:*\n\n1. Aadhaar Card & PRTC\n2. Old State OBC Certificate (if available)\n3. Land Khatian / ROR Copy\n4. Income Affidavit (prepared at shop)\n5. School Certificate & 2 Passport Photos\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 Central OBC / NCL বানাতে প্রয়োজনীয় কাগজপত্র:*\n\n1. Aadhaar Card ও PRTC\n2. পুরনো State OBC সার্টিফিকেট (যদি থাকে)\n3. জমির পর্চা / ROR কপি\n4. ইনকাম অ্যাফিডেভিট (দোকানেই তৈরি হবে)\n5. স্কুল সার্টিফিকেট ও ২ কপি ফটো\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  },
+  {
+    key:"PAN", label:"PAN Card", labelBn:"PAN Card",
+    text:"*📋 Required Documents for New / Correction PAN:*\n\n1. Aadhaar Card\n2. 2 Recent Passport Size Photos\n3. Old PAN Copy (for correction/reprint)\n4. Active Mobile Number & Email ID\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 নতুন / সংশোধন PAN Card-এর কাগজপত্র:*\n\n1. Aadhaar Card\n2. ২ কপি সদ্য তোলা পাসপোর্ট ফটো\n3. পুরনো PAN কপি (সংশোধন হলে)\n4. চালু মোবাইল নম্বর ও ইমেইল\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  },
+  {
+    key:"Marriage", label:"Marriage", labelBn:"Marriage",
+    text:"*📋 Required Documents for Marriage Declaration:*\n\n1. Groom (21+) & Bride (18+) Aadhaar & Voter ID\n2. Age Proof (Birth Cert / Admit / PAN)\n3. 2 Joint Passport Size Photos\n4. 3–5 Witnesses' ID Copies\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 Marriage Declaration-এর কাগজপত্র:*\n\n1. বর (২১+) ও কনের (১৮+) Aadhaar ও Voter ID\n2. বয়সের প্রমাণ (Birth Cert / Admit / PAN)\n3. ২ কপি যৌথ (Joint) ফটো\n4. ৩–৫ জন সাক্ষীর Aadhaar কপি\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  },
+  {
+    key:"Agreement", label:"Agreement", labelBn:"Agreement / বায়না",
+    text:"*📋 Required Details for Agreement / Bayna:*\n\n1. Full Name, Father's Name & Address of 1st & 2nd Parties\n2. Land Schedule (Mouja, Khatian, Dag No., Area) & 4 Boundaries\n3. Total Price, Advance & Balance/EMI Terms (or Vehicle RC details)\n4. 2–3 Witnesses & e-Stamp Paper\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)",
+    textBn:"*📋 চুক্তিনামা / বায়নানামা বানাতে প্রয়োজনীয় তথ্য ও কাগজ:*\n\n1. ১ম পক্ষ (বিক্রেতা/মালিক) ও ২য় পক্ষ (ক্রেতা/ভাড়াটিয়া)-এর নাম, পিতার নাম ও ঠিকানা\n2. জমির তফসিল (মৌজা, খতিয়ান, দাগ নং, পরিমাণ) ও ৪ দিকের চৌহদ্দি\n3. মোট মূল্য, অগ্রিম ও বাকি পরিশোধের শর্ত (অথবা গাড়ির RC/ফাইন্যান্স তথ্য)\n4. ২–৩ জন সাক্ষী ও e-Stamp পেপার\n\n— *AYAT GRAPHICS ZONE* (📞 9436925172)"
+  }
+];
+
+let _activeChk = CHECKLISTS[0].key;
+let _managePortals = false;
+let _reorderTools = false;
+let _dragPortalIdx = -1;
+let _dragToolIdx = -1;
+
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getHost(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return u; } }
+
+function showToast(msg, type) {
+  const box = document.getElementById("toastBox");
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "info");
+  el.textContent = msg;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }, 3200);
+}
+
+// Language Switcher
+function applyLang() {
+  document.documentElement.lang = _lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  document.getElementById("hubSearch").placeholder = t("searchPh");
+  document.getElementById("btnChecklistTop").textContent = t("btnChecklistTop");
+  document.getElementById("langBtn").textContent = t("langBtn");
+  document.getElementById("btnUnlockTxt").textContent = t("btnUnlock");
+  document.getElementById("btnManagePortals").textContent = _managePortals ? t("btnDone") : t("btnEdit");
+  syncToolsManageUI();
+  syncThemeBtn();
+  updateClock();
+  renderPortals();
+  renderTools();
+  if (document.getElementById("checklistModal").classList.contains("open")) renderChecklist();
+}
+
+function toggleLang() {
+  _lang = _lang === "en" ? "bn" : "en";
+  try { localStorage.setItem(LANG_KEY, _lang); } catch (_) {}
+  applyLang();
+  showToast(_lang === "en" ? "🌐 Switched to English" : "🌐 বাংলা ভাষায় পরিবর্তন করা হয়েছে", "info");
+}
+
+// Sidebar mobile controls
+function openSidebar() { document.getElementById("sidebar").classList.add("open"); document.getElementById("sbOverlay").classList.add("open"); }
+function closeSidebar() { document.getElementById("sidebar").classList.remove("open"); document.getElementById("sbOverlay").classList.remove("open"); }
+
+// Theme
+function syncThemeBtn() {
+  const d = document.documentElement.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = d ? t("themeLight") : t("themeDark");
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+
+// Clock
+function updateClock() {
+  const now = new Date(), h = now.getHours();
+  const greet = h < 12 ? t("greetM") : h < 17 ? t("greetA") : t("greetE");
+  document.getElementById("greetingText").textContent = `${greet}, Alam Hossain`;
+  const tm = now.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true });
+  const dt = now.toLocaleDateString("en-IN", { weekday:"short", day:"2-digit", month:"short", year:"numeric" });
+  document.getElementById("liveClock").innerHTML = `<b>${tm}</b><span>${dt}</span>`;
+}
+
+// Live KPI Stats
+function updateStats() {
+  let aff = [], mar = [], ags = [], ords = [];
+  try { aff = JSON.parse(localStorage.getItem("affidavitHistory")) || []; } catch (_) {}
+  try { mar = JSON.parse(localStorage.getItem("marriageHistory")) || []; } catch (_) {}
+  try { ags = JSON.parse(localStorage.getItem("ayatAgreementHistory_v1")) || []; } catch (_) {}
+  try { ords = JSON.parse(localStorage.getItem("ayatOrders_v1")) || []; } catch (_) {}
+
+  const today = new Date().toDateString();
+  const affAll = aff.concat(mar);
+  const affToday = affAll.filter(r => r && r.ts && new Date(r.ts).toDateString() === today).length;
+  const agToday = ags.filter(r => r && r.ts && new Date(r.ts).toDateString() === today).length;
+  const activeOrds = ords.filter(o => o && o.status !== "Delivered").length;
+  const totalDue = ords.reduce((s, o) => s + Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0)), 0);
+
+  document.getElementById("kpiAff").textContent = affAll.length;
+  document.getElementById("kpiAffToday").textContent = t("todayPrefix") + affToday;
+  document.getElementById("kpiAg").textContent = ags.length;
+  document.getElementById("kpiAgToday").textContent = t("todayPrefix") + agToday;
+  document.getElementById("kpiOrd").textContent = activeOrds;
+  document.getElementById("kpiOrdSub").textContent = t("totalOrdersPrefix") + ords.length;
+  document.getElementById("kpiDue").textContent = "₹" + totalDue.toLocaleString("en-IN");
+  document.getElementById("kpiDueSub").textContent = totalDue > 0 ? t("duePending") : t("dueClear");
+  document.getElementById("sbToolCnt").textContent = getTools().length;
+  const pCnt = getPortals().length;
+  document.getElementById("sbPortalCnt").textContent = pCnt;
+  document.getElementById("portalCountBadge").textContent = _lang === "bn" ? `${pCnt}${t("portalCountWord")}` : `${pCnt} ${t("portalCountWord")}`;
+}
+
+// Tools Storage & Render
+function getTools() {
+  try {
+    const raw = localStorage.getItem(TOOLS_KEY);
+    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
+  } catch (_) {}
+  return DEFAULT_TOOLS.slice();
+}
+function saveTools(arr) { try { localStorage.setItem(TOOLS_KEY, JSON.stringify(arr)); } catch (_) {} }
+
+function renderTools() {
+  const grid = document.getElementById("toolsGrid");
+  const tools = getTools();
+  const lastIdx = tools.length - 1;
+  grid.classList.toggle("reorder-tools", _reorderTools);
+  document.getElementById("toolsReorderHint").classList.toggle("show", _reorderTools);
+  grid.innerHTML = tools.map((tl, idx) => {
+    const title = (_lang === "bn" && tl.titleBn) ? tl.titleBn : tl.title;
+    const desc = (_lang === "bn" && tl.descBn) ? tl.descBn : (tl.desc || "");
+    const tags = Array.isArray(tl.tags) ? tl.tags : [];
+    const searchStr = [tl.title, tl.titleBn || "", tl.desc || "", tl.descBn || "", tl.url, tags.join(" ")].join(" ").toLowerCase();
+    return `
+      <div class="tool-card" data-idx="${idx}" data-search="${esc(searchStr)}" draggable="${_reorderTools ? 'true' : 'false'}"
+           ondragstart="onToolDragStart(event,${idx})" ondragover="onToolDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onToolDrop(event,${idx})" ondragend="onDragEnd(event)">
+        <div class="tc-top">
+          <div class="tc-ico ${esc(tl.grad || 'g-blue')}">${esc(tl.icon || '🛠️')}</div>
+          <span class="tc-status">${esc(t("statusLive"))}</span>
+        </div>
+        <div>
+          <h3 class="tc-title">${esc(title)}</h3>
+          <div class="tc-sub">${esc(tl.url)}</div>
+        </div>
+        <p class="tc-desc">${esc(desc)}</p>
+        ${tags.length ? `<div class="tc-tags">${tags.map(tg => `<span class="tc-tag">${esc(tg)}</span>`).join('')}</div>` : ''}
+        <div class="tc-foot">
+          <a href="${esc(tl.url)}" target="_blank" class="tc-open">${esc(t("btnOpenTool"))}</a>
+          <button type="button" class="tc-mv" title="Move Back" ${idx === 0 ? 'disabled' : ''} onclick="moveTool(${idx},-1)">◀</button>
+          <button type="button" class="tc-mv" title="Move Forward" ${idx === lastIdx ? 'disabled' : ''} onclick="moveTool(${idx},1)">▶</button>
+          <button type="button" class="tc-edit" title="Edit" onclick="openToolModal('${esc(tl.id)}')">⚙️</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Keep Sidebar Direct Shop Tools synced with exact tool order
+  const sbBox = document.getElementById("sbDirectTools");
+  if (sbBox) {
+    sbBox.innerHTML = tools.map(tl => {
+      const title = (_lang === "bn" && tl.titleBn) ? tl.titleBn : tl.title;
+      return `<a href="${esc(tl.url)}" target="_blank" class="sb-link"><span class="ico">${esc(tl.icon || '🛠️')}</span> <span>${esc(title)}</span></a>`;
+    }).join("");
+  }
+  updateStats();
+  filterHub();
+}
+
+function moveTool(idx, dir) {
+  const list = getTools();
+  const target = idx + dir;
+  if (target < 0 || target >= list.length) return;
+  const item = list.splice(idx, 1)[0];
+  list.splice(target, 0, item);
+  saveTools(list);
+  renderTools();
+}
+
+function syncToolsManageUI() {
+  const btn = document.getElementById("btnReorderTools");
+  const addBtn = document.getElementById("btnAddTool");
+  if (btn) {
+    btn.classList.toggle("active", _reorderTools);
+    btn.textContent = _reorderTools ? t("btnDone") : t("btnReorderTools");
+    btn.title = _reorderTools ? t("btnDone") : t("btnReorderToolsTip");
+  }
+  if (addBtn) addBtn.classList.toggle("hidden", !_reorderTools);
+}
+function toggleReorderTools() {
+  _reorderTools = !_reorderTools;
+  syncToolsManageUI();
+  renderTools();
+}
+
+function onToolDragStart(e, idx) {
+  if (!_reorderTools) { e.preventDefault(); return; }
+  _dragToolIdx = idx;
+  e.currentTarget.classList.add("dragging");
+  e.dataTransfer.effectAllowed = "move";
+  try { e.dataTransfer.setData("text/plain", String(idx)); } catch (_) {}
+}
+function onToolDragOver(e) {
+  if (!_reorderTools || _dragToolIdx < 0) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  e.currentTarget.classList.add("drag-over");
+}
+function onToolDrop(e, dropIdx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if (!_reorderTools || _dragToolIdx < 0 || _dragToolIdx === dropIdx) { _dragToolIdx = -1; return; }
+  const list = getTools();
+  const moved = list.splice(_dragToolIdx, 1)[0];
+  list.splice(dropIdx, 0, moved);
+  _dragToolIdx = -1;
+  saveTools(list);
+  renderTools();
+}
+
+// Portals Storage, Render, Move & Edit
+function getPortals() {
+  try {
+    const raw = localStorage.getItem(PORTALS_KEY);
+    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
+  } catch (_) {}
+  return DEFAULT_PORTALS.slice();
+}
+function savePortals(arr) { try { localStorage.setItem(PORTALS_KEY, JSON.stringify(arr)); } catch (_) {} }
+
+function renderPortals() {
+  const grid = document.getElementById("portalGrid");
+  const list = getPortals();
+  const lastIdx = list.length - 1;
+  grid.innerHTML = list.map((p, idx) => `
+    <div class="portal-chip" data-idx="${idx}" data-search="${esc((p.name + ' ' + p.url).toLowerCase())}" draggable="${_managePortals ? 'true' : 'false'}"
+         ondragstart="onPortalDragStart(event,${idx})" ondragover="onPortalDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onPortalDrop(event,${idx})" ondragend="onDragEnd(event)">
+      <a href="${esc(p.url)}" target="_blank" rel="noopener" onclick="if(_managePortals){event.preventDefault();openPortalModal('${esc(p.id)}');}">
+        <span class="p-ico-badge">${esc(p.icon || '🔗')}</span>
+        <span class="p-info">
+          <span class="p-txt">${esc(p.name)}</span>
+          <span class="p-host">${esc(getHost(p.url))}</span>
+        </span>
+        <span class="p-arrow">↗</span>
+      </a>
+      <div class="p-ctrl-bar">
+        <button type="button" class="p-ctrl-btn" title="Move Back" ${idx === 0 ? 'disabled' : ''} onclick="movePortal(${idx},-1)">◀</button>
+        <button type="button" class="p-ctrl-btn" title="Move Forward" ${idx === lastIdx ? 'disabled' : ''} onclick="movePortal(${idx},1)">▶</button>
+        <button type="button" class="p-ctrl-btn p-edit" title="Edit Website" onclick="openPortalModal('${esc(p.id)}')">✏️</button>
+        <button type="button" class="p-ctrl-btn p-del" title="Delete" onclick="deletePortal('${esc(p.id)}')">🗑️</button>
+      </div>
+    </div>
+  `).join("");
+  updateStats();
+  filterHub();
+}
+
+function movePortal(idx, dir) {
+  const list = getPortals();
+  const target = idx + dir;
+  if (target < 0 || target >= list.length) return;
+  const item = list.splice(idx, 1)[0];
+  list.splice(target, 0, item);
+  savePortals(list);
+  renderPortals();
+}
+
+function onPortalDragStart(e, idx) {
+  if (!_managePortals) { e.preventDefault(); return; }
+  _dragPortalIdx = idx;
+  e.currentTarget.classList.add("dragging");
+  e.dataTransfer.effectAllowed = "move";
+  try { e.dataTransfer.setData("text/plain", String(idx)); } catch (_) {}
+}
+function onPortalDragOver(e) {
+  if (!_managePortals || _dragPortalIdx < 0) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  e.currentTarget.classList.add("drag-over");
+}
+function onPortalDrop(e, dropIdx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if (!_managePortals || _dragPortalIdx < 0 || _dragPortalIdx === dropIdx) { _dragPortalIdx = -1; return; }
+  const list = getPortals();
+  const moved = list.splice(_dragPortalIdx, 1)[0];
+  list.splice(dropIdx, 0, moved);
+  _dragPortalIdx = -1;
+  savePortals(list);
+  renderPortals();
+}
+function onDragLeave(e) { e.currentTarget.classList.remove("drag-over"); }
+function onDragEnd(e) {
+  e.currentTarget.classList.remove("dragging");
+  document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+  _dragPortalIdx = -1;
+  _dragToolIdx = -1;
+}
+
+function toggleManagePortals() {
+  _managePortals = !_managePortals;
+  document.getElementById("portalsSec").classList.toggle("manage-portals", _managePortals);
+  document.getElementById("btnManagePortals").textContent = _managePortals ? t("btnDone") : t("btnEdit");
+  renderPortals();
+}
+function deletePortal(id) {
+  if (!confirm(t("confirmDelPortal"))) return;
+  savePortals(getPortals().filter(p => p.id !== id));
+  renderPortals();
+  showToast(t("toastPortalDel"), "info");
+}
+
+// Filter
+function filterHub() {
+  const q = (document.getElementById("hubSearch").value || "").trim().toLowerCase();
+  document.querySelectorAll("[data-search]").forEach(el => {
+    el.classList.toggle("hidden", !!q && !el.dataset.search.includes(q));
+  });
+}
+
+// URL Share Helpers
+function absUrl(rel) {
+  try { return new URL(rel, window.location.href).href; } catch (_) { return rel; }
+}
+function copyUrl(rel) {
+  navigator.clipboard.writeText(absUrl(rel)).then(() => {
+    showToast(t("toastCopied"), "ok");
+  }).catch(() => showToast(t("toastCopyErr"), "err"));
+}
+function shareUrlWA(rel, title) {
+  const msg = `*${title}*\n\n${t("waShareText")}\n${absUrl(rel)}`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+function shareHubWA() {
+  shareUrlWA("customer-hub.html", "AYAT GRAPHICS ZONE — Online Form Portal (Affidavit, Marriage Declaration & Agreement)");
+}
+
+// Modals
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function openChecklistModal() { renderChecklist(); openModal("checklistModal"); }
+function getChkText(c) { return (_lang === "bn" && c.textBn) ? c.textBn : c.text; }
+function renderChecklist() {
+  const tabs = document.getElementById("chkTabs");
+  tabs.innerHTML = CHECKLISTS.map(c => {
+    const lbl = (_lang === "bn" && c.labelBn) ? c.labelBn : c.label;
+    return `<button type="button" class="chk-tab ${c.key === _activeChk ? 'active' : ''}" onclick="_activeChk='${c.key}';renderChecklist()">${esc(lbl)}</button>`;
+  }).join("");
+  const cur = CHECKLISTS.find(c => c.key === _activeChk) || CHECKLISTS[0];
+  document.getElementById("chkPreview").textContent = getChkText(cur);
+}
+function copyChecklist() {
+  const cur = CHECKLISTS.find(c => c.key === _activeChk) || CHECKLISTS[0];
+  navigator.clipboard.writeText(getChkText(cur)).then(() => showToast(t("toastChkCopy"), "ok"));
+}
+function sendChecklistWA() {
+  const cur = CHECKLISTS.find(c => c.key === _activeChk) || CHECKLISTS[0];
+  window.open("https://wa.me/?text=" + encodeURIComponent(getChkText(cur)), "_blank");
+}
+
+function openToolModal(id) {
+  const tl = id ? getTools().find(x => x.id === id) : null;
+  document.getElementById("toolModalTitle").textContent = tl ? t("tmEditTitle") : t("tmAddTitle");
+  document.getElementById("tmId").value = tl ? tl.id : "";
+  document.getElementById("tmIcon").value = tl ? tl.icon : "🛠️";
+  document.getElementById("tmTitle").value = tl ? ((_lang === "bn" && tl.titleBn) ? tl.titleBn : tl.title) : "";
+  document.getElementById("tmDesc").value = tl ? ((_lang === "bn" && tl.descBn) ? tl.descBn : (tl.desc || "")) : "";
+  document.getElementById("tmUrl").value = tl ? tl.url : "";
+  document.getElementById("tmTags").value = tl && Array.isArray(tl.tags) ? tl.tags.join(", ") : "";
+  document.getElementById("tmGrad").value = tl ? (tl.grad || "g-blue") : "g-blue";
+  document.getElementById("tmDelBtn").classList.toggle("hidden", !tl);
+  openModal("toolModal");
+}
+function saveToolModal(e) {
+  e.preventDefault();
+  const id = document.getElementById("tmId").value;
+  const tags = document.getElementById("tmTags").value.split(",").map(s => s.trim()).filter(Boolean);
+  const ttl = document.getElementById("tmTitle").value.trim();
+  const dsc = document.getElementById("tmDesc").value.trim();
+  const list = getTools();
+  const idx = list.findIndex(x => x.id === id);
+  const existing = idx >= 0 ? list[idx] : {};
+  const item = Object.assign({}, existing, {
+    id: id || ("tool_" + Date.now()),
+    icon: document.getElementById("tmIcon").value.trim() || "🛠️",
+    title: _lang === "en" ? ttl : (existing.title || ttl),
+    titleBn: _lang === "bn" ? ttl : (existing.titleBn || ttl),
+    desc: _lang === "en" ? dsc : (existing.desc || dsc),
+    descBn: _lang === "bn" ? dsc : (existing.descBn || dsc),
+    url: document.getElementById("tmUrl").value.trim(),
+    grad: document.getElementById("tmGrad").value || "g-blue",
+    tags
+  });
+  if (idx >= 0) list[idx] = item; else list.push(item);
+  saveTools(list);
+  renderTools();
+  closeModal("toolModal");
+  showToast(t("toastToolSave"), "ok");
+  return false;
+}
+function deleteCurrentTool() {
+  const id = document.getElementById("tmId").value;
+  if (!id || !confirm(t("confirmDelTool"))) return;
+  saveTools(getTools().filter(x => x.id !== id));
+  renderTools();
+  closeModal("toolModal");
+  showToast(t("toastToolDel"), "info");
+}
+
+function openPortalModal(id) {
+  const p = id ? getPortals().find(x => x.id === id) : null;
+  document.getElementById("portalModalTitle").textContent = p ? t("pmEditTitle") : t("pmTitle");
+  document.getElementById("pmId").value = p ? p.id : "";
+  document.getElementById("pmIcon").value = p ? (p.icon || "🔗") : "🔗";
+  document.getElementById("pmName").value = p ? (p.name || "") : "";
+  document.getElementById("pmUrl").value = p ? (p.url || "") : "";
+  document.getElementById("pmDelBtn").classList.toggle("hidden", !p);
+  document.getElementById("pmSaveBtn").textContent = p ? t("btnSave") : t("btnAdd");
+  openModal("portalModal");
+}
+function savePortalModal(e) {
+  e.preventDefault();
+  const id = document.getElementById("pmId").value;
+  const list = getPortals();
+  const item = {
+    id: id || ("p_" + Date.now()),
+    icon: document.getElementById("pmIcon").value.trim() || "🔗",
+    name: document.getElementById("pmName").value.trim(),
+    url: document.getElementById("pmUrl").value.trim()
+  };
+  const idx = list.findIndex(x => x.id === item.id);
+  if (idx >= 0) list[idx] = item; else list.push(item);
+  savePortals(list);
+  renderPortals();
+  closeModal("portalModal");
+  showToast(idx >= 0 ? t("toastPortalUpd") : t("toastPortalAdd"), "ok");
+  return false;
+}
+function deleteCurrentPortal() {
+  const id = document.getElementById("pmId").value;
+  if (!id || !confirm(t("confirmDelPortal"))) return;
+  savePortals(getPortals().filter(x => x.id !== id));
+  renderPortals();
+  closeModal("portalModal");
+  showToast(t("toastPortalDel"), "info");
+}
+
+// Backup / Restore (Tools & Portals)
+function exportHubBackup() {
+  const data = { hubTools:getTools(), hubPortals:getPortals(), exportedAt:new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Ayat_Dashboard_Backup.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast(t("toastBakOk"), "ok");
+}
+function importHubBackup(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (Array.isArray(d.hubTools)) saveTools(d.hubTools);
+      if (Array.isArray(d.hubPortals)) savePortals(d.hubPortals);
+      renderTools(); renderPortals();
+      showToast(t("toastResOk"), "ok");
+    } catch (_) { showToast(t("toastBadJson"), "err"); }
+    ev.target.value = "";
+  };
+  rd.readAsText(f);
+}
+
+// Pure-JS + WebCrypto SHA-256 Lock
+async function sha256(str){
+  if (window.crypto && crypto.subtle) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  const utf8 = unescape(encodeURIComponent(str));
+  const m = [], l = utf8.length * 8;
+  for (let i = 0; i < utf8.length; i++) m[i >> 2] |= utf8.charCodeAt(i) << (24 - (i % 4) * 8);
+  m[l >> 5] |= 0x80 << (24 - (l % 32));
+  m[((l + 64 >> 9) << 4) + 15] = l;
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rrot = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let i = 0; i < m.length; i += 16) {
+    const W = m.slice(i, i + 16);
+    for (let j = 16; j < 64; j++) {
+      const s0 = rrot(W[j-15], 7) ^ rrot(W[j-15], 18) ^ (W[j-15] >>> 3);
+      const s1 = rrot(W[j-2], 17) ^ rrot(W[j-2], 19) ^ (W[j-2] >>> 10);
+      W[j] = (W[j-16] + s0 + W[j-7] + s1) | 0;
+    }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let j = 0; j < 64; j++) {
+      const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[j] + (W[j] | 0)) | 0;
+      const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H = [H[0]+a|0, H[1]+b|0, H[2]+c|0, H[3]+d|0, H[4]+e|0, H[5]+f|0, H[6]+g|0, H[7]+h|0];
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+function openLock() {
+  document.getElementById("lockOverlay").classList.add("open");
+  document.getElementById("lockErr").textContent = "";
+  document.getElementById("hubPass").value = "";
+  setTimeout(() => document.getElementById("hubPass").focus(), 40);
+}
+async function doUnlock(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const v = document.getElementById("hubPass").value;
+  if (await sha256(v) === PASS_HASH) {
+    try { sessionStorage.setItem("shopUnlocked", "1"); } catch (_) {}
+    document.getElementById("lockOverlay").classList.remove("open");
+    showToast(t("toastUnlocked"), "ok");
+  } else {
+    document.getElementById("lockErr").textContent = t("lockErr");
+  }
+  return false;
+}
+document.getElementById("hubPass").addEventListener("input", async function() {
+  const v = this.value; if (!v) return;
+  if (await sha256(v) === PASS_HASH) doUnlock();
+  else document.getElementById("lockErr").textContent = "";
+});
+
+// Init
+applyLang();
+setInterval(updateClock, 1000);
+window.addEventListener("storage", updateStats);
+</script>
+</body>
+</html>
