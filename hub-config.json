@@ -1,0 +1,227 @@
+{
+  "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
+  "updatedAt": "2026-12-03T05:31:26.668Z",
+  "hubPortals": [
+    {
+      "id": "csc",
+      "icon": "🏛️",
+      "name": "Digital Seva (CSC)",
+      "url": "https://digitalseva.csc.gov.in/"
+    },
+    {
+      "id": "shcil",
+      "icon": "🧾",
+      "name": "SHCIL e-Stamp",
+      "url": "https://www.shcilestamp.com/eStampIndia/useradmin/UserAdminLoginServlet?rDoAction=LoadLoginPage/"
+    },
+    {
+      "id": "digi",
+      "icon": "💻",
+      "name": "Digipay",
+      "url": "https://digipayweb.csccloud.in/"
+    },
+    {
+      "id": "edist",
+      "icon": "📄",
+      "name": "e-District Portal",
+      "url": "https://edistrict.tripura.gov.in/"
+    },
+    {
+      "id": "jami",
+      "icon": "🗺️",
+      "name": "Jami",
+      "url": "https://jami.tripura.gov.in/site/index_eng.htm"
+    },
+    {
+      "id": "jami1",
+      "icon": "🗺️",
+      "name": "Digital Khatian",
+      "url": "https://jamipariseva.tripura.gov.in/lrservice/login.jsp"
+    },
+    {
+      "id": "jami2",
+      "icon": "🗺️",
+      "name": "Display",
+      "url": "https://jami.tripura.gov.in/Citizen_Service/citiz_ror.aspx"
+    },
+    {
+      "id": "jami3",
+      "icon": "🗺️",
+      "name": "Display Citizen",
+      "url": "https://jami.tripura.gov.in/EODB/citizen_search.aspx"
+    },
+    {
+      "id": "clu",
+      "icon": "🗺️",
+      "name": "Change of Land",
+      "url": "https://clu.tripura.gov.in/"
+    },
+    {
+      "id": "uidai",
+      "icon": "🪪",
+      "name": "myAadhaar (UIDAI)",
+      "url": "https://myaadhaar.uidai.gov.in/"
+    },
+    {
+      "id": "pbp",
+      "icon": "⛱️",
+      "name": "Insurance",
+      "url": "https://www.pbpartners.com/"
+    },
+    {
+      "id": "voter",
+      "icon": "🗳️",
+      "name": "Voter Service Portal",
+      "url": "https://voters.eci.gov.in/"
+    },
+    {
+      "id": "utipan",
+      "icon": "💳",
+      "name": "UTIITSL PAN",
+      "url": "https://www.myutiitsl.com/panonlineservices/CSCLogin"
+    },
+    {
+      "id": "parivahan",
+      "icon": "🚗",
+      "name": "Parivahan Sewa",
+      "url": "https://parivahan.gov.in/"
+    },
+    {
+      "id": "air",
+      "icon": "✈️",
+      "name": "Flight",
+      "url": "https://b2btravelagency.com/"
+    },
+    {
+      "id": "fli",
+      "icon": "✈️",
+      "name": "Air",
+      "url": "https://www.easemytrip.com/Agents/"
+    },
+    {
+      "id": "passport",
+      "icon": "🛂",
+      "name": "Passport Seva",
+      "url": "https://www.passportindia.gov.in/"
+    },
+    {
+      "id": "abha",
+      "icon": "💳",
+      "name": "Health",
+      "url": "https://abha.abdm.gov.in/abha/v3"
+    },
+    {
+      "id": "nsp",
+      "icon": "🎓",
+      "name": "NSP Scholarship",
+      "url": "https://scholarships.gov.in/"
+    }
+  ],
+  "hubTools": [
+    {
+      "id": "affidavit",
+      "icon": "📑",
+      "grad": "g-blue",
+      "title": "Notary Affidavit Pro",
+      "titleBn": "Notary Affidavit Pro",
+      "desc": "24 Notary & 1st Class Magistrate affidavit formats (Birth, Death, ROR, Survival, OBC), Online auto-fill, A4 print & Word.",
+      "descBn": "২৪ রকমের Notary / 1st Class অ্যাফিডেভিট (জন্ম, মৃত্যু, ROR, Survival, OBC), অনলাইন লিস্ট অটো-ফিল, A4 প্রিন্ট ও Word।",
+      "url": "affidavit.html",
+      "tags": [
+        "24 Formats",
+        "Online Receive",
+        "A4 / Word"
+      ]
+    },
+    {
+      "id": "marriage",
+      "icon": "💍",
+      "grad": "g-rose",
+      "title": "Marriage Declaration Pro",
+      "titleBn": "Marriage Declaration Pro",
+      "desc": "Groom & Bride versions, automatic legal age validation, Online auto-fill, photo box A4 2-page print & Word export.",
+      "descBn": "বর ও কনের ভার্সন, বয়স অটো-চেক, অনলাইন লিস্ট অটো-ফিল, ফটো বক্সসহ A4 ২-পেজ ম্যারেজ ডিক্লারেশন প্রিন্ট ও Word।",
+      "url": "marriage.html",
+      "tags": [
+        "Groom / Bride",
+        "Online Receive",
+        "A4 / Word"
+      ]
+    },
+    {
+      "id": "agreement",
+      "icon": "📜",
+      "grad": "g-gold",
+      "title": "Agreement & Stamp Drafting",
+      "titleBn": "চুক্তিনামা ও স্ট্যাম্প ড্রাফটিং",
+      "desc": "Bilingual (EN + বাংলা) Rent, Land/Rubber Garden (Khas & step-wise Bayna), Vehicle EMI, Money Loan & Compromise deeds.",
+      "descBn": "বাংলা ও ইংরেজিতে দোকান/বাড়ি ভাড়া, জমি/রাবার বাগান (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি কিস্তি, ঋণ ও আপসনামা।",
+      "url": "agreement.html",
+      "tags": [
+        "EN + বাংলা",
+        "Online Receive",
+        "Stamp 5cm"
+      ]
+    },
+    {
+      "id": "photo_id",
+      "icon": "📸",
+      "grad": "g-violet",
+      "title": "Passport Photo & ID Print",
+      "titleBn": "পাসপোর্ট ফটো ও ID প্রিন্ট মেকার",
+      "desc": "Arrange passport photos on 4×6 or A4 sheets and print Aadhaar, Voter & PAN cards in standard PVC dimensions offline.",
+      "descBn": "Photoshop ছাড়াই 4×6 বা A4 পেজে পাসপোর্ট ফটো সাজানো এবং আধার/ভোটার/প্যান কার্ডের ফ্রন্ট-ব্যাক স্ট্যান্ডার্ড PVC মাপে প্রিন্ট।",
+      "url": "photo-id.html",
+      "tags": [
+        "4×6 / A4 Photo",
+        "Smart ID PVC",
+        "Offline"
+      ]
+    },
+    {
+      "id": "doc_tools",
+      "icon": "🗜️",
+      "grad": "g-cyan",
+      "title": "CSC Resizer & PDF Toolkit",
+      "titleBn": "CSC ডকুমেন্ট রিসাইজার ও PDF টুলকিট",
+      "desc": "Resize photo & signature to exact PAN/e-District KB & pixel specs, whiten dark scans, and merge images into PDF.",
+      "descBn": "PAN/e-District-এর নির্দিষ্ট KB ও পিক্সেলে ফটো-সিগনেচার রিসাইজ, কালো স্ক্যান সাদা করা ও একাধিক ছবি থেকে PDF।",
+      "url": "doc-tools.html",
+      "tags": [
+        "PAN 213×213",
+        "Exact KB",
+        "Scan Clean"
+      ]
+    },
+    {
+      "id": "application",
+      "icon": "✍️",
+      "grad": "g-emerald",
+      "title": "Application Letter Generator",
+      "titleBn": "বাংলা ও ইংরেজি দরখাস্ত জেনারেটর",
+      "desc": "Ready templates for Bank KYC/ATM, Panchayat/BDO/SDM, TSECL meter, School TC/Leave & custom letters in A4 & Word.",
+      "descBn": "ব্যাংক KYC/ATM, পঞ্চায়েত/BDO/SDM, TSECL বিদ্যুৎ মিটার, স্কুল TC/ছুটি ও কাস্টম দরখাস্ত ১ ক্লিকে A4 প্রিন্ট ও Word।",
+      "url": "application.html",
+      "tags": [
+        "EN + বাংলা",
+        "Bank / BDO / TSECL",
+        "A4 / Word"
+      ]
+    },
+    {
+      "id": "orders",
+      "icon": "📒",
+      "grad": "g-rose",
+      "title": "CSC Orders & Due Ledger",
+      "titleBn": "CSC অর্ডার, বাকি খাতা ও ক্যাশ মেমো",
+      "desc": "Track PAN, PRTC & Birth/Death order statuses, customer pending dues, 1-click WhatsApp reminders & printable cash memos.",
+      "descBn": "PAN, PRTC, Birth/Death কাজের স্ট্যাটাস, বাকি টাকার হিসাব, ১-ক্লিক WhatsApp রিমাইন্ডার ও প্রিন্টেবল ক্যাশ মেমো।",
+      "url": "orders.html",
+      "tags": [
+        "Due Tracker",
+        "WhatsApp Alert",
+        "Cash Memo"
+      ]
+    }
+  ]
+}
