@@ -1,6 +1,6 @@
 {
   "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
-  "updatedAt": "2026-12-03T14:29:55.835Z",
+  "updatedAt": "2026-12-03T14:29:58.853Z",
   "hubPortals": [
     {
       "id": "csc",
@@ -111,16 +111,16 @@
       "url": "https://www.passportindia.gov.in/"
     },
     {
-      "id": "nsp",
-      "icon": "🎓",
-      "name": "NSP Scholarship",
-      "url": "https://scholarships.gov.in/"
-    },
-    {
       "id": "abha",
       "icon": "💳",
       "name": "Health",
       "url": "https://abha.abdm.gov.in/abha/v3"
+    },
+    {
+      "id": "nsp",
+      "icon": "🎓",
+      "name": "NSP Scholarship",
+      "url": "https://scholarships.gov.in/"
     }
   ],
   "hubTools": [
