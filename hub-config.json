@@ -1,12 +1,18 @@
 {
   "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
-  "updatedAt": "2026-12-03T05:42:17.343Z",
+  "updatedAt": "2026-12-03T05:42:27.281Z",
   "hubPortals": [
     {
       "id": "csc",
       "icon": "🏛️",
       "name": "Digital Seva (CSC)",
       "url": "https://digitalseva.csc.gov.in/"
+    },
+    {
+      "id": "p_1796276536635",
+      "icon": "✆",
+      "name": "WhatsApp",
+      "url": "https://web.whatsapp.com/"
     },
     {
       "id": "shcil",
@@ -115,12 +121,6 @@
       "icon": "🎓",
       "name": "NSP Scholarship",
       "url": "https://scholarships.gov.in/"
-    },
-    {
-      "id": "p_1796276536635",
-      "icon": "✆",
-      "name": "WhatsApp",
-      "url": "https://web.whatsapp.com/"
     }
   ],
   "hubTools": [
