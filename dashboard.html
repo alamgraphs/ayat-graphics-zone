@@ -465,6 +465,38 @@ html.dark .portal-chip{background:var(--surface2)}
   .portals-showcase{padding:16px}
   .portal-grid,.tools-grid,.cust-cards{grid-template-columns:1fr}
 }
+
+.sync-pill{
+  padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;
+  background:var(--surface-solid);border:1.5px solid var(--line);color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.sync-pill:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.sync-pill.connected{background:var(--ok-soft);border-color:rgba(16,185,129,.4);color:var(--ok)}
+.sync-pill.syncing{background:var(--warn-soft);border-color:rgba(245,158,11,.45);color:var(--gold-ink)}
+.sync-pill.error{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:var(--danger)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync-pill.connected .sync-dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.sync-pill.syncing .sync-dot{background:var(--warn);animation:pulseDot 1s infinite}
+.sync-pill.error .sync-dot{background:var(--danger)}
+@keyframes pulseDot{50%{opacity:.35;transform:scale(.8)}}
+.gh-status-box{
+  padding:10px 13px;border-radius:12px;font-size:12.5px;font-weight:700;margin-bottom:14px;
+  background:var(--surface2);border:1px solid var(--line);color:var(--ink2);line-height:1.5;
+}
+.gh-status-box.ok{background:var(--ok-soft);border-color:rgba(16,185,129,.35);color:var(--ok)}
+.gh-status-box.err{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.35);color:var(--danger)}
+.gh-help-box{
+  margin-top:12px;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.6;
+  background:var(--brand-soft);border:1px dashed rgba(109,74,255,.35);color:var(--ink2);
+}
+.gh-help-box b{color:var(--ink)}
+.gh-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gh-tok-wrap{position:relative;display:flex;gap:6px}
+.gh-tok-wrap input{flex:1}
+.gh-eye-btn{padding:0 12px;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);color:var(--ink2);font-size:14px}
+@media (max-width:520px){.gh-row-2{grid-template-columns:1fr}}
+
 </style>
 
 <script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
@@ -536,6 +568,7 @@ html.dark .portal-chip{background:var(--surface2)}
     <div class="top-right">
       <div class="clock-chip" id="liveClock"><b>--:-- --</b><span>Loading...</span></div>
       <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()" title="Switch Language (English / বাংলা)">🌐 বাংলা</button>
+      <button type="button" class="sync-pill" id="ghSyncBtn" onclick="openGhSyncModal()" title="GitHub Auto-Sync Settings"><span class="sync-dot"></span><span id="ghSyncBtnTxt">☁️ GitHub Sync</span></button>
       <button type="button" class="icon-btn" onclick="openChecklistModal()" id="btnChecklistTop">📋 Checklist</button>
       <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
       <button type="button" class="icon-btn primary" onclick="openLock()">🔒 Lock</button>
@@ -758,12 +791,59 @@ html.dark .portal-chip{background:var(--surface2)}
   </div>
 </div>
 
+
+<!-- Modal: GitHub Auto-Sync -->
+<div class="modal-bg" id="ghSyncModal" onclick="if(event.target===this) closeModal('ghSyncModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="ghModalTitle">☁️ GitHub Auto-Sync (সব পিসিতে অটো আপডেট)</h3>
+      <button type="button" onclick="closeModal('ghSyncModal')">✕</button>
+    </div>
+    <form class="modal-body" onsubmit="return saveGhSettings(event)">
+      <div class="gh-status-box" id="ghStatusBox">Checking sync status...</div>
+      <div class="gh-row-2">
+        <div class="fg">
+          <label data-i18n="lblGhOwner">GitHub Username *</label>
+          <input type="text" id="ghOwner" required placeholder="e.g. alamhossain">
+        </div>
+        <div class="fg">
+          <label data-i18n="lblGhRepo">Repository Name *</label>
+          <input type="text" id="ghRepo" required placeholder="e.g. ayat-graphics-zone">
+        </div>
+      </div>
+      <div class="gh-row-2">
+        <div class="fg">
+          <label data-i18n="lblGhBranch">Branch</label>
+          <input type="text" id="ghBranch" value="main" placeholder="main">
+        </div>
+        <div class="fg">
+          <label data-i18n="lblGhPath">Sync File Name</label>
+          <input type="text" id="ghPath" value="hub-config.json" placeholder="hub-config.json">
+        </div>
+      </div>
+      <div class="fg">
+        <label data-i18n="lblGhToken">GitHub Personal Access Token (এই পিসিতেই সেভ থাকবে)</label>
+        <div class="gh-tok-wrap">
+          <input type="password" id="ghToken" placeholder="github_pat_... (এডিট করে অটো-সেভ করতে দিন)" autocomplete="off">
+          <button type="button" class="gh-eye-btn" onclick="toggleGhTokenEye()" id="ghEyeBtn" title="Show/Hide Token">👁️</button>
+        </div>
+      </div>
+      <div class="gh-help-box" id="ghHelpBox"></div>
+      <div class="modal-foot" style="margin:14px -20px -18px;">
+        <button type="button" class="icon-btn" id="btnGhDisconnect" style="color:var(--danger);margin-right:auto;" onclick="disconnectGhSync()" data-i18n="btnGhDisconnect">🔌 Disconnect</button>
+        <button type="button" class="icon-btn" onclick="manualGhPull()" data-i18n="btnGhPull">⬇️ Pull</button>
+        <button type="submit" class="icon-btn primary" id="btnGhSavePush" data-i18n="btnGhSavePush">☁️ Save &amp; Sync Now</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="toastBox"></div>
 
 <script>
 const PASS_HASH = "feb5c7b065f6a847ec8feed2d4fa26f80e9a2dc531b8ca7bc039c3375b4f8bf4";
 const TOOLS_KEY = "ayatHubTools_v4";
-const PORTALS_KEY = "ayatHubPortals_v1";
+const PORTALS_KEY = "ayatHubPortals_v2";
 const LANG_KEY = "ayatHubLang_v1";
 
 let _lang = (function(){
@@ -806,7 +886,19 @@ const I18N = {
     toastChkCopy:"📋 Checklist copied!", toastBakOk:"📥 Backup downloaded!", toastResOk:"📤 Backup restored!",
     toastBadJson:"❌ Invalid JSON file.", toastUnlocked:"🔓 Dashboard unlocked!", lockErr:"❌ Wrong password!",
     confirmDelTool:"Delete this tool card?",
-    waShareText:"Click the link below to fill and submit your details online:"
+    waShareText:"Click the link below to fill and submit your details online:",
+    ghModalTitle:"☁️ GitHub Auto-Sync (Live Cross-PC Sync)",
+    lblGhOwner:"GitHub Username *", lblGhRepo:"Repository Name *", lblGhBranch:"Branch", lblGhPath:"Sync File Name",
+    lblGhToken:"GitHub Personal Access Token (Stored locally on this PC only)",
+    btnGhDisconnect:"🔌 Disconnect", btnGhPull:"⬇️ Pull Latest", btnGhSavePush:"☁️ Save & Sync Now",
+    ghBtnSetup:"☁️ GitHub Sync", ghBtnSynced:"☁️ Synced", ghBtnSyncing:"⏳ Syncing...", ghBtnError:"⚠️ Sync Error",
+    ghBtnReadOnly:"☁️ Auto-Read ON",
+    ghToastPushed:"☁️ Auto-saved to GitHub! Other PCs will update automatically.",
+    ghToastPulled:"⬇️ Latest portals & tools loaded from GitHub!",
+    ghToastPushErr:"❌ GitHub sync failed. Check token or internet.",
+    ghToastPullErr:"❌ Could not pull from GitHub (check repo name or file).",
+    ghToastDisc:"🔌 GitHub token removed from this PC.",
+    ghHelpHtml:"<b>How to get a Token (1-time setup):</b><br>1. GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.<br>2. Under <b>Repository access</b>, choose <i>Only select repositories</i> → select your repo.<br>3. Under <b>Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b> → Generate &amp; paste above.<br><small>🔒 Note: Token is saved only in your browser and never uploaded to GitHub. Other PCs auto-load changes even without a token!</small>"
   },
   bn: {
     lockDesc:"স্ক্রিন লক করা আছে। দোকানের পাসওয়ার্ড দিন।",
@@ -843,7 +935,19 @@ const I18N = {
     toastChkCopy:"📋 চেকলিস্ট কপি হয়েছে!", toastBakOk:"📥 ব্যাকআপ ডাউনলোড হয়েছে!", toastResOk:"📤 ব্যাকআপ রিস্টোর হয়েছে!",
     toastBadJson:"❌ সঠিক JSON ফাইল নয়।", toastUnlocked:"🔓 আনলক হয়েছে!", lockErr:"❌ ভুল পাসওয়ার্ড!",
     confirmDelTool:"এই টুল কার্ডটি মুছতে চান?",
-    waShareText:"নিচের লিংকে ক্লিক করে আপনার তথ্য পূরণ করে পাঠান:"
+    waShareText:"নিচের লিংকে ক্লিক করে আপনার তথ্য পূরণ করে পাঠান:",
+    ghModalTitle:"☁️ GitHub Auto-Sync (সব পিসিতে অটো আপডেট)",
+    lblGhOwner:"GitHub ইউজারনেম *", lblGhRepo:"Repository-র নাম *", lblGhBranch:"Branch", lblGhPath:"Sync ফাইলের নাম",
+    lblGhToken:"GitHub Personal Access Token (শুধু এই পিসির ব্রাউজারে সেভ থাকবে)",
+    btnGhDisconnect:"🔌 ডিসকানেক্ট", btnGhPull:"⬇️ রিলোড (Pull)", btnGhSavePush:"☁️ সেভ ও Sync করুন",
+    ghBtnSetup:"☁️ GitHub Sync", ghBtnSynced:"☁️ Synced", ghBtnSyncing:"⏳ Sync হচ্ছে...", ghBtnError:"⚠️ Sync এরর",
+    ghBtnReadOnly:"☁️ অটো-রিড চালু",
+    ghToastPushed:"☁️ GitHub-এ অটো-সেভ হয়েছে! অন্য পিসিতে রিফ্রেশ করলেই আপডেট হবে।",
+    ghToastPulled:"⬇️ GitHub থেকে সর্বশেষ পোর্টাল ও টুলস লোড হয়েছে!",
+    ghToastPushErr:"❌ GitHub-এ সেভ করা যায়নি। টোকেন বা ইন্টারনেট চেক করুন।",
+    ghToastPullErr:"❌ GitHub থেকে ডেটা আনা যায়নি (Repo নাম বা ইন্টারনেট দেখুন)।",
+    ghToastDisc:"🔌 এই পিসি থেকে GitHub টোকেন সরানো হয়েছে।",
+    ghHelpHtml:"<b>টোকেন তৈরি করবেন কীভাবে (মাত্র ১ বার):</b><br>১. GitHub-এ লগইন করে <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>-এ যান।<br>২. <b>Repository access</b>-এ <i>Only select repositories</i> থেকে আপনার repo সিলেক্ট করুন।<br>৩. <b>Repository permissions</b>-এ <b>Contents</b> অপশনটিকে <b>Read and write</b> করে Generate করুন এবং টোকেনটি ওপরে পেস্ট করুন।<br><small>🔒 নিরাপত্তা: টোকেনটি শুধু আপনার এই ব্রাউজারে থাকবে, GitHub-এ যাবে না। অন্য পিসিতে টোকেন ছাড়াও অটো-আপডেট লোড হবে!</small>"
   }
 };
 
@@ -903,17 +1007,24 @@ const DEFAULT_TOOLS = [
 
 const DEFAULT_PORTALS = [
   { id:"csc", icon:"🏛️", name:"Digital Seva (CSC)", url:"https://digitalseva.csc.gov.in/" },
+  { id:"shcil", icon:"🧾", name:"SHCIL e-Stamp", url:"https://www.shcilestamp.com/eStampIndia/useradmin/UserAdminLoginServlet?rDoAction=LoadLoginPage/" },
+  { id:"digi", icon:"💻", name:"Digipay", url:"https://digipayweb.csccloud.in/" },
   { id:"edist", icon:"📄", name:"e-District Portal", url:"https://edistrict.tripura.gov.in/" },
-  { id:"jami", icon:"🗺️", name:"Jamipariseva (Land)", url:"https://jami.tripura.gov.in/" },
-  { id:"crs", icon:"👶", name:"CRS Birth & Death", url:"https://dc.crsorgi.gov.in/" },
-  { id:"shcil", icon:"🧾", name:"SHCIL e-Stamp", url:"https://www.shcilestamp.com/" },
+  { id:"jami", icon:"🗺️", name:"Jami", url:"https://jami.tripura.gov.in/site/index_eng.htm" },
+  { id:"jami1", icon:"🗺️", name:"Digital Khatian", url:"https://jamipariseva.tripura.gov.in/lrservice/login.jsp" },
+  { id:"jami2", icon:"🗺️", name:"Display", url:"https://jami.tripura.gov.in/Citizen_Service/citiz_ror.aspx" },
+  { id:"jami3", icon:"🗺️", name:"Display Citizen", url:"https://jami.tripura.gov.in/EODB/citizen_search.aspx" },
+  { id:"clu", icon:"🗺️", name:"Change of Land", url:"https://clu.tripura.gov.in/" },
   { id:"uidai", icon:"🪪", name:"myAadhaar (UIDAI)", url:"https://myaadhaar.uidai.gov.in/" },
+  { id:"pbp", icon:"⛱️", name:"Insurance", url:"https://www.pbpartners.com/" },
   { id:"voter", icon:"🗳️", name:"Voter Service Portal", url:"https://voters.eci.gov.in/" },
-  { id:"utipan", icon:"💳", name:"UTIITSL PAN", url:"https://www.pan.utiitsl.com/" },
-  { id:"nsdlpan", icon:"💳", name:"Protean (NSDL) PAN", url:"https://www.onlineservices.nsdl.com/" },
+  { id:"utipan", icon:"💳", name:"UTIITSL PAN", url:"https://www.myutiitsl.com/panonlineservices/CSCLogin" },
   { id:"parivahan", icon:"🚗", name:"Parivahan Sewa", url:"https://parivahan.gov.in/" },
-  { id:"nsp", icon:"🎓", name:"NSP Scholarship", url:"https://scholarships.gov.in/" },
-  { id:"passport", icon:"🛂", name:"Passport Seva", url:"https://www.passportindia.gov.in/" }
+  { id:"air", icon:"✈️", name:"Flight", url:"https://b2btravelagency.com/" },
+  { id:"fli", icon:"✈️", name:"Air", url:"https://www.easemytrip.com/Agents/" },
+  { id:"passport", icon:"🛂", name:"Passport Seva", url:"https://www.passportindia.gov.in/" },
+  { id:"abha", icon:"💳", name:"Health", url:"https://abha.abdm.gov.in/abha/v3" },
+  { id:"nsp", icon:"🎓", name:"NSP Scholarship", url:"https://scholarships.gov.in/" }
 ];
 
 const CHECKLISTS = [
@@ -986,6 +1097,7 @@ function applyLang() {
   renderPortals();
   renderTools();
   if (document.getElementById("checklistModal").classList.contains("open")) renderChecklist();
+  if (typeof updateGhSyncUI === "function") updateGhSyncUI();
 }
 
 function toggleLang() {
@@ -1057,7 +1169,7 @@ function getTools() {
   } catch (_) {}
   return DEFAULT_TOOLS.slice();
 }
-function saveTools(arr) { try { localStorage.setItem(TOOLS_KEY, JSON.stringify(arr)); } catch (_) {} }
+function saveTools(arr, skipSync) { try { localStorage.setItem(TOOLS_KEY, JSON.stringify(arr)); } catch (_) {} if (!skipSync) scheduleGitHubPush(); }
 
 function renderTools() {
   const grid = document.getElementById("toolsGrid");
@@ -1164,7 +1276,7 @@ function getPortals() {
   } catch (_) {}
   return DEFAULT_PORTALS.slice();
 }
-function savePortals(arr) { try { localStorage.setItem(PORTALS_KEY, JSON.stringify(arr)); } catch (_) {} }
+function savePortals(arr, skipSync) { try { localStorage.setItem(PORTALS_KEY, JSON.stringify(arr)); } catch (_) {} if (!skipSync) scheduleGitHubPush(); }
 
 function renderPortals() {
   const grid = document.getElementById("portalGrid");
@@ -1467,8 +1579,345 @@ document.getElementById("hubPass").addEventListener("input", async function() {
   else document.getElementById("lockErr").textContent = "";
 });
 
+
+// ============================================================
+// GitHub Auto-Sync Engine (hub-config.json via GitHub REST API)
+// ============================================================
+const GH_CFG_KEY = "ayatGhSyncCfg_v1";
+let _ghSyncState = "idle"; // idle | connected | readonly | syncing | error
+let _ghLastSyncTime = "";
+let _ghLastErr = "";
+let _ghCachedSha = null;
+let _ghPushTimer = null;
+let _ghLastPullTs = 0;
+
+function detectGitHubRepo() {
+  try {
+    const host = (window.location.hostname || "").toLowerCase();
+    if (host.endsWith(".github.io")) {
+      const owner = host.slice(0, -".github.io".length);
+      const segs = (window.location.pathname || "").split("/").filter(Boolean);
+      const repo = (segs.length && !segs[0].includes(".")) ? segs[0] : (owner + ".github.io");
+      return { owner, repo };
+    }
+  } catch (_) {}
+  return { owner: "", repo: "" };
+}
+
+function getGhCfg() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "{}") || {}; } catch (_) {}
+  const auto = detectGitHubRepo();
+  return {
+    owner: (saved.owner || auto.owner || "").trim(),
+    repo: (saved.repo || auto.repo || "").trim(),
+    branch: (saved.branch || "main").trim(),
+    path: (saved.path || "hub-config.json").trim(),
+    token: (saved.token || "").trim()
+  };
+}
+
+function saveGhCfg(cfg) {
+  try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+}
+
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function b64ToUtf8(b64) {
+  const bin = atob(String(b64 || "").replace(/\s+/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function updateGhSyncUI() {
+  const cfg = getGhCfg();
+  const btn = document.getElementById("ghSyncBtn");
+  const txt = document.getElementById("ghSyncBtnTxt");
+  const box = document.getElementById("ghStatusBox");
+  const help = document.getElementById("ghHelpBox");
+  const discBtn = document.getElementById("btnGhDisconnect");
+  if (help) help.innerHTML = t("ghHelpHtml");
+  if (discBtn) discBtn.classList.toggle("hidden", !cfg.token);
+
+  let cls = "sync-pill";
+  let label = t("ghBtnSetup");
+  if (_ghSyncState === "syncing") {
+    cls += " syncing"; label = t("ghBtnSyncing");
+  } else if (_ghSyncState === "error") {
+    cls += " error"; label = t("ghBtnError");
+  } else if (cfg.token && cfg.owner && cfg.repo) {
+    cls += " connected"; label = t("ghBtnSynced");
+  } else if (cfg.owner && cfg.repo) {
+    cls += " connected"; label = t("ghBtnReadOnly");
+  }
+  if (btn) btn.className = cls;
+  if (txt) txt.textContent = label;
+
+  if (box) {
+    box.className = "gh-status-box";
+    if (_ghSyncState === "error" && _ghLastErr) {
+      box.classList.add("err");
+      box.textContent = "❌ " + _ghLastErr;
+    } else if (cfg.token && cfg.owner && cfg.repo) {
+      box.classList.add("ok");
+      const repoStr = `${cfg.owner}/${cfg.repo} (${cfg.path})`;
+      box.textContent = _lang === "bn"
+        ? `✅ অটো-সিঙ্ক চালু আছে: ${repoStr}` + (_ghLastSyncTime ? ` · সর্বশেষ: ${_ghLastSyncTime}` : "")
+        : `✅ Auto-Sync Active: ${repoStr}` + (_ghLastSyncTime ? ` · Last: ${_ghLastSyncTime}` : "");
+    } else if (cfg.owner && cfg.repo) {
+      box.classList.add("ok");
+      box.textContent = _lang === "bn"
+        ? `👁️ অটো-রিড চালু (${cfg.owner}/${cfg.repo})। এই পিসি থেকে এডিট করে GitHub-এ সেভ করতে নিচে Token দিন।`
+        : `👁️ Auto-Read Active (${cfg.owner}/${cfg.repo}). Add a Token below to auto-save edits from this PC.`;
+    } else {
+      box.textContent = _lang === "bn"
+        ? "ℹ️ GitHub Username, Repository এবং Token সেট করলে ড্যাশবোর্ডে যা বদলাবেন তা অটোমেটিক GitHub-এ সেভ হবে।"
+        : "ℹ️ Enter your GitHub Username, Repository & Token so every dashboard edit automatically saves to GitHub.";
+    }
+  }
+}
+
+function openGhSyncModal() {
+  const cfg = getGhCfg();
+  document.getElementById("ghOwner").value = cfg.owner;
+  document.getElementById("ghRepo").value = cfg.repo;
+  document.getElementById("ghBranch").value = cfg.branch || "main";
+  document.getElementById("ghPath").value = cfg.path || "hub-config.json";
+  document.getElementById("ghToken").value = cfg.token;
+  document.getElementById("ghToken").type = "password";
+  document.getElementById("ghEyeBtn").textContent = "👁️";
+  updateGhSyncUI();
+  openModal("ghSyncModal");
+}
+
+function toggleGhTokenEye() {
+  const inp = document.getElementById("ghToken");
+  const isPass = inp.type === "password";
+  inp.type = isPass ? "text" : "password";
+  document.getElementById("ghEyeBtn").textContent = isPass ? "🙈" : "👁️";
+}
+
+function disconnectGhSync() {
+  const cfg = getGhCfg();
+  cfg.token = "";
+  saveGhCfg(cfg);
+  _ghCachedSha = null;
+  _ghSyncState = "idle";
+  _ghLastErr = "";
+  document.getElementById("ghToken").value = "";
+  updateGhSyncUI();
+  showToast(t("ghToastDisc"), "info");
+}
+
+async function fetchRemoteGhConfig(cfg) {
+  const headers = { "Accept": "application/vnd.github+json" };
+  if (cfg.token) headers["Authorization"] = "Bearer " + cfg.token;
+
+  // 1) Try GitHub Contents API (instant latest commit, no CDN cache lag)
+  if (cfg.owner && cfg.repo) {
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+    try {
+      const res = await fetch(apiUrl, { headers, cache: "no-store" });
+      if (res.status === 404) return { notFound: true };
+      if (res.ok) {
+        const json = await res.json();
+        const decoded = JSON.parse(b64ToUtf8(json.content || ""));
+        return { data: decoded, sha: json.sha || null };
+      }
+    } catch (_) {}
+  }
+
+  // 2) Fallback: same-origin static file on GitHub Pages (./hub-config.json)
+  if (window.location.protocol.startsWith("http")) {
+    try {
+      const res2 = await fetch(`./${cfg.path}?t=${Date.now()}`, { cache: "no-store" });
+      if (res2.ok) {
+        const data = await res2.json();
+        return { data, sha: null };
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function pullFromGitHub(silent) {
+  const cfg = getGhCfg();
+  if (!cfg.owner && !cfg.repo && !window.location.protocol.startsWith("http")) return false;
+  _ghLastPullTs = Date.now();
+  if (!silent) { _ghSyncState = "syncing"; updateGhSyncUI(); }
+  try {
+    const result = await fetchRemoteGhConfig(cfg);
+    if (!result || result.notFound) {
+      _ghSyncState = cfg.token ? "connected" : "idle";
+      updateGhSyncUI();
+      if (!silent) showToast(t("ghToastPullErr"), "err");
+      return false;
+    }
+    if (result.sha) _ghCachedSha = result.sha;
+    const d = result.data || {};
+    let changed = false;
+    if (Array.isArray(d.hubPortals) && d.hubPortals.length) {
+      savePortals(d.hubPortals, true);
+      changed = true;
+    }
+    if (Array.isArray(d.hubTools) && d.hubTools.length) {
+      saveTools(d.hubTools, true);
+      changed = true;
+    }
+    if (changed) {
+      renderPortals();
+      renderTools();
+    }
+    _ghLastSyncTime = new Date().toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", hour12:true });
+    _ghLastErr = "";
+    _ghSyncState = "connected";
+    updateGhSyncUI();
+    if (!silent) showToast(t("ghToastPulled"), "ok");
+    return true;
+  } catch (err) {
+    if (!silent) {
+      _ghSyncState = "error";
+      _ghLastErr = err.message || "Network error";
+      updateGhSyncUI();
+      showToast(t("ghToastPullErr"), "err");
+    }
+    return false;
+  }
+}
+
+async function pushToGitHub(silent, isRetry) {
+  const cfg = getGhCfg();
+  if (!cfg.token || !cfg.owner || !cfg.repo) return false;
+  _ghSyncState = "syncing";
+  _ghLastErr = "";
+  updateGhSyncUI();
+
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`;
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "Authorization": "Bearer " + cfg.token,
+    "Content-Type": "application/json"
+  };
+
+  try {
+    // Always get latest SHA before updating (prevents 409 conflicts across multiple PCs)
+    let sha = _ghCachedSha;
+    if (!sha || isRetry) {
+      const getRes = await fetch(apiUrl + `?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: "no-store" });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha || null;
+      } else if (getRes.status === 404) {
+        sha = null; // File will be created for the first time
+      } else {
+        const errJ = await getRes.json().catch(() => ({}));
+        throw new Error(errJ.message || ("HTTP " + getRes.status));
+      }
+    }
+
+    const payloadObj = {
+      app: "AYAT_GRAPHICS_ZONE_DASHBOARD",
+      updatedAt: new Date().toISOString(),
+      hubPortals: getPortals(),
+      hubTools: getTools()
+    };
+    const body = {
+      message: "Auto-sync dashboard portals & tools",
+      content: utf8ToB64(JSON.stringify(payloadObj, null, 2)),
+      branch: cfg.branch
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+    if (putRes.status === 409 && !isRetry) {
+      _ghCachedSha = null;
+      return pushToGitHub(silent, true);
+    }
+    if (!putRes.ok) {
+      const errJ = await putRes.json().catch(() => ({}));
+      throw new Error(errJ.message || ("HTTP " + putRes.status));
+    }
+    const resJson = await putRes.json();
+    _ghCachedSha = (resJson && resJson.content && resJson.content.sha) ? resJson.content.sha : null;
+    _ghLastSyncTime = new Date().toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", hour12:true });
+    _ghLastErr = "";
+    _ghSyncState = "connected";
+    updateGhSyncUI();
+    if (!silent) showToast(t("ghToastPushed"), "ok");
+    return true;
+  } catch (err) {
+    _ghSyncState = "error";
+    _ghLastErr = err.message || "Sync failed";
+    updateGhSyncUI();
+    if (!silent) showToast(t("ghToastPushErr") + " (" + _ghLastErr + ")", "err");
+    return false;
+  }
+}
+
+function scheduleGitHubPush() {
+  const cfg = getGhCfg();
+  if (!cfg.token || !cfg.owner || !cfg.repo) return;
+  clearTimeout(_ghPushTimer);
+  _ghSyncState = "syncing";
+  updateGhSyncUI();
+  _ghPushTimer = setTimeout(() => { pushToGitHub(false, false); }, 700);
+}
+
+async function saveGhSettings(e) {
+  e.preventDefault();
+  const cfg = {
+    owner: document.getElementById("ghOwner").value.trim(),
+    repo: document.getElementById("ghRepo").value.trim(),
+    branch: document.getElementById("ghBranch").value.trim() || "main",
+    path: document.getElementById("ghPath").value.trim() || "hub-config.json",
+    token: document.getElementById("ghToken").value.trim()
+  };
+  saveGhCfg(cfg);
+  _ghCachedSha = null;
+  const btn = document.getElementById("btnGhSavePush");
+  const origTxt = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ Syncing...";
+  let ok = false;
+  if (cfg.token) {
+    ok = await pushToGitHub(false, false);
+  } else {
+    ok = await pullFromGitHub(false);
+  }
+  btn.disabled = false;
+  btn.textContent = origTxt;
+  if (ok) closeModal("ghSyncModal");
+  return false;
+}
+
+async function manualGhPull() {
+  const cfg = {
+    owner: document.getElementById("ghOwner").value.trim(),
+    repo: document.getElementById("ghRepo").value.trim(),
+    branch: document.getElementById("ghBranch").value.trim() || "main",
+    path: document.getElementById("ghPath").value.trim() || "hub-config.json",
+    token: document.getElementById("ghToken").value.trim()
+  };
+  saveGhCfg(cfg);
+  await pullFromGitHub(false);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && (Date.now() - _ghLastPullTs > 120000)) {
+    pullFromGitHub(true);
+  }
+});
+
 // Init
 applyLang();
+updateGhSyncUI();
+pullFromGitHub(true);
 setInterval(updateClock, 1000);
 window.addEventListener("storage", updateStats);
 </script>
