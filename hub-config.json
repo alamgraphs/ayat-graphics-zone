@@ -1,6 +1,6 @@
 {
   "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
-  "updatedAt": "2026-12-03T14:30:14.049Z",
+  "updatedAt": "2026-12-03T14:30:22.909Z",
   "hubPortals": [
     {
       "id": "csc",
@@ -112,7 +112,7 @@
     },
     {
       "id": "abha",
-      "icon": "💳💳",
+      "icon": "💳",
       "name": "Health",
       "url": "https://abha.abdm.gov.in/abha/v3"
     },
