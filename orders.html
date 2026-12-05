@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC অর্ডার, বাকি খাতা ও ক্যাশ মেমো — AYAT GRAPHICS ZONE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root{
+  --bg:#f4f6fa; --surface:#ffffff; --surface2:#f8fafc; --surface3:#eef2f7;
+  --line:#e2e8f0; --line-strong:#cbd5e1;
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+
+  --brand:#1d4ed8; --brand-hover:#1e40af; --brand-soft:#eff6ff; --brand-border:#bfdbfe;
+  --brand-ring:rgba(29,78,216,.16); --brand-glow:rgba(29,78,216,.28);
+  --hero-grad:linear-gradient(125deg,#0b132b 0%,#172554 48%,#1d4ed8 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(37,99,235,.09), transparent 65%);
+
+  --ok:#047857; --ok-soft:#ecfdf5; --ok-border:#a7f3d0;
+  --warn:#b45309; --warn-soft:#fffbeb; --warn-border:#fde68a;
+  --danger:#dc2626; --danger-soft:#fef2f2; --danger-border:#fecaca;
+
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05), 0 6px 16px -6px rgba(15,23,42,.07);
+  --shadow-md:0 16px 36px -12px rgba(15,23,42,.15);
+}
+html[data-theme="emerald"]{
+  --brand:#047857; --brand-hover:#065f46; --brand-soft:#ecfdf5; --brand-border:#a7f3d0;
+  --brand-ring:rgba(4,120,87,.16); --brand-glow:rgba(4,120,87,.28);
+  --hero-grad:linear-gradient(125deg,#052e2b 0%,#064e3b 50%,#0f766e 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(4,120,87,.09), transparent 65%);
+}
+html[data-theme="indigo"]{
+  --brand:#4338ca; --brand-hover:#3730a3; --brand-soft:#eef2ff; --brand-border:#c7d2fe;
+  --brand-ring:rgba(67,56,202,.16); --brand-glow:rgba(67,56,202,.28);
+  --hero-grad:linear-gradient(125deg,#0f102b 0%,#1e1b4b 50%,#4338ca 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(67,56,202,.09), transparent 65%);
+}
+html[data-theme="slate"]{
+  --brand:#1e293b; --brand-hover:#0f172a; --brand-soft:#f1f5f9; --brand-border:#cbd5e1;
+  --brand-ring:rgba(30,41,59,.15); --brand-glow:rgba(15,23,42,.26);
+  --hero-grad:linear-gradient(125deg,#090d16 0%,#182032 52%,#293548 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(180,83,9,.08), transparent 65%);
+}
+html.dark{
+  --bg:#080c14; --surface:#101726; --surface2:#151e30; --surface3:#1d283d;
+  --line:#1f2c42; --line-strong:#32425e;
+  --ink:#f8fafc; --ink2:#cbd5e1; --muted:#94a3b8;
+  --brand:#3b82f6; --brand-hover:#60a5fa; --brand-soft:rgba(59,130,246,.14); --brand-border:rgba(59,130,246,.32);
+  --brand-ring:rgba(59,130,246,.22);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(59,130,246,.13), transparent 65%);
+  --ok:#34d399; --ok-soft:rgba(16,185,129,.14); --ok-border:rgba(52,211,153,.28);
+  --warn:#fbbf24; --warn-soft:rgba(245,158,11,.14); --warn-border:rgba(245,158,11,.30);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.14); --danger-border:rgba(248,113,113,.30);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.4); --shadow-md:0 18px 40px -10px rgba(0,0,0,.68);
+}
+html.dark[data-theme="emerald"]{ --brand:#10b981; --brand-hover:#34d399; --brand-soft:rgba(16,185,129,.15); --brand-border:rgba(16,185,129,.34); }
+html.dark[data-theme="indigo"]{ --brand:#818cf8; --brand-hover:#a5b4fc; --brand-soft:rgba(129,140,248,.15); --brand-border:rgba(129,140,248,.34); }
+html.dark[data-theme="slate"]{ --brand:#eab308; --brand-hover:#facc15; --brand-soft:rgba(234,179,8,.14); --brand-border:rgba(234,179,8,.34); }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  color:var(--ink);background:var(--bg-halo), var(--bg);background-attachment:fixed;
+  line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:60px;
+}
+h1,h2,h3,.kpi-val{font-family:'Plus Jakarta Sans','Inter','Hind Siliguri',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700;transition:all .16s ease}
+button:active{transform:scale(.97)}
+.hidden{display:none!important}
+
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:900;background:var(--hero-grad);color:#fff;
+  padding:11px 22px;border-bottom:2px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px -14px rgba(15,23,42,.55);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.tb-logo{
+  width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;
+}
+.topbar h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.2}
+.topbar small{display:block;font-size:10px;color:#fde68a;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px;font-weight:700}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.exec-swatches{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 7px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;
+}
+.exec-swatches .sw-dot{
+  width:14px;height:14px;border-radius:50%;padding:0;
+  border:1.5px solid rgba(255,255,255,.65);transition:transform .16s, box-shadow .16s;
+}
+.exec-swatches .sw-dot:hover{transform:scale(1.18)}
+.exec-swatches .sw-dot.active{box-shadow:0 0 0 2px #fff;transform:scale(1.1)}
+.sw-blue{background:linear-gradient(135deg,#1e3a8a,#3b82f6)}
+.sw-emerald{background:linear-gradient(135deg,#064e3b,#10b981)}
+.sw-indigo{background:linear-gradient(135deg,#1e1b4b,#818cf8)}
+.sw-slate{background:linear-gradient(135deg,#0f172a,#eab308)}
+
+.tb-btn{
+  padding:7.5px 13px;border-radius:10px;font-size:12.4px;font-weight:700;
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.tb-btn:hover{background:#fff;color:#0f172a;border-color:#fff}
+
+.wrap{max-width:1360px;margin:20px auto 0;padding:0 18px}
+
+/* KPI Strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.kpi-lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.kpi-val{font-size:25px;font-weight:800;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:11px;font-weight:700;color:var(--ok);margin-top:3px}
+.kpi-ico{
+  width:44px;height:44px;border-radius:12px;flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.ki-b{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-border)}
+.ki-g{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border)}
+.ki-y{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border)}
+.ki-r{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-border)}
+
+/* Main Split Grid */
+.main-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);
+}
+.card-head h2{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+
+.fg{margin-bottom:11px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+input, select, textarea{
+  width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13.5px;outline:none;transition:all .16s;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--brand-ring);
+}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+.due-preview{
+  padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px;
+  background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.due-preview.has-due{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-border)}
+
+.btn{
+  padding:9px 13px;border-radius:10px;font-size:12.8px;font-weight:700;
+  background:var(--surface2);color:var(--ink2);border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+}
+.btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px -6px var(--brand-glow)}
+.btn.primary:hover{background:var(--brand-hover);color:#fff}
+html.dark[data-theme="slate"] .btn.primary{color:#0f172a}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.wa{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn.wa:hover{background:#15803d;color:#fff}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-border)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn.sm{padding:5.5px 9px;font-size:11.8px;border-radius:8px}
+
+/* Filter Toolbar & Ledger Table */
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-bar input{flex:1;min-width:190px;padding:8px 12px;font-size:13px}
+.st-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.st-pill{
+  padding:5.5px 11px;border-radius:999px;font-size:11.8px;font-weight:700;
+  background:var(--surface2);color:var(--ink2);border:1px solid var(--line);
+}
+.st-pill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+html.dark[data-theme="slate"] .st-pill.active{color:#0f172a}
+
+.tbl-wrap{overflow-x:auto}
+table.ord-tbl{width:100%;border-collapse:collapse;min-width:700px}
+table.ord-tbl th, table.ord-tbl td{
+  padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle;
+}
+table.ord-tbl th{background:var(--surface2);color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+table.ord-tbl tbody tr:hover{background:var(--brand-soft)}
+
+.st-badge{
+  display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+}
+.st-Pending{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border)}
+.st-Processing{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-border)}
+.st-Ready{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border)}
+.st-Delivered{background:var(--surface3);color:var(--muted);border:1px solid var(--line-strong)}
+
+.money-due{color:var(--danger);font-weight:800}
+.money-paid{color:var(--ok);font-weight:800}
+
+/* Cash Memo Modal */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:9500;padding:16px;
+  background:rgba(15,23,42,.62);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal-box{
+  background:var(--surface);width:100%;max-width:580px;max-height:90vh;
+  border-radius:18px;border:1px solid var(--line-strong);box-shadow:var(--shadow-md);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.modal-head{
+  padding:13px 18px;background:var(--surface2);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.modal-body{padding:18px;overflow-y:auto;background:var(--surface3)}
+.modal-foot{padding:12px 18px;background:var(--surface2);border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+
+/* Printable Cash Memo Sheet (Always crisp white + black text) */
+#memoSheet{
+  background:#ffffff!important;color:#000000!important;border:1.5px solid #0f172a;
+  border-radius:6px;padding:22px 24px;font-family:'Inter','Hind Siliguri',sans-serif;
+}
+.memo-hdr{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px}
+.memo-hdr h2{margin:0;font-size:20px;font-weight:800;letter-spacing:.8px;color:#0f172a}
+.memo-hdr p{margin:3px 0 0;font-size:11.5px;color:#334155}
+.memo-meta{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+table.memo-tbl{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13px}
+table.memo-tbl th, table.memo-tbl td{border:1px solid #334155;padding:7px 10px;color:#000;background:#fff}
+table.memo-tbl th{background:#f1f5f9;font-weight:800}
+.memo-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;font-size:12px}
+.stamp-box{
+  display:inline-block;padding:4px 12px;border:2px solid #047857;color:#047857;
+  font-weight:800;border-radius:6px;font-size:12px;letter-spacing:1px;
+}
+.stamp-box.due{border-color:#dc2626;color:#dc2626}
+
+#toastBox{position:fixed;bottom:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{
+  padding:11px 16px;border-radius:11px;color:#fff;font-size:13px;font-weight:700;
+  box-shadow:0 12px 26px -8px rgba(15,23,42,.45);opacity:0;transform:translateX(20px);transition:all .22s;
+}
+.toast.show{opacity:1;transform:none}
+.toast.ok{background:#047857} .toast.err{background:#dc2626} .toast.info{background:#1d4ed8}
+
+@media (max-width:1080px){.main-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .topbar{padding:10px 14px}
+  .exec-swatches{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A5 portrait;margin:10mm}
+  body{background:#fff!important;padding:0!important;margin:0!important}
+  .topbar,.wrap,#toastBox,.modal-head,.modal-foot{display:none!important}
+  .modal-bg{position:static!important;background:#fff!important;padding:0!important;display:block!important}
+  .modal-box{max-width:none!important;max-height:none!important;border:none!important;box-shadow:none!important}
+  .modal-body{padding:0!important;background:#fff!important;overflow:visible!important}
+  #memoSheet{border:1.5px solid #000!important;box-shadow:none!important}
+}
+</style>
+<script>
+try{
+  if(localStorage.getItem('ayatDarkMode')==='1') document.documentElement.classList.add('dark');
+  var _at=localStorage.getItem('ayatAccentTheme_v1');
+  if(_at && ['blue','emerald','indigo','slate'].indexOf(_at)!==-1) document.documentElement.setAttribute('data-theme',_at);
+}catch(_){}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-logo">📒</div>
+  <div>
+    <h1>CSC অর্ডার, বাকি খাতা ও ক্যাশ মেমো</h1>
+    <small>AYAT GRAPHICS ZONE · Live Dashboard Sync</small>
+  </div>
+  <div class="tb-right">
+    <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান">
+      <button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button>
+      <button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button>
+      <button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button>
+      <button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button>
+    </div>
+    <a href="dashboard.html" class="tb-btn">🏠 Dashboard</a>
+    <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LIVE KPI SUMMARY -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-lbl">চলমান অর্ডার (Active)</div>
+        <div class="kpi-val" id="kActive">0</div>
+        <div class="kpi-sub" id="kTotal">মোট অর্ডার: 0</div>
+      </div>
+      <div class="kpi-ico ki-b">📋</div>
+    </div>
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-lbl">রেডি টু ডেলিভারি (Ready)</div>
+        <div class="kpi-val" id="kReady">0</div>
+        <div class="kpi-sub">কাস্টমারকে জানাতে পারেন</div>
+      </div>
+      <div class="kpi-ico ki-y">🔔</div>
+    </div>
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-lbl">মোট জমা টাকা (Collected)</div>
+        <div class="kpi-val" id="kPaid">₹0</div>
+        <div class="kpi-sub" id="kBilled">মোট বিল: ₹0</div>
+      </div>
+      <div class="kpi-ico ki-g">💵</div>
+    </div>
+    <div class="kpi-card">
+      <div>
+        <div class="kpi-lbl">মোট বাকি টাকা (Pending Due)</div>
+        <div class="kpi-val" style="color:var(--danger);" id="kDue">₹0</div>
+        <div class="kpi-sub" style="color:var(--warn);" id="kDueCnt">0 জন কাস্টমারের বাকি</div>
+      </div>
+      <div class="kpi-ico ki-r">💰</div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <section class="main-grid">
+    <!-- ADD / EDIT ORDER FORM -->
+    <div class="card">
+      <div class="card-head">
+        <h2 id="formHeading">➕ নতুন অর্ডার এন্ট্রি</h2>
+        <button type="button" class="btn sm hidden" id="btnCancelEdit" onclick="resetForm()">✕ Cancel</button>
+      </div>
+      <form onsubmit="return saveOrder(event)">
+        <input type="hidden" id="ordId">
+        <div class="fg">
+          <label>কাস্টমারের নাম (Customer Name) *</label>
+          <input type="text" id="oCustomer" required placeholder="যেমন: Rahim Uddin">
+        </div>
+        <div class="g2 fg">
+          <div>
+            <label>মোবাইল নম্বর (WhatsApp)</label>
+            <input type="tel" id="oPhone" maxlength="12" placeholder="10-digit number">
+          </div>
+          <div>
+            <label>তারিখ (Date)</label>
+            <input type="date" id="oDate">
+          </div>
+        </div>
+        <div class="g2 fg">
+          <div>
+            <label>সার্ভিসের ধরণ (Service) *</label>
+            <select id="oService">
+              <option value="PAN Card">PAN Card (New / Correction)</option>
+              <option value="PRTC">PRTC (বাসিন্দা সনদ)</option>
+              <option value="Birth / Death Cert">Birth / Death Certificate</option>
+              <option value="OBC / Caste / Income">OBC / Caste / Income Cert</option>
+              <option value="Land Khatian / ROR">Land Khatian / Jami / ROR</option>
+              <option value="Affidavit / Marriage">Notary Affidavit / Marriage</option>
+              <option value="Agreement / e-Stamp">Agreement / e-Stamp</option>
+              <option value="Flight / Passport">Flight Ticket / Passport</option>
+              <option value="Insurance / Banking">Insurance / DigiPay</option>
+              <option value="Photo / Xerox / Print">Photo / ID / Xerox Print</option>
+              <option value="Other CSC Service">Other CSC Service</option>
+            </select>
+          </div>
+          <div>
+            <label>কাজের স্ট্যাটাস (Status)</label>
+            <select id="oStatus">
+              <option value="Pending">Pending (বাকি আছে)</option>
+              <option value="Processing">Processing (চলছে)</option>
+              <option value="Ready">Ready (তৈরি আছে)</option>
+              <option value="Delivered">Delivered (ডেলিভারি সম্পন্ন)</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>কাজের বিবরণ / অ্যাপ্লিকেশন নং (Optional)</label>
+          <input type="text" id="oDetails" placeholder="যেমন: Ack No. / 2 Copies / Urgent">
+        </div>
+        <div class="g2 fg">
+          <div>
+            <label>মোট বিল (Total ₹) *</label>
+            <input type="number" id="oTotal" min="0" required placeholder="0" oninput="updateDuePreview()">
+          </div>
+          <div>
+            <label>জমা / অগ্রিম (Paid ₹)</label>
+            <input type="number" id="oPaid" min="0" value="0" placeholder="0" oninput="updateDuePreview()">
+          </div>
+        </div>
+        <div class="due-preview" id="duePreviewBox">
+          <span>বাকি টাকা (Due):</span>
+          <b id="duePreviewVal">₹0 (Paid)</b>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn" style="flex:0.7;" onclick="markFullPaidForm()">✅ Full Paid</button>
+          <button type="submit" class="btn primary" style="flex:1.3;" id="btnSubmitOrder">💾 অর্ডার সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ORDERS & DUE LEDGER TABLE -->
+    <div class="card">
+      <div class="card-head">
+        <h2>📒 অর্ডার ও বাকি খাতা (<span id="listCnt">0</span>)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sm" onclick="exportCSV()">📊 Excel (CSV)</button>
+          <button type="button" class="btn sm" onclick="exportBackup()">📥 Backup</button>
+          <button type="button" class="btn sm" onclick="document.getElementById('bakInput').click()">📤 Restore</button>
+          <input type="file" id="bakInput" accept=".json" class="hidden" onchange="importBackup(event)">
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="ordSearch" placeholder="🔍 কাস্টমারের নাম, ফোন, মেমো বা সার্ভিস খুঁজুন..." oninput="renderOrders()">
+      </div>
+      <div class="st-pills" id="stPills"></div>
+
+      <div class="tbl-wrap">
+        <table class="ord-tbl">
+          <thead>
+            <tr>
+              <th>মেমো ও তারিখ</th>
+              <th>কাস্টমার ও সার্ভিস</th>
+              <th>হিসাব (₹)</th>
+              <th>স্ট্যাটাস</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="ordBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PRINTABLE CASH MEMO MODAL -->
+<div class="modal-bg" id="memoModal" onclick="if(event.target===this) closeMemo()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🧾 ক্যাশ মেমো / রসিদ প্রিভিউ</h3>
+      <button type="button" class="btn sm" onclick="closeMemo()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="memoSheet"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" onclick="closeMemo()">বন্ধ করুন</button>
+      <button type="button" class="btn primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox"></div>
+
+<script>
+const ORDERS_KEY = "ayatOrders_v1";
+let _filter = "all";
+
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = id => (document.getElementById(id)?.value || "").trim();
+
+function showToast(msg, type){
+  const box = document.getElementById("toastBox");
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "info");
+  el.textContent = msg;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 220); }, 2800);
+}
+
+function getOrders(){
+  try { const a = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+}
+function saveOrders(arr){
+  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(arr)); } catch (_) {}
+}
+function nextMemoNo(list){
+  const nums = list.map(o => parseInt(String(o.memoNo || "").replace(/\D/g, ""), 10)).filter(n => !isNaN(n));
+  const max = nums.length ? Math.max(...nums) : 1000;
+  return "AGZ-" + (max + 1);
+}
+function todayIso(){
+  const d = new Date(), p = n => (n < 10 ? "0" : "") + n;
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+function fmtDate(iso){
+  if (!iso) return "—";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
+}
+
+function updateDuePreview(){
+  const tot = Math.max(0, Number(val("oTotal")) || 0);
+  const pd = Math.max(0, Number(val("oPaid")) || 0);
+  const due = Math.max(0, tot - pd);
+  const box = document.getElementById("duePreviewBox");
+  const v = document.getElementById("duePreviewVal");
+  box.classList.toggle("has-due", due > 0);
+  v.textContent = due > 0 ? `₹${due.toLocaleString("en-IN")} বাকি` : "₹0 (সম্পূর্ণ পরিশোধ)";
+}
+function markFullPaidForm(){
+  document.getElementById("oPaid").value = val("oTotal") || 0;
+  updateDuePreview();
+}
+
+function saveOrder(e){
+  e.preventDefault();
+  const id = val("ordId");
+  const total = Math.max(0, Number(val("oTotal")) || 0);
+  const paid = Math.max(0, Number(val("oPaid")) || 0);
+  const list = getOrders();
+  const idx = id ? list.findIndex(x => x.id === id) : -1;
+  const existing = idx >= 0 ? list[idx] : null;
+  const item = {
+    id: existing ? existing.id : ("ord_" + Date.now()),
+    memoNo: existing ? existing.memoNo : nextMemoNo(list),
+    date: val("oDate") || todayIso(),
+    ts: existing ? existing.ts : Date.now(),
+    customer: val("oCustomer"),
+    phone: val("oPhone").replace(/\D/g, ""),
+    service: val("oService"),
+    details: val("oDetails"),
+    total: total,
+    paid: paid,
+    status: val("oStatus") || "Pending"
+  };
+  if (idx >= 0) list[idx] = item;
+  else list.unshift(item);
+  saveOrders(list);
+  resetForm();
+  renderOrders();
+  showToast(idx >= 0 ? "✅ অর্ডার আপডেট হয়েছে!" : "✅ নতুন অর্ডার সেভ হয়েছে!", "ok");
+  return false;
+}
+
+function resetForm(){
+  document.getElementById("ordId").value = "";
+  document.getElementById("oCustomer").value = "";
+  document.getElementById("oPhone").value = "";
+  document.getElementById("oDate").value = todayIso();
+  document.getElementById("oService").value = "PAN Card";
+  document.getElementById("oStatus").value = "Pending";
+  document.getElementById("oDetails").value = "";
+  document.getElementById("oTotal").value = "";
+  document.getElementById("oPaid").value = "0";
+  document.getElementById("formHeading").textContent = "➕ নতুন অর্ডার এন্ট্রি";
+  document.getElementById("btnSubmitOrder").textContent = "💾 অর্ডার সেভ করুন";
+  document.getElementById("btnCancelEdit").classList.add("hidden");
+  updateDuePreview();
+}
+
+function editOrder(id){
+  const o = getOrders().find(x => x.id === id); if (!o) return;
+  document.getElementById("ordId").value = o.id;
+  document.getElementById("oCustomer").value = o.customer || "";
+  document.getElementById("oPhone").value = o.phone || "";
+  document.getElementById("oDate").value = o.date || todayIso();
+  document.getElementById("oService").value = o.service || "Other CSC Service";
+  document.getElementById("oStatus").value = o.status || "Pending";
+  document.getElementById("oDetails").value = o.details || "";
+  document.getElementById("oTotal").value = o.total || 0;
+  document.getElementById("oPaid").value = o.paid || 0;
+  document.getElementById("formHeading").textContent = `✏️ এডিট (${o.memoNo})`;
+  document.getElementById("btnSubmitOrder").textContent = "💾 আপডেট সেভ করুন";
+  document.getElementById("btnCancelEdit").classList.remove("hidden");
+  updateDuePreview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function settleDue(id){
+  const list = getOrders();
+  const o = list.find(x => x.id === id); if (!o) return;
+  const due = Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0));
+  if (due <= 0) return;
+  const amtStr = prompt(`${o.customer}-এর বাকি ₹${due}। কত টাকা জমা দিচ্ছেন?`, String(due));
+  if (amtStr === null) return;
+  const add = Number(amtStr);
+  if (isNaN(add) || add <= 0) { showToast("❌ সঠিক টাকার পরিমাণ দিন।", "err"); return; }
+  o.paid = Math.min(Number(o.total) || 0, (Number(o.paid) || 0) + add);
+  saveOrders(list);
+  renderOrders();
+  showToast(`✅ ₹${add.toLocaleString("en-IN")} জমা যুক্ত হয়েছে!`, "ok");
+}
+
+function quickStatus(id, st){
+  const list = getOrders();
+  const o = list.find(x => x.id === id); if (!o) return;
+  o.status = st;
+  saveOrders(list);
+  renderOrders();
+  showToast(`📌 স্ট্যাটাস আপডেট: ${st}`, "info");
+}
+
+function delOrder(id){
+  if (!confirm("এই অর্ডার রেকর্ডটি স্থায়ীভাবে মুছতে চান?")) return;
+  saveOrders(getOrders().filter(x => x.id !== id));
+  renderOrders();
+  showToast("🗑️ অর্ডার মুছে ফেলা হয়েছে।", "info");
+}
+
+function sendWA(id){
+  const o = getOrders().find(x => x.id === id); if (!o) return;
+  const due = Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0));
+  let msg = `*AYAT GRAPHICS ZONE — অর্ডার আপডেট*\n\nপ্রিয় *${o.customer}*,\nআপনার *${o.service}* (মেমো: ${o.memoNo}) কাজটির বর্তমান স্ট্যাটাস: *${o.status}*।`;
+  if (o.status === "Ready") msg += `\n✅ আপনার কাজটি সম্পন্ন হয়ে গেছে। অনুগ্রহ করে দোকান থেকে সংগ্রহ করুন।`;
+  if (due > 0) msg += `\n\n💰 মোট বিল: ₹${Number(o.total).toLocaleString("en-IN")}\n✅ জমা: ₹${Number(o.paid).toLocaleString("en-IN")}\n⚠️ *বাকি টাকা: ₹${due.toLocaleString("en-IN")}*`;
+  else msg += `\n\n✅ সম্পূর্ণ পেমেন্ট পরিশোধিত (₹${Number(o.total).toLocaleString("en-IN")})।`;
+  msg += `\n\n— *Alam Hossain · AYAT GRAPHICS ZONE*\n📍 Near Sonamura Court · 📞 +91 9436925172`;
+  const ph = (o.phone || "").length === 10 ? ("91" + o.phone) : (o.phone || "");
+  window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function openMemo(id){
+  const o = getOrders().find(x => x.id === id); if (!o) return;
+  const tot = Number(o.total) || 0, pd = Number(o.paid) || 0, due = Math.max(0, tot - pd);
+  document.getElementById("memoSheet").innerHTML = `
+    <div class="memo-hdr">
+      <h2>AYAT GRAPHICS ZONE</h2>
+      <p>CSC · Xerox · Notary Affidavit · Agreement · Online Services</p>
+      <p>Near Sonamura Court, Sonamura, Sepahijala, Tripura, Pin-799131 · 📞 +91 9436925172</p>
+    </div>
+    <div class="memo-meta">
+      <div><b>Cash Memo No:</b> ${esc(o.memoNo)}<br><b>Customer:</b> ${esc(o.customer)}${o.phone ? `<br><b>Mobile:</b> ${esc(o.phone)}` : ""}</div>
+      <div style="text-align:right;"><b>Date:</b> ${esc(fmtDate(o.date))}<br><b>Status:</b> ${esc(o.status)}</div>
+    </div>
+    <table class="memo-tbl">
+      <thead><tr><th style="width:10%;text-align:center;">Sl</th><th>Service / Description</th><th style="width:26%;text-align:right;">Amount (₹)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td><b>${esc(o.service)}</b>${o.details ? `<br><small>${esc(o.details)}</small>` : ""}</td>
+          <td style="text-align:right;font-weight:700;">₹${tot.toLocaleString("en-IN")}/-</td>
+        </tr>
+        <tr><td colspan="2" style="text-align:right;font-weight:700;">Paid / Advance</td><td style="text-align:right;font-weight:700;color:#047857;">₹${pd.toLocaleString("en-IN")}/-</td></tr>
+        <tr><td colspan="2" style="text-align:right;font-weight:800;">Balance Due</td><td style="text-align:right;font-weight:800;color:${due > 0 ? '#dc2626' : '#047857'};">₹${due.toLocaleString("en-IN")}/-</td></tr>
+      </tbody>
+    </table>
+    <div class="memo-foot">
+      <div><span class="stamp-box ${due > 0 ? 'due' : ''}">${due > 0 ? 'DUE: ₹' + due.toLocaleString("en-IN") : 'PAID IN FULL'}</span></div>
+      <div style="text-align:center;">______________________<br><b>Authorized Signature</b><br><small>AYAT GRAPHICS ZONE</small></div>
+    </div>
+  `;
+  document.getElementById("memoModal").classList.add("open");
+}
+function closeMemo(){ document.getElementById("memoModal").classList.remove("open"); }
+
+function renderFilterPills(all){
+  const dueCnt = all.filter(o => Math.max(0, (Number(o.total)||0) - (Number(o.paid)||0)) > 0).length;
+  const activeCnt = all.filter(o => o.status !== "Delivered").length;
+  const pills = [
+    { id:"all", lbl:`সব (${all.length})` },
+    { id:"active", lbl:`চলমান (${activeCnt})` },
+    { id:"due", lbl:`⚠️ শুধু বাকি (${dueCnt})` },
+    { id:"Pending", lbl:"Pending" },
+    { id:"Processing", lbl:"Processing" },
+    { id:"Ready", lbl:"Ready" },
+    { id:"Delivered", lbl:"Delivered" }
+  ];
+  document.getElementById("stPills").innerHTML = pills.map(p =>
+    `<button type="button" class="st-pill ${_filter === p.id ? 'active' : ''}" onclick="_filter='${p.id}';renderOrders()">${p.lbl}</button>`
+  ).join("");
+}
+
+function renderOrders(){
+  const all = getOrders();
+  renderFilterPills(all);
+
+  // KPIs
+  const active = all.filter(o => o.status !== "Delivered").length;
+  const ready = all.filter(o => o.status === "Ready").length;
+  const billed = all.reduce((s, o) => s + (Number(o.total) || 0), 0);
+  const paid = all.reduce((s, o) => s + (Number(o.paid) || 0), 0);
+  const due = all.reduce((s, o) => s + Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0)), 0);
+  const dueCustomers = all.filter(o => Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0)) > 0).length;
+
+  document.getElementById("kActive").textContent = active;
+  document.getElementById("kTotal").textContent = "মোট অর্ডার: " + all.length;
+  document.getElementById("kReady").textContent = ready;
+  document.getElementById("kPaid").textContent = "₹" + paid.toLocaleString("en-IN");
+  document.getElementById("kBilled").textContent = "মোট বিল: ₹" + billed.toLocaleString("en-IN");
+  document.getElementById("kDue").textContent = "₹" + due.toLocaleString("en-IN");
+  document.getElementById("kDueCnt").textContent = dueCustomers > 0 ? `${dueCustomers}টি অর্ডারে বাকি আছে` : "সব টাকা পরিশোধিত";
+
+  const q = val("ordSearch").toLowerCase();
+  const filtered = all.filter(o => {
+    const oDue = Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0));
+    if (_filter === "active" && o.status === "Delivered") return false;
+    if (_filter === "due" && oDue <= 0) return false;
+    if (["Pending","Processing","Ready","Delivered"].includes(_filter) && o.status !== _filter) return false;
+    if (q) {
+      const hay = `${o.memoNo} ${o.customer} ${o.phone} ${o.service} ${o.details} ${o.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("listCnt").textContent = filtered.length;
+  const tb = document.getElementById("ordBody");
+  if (!filtered.length) {
+    tb.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:22px;">কোনো অর্ডার পাওয়া যায়নি। বাম পাশ থেকে নতুন অর্ডার যোগ করুন।</td></tr>`;
+    return;
+  }
+
+  tb.innerHTML = filtered.map(o => {
+    const tot = Number(o.total) || 0, pd = Number(o.paid) || 0, oDue = Math.max(0, tot - pd);
+    return `
+      <tr>
+        <td><b>${esc(o.memoNo)}</b><br><small style="color:var(--muted);">${esc(fmtDate(o.date))}</small></td>
+        <td>
+          <b>${esc(o.customer)}</b>${o.phone ? ` <small style="color:var(--muted);">(${esc(o.phone)})</small>` : ""}<br>
+          <span style="color:var(--brand);font-weight:700;font-size:12px;">${esc(o.service)}</span>
+          ${o.details ? `<br><small style="color:var(--muted);">${esc(o.details)}</small>` : ""}
+        </td>
+        <td>
+          মোট: <b>₹${tot.toLocaleString("en-IN")}</b><br>
+          ${oDue > 0
+            ? `<span class="money-due">বাকি: ₹${oDue.toLocaleString("en-IN")}</span>`
+            : `<span class="money-paid">✅ Paid</span>`}
+        </td>
+        <td>
+          <select style="padding:5px 8px;font-size:12px;font-weight:700;width:auto;" onchange="quickStatus('${o.id}',this.value)">
+            ${["Pending","Processing","Ready","Delivered"].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join("")}
+          </select>
+        </td>
+        <td>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${oDue > 0 ? `<button type="button" class="btn sm ok" onclick="settleDue('${o.id}')" title="বাকি টাকা জমা নিন">₹ জমা</button>` : ""}
+            <button type="button" class="btn sm wa" onclick="sendWA('${o.id}')" title="WhatsApp রিমাইন্ডার">WA</button>
+            <button type="button" class="btn sm primary" onclick="openMemo('${o.id}')" title="ক্যাশ মেমো প্রিন্ট">🧾 Memo</button>
+            <button type="button" class="btn sm" onclick="editOrder('${o.id}')" title="এডিট">✏️</button>
+            <button type="button" class="btn sm danger" onclick="delOrder('${o.id}')" title="ডিলিট">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function exportBackup(){
+  const blob = new Blob([JSON.stringify({ app:"AYAT_CSC_ORDERS", orders:getOrders(), exportedAt:new Date().toISOString() }, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Ayat_Orders_Backup_${todayIso()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast("📥 অর্ডার ব্যাকআপ ডাউনলোড হয়েছে!", "ok");
+}
+function importBackup(ev){
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (Array.isArray(d.orders)) {
+        const cur = getOrders(), ids = new Set(cur.map(x => x.id));
+        const merged = cur.concat(d.orders.filter(x => x && !ids.has(x.id))).sort((a,b) => (b.ts||0) - (a.ts||0));
+        saveOrders(merged); renderOrders(); showToast("📤 ব্যাকআপ রিস্টোর সফল!", "ok");
+      } else showToast("❌ সঠিক ফাইল নয়।", "err");
+    } catch (_) { showToast("❌ সঠিক JSON ফাইল নয়।", "err"); }
+    ev.target.value = "";
+  };
+  rd.readAsText(f);
+}
+function exportCSV(){
+  const rows = [["Memo No","Date","Customer","Phone","Service","Details","Total","Paid","Due","Status"]];
+  getOrders().forEach(o => {
+    const due = Math.max(0, (Number(o.total)||0) - (Number(o.paid)||0));
+    rows.push([o.memoNo, o.date, o.customer, o.phone, o.service, o.details, o.total, o.paid, due, o.status]);
+  });
+  const csv = "\ufeff" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type:"text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Ayat_Orders_${todayIso()}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast("📊 Excel (CSV) ফাইল ডাউনলোড হয়েছে!", "ok");
+}
+
+// Theme & Accent Sync
+function syncThemeBtn(){
+  const d = document.documentElement.classList.contains("dark");
+  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+}
+function toggleTheme(){
+  const d = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+  syncThemeBtn();
+}
+function syncAccentDots(){
+  const cur = document.documentElement.getAttribute("data-theme") || "blue";
+  document.querySelectorAll(".exec-swatches .sw-dot").forEach(b => b.classList.toggle("active", b.dataset.accent === cur));
+}
+function setAccentTheme(name){
+  if (name === "blue") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", name);
+  try { localStorage.setItem("ayatAccentTheme_v1", name); } catch (_) {}
+  syncAccentDots();
+}
+window.addEventListener("storage", e => {
+  if (e.key === "ayatAccentTheme_v1") {
+    const v = e.newValue || "blue";
+    if (v === "blue") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", v);
+    syncAccentDots();
+  }
+  if (e.key === "ayatDarkMode") { document.documentElement.classList.toggle("dark", e.newValue === "1"); syncThemeBtn(); }
+  if (e.key === ORDERS_KEY) renderOrders();
+});
+
+// Init
+document.getElementById("oDate").value = todayIso();
+syncThemeBtn();
+syncAccentDots();
+updateDuePreview();
+renderOrders();
+</script>
+</body>
+</html>
