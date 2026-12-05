@@ -3,633 +3,2805 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>পাসপোর্ট ফটো ও ID প্রিন্ট মেকার — AYAT GRAPHICS ZONE</title>
+<title>অ্যাডভান্সড পাসপোর্ট ফটো, মাল্টি-PVC ID ও স্বাক্ষর স্টুডিও PRO — AYAT GRAPHICS ZONE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-:root {
-  --bg:#f2f5fb; --surface:#fff; --surface2:#f8faff; --line:#e1e7f3;
-  --ink:#0f172a; --ink2:#475569; --navy:#0b1b36; --navy2:#163360; --gold:#d4a33b; --ok:#059669;
-  --shadow:0 4px 14px -4px rgba(15,23,42,.12);
-}
-html.dark {
-  --bg:#070d19; --surface:#0f192b; --surface2:#152238; --line:#233452;
-  --ink:#f1f5f9; --ink2:#cbd5e1; --gold:#e8be5a;
-}
-* { box-sizing:border-box; }
-body { margin:0; font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif; background:var(--bg); color:var(--ink); padding-bottom:40px; }
-a { text-decoration:none; color:inherit; }
-button { font-family:inherit; cursor:pointer; border:none; border-radius:10px; font-weight:800; transition:all .16s; }
-button:active { transform:scale(.97); }
-.hidden { display:none !important; }
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-.topbar {
-  position:sticky; top:0; z-index:900; background:linear-gradient(135deg,var(--navy),var(--navy2));
-  color:#fff; padding:11px 18px; border-bottom:3px solid var(--gold);
-  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-}
-.topbar h1 { margin:0; font-size:17px; font-weight:800; }
-.topbar small { display:block; font-size:10.5px; color:#fde68a; letter-spacing:1.4px; text-transform:uppercase; }
-.tb-right { margin-left:auto; display:flex; gap:8px; }
-.tb-btn {
-  padding:7px 13px; border-radius:999px; font-size:12px; font-weight:800;
-  background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.4);
-}
-.tb-btn:hover { background:var(--gold); color:#0b172a; }
+:root, html:not(.dark){
+  --bg:#f4f6fa; --surface:#ffffff; --surface2:#f8fafc; --surface3:#eef2f7;
+  --line:#e2e8f0; --line-strong:#cbd5e1;
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b;
 
-.wrap { max-width:1240px; margin:18px auto 0; padding:0 16px; }
-.tabs { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
-.tab-btn {
-  padding:11px 18px; font-size:14px; background:var(--surface); color:var(--ink2);
-  border:1.5px solid var(--line); box-shadow:var(--shadow);
-}
-.tab-btn.active { background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fde68a; border-color:var(--navy); }
+  --brand:#1d4ed8; --brand-hover:#1e40af; --brand-soft:#eff6ff; --brand-border:#bfdbfe;
+  --brand-ring:rgba(29,78,216,.16); --brand-glow:rgba(29,78,216,.28);
+  --hero-grad:linear-gradient(125deg,#0b132b 0%,#172554 48%,#1d4ed8 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(37,99,235,.09), transparent 65%);
 
-.grid-main { display:grid; grid-template-columns:360px 1fr; gap:18px; align-items:start; }
-.panel {
-  background:var(--surface); border:1px solid var(--line); border-radius:18px;
-  padding:16px; box-shadow:var(--shadow);
-}
-.fg { margin-bottom:12px; }
-label { display:block; font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:4px; }
-input[type="file"], select, input[type="range"], input[type="number"] {
-  width:100%; padding:8px 10px; border-radius:10px; border:1.5px solid var(--line);
-  background:var(--surface2); color:var(--ink); font-family:inherit; font-size:13px;
-}
-input[type="range"] { padding:4px 0; border:none; background:transparent; }
-.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.btn-primary {
-  width:100%; padding:12px; font-size:14px; background:linear-gradient(135deg,var(--navy),var(--navy2));
-  color:#fde68a; margin-top:6px;
-}
-.btn-ok { width:100%; padding:11px; font-size:13.5px; background:#059669; color:#fff; margin-top:8px; }
+  --ok:#047857; --ok-soft:#ecfdf5; --ok-border:#a7f3d0;
+  --gold:#d97706; --gold-soft:#fffbeb; --gold-border:#fde68a;
+  --danger:#dc2626; --danger-soft:#fef2f2; --danger-border:#fecaca;
 
-.preview-area {
-  background:var(--surface); border:1px solid var(--line); border-radius:18px;
-  padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; overflow-x:auto;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05), 0 6px 16px -6px rgba(15,23,42,.07);
+  --shadow-md:0 16px 36px -12px rgba(15,23,42,.16);
 }
-.sheet-info { font-size:12px; font-weight:700; color:var(--ink2); margin-bottom:12px; }
+html[data-theme="emerald"]{
+  --brand:#047857; --brand-hover:#065f46; --brand-soft:#ecfdf5; --brand-border:#a7f3d0;
+  --brand-ring:rgba(4,120,87,.16); --brand-glow:rgba(4,120,87,.28);
+  --hero-grad:linear-gradient(125deg,#052e2b 0%,#064e3b 50%,#0f766e 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(4,120,87,.09), transparent 65%);
+}
+html[data-theme="indigo"]{
+  --brand:#4338ca; --brand-hover:#3730a3; --brand-soft:#eef2ff; --brand-border:#c7d2fe;
+  --brand-ring:rgba(67,56,202,.16); --brand-glow:rgba(67,56,202,.28);
+  --hero-grad:linear-gradient(125deg,#0f102b 0%,#1e1b4b 50%,#4338ca 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(67,56,202,.09), transparent 65%);
+}
+html[data-theme="slate"]{
+  --brand:#1e293b; --brand-hover:#0f172a; --brand-soft:#f1f5f9; --brand-border:#cbd5e1;
+  --brand-ring:rgba(30,41,59,.15); --brand-glow:rgba(15,23,42,.26);
+  --hero-grad:linear-gradient(125deg,#090d16 0%,#182032 52%,#293548 100%);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(180,83,9,.08), transparent 65%);
+}
+html.dark{
+  --bg:#080c14; --surface:#101726; --surface2:#151e30; --surface3:#1d283d;
+  --line:#1f2c42; --line-strong:#32425e;
+  --ink:#f8fafc; --ink2:#cbd5e1; --muted:#94a3b8;
+  --brand:#3b82f6; --brand-hover:#60a5fa; --brand-soft:rgba(59,130,246,.14); --brand-border:rgba(59,130,246,.32);
+  --brand-ring:rgba(59,130,246,.22);
+  --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(59,130,246,.13), transparent 65%);
+  --ok:#34d399; --ok-soft:rgba(16,185,129,.14); --ok-border:rgba(52,211,153,.28);
+  --gold:#fbbf24; --gold-soft:rgba(245,158,11,.14); --gold-border:rgba(245,158,11,.30);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.14); --danger-border:rgba(248,113,113,.30);
+  --shadow-sm:0 4px 16px rgba(0,0,0,.45); --shadow-md:0 18px 40px -12px rgba(0,0,0,.7);
+}
+html.dark[data-theme="emerald"]{ --brand:#10b981; --brand-hover:#34d399; --brand-soft:rgba(16,185,129,.15); --brand-border:rgba(16,185,129,.34); }
+html.dark[data-theme="indigo"]{ --brand:#818cf8; --brand-hover:#a5b4fc; --brand-soft:rgba(129,140,248,.15); --brand-border:rgba(129,140,248,.34); }
+html.dark[data-theme="slate"]{ --brand:#eab308; --brand-hover:#facc15; --brand-soft:rgba(234,179,8,.14); --brand-border:rgba(234,179,8,.34); }
 
-/* Printable Sheets */
-.print-sheet {
-  background:#fff; box-shadow:0 14px 36px -12px rgba(0,0,0,.35);
-  border:1px solid #cbd5e1; padding:6mm; display:flex; flex-wrap:wrap;
-  align-content:flex-start; justify-content:center; gap:3mm;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  background:var(--bg-halo), var(--bg); background-attachment:fixed;
+  color:var(--ink); line-height:1.48; padding-bottom:54px; -webkit-font-smoothing:antialiased;
 }
-.sheet-4x6 { width:152.4mm; min-height:101.6mm; }
-.sheet-a4 { width:210mm; min-height:297mm; padding:10mm; }
-.pp-tile {
-  width:35mm; height:45mm; overflow:hidden; position:relative; background:#f8fafc;
-  border:0.3mm solid #94a3b8; flex:none;
-}
-.pp-tile.no-border { border:none; }
-.pp-tile img { width:100%; height:100%; object-fit:cover; display:block; }
+h1,h2,h3{font-family:'Plus Jakarta Sans','Inter','Hind Siliguri',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700;transition:all .16s ease}
+button:active{transform:scale(.97)}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:rgba(100,116,139,.34);border-radius:7px}
 
-.id-sheet {
-  width:210mm; min-height:297mm; background:#fff; padding:15mm 12mm;
-  box-shadow:0 14px 36px -12px rgba(0,0,0,.35); border:1px solid #cbd5e1;
-  display:flex; flex-wrap:wrap; gap:8mm; justify-content:center; align-content:flex-start;
+/* Topbar */
+.topbar{
+  position:sticky;top:0;z-index:900;background:var(--hero-grad);color:#fff;
+  padding:11px 22px;border-bottom:2px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px -14px rgba(15,23,42,.55);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
 }
-.id-card-box {
-  width:85.6mm; height:54mm; border:0.35mm dashed #64748b; border-radius:3mm;
-  overflow:hidden; background:#f8fafc; display:flex; align-items:center; justify-content:center;
-  position:relative; flex:none;
+.tb-logo{
+  width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;
 }
-.id-card-box.solid-b { border:0.4mm solid #000; }
-.id-card-box.no-b { border:none; }
-.id-card-box img { width:100%; height:100%; object-fit:fill; display:block; }
-.id-placeholder { font-size:12px; color:#94a3b8; font-weight:700; text-align:center; padding:8px; }
+.topbar h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.2}
+.topbar small{display:block;font-size:10px;color:#fde68a;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;font-weight:700}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exec-swatches{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 7px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;
+}
+.exec-swatches .sw-dot{
+  width:14px;height:14px;border-radius:50%;padding:0;
+  border:1.5px solid rgba(255,255,255,.65);transition:transform .16s, box-shadow .16s;
+}
+.exec-swatches .sw-dot:hover{transform:scale(1.18)}
+.exec-swatches .sw-dot.active{box-shadow:0 0 0 2px #fff;transform:scale(1.1)}
+.sw-blue{background:linear-gradient(135deg,#1e3a8a,#3b82f6)}
+.sw-emerald{background:linear-gradient(135deg,#064e3b,#10b981)}
+.sw-indigo{background:linear-gradient(135deg,#1e1b4b,#818cf8)}
+.sw-slate{background:linear-gradient(135deg,#0f172a,#eab308)}
+.tb-btn{
+  padding:7.5px 13px;border-radius:10px;font-size:12.4px;font-weight:700;
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.tb-btn:hover{background:#fff;color:#0f172a;border-color:#fff}
 
-@media (max-width:920px) { .grid-main { grid-template-columns:1fr; } }
-@media print {
-  body { background:#fff !important; padding:0 !important; margin:0 !important; }
-  .topbar, .tabs, .panel, .sheet-info { display:none !important; }
-  .wrap, .grid-main, .preview-area { display:block; padding:0; margin:0; border:none; box-shadow:none; background:#fff; overflow:visible; }
-  .print-sheet, .id-sheet { box-shadow:none !important; border:none !important; margin:0 auto !important; }
+/* Main Container & Tabs */
+.wrap{max-width:1460px;margin:18px auto 0;padding:0 18px}
+.tabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{
+  padding:10.5px 17px;font-size:13.5px;font-weight:700;border-radius:12px;
+  background:var(--surface);color:var(--ink2);border:1px solid var(--line-strong);
+  box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:7px;
+}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.tab-btn.active{
+  background:var(--brand);color:#fff;border-color:var(--brand);
+  box-shadow:0 8px 18px -6px var(--brand-glow);
+}
+html.dark[data-theme="slate"] .tab-btn.active{color:#0f172a}
+.pro-pill{
+  font-size:9.5px;padding:1.5px 6px;border-radius:999px;font-weight:800;letter-spacing:.4px;
+  background:rgba(255,255,255,.22);color:inherit;
+}
+
+/* Grid & Panels */
+.grid-main{display:grid;grid-template-columns:460px minmax(0,1fr);gap:18px;align-items:start}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;box-shadow:var(--shadow-sm);
+}
+.panel-sticky{position:sticky;top:74px;max-height:calc(100vh - 92px);overflow-y:auto}
+.sec-h{
+  font-size:11.8px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--brand);padding:6px 0 5px;margin:13px 0 9px;border-bottom:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.sec-h:first-child{margin-top:0}
+
+.fg{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+input[type="text"],input[type="number"],input[type="date"],select{
+  width:100%;padding:8.5px 11px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--surface2);color:var(--ink);font-family:inherit;font-size:13px;outline:none;transition:all .16s;
+}
+input[type="text"]:focus,input[type="number"]:focus,select:focus{
+  border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px var(--brand-ring);
+}
+input[type="range"]{width:100%;accent-color:var(--brand);cursor:pointer;margin:2px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+
+/* Upload Dropzone */
+.dropzone{
+  border:2px dashed var(--brand-border);background:var(--brand-soft);border-radius:14px;
+  padding:11px;text-align:center;cursor:pointer;transition:all .16s;position:relative;
+}
+.dropzone:hover,.dropzone.dragover{border-color:var(--brand);background:var(--surface2)}
+.dropzone b{display:block;font-size:12.8px;color:var(--brand)}
+.dropzone small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.dropzone input[type="file"]{display:none}
+.dz-actions{display:flex;gap:6px;justify-content:center;margin-top:7px;flex-wrap:wrap}
+
+/* Multi-Item Queue List (Used for Both Multi-Photo & Multi-ID-Card) */
+.mp-list{display:flex;flex-direction:column;gap:7px;margin-top:8px;max-height:245px;overflow-y:auto;padding-right:2px}
+.mp-card{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;
+  background:var(--surface2);border:1.5px solid var(--line);cursor:pointer;transition:all .15s;
+}
+.mp-card:hover{border-color:var(--brand-border)}
+.mp-card.active{
+  background:var(--brand-soft);border-color:var(--brand);
+  box-shadow:0 4px 12px -4px var(--brand-glow);
+}
+.mp-thumb{
+  width:38px;height:48px;border-radius:6px;object-fit:cover;flex:none;
+  border:1px solid var(--line-strong);background:#fff;
+}
+.id-mini-thumbs{display:flex;gap:3px;flex:none}
+.id-mini-thumbs .id-th{
+  width:42px;height:27px;border-radius:4px;border:1px solid var(--line-strong);
+  background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#94a3b8;font-weight:800;
+}
+.id-mini-thumbs .id-th img{width:100%;height:100%;object-fit:cover;display:block}
+
+.mp-meta{flex:1;min-width:0}
+.mp-title{font-size:12.4px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-sub{font-size:10.6px;color:var(--muted);font-weight:600;margin-top:1px}
+.mp-card.active .mp-sub{color:var(--brand)}
+
+.qty-box{
+  display:inline-flex;align-items:center;gap:2px;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:9px;padding:2px;flex:none;
+}
+.qty-btn{
+  width:23px;height:23px;border-radius:6px;padding:0;font-size:13.5px;font-weight:800;
+  background:var(--surface2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+}
+.qty-btn:hover{background:var(--brand);color:#fff}
+.qty-inp{
+  width:33px!important;padding:2px 1px!important;text-align:center;font-weight:800;font-size:12.3px!important;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+}
+.qty-inp::-webkit-outer-spin-button,.qty-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Capacity Banner */
+.cap-bar{
+  padding:9px 12px;border-radius:11px;font-size:12.2px;font-weight:700;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-border);
+}
+.cap-bar.warn{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-border)}
+.cap-bar.over{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-border)}
+
+/* Interactive Mini Studio Stage */
+.stage-wrap{
+  background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+  padding:10px;margin-bottom:10px;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.stage-frame{
+  position:relative;overflow:hidden;border-radius:6px;border:2px solid var(--brand);
+  background:#fff;cursor:grab;user-select:none;touch-action:none;
+  box-shadow:0 8px 20px -8px rgba(15,23,42,.28);
+}
+.stage-frame:active{cursor:grabbing}
+.stage-frame.pick-mode{cursor:crosshair!important;box-shadow:0 0 0 3px var(--gold), 0 8px 20px -8px rgba(15,23,42,.35)}
+.stage-guide{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 36% 42% at 50% 41%, transparent 96%, rgba(29,78,216,.22) 98%, transparent 100%),
+    linear-gradient(to right, transparent calc(50% - .5px), rgba(29,78,216,.35) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to bottom, transparent calc(42% - .5px), rgba(29,78,216,.28) 42%, transparent calc(42% + .5px));
+  opacity:.7;transition:opacity .15s;
+}
+.stage-guide.off{opacity:0}
+.stage-hint{font-size:11px;color:var(--muted);font-weight:600;text-align:center}
+
+/* Margin Control Highlight Card (For ID Card Center Margin) */
+.margin-highlight{
+  background:var(--brand-soft);border:1.5px solid var(--brand-border);
+  border-radius:13px;padding:11px 12px;margin-bottom:10px;
+}
+.margin-highlight .mh-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+}
+.margin-highlight .mh-top b{font-size:12.6px;color:var(--brand)}
+.margin-highlight .mh-val{
+  font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--brand);color:#fff;
+}
+html.dark[data-theme="slate"] .margin-highlight .mh-val{color:#0f172a}
+
+/* Buttons & Chips */
+.btn{
+  padding:8px 11px;border-radius:10px;font-size:12.4px;font-weight:700;
+  background:var(--surface2);color:var(--ink2);border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+}
+.btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px -6px var(--brand-glow)}
+.btn.primary:hover{background:var(--brand-hover);color:#fff}
+html.dark[data-theme="slate"] .btn.primary{color:#0f172a}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.ok:hover{filter:brightness(1.06);color:#fff}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-border)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn.sm{padding:5px 8.5px;font-size:11.3px;border-radius:8px}
+.btn.xs{padding:3.5px 6.5px;font-size:10.8px;border-radius:7px}
+.btn.full{width:100%}
+.btn.active-pill{background:var(--brand);color:#fff;border-color:var(--brand)}
+html.dark[data-theme="slate"] .btn.active-pill{color:#0f172a}
+
+.chip-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.bg-chip{
+  width:27px;height:27px;border-radius:8px;border:2px solid var(--line-strong);
+  padding:0;cursor:pointer;position:relative;flex:none;
+}
+.bg-chip.active{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-ring);transform:scale(1.08)}
+.bg-chip-orig{background:repeating-conic-gradient(#cbd5e1 0% 25%, #fff 0% 50%) 50% / 10px 10px}
+
+.toggle-line{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7.5px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);
+  margin-bottom:8px;font-size:12.2px;font-weight:700;color:var(--ink);cursor:pointer;
+}
+.toggle-line input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+
+/* Preview Area */
+.preview-area{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;overflow-x:auto;
+}
+.preview-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.sheet-info{font-size:12.6px;font-weight:700;color:var(--ink2)}
+.sheet-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.paper-quick-sel{width:auto!important;padding:5.5px 10px!important;font-size:12px!important;font-weight:700;border-radius:8px!important}
+
+/* Printable Sheets (ALWAYS pure white paper) */
+.print-sheet{
+  background:#ffffff!important;color:#000!important;
+  box-shadow:0 16px 40px -14px rgba(15,23,42,.36);
+  border:1px solid #cbd5e1;
+  display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;
+  overflow:hidden;
+}
+.pp-tile{
+  overflow:hidden;position:relative;background:#f8fafc;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.pp-tile.b-thin{border:0.25mm solid #94a3b8}
+.pp-tile.b-black{border:0.35mm solid #0f172a}
+.pp-tile.b-white-black{padding:1mm;background:#fff;border:0.3mm solid #0f172a}
+.pp-tile.b-none{border:none}
+.pp-tile.b-crop{border:none}
+.pp-tile.b-crop::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(#000,#000) top left/3mm .25mm no-repeat,
+    linear-gradient(#000,#000) top left/.25mm 3mm no-repeat,
+    linear-gradient(#000,#000) top right/3mm .25mm no-repeat,
+    linear-gradient(#000,#000) top right/.25mm 3mm no-repeat,
+    linear-gradient(#000,#000) bottom left/3mm .25mm no-repeat,
+    linear-gradient(#000,#000) bottom left/.25mm 3mm no-repeat,
+    linear-gradient(#000,#000) bottom right/3mm .25mm no-repeat,
+    linear-gradient(#000,#000) bottom right/.25mm 3mm no-repeat;
+}
+.pp-tile img{width:100%;height:100%;object-fit:fill;display:block}
+.pp-empty{font-size:10.5px;color:#94a3b8;font-weight:700;text-align:center}
+
+/* ID Card Print Sheet */
+.id-sheet{
+  background:#ffffff!important;color:#000!important;
+  box-shadow:0 16px 40px -14px rgba(15,23,42,.36);
+  border:1px solid #cbd5e1;
+  display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  position:relative;
+}
+.id-pair-row{
+  display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;
+  position:relative;
+}
+.id-pair-row.stacked{flex-direction:column}
+.id-center-divider{
+  width:0;align-self:stretch;border-left:0.3mm dashed #94a3b8;flex:none;
+}
+.id-pair-row.stacked .id-center-divider{
+  width:100%;height:0;border-left:none;border-top:0.3mm dashed #94a3b8;
+}
+.id-card-box{
+  overflow:hidden;background:#f8fafc;
+  display:flex;align-items:center;justify-content:center;position:relative;flex:none;
+}
+.id-card-box.b-dashed{border:0.35mm dashed #475569;border-radius:3.2mm}
+.id-card-box.b-solid{border:0.4mm solid #000;border-radius:3.2mm}
+.id-card-box.b-sharp{border:0.35mm solid #000;border-radius:0}
+.id-card-box.b-none{border:none;border-radius:3.2mm}
+.id-card-box img{width:100%;height:100%;object-fit:fill;display:block}
+.id-card-box.mirror img{transform:scaleX(-1)}
+.id-placeholder{font-size:11px;color:#94a3b8;font-weight:700;text-align:center;padding:8px}
+
+/* Signature Cleaner Box */
+.sig-stage{
+  width:100%;min-height:240px;background:#ffffff!important;border:1.5px dashed var(--line-strong);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.sig-stage canvas{max-width:100%;max-height:280px;border:1px solid #e2e8f0;background:#fff}
+
+/* Modals (Webcam & Advanced Cropper) */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:9500;padding:16px;
+  background:rgba(15,23,42,.75);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal-box{
+  background:var(--surface);width:100%;max-width:780px;max-height:93vh;
+  border-radius:18px;border:1px solid var(--line-strong);box-shadow:var(--shadow-md);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.modal-head{
+  padding:13px 18px;background:var(--surface2);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.modal-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.modal-body{padding:15px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:11px}
+.modal-foot{
+  padding:12px 18px;background:var(--surface2);border-top:1px solid var(--line);
+  display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;
+}
+.crop-canvas-wrap{
+  position:relative;display:inline-block;max-width:100%;user-select:none;touch-action:none;
+  background:#0f172a;border-radius:10px;overflow:hidden;line-height:0;
+}
+#cropCanvas{display:block;max-width:100%;max-height:56vh;cursor:crosshair}
+#camVideo{width:100%;max-width:480px;border-radius:12px;background:#000;transform:scaleX(-1)}
+
+#toastBox{position:fixed;bottom:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{
+  padding:11px 16px;border-radius:11px;color:#fff;font-size:13px;font-weight:700;
+  box-shadow:0 12px 26px -8px rgba(15,23,42,.45);opacity:0;transform:translateX(20px);transition:all .22s;
+}
+.toast.show{opacity:1;transform:none}
+.toast.ok{background:#047857} .toast.err{background:#dc2626} .toast.info{background:#1d4ed8}
+
+@media (max-width:1080px){
+  .grid-main{grid-template-columns:1fr}
+  .panel-sticky{position:static;max-height:none}
+}
+@media (max-width:640px){
+  .topbar{padding:10px 14px}
+  .topbar .exec-swatches{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+}
+
+/* PRINT MODE */
+@media print{
+  body{background:#fff!important;padding:0!important;margin:0!important}
+  .topbar,.tabs,.panel,.preview-top,.cap-bar,#toastBox,.modal-bg{display:none!important}
+  .wrap,.grid-main,.preview-area{
+    display:block!important;padding:0!important;margin:0!important;
+    border:none!important;box-shadow:none!important;background:#fff!important;overflow:visible!important;
+  }
+  body.print-pp #secID, body.print-pp #secSig{display:none!important}
+  body.print-id #secPP, body.print-id #secSig{display:none!important}
+  .print-sheet,.id-sheet{box-shadow:none!important;border:none!important;margin:0 auto!important}
 }
 </style>
 <style id="pageSizeStyle"></style>
-<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');var _at=localStorage.getItem('ayatAccentTheme_v1');if(_at&&['blue','emerald','indigo','slate'].indexOf(_at)!==-1)document.documentElement.setAttribute('data-theme',_at);}catch(_){}</script>
-
-<style id="hubColorTheme">
-
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-@media screen {
-  :root, html:not(.dark) {
-    --bg:#f4f6fa;
-    --surface:#ffffff;
-    --surface-solid:#ffffff;
-    --surface2:#f8fafc;
-    --surface3:#eef2f7;
-    --card:#ffffff;
-    --field:#ffffff;
-    --line:#e2e8f0;
-    --line-soft:#edf2f7;
-    --line-strong:#cbd5e1;
-
-    --ink:#0f172a;
-    --ink2:#334155;
-    --muted:#64748b;
-
-    --navy:#0b132b;
-    --navy2:#172554;
-    --navy3:#1d4ed8;
-    --navy-xl:#eff6ff;
-
-    --brand:#1d4ed8;
-    --brand-hover:#1e40af;
-    --brand-soft:#eff6ff;
-    --brand-border:#bfdbfe;
-    --brand-ring:rgba(29,78,216,.16);
-    --brand-glow:rgba(29,78,216,.28);
-
-    --hero-grad:linear-gradient(125deg,#0b132b 0%,#172554 48%,#1d4ed8 100%);
-    --hero-orb1:rgba(96,165,250,.32);
-    --hero-orb2:rgba(245,158,11,.20);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(37,99,235,.085), transparent 65%);
-
-    --gold:#d97706;
-    --gold-d:#b45309;
-    --gold-l:#fef3c7;
-    --gold-xl:#fffbeb;
-    --gold-soft:#fffbeb;
-    --gold-border:#fde68a;
-
-    --ok:#047857;
-    --ok-soft:#ecfdf5;
-    --ok-border:#a7f3d0;
-    --danger:#dc2626;
-    --danger-soft:#fef2f2;
-    --danger-border:#fecaca;
-
-    --grad-main:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);
-    --grad-gold:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);
-    --shadow:0 1px 3px rgba(15,23,42,.05), 0 8px 22px -8px rgba(15,23,42,.09);
-    --shadow-md:0 14px 32px -10px rgba(15,23,42,.13), 0 4px 12px -4px rgba(15,23,42,.05);
-  }
-
-  /* Theme 2: Sovereign Emerald */
-  html[data-theme="emerald"] {
-    --navy:#052e2b; --navy2:#064e3b; --navy3:#047857; --navy-xl:#ecfdf5;
-    --brand:#047857; --brand-hover:#065f46; --brand-soft:#ecfdf5; --brand-border:#a7f3d0;
-    --brand-ring:rgba(4,120,87,.16); --brand-glow:rgba(4,120,87,.28);
-    --hero-grad:linear-gradient(125deg,#052e2b 0%,#064e3b 50%,#0f766e 100%);
-    --hero-orb1:rgba(52,211,153,.28); --hero-orb2:rgba(245,158,11,.24);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(4,120,87,.09), transparent 65%);
-    --grad-main:linear-gradient(135deg,#047857 0%,#059669 100%);
-  }
-
-  /* Theme 3: Imperial Indigo */
-  html[data-theme="indigo"] {
-    --navy:#0f102b; --navy2:#1e1b4b; --navy3:#4338ca; --navy-xl:#eef2ff;
-    --brand:#4338ca; --brand-hover:#3730a3; --brand-soft:#eef2ff; --brand-border:#c7d2fe;
-    --brand-ring:rgba(67,56,202,.16); --brand-glow:rgba(67,56,202,.28);
-    --hero-grad:linear-gradient(125deg,#0f102b 0%,#1e1b4b 50%,#4338ca 100%);
-    --hero-orb1:rgba(129,140,248,.32); --hero-orb2:rgba(56,189,248,.22);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(67,56,202,.09), transparent 65%);
-    --grad-main:linear-gradient(135deg,#4338ca 0%,#4f46e5 100%);
-  }
-
-  /* Theme 4: Executive Slate & Gold */
-  html[data-theme="slate"] {
-    --navy:#090d16; --navy2:#182032; --navy3:#1e293b; --navy-xl:#f1f5f9;
-    --brand:#1e293b; --brand-hover:#0f172a; --brand-soft:#f1f5f9; --brand-border:#cbd5e1;
-    --brand-ring:rgba(30,41,59,.15); --brand-glow:rgba(15,23,42,.26);
-    --hero-grad:linear-gradient(125deg,#090d16 0%,#182032 52%,#293548 100%);
-    --hero-orb1:rgba(234,179,8,.28); --hero-orb2:rgba(148,163,184,.20);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(180,83,9,.08), transparent 65%);
-    --grad-main:linear-gradient(135deg,#1e293b 0%,#334155 100%);
-  }
-
-  /* Dark Mode */
-  html.dark {
-    --bg:#080c14;
-    --surface:#101726;
-    --surface-solid:#101726;
-    --surface2:#151e30;
-    --surface3:#1d283d;
-    --card:#101726;
-    --field:#151e30;
-    --line:#1f2c42;
-    --line-soft:#172235;
-    --line-strong:#32425e;
-
-    --ink:#f8fafc;
-    --ink2:#cbd5e1;
-    --muted:#94a3b8;
-
-    --navy:#080c14;
-    --navy2:#111c33;
-    --navy3:#3b82f6;
-    --navy-xl:rgba(59,130,246,.14);
-
-    --brand:#3b82f6;
-    --brand-hover:#60a5fa;
-    --brand-soft:rgba(59,130,246,.14);
-    --brand-border:rgba(59,130,246,.32);
-    --brand-ring:rgba(59,130,246,.22);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(59,130,246,.13), transparent 65%);
-
-    --gold:#fbbf24; --gold-d:#fcd34d; --gold-l:#fef3c7; --gold-xl:rgba(245,158,11,.13);
-    --gold-soft:rgba(245,158,11,.13); --gold-border:rgba(245,158,11,.30);
-    --ok:#34d399; --ok-soft:rgba(16,185,129,.14); --ok-border:rgba(52,211,153,.28);
-    --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-border:rgba(248,113,113,.30);
-
-    --grad-main:linear-gradient(135deg,#2563eb 0%,#3b82f6 100%);
-    --shadow:0 4px 16px rgba(0,0,0,.45), 0 0 0 1px rgba(148,163,184,.08);
-    --shadow-md:0 16px 36px -10px rgba(0,0,0,.62);
-  }
-  html.dark[data-theme="emerald"] {
-    --brand:#10b981; --brand-hover:#34d399; --navy3:#10b981;
-    --brand-soft:rgba(16,185,129,.15); --brand-border:rgba(16,185,129,.34);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(16,185,129,.13), transparent 65%);
-    --grad-main:linear-gradient(135deg,#059669 0%,#10b981 100%);
-  }
-  html.dark[data-theme="indigo"] {
-    --brand:#818cf8; --brand-hover:#a5b4fc; --navy3:#818cf8;
-    --brand-soft:rgba(129,140,248,.15); --brand-border:rgba(129,140,248,.34);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(129,140,248,.13), transparent 65%);
-    --grad-main:linear-gradient(135deg,#4f46e5 0%,#6366f1 100%);
-  }
-  html.dark[data-theme="slate"] {
-    --brand:#eab308; --brand-hover:#facc15; --navy3:#eab308;
-    --brand-soft:rgba(234,179,8,.14); --brand-border:rgba(234,179,8,.34);
-    --bg-halo:radial-gradient(1100px 440px at 55% -140px, rgba(234,179,8,.10), transparent 65%);
-    --grad-main:linear-gradient(135deg,#d97706 0%,#eab308 100%);
-  }
-
-  /* 4-Dot Official Theme Switcher */
-  .exec-swatches {
-    display:inline-flex; align-items:center; gap:5px; padding:4px 7px;
-    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24);
-    border-radius:999px; backdrop-filter:blur(6px);
-  }
-  .exec-swatches .sw-dot {
-    width:14px !important; height:14px !important; min-width:14px !important;
-    border-radius:50% !important; padding:0 !important; margin:0 !important;
-    border:1.5px solid rgba(255,255,255,.65) !important; box-shadow:none !important;
-    cursor:pointer; transition:transform .16s, box-shadow .16s; flex:none;
-  }
-  .exec-swatches .sw-dot:hover { transform:scale(1.18) !important; filter:none !important; }
-  .exec-swatches .sw-dot.active { box-shadow:0 0 0 2px rgba(255,255,255,.95) !important; transform:scale(1.1); }
-  .exec-swatches .sw-blue { background:linear-gradient(135deg,#1e3a8a,#3b82f6) !important; }
-  .exec-swatches .sw-emerald { background:linear-gradient(135deg,#064e3b,#10b981) !important; }
-  .exec-swatches .sw-indigo { background:linear-gradient(135deg,#1e1b4b,#818cf8) !important; }
-  .exec-swatches .sw-slate { background:linear-gradient(135deg,#0f172a,#eab308) !important; }
-
-  ::-webkit-scrollbar { width:7px; height:7px; }
-  ::-webkit-scrollbar-thumb { background:rgba(100,116,139,.32) !important; border-radius:7px; }
-  ::-webkit-scrollbar-thumb:hover { background:rgba(100,116,139,.55) !important; }
-  ::-webkit-scrollbar-track { background:transparent; }
-}
-
-/* ===== Platinum Executive Theme — Utility Studio Tools (Print Safe) ===== */
-@media screen {
-  body {
-    font-family:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,sans-serif !important;
-    background:var(--bg-halo), var(--bg) !important;
-    background-attachment:fixed !important;
-    color:var(--ink) !important;
-  }
-  h1, h2, h3 { font-family:'Plus Jakarta Sans','Inter','Hind Siliguri',sans-serif !important; }
-
-  .topbar {
-    background:var(--hero-grad) !important;
-    border-bottom:2px solid rgba(255,255,255,.14) !important;
-    box-shadow:0 12px 30px -14px rgba(15,23,42,.55) !important;
-    padding:12px 22px !important;
-  }
-  .topbar small { color:#fde68a !important; }
-  .tb-right { align-items:center; }
-  .tb-btn {
-    background:rgba(255,255,255,.12) !important; color:#ffffff !important;
-    border:1px solid rgba(255,255,255,.24) !important; border-radius:10px !important;
-    padding:7.5px 13px !important; font-size:12.5px !important; font-weight:700 !important;
-  }
-  .tb-btn:hover { background:#ffffff !important; color:#0f172a !important; border-color:#ffffff !important; }
-
-  .tab-btn {
-    background:var(--surface) !important; color:var(--ink2) !important;
-    border:1px solid var(--line-strong) !important; border-radius:11px !important;
-    box-shadow:0 1px 2px rgba(15,23,42,.04) !important; font-weight:700 !important;
-  }
-  .tab-btn:hover { border-color:var(--brand) !important; color:var(--brand) !important; background:var(--brand-soft) !important; }
-  .tab-btn.active {
-    background:var(--brand) !important; color:#ffffff !important; border-color:var(--brand) !important;
-    box-shadow:0 6px 16px -6px var(--brand-glow) !important;
-  }
-  html.dark[data-theme="slate"] .tab-btn.active { color:#0f172a !important; }
-
-  .card, .panel, .preview-area {
-    background:var(--surface) !important; border:1px solid var(--line) !important;
-    border-radius:18px !important; box-shadow:var(--shadow) !important;
-  }
-  input:not([type="range"]), select {
-    border:1px solid var(--line-strong) !important; background:var(--surface2) !important;
-    color:var(--ink) !important; border-radius:10px !important;
-  }
-  input:focus, select:focus {
-    outline:none; border-color:var(--brand) !important; background:var(--surface) !important;
-    box-shadow:0 0 0 3px var(--brand-ring) !important;
-  }
-  input[type="range"] { accent-color:var(--brand); }
-
-  .p-chip {
-    background:var(--brand-soft) !important; color:var(--brand) !important;
-    border:1px solid var(--brand-border) !important; border-radius:9px !important; font-weight:700 !important;
-  }
-  .p-chip:hover { background:var(--brand) !important; color:#ffffff !important; border-color:var(--brand) !important; }
-  html.dark[data-theme="slate"] .p-chip:hover { color:#0f172a !important; }
-
-  .btn-main, .btn-primary {
-    background:var(--brand) !important; color:#ffffff !important; border-radius:11px !important;
-    box-shadow:0 6px 16px -6px var(--brand-glow) !important;
-  }
-  .btn-main:hover, .btn-primary:hover { background:var(--brand-hover) !important; }
-  html.dark[data-theme="slate"] .btn-main, html.dark[data-theme="slate"] .btn-primary { color:#0f172a !important; }
-
-  .btn-dl, .btn-ok {
-    background:var(--ok) !important; color:#ffffff !important; border-radius:11px !important;
-    box-shadow:0 6px 16px -6px rgba(4,120,87,.45) !important;
-  }
-  .stat-pill {
-    background:var(--brand-soft) !important; color:var(--brand) !important;
-    border:1px solid var(--brand-border) !important;
-  }
-  .pdf-item { background:var(--surface2) !important; border-color:var(--line) !important; border-radius:12px !important; }
-  .pdf-acts button:not(.del) { background:var(--brand) !important; color:#ffffff !important; }
-
-  /* Keep printable photo/ID sheets crisp pure white */
-  .print-sheet, .id-sheet { background:#ffffff !important; }
-  @media (max-width:640px) { .topbar .exec-swatches { display:none !important; } }
-}
-</style>
-
+<script>
+try{
+  if(localStorage.getItem('ayatDarkMode')==='1') document.documentElement.classList.add('dark');
+  var _at=localStorage.getItem('ayatAccentTheme_v1');
+  if(_at && ['blue','emerald','indigo','slate'].indexOf(_at)!==-1) document.documentElement.setAttribute('data-theme',_at);
+}catch(_){}
+</script>
 </head>
 <body>
 
 <header class="topbar">
-  <div style="font-size:24px;">📸</div>
+  <div class="tb-logo">📸</div>
   <div>
-    <h1>পাসপোর্ট ফটো ও ID কার্ড প্রিন্ট মেকার</h1>
-    <small>AYAT GRAPHICS ZONE · 100% Offline Studio</small>
+    <h1>অ্যাডভান্সড পাসপোর্ট ফটো ও মাল্টি-PVC ID স্টুডিও PRO</h1>
+    <small>AYAT GRAPHICS ZONE · Perspective Straightener · Multi-Batch · 300 DPI</small>
   </div>
   <div class="tb-right">
+    <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান">
+      <button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button>
+      <button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button>
+      <button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button>
+      <button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button>
+    </div>
     <a href="dashboard.html" class="tb-btn">🏠 Dashboard</a>
-    <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান"><button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button><button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button><button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button><button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button></div>
     <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
   </div>
 </header>
 
 <main class="wrap">
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tabPP" onclick="switchTab('pp')">🪪 পাসপোর্ট ফটো শিট (4×6 / A4)</button>
-    <button type="button" class="tab-btn" id="tabID" onclick="switchTab('id')">💳 স্মার্ট ID কার্ড প্রিন্ট (Aadhaar / PAN / Voter)</button>
+    <button type="button" class="tab-btn active" id="tabPP" onclick="switchTab('pp')">🪪 মাল্টি-পাসপোর্ট ফটো PRO <span class="pro-pill">BG + Retouch</span></button>
+    <button type="button" class="tab-btn" id="tabID" onclick="switchTab('id')">💳 মাল্টি-PVC ID কার্ড PRO <span class="pro-pill">4-Point Warp + Margin</span></button>
+    <button type="button" class="tab-btn" id="tabSig" onclick="switchTab('sig')">✒️ স্বাক্ষর ক্লিনার <span class="pro-pill">PAN / SSC</span></button>
   </div>
 
-  <!-- TAB 1: PASSPORT PHOTO -->
+  <!-- ================================================================= -->
+  <!-- TAB 1: MULTI-PHOTO PASSPORT STUDIO PRO                            -->
+  <!-- ================================================================= -->
   <section id="secPP" class="grid-main">
-    <div class="panel">
-      <div class="fg">
-        <label>কাস্টমারের ছবি সিলেক্ট করুন *</label>
-        <input type="file" id="ppFile" accept="image/*" onchange="loadPP(event)">
-      </div>
-      <div class="grid-2 fg">
+    <div class="panel panel-sticky">
+      <!-- STEP 1: PAPER & PHOTO SIZE -->
+      <div class="sec-h"><span>1. পেপার সাইজ ও ছবির মাপ (Paper &amp; Size)</span></div>
+      <div class="g2 fg">
         <div>
-          <label>পেপার সাইজ (Paper)</label>
-          <select id="ppPaper" onchange="renderPP()">
-            <option value="4x6">4×6 Photo Paper</option>
-            <option value="a4">A4 Paper</option>
+          <label>পেপার সাইজ (Paper Size)</label>
+          <select id="ppPaper" onchange="onPPPaperChange()">
+            <option value="4x6-l">4×6 Photo (আড়াআড়ি · 6×4")</option>
+            <option value="4x6-p">4×6 Photo (লম্বালম্বি · 4×6")</option>
+            <option value="5x7-l">5×7 Photo (আড়াআড়ি · 7×5")</option>
+            <option value="a5-l">A5 Paper (210×148 mm)</option>
+            <option value="a4-p">A4 Paper (লম্বালম্বি · 210×297 mm)</option>
+            <option value="a4-l">A4 Paper (আড়াআড়ি · 297×210 mm)</option>
+            <option value="letter-p">Letter (216×279 mm)</option>
+            <option value="custom">কাস্টম পেপার (Custom mm)</option>
           </select>
         </div>
         <div>
-          <label>কত কপি? (Copies)</label>
-          <select id="ppCopies" onchange="renderPP()">
-            <option value="6">6 কপি</option>
-            <option value="8" selected>8 কপি (4×6 বেস্ট)</option>
-            <option value="12">12 কপি</option>
-            <option value="15">15 কপি</option>
-            <option value="20">20 কপি</option>
-            <option value="30">30 কপি (A4 ফুল)</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2 fg">
-        <div>
-          <label>ফটো সাইজ (mm)</label>
-          <select id="ppSize" onchange="renderPP()">
-            <option value="35x45">35 × 45 mm (Standard)</option>
-            <option value="30x40">30 × 40 mm (Small/Stamp)</option>
+          <label>ফটো সাইজ (Photo Preset)</label>
+          <select id="ppSize" onchange="onPPSizeChange()">
+            <option value="35x45">35 × 45 mm (Indian Passport)</option>
+            <option value="25x35">25 × 35 mm (PAN Card)</option>
             <option value="35x35">35 × 35 mm (PAN Square)</option>
+            <option value="30x40">30 × 40 mm (School / Form)</option>
+            <option value="25x30">25 × 30 mm (Stamp Size)</option>
+            <option value="51x51">51 × 51 mm (US Visa 2×2")</option>
+            <option value="custom">কাস্টম ফটো সাইজ (mm)</option>
           </select>
+        </div>
+      </div>
+      <div id="ppCustomPaperBox" class="g2 fg hidden">
+        <div><label>পেপার প্রস্থ (mm)</label><input type="number" id="ppCustW" min="50" max="420" value="152" oninput="renderPPSheet()"></div>
+        <div><label>পেপার উচ্চতা (mm)</label><input type="number" id="ppCustH" min="50" max="420" value="102" oninput="renderPPSheet()"></div>
+      </div>
+      <div id="ppCustomPhotoBox" class="g2 fg hidden">
+        <div><label>ছবির প্রস্থ (mm)</label><input type="number" id="ppPhotoCustW" min="15" max="150" value="35" oninput="onPPSizeChange()"></div>
+        <div><label>ছবির উচ্চতা (mm)</label><input type="number" id="ppPhotoCustH" min="15" max="150" value="45" oninput="onPPSizeChange()"></div>
+      </div>
+      <div class="g3 fg">
+        <div>
+          <label>ফাঁকা (Gap mm)</label>
+          <input type="number" id="ppGap" min="0" max="12" step="0.5" value="2.5" oninput="renderPPSheet()">
         </div>
         <div>
-          <label>বর্ডার (Cut Border)</label>
-          <select id="ppBorder" onchange="renderPP()">
-            <option value="1">হালকা বর্ডারসহ</option>
-            <option value="0">বর্ডার ছাড়া</option>
+          <label>মার্জিন (mm)</label>
+          <input type="number" id="ppPad" min="0" max="20" step="0.5" value="4" oninput="renderPPSheet()">
+        </div>
+        <div>
+          <label>বর্ডার / কাটার দাগ</label>
+          <select id="ppBorder" onchange="renderPPSheet()">
+            <option value="b-thin">হালকা বর্ডার</option>
+            <option value="b-black">কালো বর্ডার</option>
+            <option value="b-white-black">সাদা ফ্রেম + কালো বর্ডার</option>
+            <option value="b-crop">কোণায় কাটার দাগ</option>
+            <option value="b-none">বর্ডার ছাড়া</option>
           </select>
         </div>
       </div>
-      <div class="fg">
-        <label>জুম (Zoom): <b id="ppZoomVal">100%</b></label>
-        <input type="range" id="ppZoom" min="100" max="200" value="100" oninput="renderPP()">
+
+      <!-- STEP 2: MULTI-PHOTO UPLOAD & PER-PHOTO COPIES -->
+      <div class="sec-h">
+        <span>2. মাল্টিপল ছবি আপলোড ও কপি সংখ্যা</span>
+        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="mpCountBadge">0টি ছবি</span>
+      </div>
+      <div class="dropzone" id="ppDrop" onclick="document.getElementById('ppFile').click()">
+        <b>📤 এক বা একাধিক ছবি একসাথে সিলেক্ট / ড্র্যাগ করুন</b>
+        <small>অথবা Ctrl+V দিয়ে পেস্ট করুন · প্রতিটি ছবির আলাদা কপি দেওয়া যাবে</small>
+        <input type="file" id="ppFile" accept="image/*" multiple onchange="loadPPFiles(event)">
+        <div class="dz-actions" onclick="event.stopPropagation()">
+          <button type="button" class="btn sm primary" onclick="document.getElementById('ppFile').click()">➕ একাধিক ছবি যোগ করুন</button>
+          <button type="button" class="btn sm" onclick="openWebcam('pp')">📷 ওয়েবক্যাম</button>
+        </div>
+      </div>
+
+      <div id="mpListWrap" class="hidden" style="margin-top:8px;">
+        <div class="mp-list" id="mpList"></div>
+        <div class="chip-row" style="margin-top:8px;justify-content:space-between;">
+          <div class="chip-row">
+            <button type="button" class="btn sm" onclick="autoSplitCopies()">✨ সমান ভাগ করুন</button>
+            <button type="button" class="btn sm" onclick="applyStyleToAll()">🎨 BG/টোন সব ছবিতে</button>
+          </div>
+          <button type="button" class="btn sm danger" onclick="clearAllPP()">🗑️ সব মুছুন</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: SELECTED PHOTO LIVE FRAMING -->
+      <div class="sec-h">
+        <span id="stageEditLbl">3. সিলেক্ট করা ছবির ফ্রেমিং ও এডিট</span>
+        <button type="button" class="btn sm" onclick="toggleGuide()" id="btnGuide">🎯 গাইড: ON</button>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage-frame" id="ppStageFrame" style="width:146px;height:188px;">
+          <canvas id="ppStageCanvas" width="350" height="450" style="width:100%;height:100%;display:block;"></canvas>
+          <div class="stage-guide" id="ppGuide"></div>
+        </div>
+        <div class="stage-hint" id="ppStageHint">👆 ছবিটি টেনে মাথা মাঝখানে বসান (অথবা Arrow Key ব্যবহার করুন)</div>
+        <div class="chip-row" style="justify-content:center;">
+          <button type="button" class="btn xs" onclick="rotatePP(-90)">↺ 90°</button>
+          <button type="button" class="btn xs" onclick="rotatePP(90)">↻ 90°</button>
+          <button type="button" class="btn xs" onclick="flipPP()">⇄ Flip</button>
+          <button type="button" class="btn xs primary" onclick="applyPPPreset('studio')">✨ Studio</button>
+          <button type="button" class="btn xs ok" onclick="applyPPPreset('crisp')">💎 Crisp HD</button>
+          <button type="button" class="btn xs" onclick="resetPPAdjust()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: BACKGROUND COLOR REPLACER + EYEDROPPER -->
+      <div class="sec-h">
+        <span>4. স্মার্ট ব্যাকগ্রাউন্ড চেঞ্জার</span>
+        <button type="button" class="btn xs" id="btnPickBg" onclick="toggleBgPicker()" title="ছবির পেছনের রঙ নিখুঁতভাবে পিক করুন">💧 দেয়ালের রঙ পিক</button>
       </div>
       <div class="fg">
-        <label>উজ্জ্বলতা (Brightness): <b id="ppBriVal">100%</b></label>
-        <input type="range" id="ppBri" min="70" max="150" value="100" oninput="renderPP()">
+        <div class="chip-row" id="ppBgChips">
+          <button type="button" class="bg-chip bg-chip-orig active" data-bg="none" onclick="setPPBg('none')" title="আসল ব্যাকগ্রাউন্ড"></button>
+          <button type="button" class="bg-chip" style="background:#ffffff" data-bg="#ffffff" onclick="setPPBg('#ffffff')" title="সাদা (Passport / PAN)"></button>
+          <button type="button" class="bg-chip" style="background:#dbeafe" data-bg="#dbeafe" onclick="setPPBg('#dbeafe')" title="হালকা আকাশী নীল"></button>
+          <button type="button" class="bg-chip" style="background:#38bdf8" data-bg="#38bdf8" onclick="setPPBg('#38bdf8')" title="স্টুডিও স্কাই ব্লু"></button>
+          <button type="button" class="bg-chip" style="background:#1d4ed8" data-bg="#1d4ed8" onclick="setPPBg('#1d4ed8')" title="রয়্যাল ব্লু"></button>
+          <button type="button" class="bg-chip" style="background:#e2e8f0" data-bg="#e2e8f0" onclick="setPPBg('#e2e8f0')" title="হালকা ধূসর"></button>
+          <button type="button" class="bg-chip" style="background:#dc2626" data-bg="#dc2626" onclick="setPPBg('#dc2626')" title="লাল"></button>
+          <input type="color" id="ppCustomBg" value="#60a5fa" title="কাস্টম রঙ" onchange="setPPBg(this.value)" style="width:27px;height:27px;padding:1px;border-radius:8px;border:1.5px solid var(--line-strong);cursor:pointer;">
+        </div>
       </div>
-      <div class="fg">
-        <label>উপরে-নিচে পজিশন (Focus Y): <b id="ppYVal">30%</b></label>
-        <input type="range" id="ppPosY" min="0" max="100" value="30" oninput="renderPP()">
+      <div class="fg hidden" id="ppBgTolWrap">
+        <label>ব্যাকগ্রাউন্ড সেন্সিটিভিটি (Tolerance): <b id="ppBgTolVal">38</b></label>
+        <input type="range" id="ppBgTol" min="10" max="95" value="38" oninput="updatePPBgTol()">
       </div>
-      <button type="button" class="btn-primary" onclick="printSheet('pp')">🖨️ সরাসরি প্রিন্ট করুন (Print)</button>
+
+      <!-- STEP 5: PRO RETOUCH SLIDERS -->
+      <div class="sec-h"><span>5. জুম, টিল্ট ও স্টুডিও রিটাচ</span></div>
+      <div class="g2 fg">
+        <div>
+          <label>জুম: <b id="ppZoomVal">100%</b></label>
+          <input type="range" id="ppZoom" min="60" max="240" value="100" oninput="onPPSliderChange()">
+        </div>
+        <div>
+          <label>সোজাসুজি টিল্ট: <b id="ppTiltVal">0°</b></label>
+          <input type="range" id="ppTilt" min="-15" max="15" value="0" oninput="onPPSliderChange()">
+        </div>
+      </div>
+      <div class="g2 fg">
+        <div>
+          <label>উজ্জ্বলতা: <b id="ppBriVal">100%</b></label>
+          <input type="range" id="ppBri" min="70" max="150" value="100" oninput="onPPSliderChange()">
+        </div>
+        <div>
+          <label>কনট্রাস্ট: <b id="ppConVal">100%</b></label>
+          <input type="range" id="ppCon" min="70" max="150" value="100" oninput="onPPSliderChange()">
+        </div>
+      </div>
+      <div class="g3 fg">
+        <div>
+          <label>রঙ (Sat): <b id="ppSatVal">100%</b></label>
+          <input type="range" id="ppSat" min="50" max="160" value="100" oninput="onPPSliderChange()">
+        </div>
+        <div>
+          <label>স্কিন টোন: <b id="ppWarmVal">0</b></label>
+          <input type="range" id="ppWarm" min="-20" max="25" value="0" oninput="onPPSliderChange()">
+        </div>
+        <div>
+          <label>শার্পনেস: <b id="ppSharpVal">0%</b></label>
+          <input type="range" id="ppSharp" min="0" max="100" value="0" oninput="onPPSliderChange()">
+        </div>
+      </div>
+
+      <!-- STEP 6: NAME & DATE STRIP -->
+      <div class="sec-h"><span>6. ছবির নিচে নাম ও তারিখ (Exam / Form)</span></div>
+      <label class="toggle-line">
+        <span>📝 নাম ও তারিখ (DOP) যুক্ত করুন</span>
+        <input type="checkbox" id="ppUseLabel" onchange="togglePPLabel()">
+      </label>
+      <div id="ppLabelFields" class="g2 fg hidden">
+        <div><label>নাম (Name)</label><input type="text" id="ppNameTxt" placeholder="ALAM HOSSAIN" oninput="onPPLabelInput()"></div>
+        <div><label>তারিখ (DOP)</label><input type="text" id="ppDateTxt" placeholder="05/12/2026" oninput="onPPLabelInput()"></div>
+      </div>
+
+      <!-- EXPORT & PRINT ACTIONS -->
+      <div class="g2" style="margin-top:10px;">
+        <button type="button" class="btn primary" onclick="printActive('pp')">🖨️ সরাসরি প্রিন্ট</button>
+        <button type="button" class="btn ok" onclick="downloadPPSheet300()">📥 300 DPI শিট (JPG)</button>
+      </div>
+      <div class="g3" style="margin-top:7px;">
+        <button type="button" class="btn sm" onclick="downloadSinglePP(20)">🌐 &lt;20 KB</button>
+        <button type="button" class="btn sm" onclick="downloadSinglePP(50)">🌐 &lt;50 KB</button>
+        <button type="button" class="btn sm" onclick="downloadSinglePP(0)">🖼️ HD ফটো</button>
+      </div>
     </div>
 
+    <!-- RIGHT LIVE PRINT SHEET PREVIEW -->
     <div class="preview-area">
-      <div class="sheet-info" id="ppInfo">4×6 পেপারে ৮ কপি পাসপোর্ট ফটো (35×45 mm)</div>
-      <div id="ppSheet" class="print-sheet sheet-4x6"></div>
+      <div class="preview-top">
+        <div class="sheet-info" id="ppInfo">4×6 আড়াআড়ি পেপার · 35×45 mm</div>
+        <div class="sheet-actions">
+          <select id="ppPaperQuick" class="paper-quick-sel" onchange="syncPaperFromQuick(this.value)" title="দ্রুত পেপার সাইজ বদলান">
+            <option value="4x6-l">📄 4×6 (আড়াআড়ি)</option>
+            <option value="4x6-p">📄 4×6 (লম্বালম্বি)</option>
+            <option value="5x7-l">📄 5×7 Photo</option>
+            <option value="a5-l">📄 A5 Paper</option>
+            <option value="a4-p">📄 A4 (লম্বালম্বি)</option>
+            <option value="a4-l">📄 A4 (আড়াআড়ি)</option>
+            <option value="letter-p">📄 Letter</option>
+            <option value="custom">📄 Custom mm</option>
+          </select>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(4)">৪ কপি</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(6)">৬ কপি</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(8)">৮ কপি</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(12)">১২ কপি</button>
+          <button type="button" class="btn sm" onclick="fillRemainingWithActive()">⚡ খালি ভরুন</button>
+        </div>
+      </div>
+
+      <div class="cap-bar" id="ppCapBar" style="width:100%;">
+        <span id="ppCapText">খালি পেপার</span>
+        <span id="ppCapAction"></span>
+      </div>
+
+      <div id="ppSheet" class="print-sheet"></div>
     </div>
   </section>
 
-  <!-- TAB 2: SMART ID CARD PRINT -->
+  <!-- ================================================================= -->
+  <!-- TAB 2: ADVANCED MULTI-PVC ID CARD STUDIO PRO                      -->
+  <!-- ================================================================= -->
   <section id="secID" class="grid-main hidden">
-    <div class="panel">
-      <div class="fg">
-        <label>কার্ডের সামনের দিক (Front Side) *</label>
-        <input type="file" id="idFrontFile" accept="image/*" onchange="loadID('front', event)">
+    <div class="panel panel-sticky">
+      <!-- 1. MULTI-CARD LIST MANAGER -->
+      <div class="sec-h">
+        <span>1. মাল্টিপল আইডি কার্ড তালিকা (Multi-Card Studio)</span>
+        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="idTotalBadge">1টি কার্ড · 1 সেট</span>
       </div>
-      <div class="fg">
-        <label>কার্ডের পিছনের দিক (Back Side)</label>
-        <input type="file" id="idBackFile" accept="image/*" onchange="loadID('back', event)">
-      </div>
-      <div class="grid-2 fg">
-        <div>
-          <label>কার্ডের সংখ্যা (Sets)</label>
-          <select id="idSets" onchange="renderID()">
-            <option value="1">১ সেট (ফ্রন্ট + ব্যাক)</option>
-            <option value="2">২ সেট</option>
-            <option value="4">৪ সেট (A4 ফুল)</option>
-          </select>
+      <div class="chip-row fg" style="justify-content:space-between;">
+        <div class="chip-row">
+          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ নতুন কার্ড যোগ করুন</button>
+          <button type="button" class="btn sm" onclick="document.getElementById('idMultiPairFiles').click()" title="একসাথে একাধিক কার্ডের ছবি দিন">📂 একসাথে অনেক ছবি</button>
+          <input type="file" id="idMultiPairFiles" accept="image/*" multiple class="hidden" onchange="loadIDMultiFiles(event)">
         </div>
-        <div>
-          <label>বর্ডার স্টাইল</label>
-          <select id="idBorder" onchange="renderID()">
-            <option value="dashed">কাটার দাগ (Dashed)</option>
-            <option value="solid">কালো বর্ডার (Solid)</option>
-            <option value="none">বর্ডার ছাড়া</option>
-          </select>
+        <button type="button" class="btn sm danger" onclick="clearAllIDCards()">🗑️ সব মুছুন</button>
+      </div>
+      <div class="mp-list" id="idCardList" style="max-height:215px;"></div>
+
+      <!-- 2. ACTIVE CARD UPLOAD, CROP & 4-CORNER STRAIGHTEN -->
+      <div class="sec-h">
+        <span id="idActiveTitle">2. কার্ড #1 — ছবি ও ক্রপ</span>
+        <div class="chip-row">
+          <button type="button" class="btn xs" onclick="swapActiveID()" title="Front ও Back অদলবদল">⇄ Swap</button>
+          <button type="button" class="btn xs" onclick="duplicateActiveID()" title="ডুপ্লিকেট">📄 Copy</button>
         </div>
       </div>
       <div class="fg">
-        <label>উজ্জ্বলতা ও কনট্রাস্ট (Enhance): <b id="idEnhVal">105%</b></label>
-        <input type="range" id="idEnh" min="80" max="150" value="105" oninput="renderID()">
+        <input type="text" id="idCardLabelInp" placeholder="কার্ডের নাম/লেবেল (যেমন: কাস্টমার ১ - Aadhaar / PAN)" oninput="onIDLabelChange()">
       </div>
-      <button type="button" class="btn-primary" onclick="printSheet('id')">🖨️ A4 পেজে ID কার্ড প্রিন্ট করুন</button>
-      <button type="button" class="btn-ok" onclick="clearID()">🔄 নতুন কার্ড (Clear)</button>
+      <div class="g2 fg">
+        <div class="dropzone" style="padding:10px 8px;" onclick="document.getElementById('idFrontFile').click()">
+          <b>🪪 সামনের দিক (Front)</b>
+          <small id="idFrontStat">সিলেক্ট করুন</small>
+          <input type="file" id="idFrontFile" accept="image/*" onchange="loadIDFile('front', event)">
+          <div class="dz-actions" onclick="event.stopPropagation()">
+            <button type="button" class="btn xs primary" onclick="openCropModal('front')" id="btnCropF" disabled>✂️ ক্রপ / সোজা</button>
+          </div>
+        </div>
+        <div class="dropzone" style="padding:10px 8px;" onclick="document.getElementById('idBackFile').click()">
+          <b>🪪 পিছনের দিক (Back)</b>
+          <small id="idBackStat">সিলেক্ট করুন</small>
+          <input type="file" id="idBackFile" accept="image/*" onchange="loadIDFile('back', event)">
+          <div class="dz-actions" onclick="event.stopPropagation()">
+            <button type="button" class="btn xs primary" onclick="openCropModal('back')" id="btnCropB" disabled>✂️ ক্রপ / সোজা</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn sm full fg" onclick="document.getElementById('idBothFile').click()">📄 একটি স্ক্যান পেজ থেকেই Front ও Back আলাদা ক্রপ করুন</button>
+      <input type="file" id="idBothFile" accept="image/*" class="hidden" onchange="loadIDBoth(event)">
+
+      <!-- 3. ACTIVE CARD ENHANCE & FILTER PRESETS -->
+      <div class="sec-h">
+        <span>3. কার্ড ক্লিয়ার ও এনহ্যান্স (এই কার্ডের জন্য)</span>
+        <button type="button" class="btn xs" onclick="applyIDEnhanceToAll()">🎨 সব কার্ডে</button>
+      </div>
+      <div class="chip-row fg">
+        <button type="button" class="btn xs" onclick="setIDPreset('orig')" id="idPrOrig">আসল</button>
+        <button type="button" class="btn xs primary" onclick="setIDPreset('vivid')" id="idPrVivid">✨ ঝকঝকে কালার</button>
+        <button type="button" class="btn xs ok" onclick="setIDPreset('scan')" id="idPrScan">📄 স্ক্যান ক্লিন</button>
+        <button type="button" class="btn xs" onclick="setIDPreset('bw')" id="idPrBw">🖨️ B&amp;W জেরক্স</button>
+      </div>
+      <div class="g3 fg">
+        <div>
+          <label>উজ্জ্বলতা: <b id="idBriVal">105%</b></label>
+          <input type="range" id="idBri" min="70" max="155" value="105" oninput="onIDEnhanceChange()">
+        </div>
+        <div>
+          <label>কনট্রাস্ট: <b id="idConVal">110%</b></label>
+          <input type="range" id="idCon" min="70" max="170" value="110" oninput="onIDEnhanceChange()">
+        </div>
+        <div>
+          <label>শার্পনেস: <b id="idSharpVal">0%</b></label>
+          <input type="range" id="idSharp" min="0" max="100" value="0" oninput="onIDEnhanceChange()">
+        </div>
+      </div>
+
+      <!-- 4. MIDDLE MARGIN (CENTER GAP) & PAGE SPACING CONTROLS -->
+      <div class="sec-h"><span>4. মাঝখানের মার্জিন ও পেজ সেটআপ</span></div>
+      <div class="margin-highlight">
+        <div class="mh-top">
+          <b>↔️ মাঝখানের মার্জিন (Front–Back Gap)</b>
+          <span class="mh-val" id="idCenterGapBadge">8 mm</span>
+        </div>
+        <div class="g2" style="align-items:center;gap:8px;">
+          <input type="range" id="idCenterGap" min="0" max="35" step="0.5" value="8" oninput="syncIDCenterGap(this.value)">
+          <input type="number" id="idCenterGapNum" min="0" max="60" step="0.5" value="8" oninput="syncIDCenterGap(this.value)" style="padding:5px 8px;font-weight:800;text-align:center;">
+        </div>
+        <div class="chip-row" style="margin-top:7px;">
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(0)">0 mm (ভাজ/ফোল্ড)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(4)">4 mm (কাছাকাছি)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(8)">8 mm (স্ট্যান্ডার্ড)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(15)">15 mm (বড় ফাঁকা)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(22)">22 mm (ল্যামিনেশন)</button>
+        </div>
+      </div>
+
+      <div class="g3 fg">
+        <div>
+          <label>সারির ফাঁকা (Row mm)</label>
+          <input type="number" id="idRowGap" min="0" max="30" step="0.5" value="6" oninput="renderIDSheet()">
+        </div>
+        <div>
+          <label>উপরের মার্জিন (mm)</label>
+          <input type="number" id="idTopMargin" min="0" max="30" step="0.5" value="8" oninput="renderIDSheet()">
+        </div>
+        <div>
+          <label>স্কেল ক্যালিব্রেশন (%)</label>
+          <input type="number" id="idScale" min="90" max="110" step="0.5" value="100" oninput="renderIDSheet()">
+        </div>
+      </div>
+
+      <div class="g2 fg">
+        <div>
+          <label>পেপার সাইজ</label>
+          <select id="idPaper" onchange="onIDPaperChange()">
+            <option value="a4-p">A4 লম্বালম্বি (সর্বোচ্চ ৫ সেট)</option>
+            <option value="a4-l">A4 আড়াআড়ি (২–৩ সেট)</option>
+            <option value="4x6-l">4×6 Photo (১ সেট PVC)</option>
+            <option value="5x7-l">5×7 Photo (১–২ সেট)</option>
+            <option value="letter-p">Letter (সর্বোচ্চ ৪ সেট)</option>
+            <option value="custom">কাস্টম পেপার (mm)</option>
+          </select>
+        </div>
+        <div>
+          <label>কার্ডের মাপ (Preset)</label>
+          <select id="idCardPreset" onchange="onIDPresetChange()">
+            <option value="85.6x54">CR80 PVC (85.6 × 54 mm)</option>
+            <option value="86x54">PAN / DL (86 × 54 mm)</option>
+            <option value="88x56">ল্যামিনেশন বর্ডার (88 × 56 mm)</option>
+            <option value="custom">কাস্টম কার্ড (mm)</option>
+          </select>
+        </div>
+      </div>
+      <div id="idCustPaperBox" class="g2 fg hidden">
+        <div><label>পেপার প্রস্থ (mm)</label><input type="number" id="idCustPW" min="80" max="420" value="210" oninput="renderIDSheet()"></div>
+        <div><label>পেপার উচ্চতা (mm)</label><input type="number" id="idCustPH" min="80" max="420" value="297" oninput="renderIDSheet()"></div>
+      </div>
+      <div id="idCustCardBox" class="g2 fg hidden">
+        <div><label>কার্ড প্রস্থ (mm)</label><input type="number" id="idCustCW" min="40" max="150" step="0.5" value="85.6" oninput="renderIDSheet()"></div>
+        <div><label>কার্ড উচ্চতা (mm)</label><input type="number" id="idCustCH" min="30" max="120" step="0.5" value="54" oninput="renderIDSheet()"></div>
+      </div>
+
+      <div class="g2 fg">
+        <div>
+          <label>বর্ডার / কাটার দাগ</label>
+          <select id="idBorder" onchange="renderIDSheet()">
+            <option value="b-dashed">কাটার দাগ (Dashed + গোল কোণা)</option>
+            <option value="b-solid">কালো বর্ডার (Solid + গোল কোণা)</option>
+            <option value="b-sharp">কালো বর্ডার (চৌকো কোণা)</option>
+            <option value="b-none">বর্ডার ছাড়া</option>
+          </select>
+        </div>
+        <div>
+          <label>কার্ড সাজানো (Layout)</label>
+          <select id="idLayout" onchange="renderIDSheet()">
+            <option value="side">পাশাপাশি (Front | Back)</option>
+            <option value="stack">উপর-নিচ (Front / Back)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="toggle-line">
+        <span>✂️ মাঝখানে কাটিং / ভাঁজ লাইন দেখান</span>
+        <input type="checkbox" id="idCenterLine" onchange="renderIDSheet()">
+      </label>
+      <label class="toggle-line">
+        <span>🪞 মিরর ফ্লিপ (PVC হিট-ট্রান্সফার / ড্রাগন শিট)</span>
+        <input type="checkbox" id="idMirror" onchange="renderIDSheet()">
+      </label>
+
+      <div class="g2" style="margin-top:10px;">
+        <button type="button" class="btn primary" onclick="printActive('id')">🖨️ ID কার্ড প্রিন্ট</button>
+        <button type="button" class="btn ok" onclick="downloadIDSheet300()">📥 300 DPI শিট (JPG)</button>
+      </div>
+      <div class="g2" style="margin-top:7px;">
+        <button type="button" class="btn sm" onclick="downloadSingleID('front')">⬇️ সিলেক্টেড Front</button>
+        <button type="button" class="btn sm" onclick="downloadSingleID('back')">⬇️ সিলেক্টেড Back</button>
+      </div>
+    </div>
+
+    <!-- RIGHT LIVE ID SHEET PREVIEW -->
+    <div class="preview-area">
+      <div class="preview-top">
+        <div class="sheet-info" id="idInfo">A4 পেজে 1 সেট · PVC সাইজ: 85.6 × 54 mm · মাঝের মার্জিন: 8 mm</div>
+        <div class="sheet-actions">
+          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.max(0, (parseFloat(document.getElementById('idCenterGap').value)||0)-2))">↔️ মার্জিন −2mm</button>
+          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.min(60, (parseFloat(document.getElementById('idCenterGap').value)||0)+2))">↔️ মার্জিন +2mm</button>
+          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ কার্ড যোগ</button>
+        </div>
+      </div>
+
+      <div class="cap-bar" id="idCapBar" style="width:100%;">
+        <span id="idCapText">মোট ১ সেট</span>
+        <span id="idCapAction"></span>
+      </div>
+
+      <div id="idSheet" class="id-sheet"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- TAB 3: SIGNATURE CLEANER PRO (NO JOINT PHOTO)                     -->
+  <!-- ================================================================= -->
+  <section id="secSig" class="grid-main hidden">
+    <div class="panel panel-sticky">
+      <div class="sec-h"><span>✒️ স্বাক্ষর পরিষ্কার ও সাইজ মেকার (PAN / SSC / Portal)</span></div>
+      <div class="dropzone fg" onclick="document.getElementById('sigFile').click()">
+        <b>✍️ সাদা কাগজে করা স্বাক্ষরের ছবি সিলেক্ট বা ড্র্যাগ করুন</b>
+        <small>ধূসর কাগজকে একদম সাদা (#FFFFFF) ও কলমের কালি গাঢ় করবে</small>
+        <input type="file" id="sigFile" accept="image/*" onchange="loadSig(event)">
+      </div>
+      <div class="g2 fg">
+        <div>
+          <label>সাদা ব্যাকগ্রাউন্ড লেভেল: <b id="sigThrVal">158</b></label>
+          <input type="range" id="sigThr" min="60" max="235" value="158" oninput="renderSig()">
+        </div>
+        <div>
+          <label>কালির রঙ (Ink Color)</label>
+          <select id="sigInk" onchange="renderSig()">
+            <option value="black">গাঢ় কালো (Pure Black)</option>
+            <option value="blue">নীল কলম (Royal Blue)</option>
+            <option value="orig">আসল রঙ রাখুন</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2 fg">
+        <div>
+          <label>কালির গাঢ়ত্ব (Boldness): <b id="sigBoldVal">100%</b></label>
+          <input type="range" id="sigBold" min="60" max="160" value="100" oninput="renderSig()">
+        </div>
+        <div>
+          <label>অটো-ক্রপ সাদা ধার</label>
+          <select id="sigTrim" onchange="renderSig()">
+            <option value="1">হ্যাঁ (অতিরিক্ত সাদা অংশ কাটুন)</option>
+            <option value="0">না (আসল মাপ রাখুন)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chip-row fg">
+        <button type="button" class="btn sm" onclick="rotateSig(-90)">↺ 90°</button>
+        <button type="button" class="btn sm" onclick="rotateSig(90)">↻ 90°</button>
+        <button type="button" class="btn sm danger" onclick="clearSig()">🗑️ মুছুন</button>
+      </div>
+      <div class="g2" style="margin-top:8px;">
+        <button type="button" class="btn ok" onclick="downloadSig(20)">📥 &lt;20 KB (SSC / PAN)</button>
+        <button type="button" class="btn primary" onclick="downloadSig(50)">📥 &lt;50 KB (HD Sign)</button>
+      </div>
+      <button type="button" class="btn full" style="margin-top:7px;" onclick="downloadSigPNG()">🪟 ট্রান্সপারেন্ট PNG (ডকুমেন্টে বসানোর জন্য)</button>
     </div>
 
     <div class="preview-area">
-      <div class="sheet-info">স্ট্যান্ডার্ড PVC সাইজ: 85.6 mm × 54 mm (A4 পেজে সঠিক মাপে প্রিন্ট হবে)</div>
-      <div id="idSheet" class="id-sheet"></div>
+      <div class="preview-top">
+        <div class="sheet-info">✒️ পরিষ্কার করা স্বাক্ষর প্রিভিউ (১০০% অফলাইন প্রসেসিং)</div>
+        <span id="sigSizeInfo" style="font-size:12px;font-weight:700;color:var(--ok);"></span>
+      </div>
+      <div class="sig-stage">
+        <canvas id="sigCanvas" width="460" height="160"></canvas>
+      </div>
     </div>
   </section>
 </main>
 
-<script>
-let ppSrc = "", idFrontSrc = "", idBackSrc = "";
+<!-- WEBCAM MODAL -->
+<div class="modal-bg" id="camModal" onclick="if(event.target===this) closeWebcam()">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-head">
+      <h3>📷 লাইভ ওয়েবক্যাম ফটো ক্যাপচার</h3>
+      <button type="button" class="btn sm" onclick="closeWebcam()">✕</button>
+    </div>
+    <div class="modal-body">
+      <video id="camVideo" autoplay playsinline></video>
+      <div style="font-size:12px;color:var(--muted);font-weight:600;">মাথা সোজা রেখে নিচের ক্যাপচার বাটনে চাপুন</div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" onclick="closeWebcam()">বাতিল</button>
+      <button type="button" class="btn primary" onclick="captureWebcam()">📸 ছবি তুলুন</button>
+    </div>
+  </div>
+</div>
 
-function syncThemeBtn() {
+<!-- ADVANCED ID CARD CROPPER & 4-CORNER PERSPECTIVE STRAIGHTENER MODAL -->
+<div class="modal-bg" id="cropModal" onclick="if(event.target===this) closeCropModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="cropTitle">✂️ আইডি কার্ড ক্রপ ও সোজা করুন</h3>
+      <button type="button" class="btn sm" onclick="closeCropModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chip-row" style="justify-content:center;">
+        <button type="button" class="btn sm active-pill" id="btnModeRect" onclick="setCropMode('rect')">📐 সাধারণ বক্স ক্রপ</button>
+        <button type="button" class="btn sm" id="btnModeQuad" onclick="setCropMode('quad')">🪄 ৪-কোণা বাঁকা কার্ড সোজা (Perspective)</button>
+        <button type="button" class="btn sm" onclick="rotateCrop(-90)">↺ 90°</button>
+        <button type="button" class="btn sm" onclick="rotateCrop(90)">↻ 90°</button>
+        <button type="button" class="btn sm" onclick="resetCropSelection()">⛶ রিসেট</button>
+      </div>
+      <div id="cropRectOpt" class="chip-row" style="justify-content:center;">
+        <label style="display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;padding:4px 9px;background:var(--surface2);border-radius:8px;border:1px solid var(--line);">
+          <input type="checkbox" id="cropLockRatio" checked> PVC অনুপাত লক (1.585:1)
+        </label>
+      </div>
+      <div class="crop-canvas-wrap">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+      <div id="cropHint" style="font-size:12px;color:var(--muted);font-weight:600;text-align:center;">
+        👆 নীল বক্সটি সরিয়ে বা কোণা টেনে কার্ডের মাপ ঠিক করুন
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" onclick="closeCropModal()">বাতিল</button>
+      <button type="button" class="btn primary" onclick="applyCrop()">✅ ক্রপ ও 300 DPI সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox"></div>
+
+<script>
+const MM_TO_PX_300 = 300 / 25.4;
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PAPER_PRESETS = {
+  "4x6-l":    { w: 152.4, h: 101.6, pad: 4, label: "4×6 আড়াআড়ি" },
+  "4x6-p":    { w: 101.6, h: 152.4, pad: 4, label: "4×6 লম্বালম্বি" },
+  "5x7-l":    { w: 177.8, h: 127.0, pad: 5, label: "5×7 Photo" },
+  "a5-l":     { w: 210.0, h: 148.0, pad: 6, label: "A5 আড়াআড়ি" },
+  "a4-p":     { w: 210.0, h: 297.0, pad: 8, label: "A4 লম্বালম্বি" },
+  "a4-l":     { w: 297.0, h: 210.0, pad: 8, label: "A4 আড়াআড়ি" },
+  "letter-p": { w: 215.9, h: 279.4, pad: 8, label: "Letter" }
+};
+
+function showToast(msg, type){
+  const box = document.getElementById("toastBox");
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "info");
+  el.textContent = msg;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 220); }, 2800);
+}
+
+// Fast 3x3 Unsharp Mask on Canvas
+function applySharpenCanvas(canvas, amountPct){
+  const amt = (parseFloat(amountPct) || 0) / 100;
+  if (amt <= 0.01) return;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const w = canvas.width, h = canvas.height;
+  const src = ctx.getImageData(0, 0, w, h);
+  const s = src.data;
+  const out = ctx.createImageData(w, h);
+  const d = out.data;
+  const k = amt * 0.85;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+        d[i]=s[i]; d[i+1]=s[i+1]; d[i+2]=s[i+2]; d[i+3]=s[i+3];
+        continue;
+      }
+      const l = i - 4, r = i + 4, u = i - w * 4, dn = i + w * 4;
+      for (let c = 0; c < 3; c++) {
+        const avg = (s[l+c] + s[r+c] + s[u+c] + s[dn+c]) * 0.25;
+        const v = s[i+c] + (s[i+c] - avg) * k * 2.2;
+        d[i+c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+      }
+      d[i+3] = s[i+3];
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+// =========================================================================
+// THEME & ACCENT SYNC
+// =========================================================================
+function syncThemeBtn(){
   const d = document.documentElement.classList.contains("dark");
   document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
 }
-function toggleTheme() {
+function toggleTheme(){
   const d = document.documentElement.classList.toggle("dark");
   try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
   syncThemeBtn();
 }
+function syncAccentDots(){
+  const cur = document.documentElement.getAttribute("data-theme") || "blue";
+  document.querySelectorAll(".exec-swatches .sw-dot").forEach(b => b.classList.toggle("active", b.dataset.accent === cur));
+}
+function setAccentTheme(name){
+  if (name === "blue") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", name);
+  try { localStorage.setItem("ayatAccentTheme_v1", name); } catch (_) {}
+  syncAccentDots();
+}
+window.addEventListener("storage", e => {
+  if (e.key === "ayatAccentTheme_v1") {
+    const v = e.newValue || "blue";
+    if (v === "blue") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", v);
+    syncAccentDots();
+  }
+  if (e.key === "ayatDarkMode") { document.documentElement.classList.toggle("dark", e.newValue === "1"); syncThemeBtn(); }
+});
 
-function switchTab(t) {
-  document.getElementById("secPP").classList.toggle("hidden", t !== "pp");
-  document.getElementById("secID").classList.toggle("hidden", t !== "id");
-  document.getElementById("tabPP").classList.toggle("active", t === "pp");
-  document.getElementById("tabID").classList.toggle("active", t === "id");
+// =========================================================================
+// TABS
+// =========================================================================
+let activeTab = "pp";
+function switchTab(t){
+  activeTab = t;
+  ["pp","id","sig"].forEach(k => {
+    const cap = k === "pp" ? "PP" : (k === "id" ? "ID" : "Sig");
+    document.getElementById("sec" + cap).classList.toggle("hidden", k !== t);
+    document.getElementById("tab" + cap).classList.toggle("active", k === t);
+  });
 }
 
-function loadPP(ev) {
-  const f = ev.target.files && ev.target.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = () => { ppSrc = rd.result; renderPP(); };
-  rd.readAsDataURL(f);
+// =========================================================================
+// GLOBAL PASTE (Ctrl+V), KEYBOARD NUDGE & DRAG-DROP
+// =========================================================================
+window.addEventListener("paste", e => {
+  const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+  for (const it of items) {
+    if (it.type && it.type.startsWith("image/")) {
+      const f = it.getAsFile(); if (!f) continue;
+      const rd = new FileReader();
+      rd.onload = () => {
+        if (activeTab === "pp") { addPPPhoto(rd.result, "Pasted Photo"); showToast("📋 ক্লিপবোর্ড থেকে ছবি যোগ হয়েছে!", "ok"); }
+        else if (activeTab === "id") {
+          const card = getActiveIDCard();
+          const target = !card.frontRaw ? "front" : "back";
+          loadIDData(target, rd.result);
+          showToast(`📋 ক্লিপবোর্ড থেকে ${card.label} (${target === "front" ? "Front" : "Back"}) লোড হয়েছে!`, "ok");
+        } else if (activeTab === "sig") {
+          loadSigDataUrl(rd.result);
+        }
+      };
+      rd.readAsDataURL(f);
+      break;
+    }
+  }
+});
+
+window.addEventListener("keydown", e => {
+  if (activeTab !== "pp") return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+  const item = getActivePP(); if (!item) return;
+  const step = e.shiftKey ? 0.04 : 0.015;
+  if (e.key === "ArrowLeft") { item.offX = Math.max(-0.85, item.offX - step); e.preventDefault(); }
+  else if (e.key === "ArrowRight") { item.offX = Math.min(0.85, item.offX + step); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { item.offY = Math.max(-0.85, item.offY - step); e.preventDefault(); }
+  else if (e.key === "ArrowDown") { item.offY = Math.min(0.85, item.offY + step); e.preventDefault(); }
+  else return;
+  renderStageFromActive();
+  renderPPSheet();
+});
+
+(function setupDrop(){
+  const dz = document.getElementById("ppDrop");
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault(); dz.classList.remove("dragover");
+    const files = Array.from(e.dataTransfer.files || []).filter(f => f.type && f.type.startsWith("image/"));
+    if (files.length) ingestPPFiles(files);
+  });
+})();
+
+// =========================================================================
+// TAB 1: MULTI-PHOTO PASSPORT STUDIO PRO
+// =========================================================================
+let ppList = [];
+let activePPId = "";
+let ppSeq = 0;
+let bgPickMode = false;
+
+function getActivePP(){ return ppList.find(p => p.id === activePPId) || ppList[0] || null; }
+
+function getPaperSpec(){
+  const key = document.getElementById("ppPaper").value;
+  const pad = Math.max(0, parseFloat(document.getElementById("ppPad").value) || 0);
+  if (key === "custom") {
+    const w = Math.max(50, Math.min(420, parseFloat(document.getElementById("ppCustW").value) || 152));
+    const h = Math.max(50, Math.min(420, parseFloat(document.getElementById("ppCustH").value) || 102));
+    return { key, w, h, pad, label: `Custom (${w}×${h} mm)` };
+  }
+  const p = PAPER_PRESETS[key] || PAPER_PRESETS["4x6-l"];
+  return { key, w: p.w, h: p.h, pad, label: p.label };
 }
 
-function renderPP() {
-  const paper = document.getElementById("ppPaper").value;
-  const copies = parseInt(document.getElementById("ppCopies").value, 10) || 8;
-  const [w, h] = document.getElementById("ppSize").value.split("x");
-  const border = document.getElementById("ppBorder").value === "1";
-  const zoom = document.getElementById("ppZoom").value;
-  const bri = document.getElementById("ppBri").value;
-  const posY = document.getElementById("ppPosY").value;
+function getPPDimsMM(){
+  const val = document.getElementById("ppSize").value;
+  if (val === "custom") {
+    const w = Math.max(15, Math.min(150, parseFloat(document.getElementById("ppPhotoCustW").value) || 35));
+    const h = Math.max(15, Math.min(150, parseFloat(document.getElementById("ppPhotoCustH").value) || 45));
+    return { w, h };
+  }
+  const [w, h] = val.split("x").map(Number);
+  return { w, h };
+}
 
-  document.getElementById("ppZoomVal").textContent = zoom + "%";
-  document.getElementById("ppBriVal").textContent = bri + "%";
-  document.getElementById("ppYVal").textContent = posY + "%";
-  document.getElementById("ppInfo").textContent = `${paper.toUpperCase()} পেপারে ${copies} কপি ফটো (${w}×${h} mm)`;
+function getSheetCapacity(){
+  const paper = getPaperSpec();
+  const { w, h } = getPPDimsMM();
+  const gap = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const availW = Math.max(0, paper.w - paper.pad * 2);
+  const availH = Math.max(0, paper.h - paper.pad * 2);
+  const cols = Math.max(1, Math.floor((availW + gap + 0.05) / (w + gap)));
+  const rows = Math.max(1, Math.floor((availH + gap + 0.05) / (h + gap)));
+  return { cols, rows, max: cols * rows };
+}
 
+function loadPPFiles(ev){
+  const files = Array.from(ev.target.files || []).filter(f => f.type && f.type.startsWith("image/"));
+  if (files.length) ingestPPFiles(files);
+  ev.target.value = "";
+}
+
+function ingestPPFiles(files){
+  const batchLen = files.length;
+  const hadBefore = ppList.length;
+  const cap = getSheetCapacity().max;
+  const defaultCopies = (hadBefore === 0 && batchLen === 1)
+    ? Math.min(8, cap)
+    : Math.max(2, Math.min(6, Math.floor(cap / (hadBefore + batchLen)) || 4));
+
+  let loaded = 0;
+  files.forEach(file => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const cleanName = (file.name || "Photo").replace(/\.[^.]+$/, "").slice(0, 22);
+      addPPPhoto(rd.result, cleanName, defaultCopies, loaded === files.length - 1);
+      loaded++;
+      if (loaded === files.length) {
+        showToast(batchLen > 1 ? `✅ ${batchLen}টি ছবি একসাথে যুক্ত হয়েছে! প্রতিটির কপি সেট করুন।` : "✅ ছবি যুক্ত হয়েছে!", "ok");
+      }
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+function addPPPhoto(dataUrl, label, copiesOverride, selectIt){
+  const img = new Image();
+  img.onload = () => {
+    ppSeq++;
+    const cap = getSheetCapacity().max;
+    const item = {
+      id: "pp_" + Date.now() + "_" + ppSeq,
+      name: label || ("Photo " + ppSeq),
+      origImg: img,
+      workCanvas: null, tileCanvas: null, tileDataUrl: "",
+      copies: copiesOverride || (ppList.length === 0 ? Math.min(8, cap) : 4),
+      bg: "none", bgTol: 38, bgSeedRGB: null,
+      rot: 0, flip: 1, offX: 0, offY: 0,
+      zoom: 100, tilt: 0, bri: 100, con: 100, sat: 100, warm: 0, sharp: 0,
+      useLabel: false, labelName: "", labelDate: ""
+    };
+    buildItemWorkCanvas(item);
+    renderItemTile(item);
+    ppList.push(item);
+    if (selectIt !== false || !activePPId) selectPP(item.id);
+    else { renderMPList(); renderPPSheet(); }
+  };
+  img.src = dataUrl;
+}
+
+function selectPP(id){
+  activePPId = id;
+  if (bgPickMode) toggleBgPicker(false);
+  const item = getActivePP();
+  syncControlsFromItem(item);
+  renderStageFromActive();
+  renderMPList();
+  renderPPSheet();
+}
+
+function syncControlsFromItem(item){
+  const lbl = document.getElementById("stageEditLbl");
+  if (!item) {
+    lbl.textContent = "3. সিলেক্ট করা ছবির ফ্রেমিং ও এডিট";
+    document.getElementById("ppZoom").value = 100;
+    document.getElementById("ppTilt").value = 0;
+    document.getElementById("ppBri").value = 100;
+    document.getElementById("ppCon").value = 100;
+    document.getElementById("ppSat").value = 100;
+    document.getElementById("ppWarm").value = 0;
+    document.getElementById("ppSharp").value = 0;
+    document.getElementById("ppUseLabel").checked = false;
+    document.getElementById("ppLabelFields").classList.add("hidden");
+    document.getElementById("ppBgTolWrap").classList.add("hidden");
+    document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === "none"));
+    updateSliderLabels();
+    return;
+  }
+  const idx = ppList.indexOf(item) + 1;
+  lbl.textContent = `3. এডিটিং: #${idx} ${item.name}`;
+  document.getElementById("ppZoom").value = item.zoom;
+  document.getElementById("ppTilt").value = item.tilt;
+  document.getElementById("ppBri").value = item.bri;
+  document.getElementById("ppCon").value = item.con;
+  document.getElementById("ppSat").value = item.sat;
+  document.getElementById("ppWarm").value = item.warm || 0;
+  document.getElementById("ppSharp").value = item.sharp || 0;
+  document.getElementById("ppBgTol").value = item.bgTol;
+  document.getElementById("ppBgTolVal").textContent = item.bgTol;
+  document.getElementById("ppBgTolWrap").classList.toggle("hidden", item.bg === "none");
+  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === item.bg));
+  document.getElementById("ppUseLabel").checked = !!item.useLabel;
+  document.getElementById("ppLabelFields").classList.toggle("hidden", !item.useLabel);
+  document.getElementById("ppNameTxt").value = item.labelName || "";
+  document.getElementById("ppDateTxt").value = item.labelDate || "";
+  updateSliderLabels();
+}
+
+function updateSliderLabels(){
+  document.getElementById("ppZoomVal").textContent = document.getElementById("ppZoom").value + "%";
+  document.getElementById("ppTiltVal").textContent = document.getElementById("ppTilt").value + "°";
+  document.getElementById("ppBriVal").textContent = document.getElementById("ppBri").value + "%";
+  document.getElementById("ppConVal").textContent = document.getElementById("ppCon").value + "%";
+  document.getElementById("ppSatVal").textContent = document.getElementById("ppSat").value + "%";
+  document.getElementById("ppWarmVal").textContent = document.getElementById("ppWarm").value;
+  document.getElementById("ppSharpVal").textContent = document.getElementById("ppSharp").value + "%";
+}
+
+function toggleBgPicker(forceState){
+  const item = getActivePP();
+  if (!item && forceState !== false) { showToast("⚠️ আগে ছবি আপলোড করুন।", "err"); return; }
+  bgPickMode = (typeof forceState === "boolean") ? forceState : !bgPickMode;
+  document.getElementById("ppStageFrame").classList.toggle("pick-mode", bgPickMode);
+  document.getElementById("btnPickBg").classList.toggle("active-pill", bgPickMode);
+  document.getElementById("ppStageHint").textContent = bgPickMode
+    ? "💧 ছবির পেছনের ব্যাকগ্রাউন্ডের যেকোনো জায়গায় ক্লিক করুন"
+    : "👆 ছবিটি টেনে মাথা মাঝখানে বসান (অথবা Arrow Key ব্যবহার করুন)";
+}
+
+function changeItemCopies(id, delta){
+  const item = ppList.find(p => p.id === id); if (!item) return;
+  item.copies = Math.max(0, Math.min(60, (parseInt(item.copies, 10) || 0) + delta));
+  renderMPList(); renderPPSheet();
+}
+function setItemCopies(id, val){
+  const item = ppList.find(p => p.id === id); if (!item) return;
+  item.copies = Math.max(0, Math.min(60, parseInt(val, 10) || 0));
+  renderPPSheet(); updateMPBadgeOnly();
+}
+function removePPItem(id){
+  const idx = ppList.findIndex(p => p.id === id); if (idx < 0) return;
+  ppList.splice(idx, 1);
+  if (activePPId === id) activePPId = ppList[0] ? ppList[0].id : "";
+  syncControlsFromItem(getActivePP());
+  renderStageFromActive(); renderMPList(); renderPPSheet();
+}
+function clearAllPP(){
+  if (ppList.length && !confirm("আপলোড করা সব ছবি মুছতে চান?")) return;
+  ppList = []; activePPId = "";
+  syncControlsFromItem(null); renderStageFromActive(); renderMPList(); renderPPSheet();
+  showToast("🗑️ সব ছবি মুছে ফেলা হয়েছে।", "info");
+}
+function autoSplitCopies(){
+  if (!ppList.length) return;
+  const max = getSheetCapacity().max;
+  const base = Math.max(1, Math.floor(max / ppList.length));
+  let rem = Math.max(0, max - base * ppList.length);
+  ppList.forEach(p => { p.copies = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; });
+  renderMPList(); renderPPSheet();
+  showToast(`✨ পেজের ${max}টি জায়গা ${ppList.length}টি ছবিতে সমানভাবে ভাগ হয়েছে!`, "ok");
+}
+function applyStyleToAll(){
+  const cur = getActivePP(); if (!cur || ppList.length < 2) { showToast("ℹ️ কমপক্ষে ২টি ছবি থাকলে এটি কাজ করবে।", "info"); return; }
+  ppList.forEach(p => {
+    if (p.id === cur.id) return;
+    p.bg = cur.bg; p.bgTol = cur.bgTol; p.bgSeedRGB = cur.bgSeedRGB;
+    p.bri = cur.bri; p.con = cur.con; p.sat = cur.sat; p.warm = cur.warm; p.sharp = cur.sharp;
+    buildItemWorkCanvas(p); renderItemTile(p);
+  });
+  renderMPList(); renderPPSheet();
+  showToast("🎨 ব্যাকগ্রাউন্ড ও রিটাচ সব ছবিতে অ্যাপ্লাই হয়েছে!", "ok");
+}
+function updateMPBadgeOnly(){
+  const total = ppList.reduce((s, p) => s + (parseInt(p.copies, 10) || 0), 0);
+  document.getElementById("mpCountBadge").textContent = `${ppList.length}টি ছবি · মোট ${total} কপি`;
+}
+
+function renderMPList(){
+  const wrap = document.getElementById("mpListWrap");
+  const box = document.getElementById("mpList");
+  updateMPBadgeOnly();
+  if (!ppList.length) { wrap.classList.add("hidden"); box.innerHTML = ""; return; }
+  wrap.classList.remove("hidden");
+  box.innerHTML = ppList.map((p, i) => `
+    <div class="mp-card ${p.id === activePPId ? 'active' : ''}" onclick="selectPP('${p.id}')">
+      <img class="mp-thumb" src="${p.tileDataUrl}" alt="">
+      <div class="mp-meta">
+        <div class="mp-title">#${i+1} ${esc(p.name)}</div>
+        <div class="mp-sub">${p.id === activePPId ? '✏️ এডিটিং চালু আছে' : 'ক্লিক করে ফ্রেমিং/BG এডিট করুন'}</div>
+      </div>
+      <div class="qty-box" onclick="event.stopPropagation()">
+        <button type="button" class="qty-btn" onclick="changeItemCopies('${p.id}',-1)">−</button>
+        <input type="number" class="qty-inp" min="0" max="60" value="${p.copies}" oninput="setItemCopies('${p.id}',this.value)">
+        <button type="button" class="qty-btn" onclick="changeItemCopies('${p.id}',1)">+</button>
+      </div>
+      <button type="button" class="btn xs danger" onclick="event.stopPropagation();removePPItem('${p.id}')">✕</button>
+    </div>
+  `).join("");
+}
+
+function buildItemWorkCanvas(item){
+  if (!item || !item.origImg) return;
+  const maxDim = 900;
+  let w = item.origImg.naturalWidth, h = item.origImg.naturalHeight;
+  if (Math.max(w, h) > maxDim) {
+    const sc = maxDim / Math.max(w, h); w = Math.round(w * sc); h = Math.round(h * sc);
+  }
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(item.origImg, 0, 0, w, h);
+
+  if (item.bg !== "none") {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    let sr, sg, sb;
+    if (item.bgSeedRGB) {
+      [sr, sg, sb] = item.bgSeedRGB;
+    } else {
+      const seeds = [[2,2],[w-3,2],[Math.floor(w/2),2],[2,Math.floor(h*0.25)],[w-3,Math.floor(h*0.25)]];
+      sr = 0; sg = 0; sb = 0;
+      seeds.forEach(([sx, sy]) => { const idx = (sy*w+sx)*4; sr+=d[idx]; sg+=d[idx+1]; sb+=d[idx+2]; });
+      sr /= seeds.length; sg /= seeds.length; sb /= seeds.length;
+    }
+    const hex = item.bg.replace("#", "");
+    const tr = parseInt(hex.slice(0,2), 16) || 255;
+    const tg = parseInt(hex.slice(2,4), 16) || 255;
+    const tb = parseInt(hex.slice(4,6), 16) || 255;
+    const tolSq = (item.bgTol * 2.4) * (item.bgTol * 2.4);
+
+    const visited = new Uint8Array(w * h), mask = new Uint8Array(w * h), queue = new Int32Array(w * h);
+    let head = 0, tail = 0;
+    function pushSeed(x, y){
+      const p = y * w + x;
+      if (visited[p]) return;
+      visited[p] = 1;
+      const i4 = p * 4;
+      const dist = (d[i4]-sr)**2 + (d[i4+1]-sg)**2 + (d[i4+2]-sb)**2;
+      if (dist <= tolSq * 1.45) { mask[p] = 1; queue[tail++] = p; }
+    }
+    for (let x = 0; x < w; x++) { pushSeed(x, 0); pushSeed(x, 1); }
+    for (let y = 0; y < Math.floor(h * 0.72); y++) { pushSeed(0, y); pushSeed(w - 1, y); }
+
+    while (head < tail) {
+      const p = queue[head++];
+      const x = p % w, y = (p / w) | 0;
+      const pi4 = p * 4;
+      const pr = d[pi4], pg = d[pi4+1], pb = d[pi4+2];
+      const neighbors = [p - 1, p + 1, p - w, p + w];
+      for (let k = 0; k < 4; k++) {
+        const np = neighbors[k];
+        if ((k===0 && x===0) || (k===1 && x===w-1) || (k===2 && y===0) || (k===3 && y===h-1)) continue;
+        if (visited[np]) continue;
+        visited[np] = 1;
+        const ni4 = np * 4;
+        const distSeed = (d[ni4]-sr)**2 + (d[ni4+1]-sg)**2 + (d[ni4+2]-sb)**2;
+        const distLocal = (d[ni4]-pr)**2 + (d[ni4+1]-pg)**2 + (d[ni4+2]-pb)**2;
+        if (distSeed <= tolSq || (distLocal <= tolSq * 0.22 && distSeed <= tolSq * 2.1)) {
+          mask[np] = 1; queue[tail++] = np;
+        }
+      }
+    }
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const p = y * w + x;
+        if (!mask[p]) continue;
+        const neighSum = mask[p-1] + mask[p+1] + mask[p-w] + mask[p+w];
+        const i4 = p * 4;
+        const alpha = neighSum === 4 ? 1.0 : (0.45 + neighSum * 0.13);
+        d[i4]   = Math.round(d[i4]   * (1 - alpha) + tr * alpha);
+        d[i4+1] = Math.round(d[i4+1] * (1 - alpha) + tg * alpha);
+        d[i4+2] = Math.round(d[i4+2] * (1 - alpha) + tb * alpha);
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+  item.workCanvas = c;
+}
+
+function drawItemToCanvas(item, canvas){
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const W = canvas.width, H = canvas.height;
+  ctx.save();
+  ctx.fillStyle = (item && item.bg !== "none") ? item.bg : "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  if (item && item.workCanvas) {
+    const zoom = (item.zoom || 100) / 100;
+    const tilt = (item.tilt || 0) * Math.PI / 180;
+    const srcW = (item.rot % 180 === 0) ? item.workCanvas.width : item.workCanvas.height;
+    const srcH = (item.rot % 180 === 0) ? item.workCanvas.height : item.workCanvas.width;
+    const baseScale = Math.max(W / srcW, H / srcH) * zoom;
+
+    const sepia = item.warm > 0 ? `sepia(${Math.round(item.warm * 0.7)}%)` : "";
+    const hue = item.warm < 0 ? `hue-rotate(${Math.round(item.warm * 0.6)}deg)` : "";
+    ctx.filter = `brightness(${item.bri}%) contrast(${item.con}%) saturate(${item.sat}%) ${sepia} ${hue}`.trim();
+    ctx.translate(W / 2 + item.offX * W, H / 2 + item.offY * H);
+    ctx.rotate((item.rot * Math.PI / 180) + tilt);
+    ctx.scale(item.flip * baseScale, baseScale);
+    ctx.drawImage(item.workCanvas, -item.workCanvas.width / 2, -item.workCanvas.height / 2);
+  } else {
+    ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#64748b"; ctx.font = `700 ${Math.round(W * 0.068)}px Inter, sans-serif`;
+    ctx.textAlign = "center"; ctx.fillText("ছবি আপলোড করুন", W / 2, H / 2);
+  }
+  ctx.restore();
+
+  if (item && item.workCanvas && item.sharp > 0) applySharpenCanvas(canvas, item.sharp);
+
+  if (item && item.useLabel) {
+    const nm = (item.labelName || "").trim().toUpperCase();
+    const dt = (item.labelDate || "").trim();
+    if (nm || dt) {
+      const stripH = Math.round(H * (nm && dt ? 0.165 : 0.105));
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, H - stripH, W, stripH);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = Math.max(1, Math.round(W * 0.004));
+      ctx.beginPath(); ctx.moveTo(0, H - stripH); ctx.lineTo(W, H - stripH); ctx.stroke();
+      ctx.fillStyle = "#000000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (nm && dt) {
+        ctx.font = `800 ${Math.round(H * 0.056)}px Arial, sans-serif`;
+        ctx.fillText(nm, W / 2, H - stripH * 0.68, W - 12);
+        ctx.font = `700 ${Math.round(H * 0.05)}px Arial, sans-serif`;
+        ctx.fillText("DOP: " + dt, W / 2, H - stripH * 0.28, W - 12);
+      } else {
+        ctx.font = `800 ${Math.round(H * 0.056)}px Arial, sans-serif`;
+        ctx.fillText(nm || ("DOP: " + dt), W / 2, H - stripH / 2, W - 12);
+      }
+    }
+  }
+}
+
+function renderItemTile(item){
+  const { w, h } = getPPDimsMM();
+  if (!item.tileCanvas) item.tileCanvas = document.createElement("canvas");
+  item.tileCanvas.width = Math.round(w * MM_TO_PX_300);
+  item.tileCanvas.height = Math.round(h * MM_TO_PX_300);
+  drawItemToCanvas(item, item.tileCanvas);
+  item.tileDataUrl = item.tileCanvas.toDataURL("image/jpeg", 0.95);
+}
+
+function renderStageFromActive(){
+  const { w, h } = getPPDimsMM();
+  const stage = document.getElementById("ppStageCanvas");
+  const frame = document.getElementById("ppStageFrame");
+  const fh = 186, fw = Math.round(fh * (w / h));
+  frame.style.width = fw + "px";
+  frame.style.height = fh + "px";
+  stage.width = Math.round(w * MM_TO_PX_300);
+  stage.height = Math.round(h * MM_TO_PX_300);
+  const item = getActivePP();
+  drawItemToCanvas(item, stage);
+  if (item) {
+    renderItemTile(item);
+    const activeCardImg = document.querySelector("#mpList .mp-card.active .mp-thumb");
+    if (activeCardImg) activeCardImg.src = item.tileDataUrl;
+  }
+}
+
+function renderPPSheet(){
+  const paper = getPaperSpec();
+  const { w, h } = getPPDimsMM();
+  const gap = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const border = document.getElementById("ppBorder").value;
+  const cap = getSheetCapacity();
+
+  document.getElementById("ppPaperQuick").value = paper.key;
   const sheet = document.getElementById("ppSheet");
-  sheet.className = "print-sheet " + (paper === "4x6" ? "sheet-4x6" : "sheet-a4");
-  const imgStyle = `object-position:50% ${posY}%;transform:scale(${zoom/100});filter:brightness(${bri}%);`;
+  sheet.style.width = paper.w + "mm";
+  sheet.style.minHeight = paper.h + "mm";
+  sheet.style.padding = paper.pad + "mm";
+  sheet.style.gap = gap + "mm";
+
+  const tiles = [];
+  ppList.forEach(p => {
+    const cnt = Math.max(0, parseInt(p.copies, 10) || 0);
+    for (let i = 0; i < cnt; i++) tiles.push(p);
+  });
+
+  const total = tiles.length;
+  document.getElementById("ppInfo").textContent =
+    `${paper.label} (${paper.w}×${paper.h} mm) · ফটো: ${w}×${h} mm · ${cap.cols}×${cap.rows} গ্রিড`;
+
+  const capBar = document.getElementById("ppCapBar");
+  const capTxt = document.getElementById("ppCapText");
+  const capAct = document.getElementById("ppCapAction");
+  capBar.classList.remove("warn", "over");
+  if (total === 0) {
+    capTxt.textContent = `খালি পেপার — এই পেপারে সর্বোচ্চ ${cap.max}টি ফটো ধরবে (১ বা একাধিক ছবি আপলোড করুন)`;
+    capAct.innerHTML = "";
+  } else if (total > cap.max) {
+    capBar.classList.add("over");
+    capTxt.textContent = `⚠️ মোট ${total}টি ফটো দিয়েছেন, কিন্তু ${paper.label}-এ ${cap.max}টি ধরবে (${total - cap.max}টি বেশি)`;
+    capAct.innerHTML = paper.key !== "a4-p" ? `<button type="button" class="btn sm primary" onclick="switchToA4Auto()">⚡ A4 পেপার নিন</button>` : "";
+  } else if (total < cap.max) {
+    capBar.classList.add("warn");
+    capTxt.textContent = `মোট ${total} / ${cap.max}টি ফটো (${cap.max - total}টি জায়গা এখনো খালি আছে)`;
+    capAct.innerHTML = `<button type="button" class="btn sm" onclick="fillRemainingWithActive()">➕ খালি জায়গা ভরুন</button>`;
+  } else {
+    capTxt.textContent = `✅ পারফেক্ট! মোট ${total} / ${cap.max}টি ফটো — পেজে একদম সঠিক ফিট হয়েছে`;
+    capAct.innerHTML = "";
+  }
+
   let html = "";
-  for (let i = 0; i < copies; i++) {
-    html += `<div class="pp-tile ${border ? '' : 'no-border'}" style="width:${w}mm;height:${h}mm;">` +
-            (ppSrc ? `<img src="${ppSrc}" style="${imgStyle}">` : `<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8;">Photo ${i+1}</div>`) +
-            `</div>`;
+  if (total === 0) {
+    const demoCnt = Math.min(cap.max, 8);
+    for (let i = 0; i < demoCnt; i++) {
+      html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><div class="pp-empty">Photo ${i+1}<br>${w}×${h}mm</div></div>`;
+    }
+  } else {
+    tiles.forEach((p, idx) => {
+      html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><img src="${p.tileDataUrl}" alt="Photo ${idx+1}"></div>`;
+    });
   }
   sheet.innerHTML = html;
 }
 
-function loadID(side, ev) {
+function onPPSliderChange(){
+  updateSliderLabels();
+  const item = getActivePP(); if (!item) return;
+  item.zoom = parseFloat(document.getElementById("ppZoom").value) || 100;
+  item.tilt = parseFloat(document.getElementById("ppTilt").value) || 0;
+  item.bri = parseFloat(document.getElementById("ppBri").value) || 100;
+  item.con = parseFloat(document.getElementById("ppCon").value) || 100;
+  item.sat = parseFloat(document.getElementById("ppSat").value) || 100;
+  item.warm = parseFloat(document.getElementById("ppWarm").value) || 0;
+  item.sharp = parseFloat(document.getElementById("ppSharp").value) || 0;
+  renderStageFromActive(); renderPPSheet();
+}
+function setPPBg(color){
+  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === color));
+  document.getElementById("ppBgTolWrap").classList.toggle("hidden", color === "none");
+  const item = getActivePP(); if (!item) return;
+  item.bg = color;
+  buildItemWorkCanvas(item); renderStageFromActive(); renderPPSheet();
+}
+function updatePPBgTol(){
+  const v = parseInt(document.getElementById("ppBgTol").value, 10) || 38;
+  document.getElementById("ppBgTolVal").textContent = v;
+  const item = getActivePP(); if (!item) return;
+  item.bgTol = v;
+  buildItemWorkCanvas(item); renderStageFromActive(); renderPPSheet();
+}
+function rotatePP(deg){ const item = getActivePP(); if (!item) return; item.rot = (item.rot + deg + 360) % 360; renderStageFromActive(); renderPPSheet(); }
+function flipPP(){ const item = getActivePP(); if (!item) return; item.flip *= -1; renderStageFromActive(); renderPPSheet(); }
+function applyPPPreset(mode){
+  const item = getActivePP(); if (!item) return;
+  if (mode === "studio") { item.bri = 108; item.con = 109; item.sat = 106; item.warm = 4; item.sharp = 25; }
+  else if (mode === "crisp") { item.bri = 104; item.con = 114; item.sat = 108; item.warm = 0; item.sharp = 55; }
+  syncControlsFromItem(item); renderStageFromActive(); renderPPSheet();
+  showToast(mode === "studio" ? "✨ Studio টোন সেট হয়েছে!" : "💎 Crisp HD শার্পনেস সেট হয়েছে!", "ok");
+}
+function resetPPAdjust(){
+  const item = getActivePP(); if (!item) return;
+  item.rot = 0; item.flip = 1; item.offX = 0; item.offY = 0;
+  item.zoom = 100; item.tilt = 0; item.bri = 100; item.con = 100; item.sat = 100; item.warm = 0; item.sharp = 0;
+  item.bg = "none"; item.bgTol = 38; item.bgSeedRGB = null;
+  buildItemWorkCanvas(item); syncControlsFromItem(item); renderStageFromActive(); renderPPSheet();
+}
+function toggleGuide(){
+  const off = document.getElementById("ppGuide").classList.toggle("off");
+  document.getElementById("btnGuide").textContent = off ? "🎯 গাইড: OFF" : "🎯 গাইড: ON";
+}
+function togglePPLabel(){
+  const on = document.getElementById("ppUseLabel").checked;
+  document.getElementById("ppLabelFields").classList.toggle("hidden", !on);
+  const item = getActivePP();
+  if (on && !document.getElementById("ppDateTxt").value) {
+    const d = new Date(), p = n => (n<10?"0":"")+n;
+    document.getElementById("ppDateTxt").value = `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`;
+  }
+  if (item) {
+    item.useLabel = on; item.labelName = document.getElementById("ppNameTxt").value; item.labelDate = document.getElementById("ppDateTxt").value;
+    renderStageFromActive(); renderPPSheet();
+  }
+}
+function onPPLabelInput(){
+  const item = getActivePP(); if (!item) return;
+  item.labelName = document.getElementById("ppNameTxt").value;
+  item.labelDate = document.getElementById("ppDateTxt").value;
+  renderStageFromActive(); renderPPSheet();
+}
+function onPPSizeChange(){
+  const isCust = document.getElementById("ppSize").value === "custom";
+  document.getElementById("ppCustomPhotoBox").classList.toggle("hidden", !isCust);
+  ppList.forEach(p => renderItemTile(p));
+  renderStageFromActive(); renderMPList(); renderPPSheet();
+}
+function onPPPaperChange(){
+  const key = document.getElementById("ppPaper").value;
+  document.getElementById("ppCustomPaperBox").classList.toggle("hidden", key !== "custom");
+  if (PAPER_PRESETS[key]) document.getElementById("ppPad").value = PAPER_PRESETS[key].pad;
+  renderPPSheet();
+}
+function syncPaperFromQuick(val){ document.getElementById("ppPaper").value = val; onPPPaperChange(); }
+function switchToA4Auto(){ document.getElementById("ppPaper").value = "a4-p"; onPPPaperChange(); showToast("📄 A4 পেপার সিলেক্ট হয়েছে!", "ok"); }
+function setActivePhotoCopies(n){
+  const item = getActivePP(); if (!item) { showToast("⚠️ আগে কমপক্ষে একটি ছবি আপলোড করুন।", "err"); return; }
+  item.copies = n; renderMPList(); renderPPSheet();
+}
+function fillRemainingWithActive(){
+  const item = getActivePP(); if (!item) return;
+  const cap = getSheetCapacity().max;
+  const total = ppList.reduce((s, p) => s + (parseInt(p.copies, 10) || 0), 0);
+  if (total < cap) {
+    item.copies = (parseInt(item.copies, 10) || 0) + (cap - total);
+    renderMPList(); renderPPSheet();
+    showToast(`⚡ ${cap - total}টি খালি জায়গা ভরা হয়েছে!`, "ok");
+  }
+}
+
+// Stage Drag + Eyedropper BG Color Pick
+(function initPPDrag(){
+  const frame = document.getElementById("ppStageFrame");
+  const stage = document.getElementById("ppStageCanvas");
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+  function pickAt(cx, cy){
+    const item = getActivePP(); if (!item) return;
+    const rect = stage.getBoundingClientRect();
+    const px = Math.max(0, Math.min(stage.width - 1, Math.round((cx - rect.left) * (stage.width / rect.width))));
+    const py = Math.max(0, Math.min(stage.height - 1, Math.round((cy - rect.top) * (stage.height / rect.height))));
+    const d = stage.getContext("2d", { willReadFrequently: true }).getImageData(px, py, 1, 1).data;
+    item.bgSeedRGB = [d[0], d[1], d[2]];
+    if (item.bg === "none") item.bg = "#ffffff";
+    buildItemWorkCanvas(item);
+    syncControlsFromItem(item);
+    renderStageFromActive();
+    renderPPSheet();
+    toggleBgPicker(false);
+    showToast("💧 ব্যাকগ্রাউন্ডের রঙ নিখুঁতভাবে পিক হয়েছে!", "ok");
+  }
+
+  function start(cx, cy){
+    if (bgPickMode) { pickAt(cx, cy); return; }
+    const item = getActivePP(); if (!item) return;
+    dragging = true; sx = cx; sy = cy; ox = item.offX; oy = item.offY;
+  }
+  function move(cx, cy){
+    if (!dragging) return;
+    const item = getActivePP(); if (!item) return;
+    const rect = frame.getBoundingClientRect();
+    item.offX = Math.max(-0.85, Math.min(0.85, ox + (cx - sx) / rect.width));
+    item.offY = Math.max(-0.85, Math.min(0.85, oy + (cy - sy) / rect.height));
+    renderStageFromActive(); renderPPSheet();
+  }
+  function end(){ dragging = false; }
+  frame.addEventListener("mousedown", e => start(e.clientX, e.clientY));
+  window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
+  window.addEventListener("mouseup", end);
+  frame.addEventListener("touchstart", e => { if (e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchend", end);
+})();
+
+function downloadPPSheet300(){
+  const tiles = [];
+  ppList.forEach(p => { const cnt = Math.max(0, parseInt(p.copies, 10) || 0); for (let i = 0; i < cnt; i++) tiles.push(p); });
+  if (!tiles.length) { showToast("⚠️ আগে কমপক্ষে একটি ছবি আপলোড করুন।", "err"); return; }
+
+  const paper = getPaperSpec(), { w, h } = getPPDimsMM();
+  const gapMM = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const border = document.getElementById("ppBorder").value;
+
+  const c = document.createElement("canvas");
+  c.width = Math.round(paper.w * MM_TO_PX_300);
+  c.height = Math.round(paper.h * MM_TO_PX_300);
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+
+  const pad = Math.round(paper.pad * MM_TO_PX_300), gap = Math.round(gapMM * MM_TO_PX_300);
+  const tw = Math.round(w * MM_TO_PX_300), th = Math.round(h * MM_TO_PX_300);
+  const cols = Math.max(1, Math.floor((c.width - pad * 2 + gap + 2) / (tw + gap)));
+
+  let drawn = 0;
+  for (let r = 0; drawn < tiles.length; r++) {
+    const rowCount = Math.min(cols, tiles.length - drawn);
+    const rowW = rowCount * tw + (rowCount - 1) * gap;
+    const startX = Math.round((c.width - rowW) / 2);
+    const y = pad + r * (th + gap);
+    if (y + th > c.height - pad + 15) break;
+    for (let col = 0; col < rowCount; col++) {
+      const p = tiles[drawn], x = startX + col * (tw + gap);
+      if (border === "b-white-black") {
+        const inset = Math.round(1 * MM_TO_PX_300);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, tw, th);
+        if (p.tileCanvas) ctx.drawImage(p.tileCanvas, x + inset, y + inset, tw - inset*2, th - inset*2);
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3.5; ctx.strokeRect(x, y, tw, th);
+      } else {
+        if (p.tileCanvas) ctx.drawImage(p.tileCanvas, x, y, tw, th);
+        if (border === "b-thin" || border === "b-black") {
+          ctx.strokeStyle = border === "b-black" ? "#0f172a" : "#94a3b8";
+          ctx.lineWidth = border === "b-black" ? 4 : 2;
+          ctx.strokeRect(x, y, tw, th);
+        } else if (border === "b-crop") {
+          const m = Math.round(3 * MM_TO_PX_300);
+          ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x, y+m); ctx.lineTo(x, y); ctx.lineTo(x+m, y);
+          ctx.moveTo(x+tw-m, y); ctx.lineTo(x+tw, y); ctx.lineTo(x+tw, y+m);
+          ctx.moveTo(x, y+th-m); ctx.lineTo(x, y+th); ctx.lineTo(x+m, y+th);
+          ctx.moveTo(x+tw-m, y+th); ctx.lineTo(x+tw, y+th); ctx.lineTo(x+tw, y+th-m);
+          ctx.stroke();
+        }
+      }
+      drawn++;
+    }
+  }
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/jpeg", 0.96);
+  a.download = `MultiPassport_${paper.key}_${drawn}pcs_300DPI.jpg`;
+  a.click();
+  showToast(`📥 300 DPI শিট (${drawn}টি ফটো) ডাউনলোড হয়েছে!`, "ok");
+}
+
+function downloadSinglePP(targetKB){
+  const item = getActivePP();
+  if (!item || !item.tileCanvas) { showToast("⚠️ আগে ছবি আপলোড করুন।", "err"); return; }
+  const tile = item.tileCanvas;
+  let dataUrl = tile.toDataURL("image/jpeg", 0.95);
+  if (targetKB > 0) {
+    const tmp = document.createElement("canvas");
+    const maxW = targetKB <= 20 ? 220 : 300;
+    const scale = tile.width > maxW ? (maxW / tile.width) : 1;
+    tmp.width = Math.round(tile.width * scale); tmp.height = Math.round(tile.height * scale);
+    tmp.getContext("2d").drawImage(tile, 0, 0, tmp.width, tmp.height);
+    for (let q = 0.92; q >= 0.30; q -= 0.05) {
+      dataUrl = tmp.toDataURL("image/jpeg", q);
+      if (Math.round((dataUrl.length * 3) / 4 / 1024) <= targetKB) break;
+    }
+  }
+  const kbFinal = Math.round((dataUrl.length * 3) / 4 / 1024);
+  const safe = (item.name || "Photo").replace(/[^a-zA-Z0-9\u0980-\u09FF]+/g, "_");
+  const a = document.createElement("a");
+  a.href = dataUrl;
+  a.download = targetKB > 0 ? `${safe}_Online_${kbFinal}KB.jpg` : `${safe}_HD.jpg`;
+  a.click();
+  showToast(`📥 সিঙ্গেল ফটো ডাউনলোড হয়েছে (${kbFinal} KB)!`, "ok");
+}
+
+// =========================================================================
+// WEBCAM CAPTURE
+// =========================================================================
+let camStream = null, camTarget = "pp";
+async function openWebcam(target){
+  camTarget = target || "pp";
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } } });
+    document.getElementById("camVideo").srcObject = camStream;
+    document.getElementById("camModal").classList.add("open");
+  } catch (_) { showToast("❌ ক্যামেরা চালু করা যায়নি। ব্রাউজার পারমিশন চেক করুন।", "err"); }
+}
+function closeWebcam(){
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  document.getElementById("camModal").classList.remove("open");
+}
+function captureWebcam(){
+  const v = document.getElementById("camVideo"); if (!v.videoWidth) return;
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  const ctx = c.getContext("2d");
+  ctx.translate(c.width, 0); ctx.scale(-1, 1); ctx.drawImage(v, 0, 0);
+  const url = c.toDataURL("image/jpeg", 0.95);
+  closeWebcam();
+  if (camTarget === "pp") addPPPhoto(url, "Webcam Photo");
+}
+
+// =========================================================================
+// TAB 2: ADVANCED MULTI-PVC ID CARD STUDIO PRO
+// =========================================================================
+let idCards = [];
+let activeIDCardId = "";
+let idCardSeq = 0;
+
+function makeIDCardObj(label){
+  idCardSeq++;
+  return {
+    id: "idc_" + Date.now() + "_" + idCardSeq,
+    label: label || ("কার্ড #" + idCardSeq),
+    frontRaw: "", backRaw: "",
+    frontCropped: "", backCropped: "",
+    frontOut: "", backOut: "",
+    copies: 1,
+    preset: "vivid",
+    bri: 105, con: 110, sharp: 0, bw: false
+  };
+}
+
+function getActiveIDCard(){
+  if (!idCards.length) {
+    const c = makeIDCardObj("কার্ড #1");
+    idCards.push(c); activeIDCardId = c.id;
+  }
+  return idCards.find(c => c.id === activeIDCardId) || idCards[0];
+}
+
+function addNewIDCard(label){
+  const c = makeIDCardObj(label);
+  idCards.push(c);
+  selectIDCard(c.id);
+  showToast(`➕ ${c.label} যুক্ত হয়েছে! Front ও Back ছবি দিন।`, "ok");
+}
+
+function duplicateActiveID(){
+  const cur = getActiveIDCard();
+  idCardSeq++;
+  const copy = { ...cur, id: "idc_" + Date.now() + "_" + idCardSeq, label: cur.label + " (Copy)" };
+  idCards.push(copy);
+  selectIDCard(copy.id);
+  showToast("📄 কার্ড ডুপ্লিকেট হয়েছে!", "ok");
+}
+
+function selectIDCard(id){
+  activeIDCardId = id;
+  syncIDControlsFromActive();
+  renderIDCardList();
+  renderIDSheet();
+}
+
+function removeIDCard(id){
+  const idx = idCards.findIndex(c => c.id === id); if (idx < 0) return;
+  idCards.splice(idx, 1);
+  if (!idCards.length) {
+    const fresh = makeIDCardObj("কার্ড #1");
+    idCards.push(fresh); activeIDCardId = fresh.id;
+  } else if (activeIDCardId === id) {
+    activeIDCardId = idCards[Math.max(0, idx - 1)].id;
+  }
+  syncIDControlsFromActive(); renderIDCardList(); renderIDSheet();
+}
+
+function clearAllIDCards(){
+  if (!confirm("সব আইডি কার্ড মুছে নতুন করে শুরু করতে চান?")) return;
+  idCards = []; idCardSeq = 0;
+  const fresh = makeIDCardObj("কার্ড #1");
+  idCards.push(fresh); activeIDCardId = fresh.id;
+  syncIDControlsFromActive(); renderIDCardList(); renderIDSheet();
+  showToast("🗑️ সব কার্ড মুছে ফেলা হয়েছে।", "info");
+}
+
+function moveIDCard(id, dir){
+  const i = idCards.findIndex(c => c.id === id);
+  const ni = i + dir;
+  if (i < 0 || ni < 0 || ni >= idCards.length) return;
+  [idCards[i], idCards[ni]] = [idCards[ni], idCards[i]];
+  renderIDCardList(); renderIDSheet();
+}
+
+function changeIDCardCopies(id, delta){
+  const c = idCards.find(x => x.id === id); if (!c) return;
+  c.copies = Math.max(0, Math.min(10, (parseInt(c.copies, 10) || 0) + delta));
+  renderIDCardList(); renderIDSheet();
+}
+function setIDCardCopies(id, val){
+  const c = idCards.find(x => x.id === id); if (!c) return;
+  c.copies = Math.max(0, Math.min(10, parseInt(val, 10) || 0));
+  updateIDTotalBadge(); renderIDSheet();
+}
+
+function syncIDControlsFromActive(){
+  const c = getActiveIDCard();
+  const idx = idCards.indexOf(c) + 1;
+  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — ছবি ও ক্রপ`;
+  document.getElementById("idCardLabelInp").value = c.label || "";
+  document.getElementById("idFrontStat").textContent = c.frontCropped ? "✅ লোড আছে" : "সিলেক্ট করুন";
+  document.getElementById("idBackStat").textContent = c.backCropped ? "✅ লোড আছে" : "সিলেক্ট করুন";
+  document.getElementById("btnCropF").disabled = !c.frontRaw;
+  document.getElementById("btnCropB").disabled = !c.backRaw;
+
+  document.getElementById("idBri").value = c.bri;
+  document.getElementById("idCon").value = c.con;
+  document.getElementById("idSharp").value = c.sharp || 0;
+  document.getElementById("idBriVal").textContent = c.bri + "%";
+  document.getElementById("idConVal").textContent = c.con + "%";
+  document.getElementById("idSharpVal").textContent = (c.sharp || 0) + "%";
+
+  ["orig","vivid","scan","bw"].forEach(p => {
+    const btn = document.getElementById("idPr" + p.charAt(0).toUpperCase() + p.slice(1));
+    if (btn) btn.classList.toggle("active-pill", c.preset === p);
+  });
+}
+
+function onIDLabelChange(){
+  const c = getActiveIDCard();
+  c.label = document.getElementById("idCardLabelInp").value.trim() || "কার্ড";
+  const idx = idCards.indexOf(c) + 1;
+  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — ছবি ও ক্রপ`;
+  renderIDCardList();
+}
+
+function updateIDTotalBadge(){
+  const totalSets = idCards.reduce((s, c) => s + (parseInt(c.copies, 10) || 0), 0);
+  document.getElementById("idTotalBadge").textContent = `${idCards.length}টি কার্ড · মোট ${totalSets} সেট`;
+}
+
+function renderIDCardList(){
+  updateIDTotalBadge();
+  const box = document.getElementById("idCardList");
+  box.innerHTML = idCards.map((c, idx) => `
+    <div class="mp-card ${c.id === activeIDCardId ? 'active' : ''}" onclick="selectIDCard('${c.id}')">
+      <div class="id-mini-thumbs">
+        <div class="id-th">${c.frontOut ? `<img src="${c.frontOut}">` : 'F'}</div>
+        <div class="id-th">${c.backOut ? `<img src="${c.backOut}">` : 'B'}</div>
+      </div>
+      <div class="mp-meta">
+        <div class="mp-title">#${idx+1} ${esc(c.label)}</div>
+        <div class="mp-sub">${c.id === activeIDCardId ? '✏️ সিলেক্টেড' : 'ক্লিক করে এডিট করুন'}</div>
+      </div>
+      <div class="qty-box" onclick="event.stopPropagation()">
+        <button type="button" class="qty-btn" onclick="changeIDCardCopies('${c.id}',-1)">−</button>
+        <input type="number" class="qty-inp" min="0" max="10" value="${c.copies}" oninput="setIDCardCopies('${c.id}',this.value)" title="কয় সেট">
+        <button type="button" class="qty-btn" onclick="changeIDCardCopies('${c.id}',1)">+</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;" onclick="event.stopPropagation()">
+        <button type="button" class="btn xs" style="padding:1px 5px;font-size:9px;" onclick="moveIDCard('${c.id}',-1)" ${idx===0?'disabled':''}>▲</button>
+        <button type="button" class="btn xs" style="padding:1px 5px;font-size:9px;" onclick="moveIDCard('${c.id}',1)" ${idx===idCards.length-1?'disabled':''}>▼</button>
+      </div>
+      <button type="button" class="btn xs danger" onclick="event.stopPropagation();removeIDCard('${c.id}')">✕</button>
+    </div>
+  `).join("");
+}
+
+// Render enhanced output (brightness, contrast, B&W, sharpen) for a card side
+function processCardSide(card, side, cb){
+  const src = side === "front" ? card.frontCropped : card.backCropped;
+  if (!src) {
+    if (side === "front") card.frontOut = ""; else card.backOut = "";
+    if (cb) cb();
+    return;
+  }
+  const im = new Image();
+  im.onload = () => {
+    const cv = document.createElement("canvas");
+    cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    const sat = card.bw ? "grayscale(100%)" : (card.preset === "vivid" ? "saturate(116%)" : (card.preset === "scan" ? "saturate(105%)" : ""));
+    ctx.filter = `brightness(${card.bri}%) contrast(${card.con}%) ${sat}`.trim();
+    ctx.drawImage(im, 0, 0);
+    ctx.filter = "none";
+    if (card.sharp > 0) applySharpenCanvas(cv, card.sharp);
+    const url = cv.toDataURL("image/jpeg", 0.95);
+    if (side === "front") card.frontOut = url; else card.backOut = url;
+    if (cb) cb();
+  };
+  im.src = src;
+}
+
+function processActiveIDBoth(){
+  const c = getActiveIDCard();
+  processCardSide(c, "front", () => {
+    processCardSide(c, "back", () => {
+      renderIDCardList();
+      renderIDSheet();
+    });
+  });
+}
+
+function setIDPreset(preset){
+  const c = getActiveIDCard();
+  c.preset = preset;
+  if (preset === "orig") { c.bri = 100; c.con = 100; c.sharp = 0; c.bw = false; }
+  else if (preset === "vivid") { c.bri = 106; c.con = 112; c.sharp = 25; c.bw = false; }
+  else if (preset === "scan") { c.bri = 114; c.con = 128; c.sharp = 45; c.bw = false; }
+  else if (preset === "bw") { c.bri = 112; c.con = 138; c.sharp = 40; c.bw = true; }
+  syncIDControlsFromActive();
+  processActiveIDBoth();
+}
+
+function onIDEnhanceChange(){
+  const c = getActiveIDCard();
+  c.bri = parseInt(document.getElementById("idBri").value, 10) || 100;
+  c.con = parseInt(document.getElementById("idCon").value, 10) || 100;
+  c.sharp = parseInt(document.getElementById("idSharp").value, 10) || 0;
+  document.getElementById("idBriVal").textContent = c.bri + "%";
+  document.getElementById("idConVal").textContent = c.con + "%";
+  document.getElementById("idSharpVal").textContent = c.sharp + "%";
+  processActiveIDBoth();
+}
+
+function applyIDEnhanceToAll(){
+  if (idCards.length < 2) { showToast("ℹ️ কমপক্ষে ২টি কার্ড থাকলে এটি কাজ করবে।", "info"); return; }
+  const cur = getActiveIDCard();
+  let rem = idCards.length;
+  idCards.forEach(c => {
+    c.preset = cur.preset; c.bri = cur.bri; c.con = cur.con; c.sharp = cur.sharp; c.bw = cur.bw;
+    processCardSide(c, "front", () => processCardSide(c, "back", () => {
+      rem--;
+      if (rem === 0) { renderIDCardList(); renderIDSheet(); showToast("🎨 সব কার্ডে একই কালার ও শার্পনেস অ্যাপ্লাই হয়েছে!", "ok"); }
+    }));
+  });
+}
+
+function loadIDFile(side, ev){
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => loadIDData(side, rd.result);
+  rd.readAsDataURL(f);
+  ev.target.value = "";
+}
+function loadIDData(side, dataUrl){
+  const c = getActiveIDCard();
+  if (side === "front") { c.frontRaw = dataUrl; c.frontCropped = dataUrl; }
+  else { c.backRaw = dataUrl; c.backCropped = dataUrl; }
+  syncIDControlsFromActive();
+  processCardSide(c, side, () => { renderIDCardList(); renderIDSheet(); });
+  openCropModal(side);
+}
+function loadIDBoth(ev){
   const f = ev.target.files && ev.target.files[0]; if (!f) return;
   const rd = new FileReader();
   rd.onload = () => {
-    if (side === "front") idFrontSrc = rd.result; else idBackSrc = rd.result;
-    renderID();
+    const c = getActiveIDCard();
+    c.frontRaw = rd.result; c.backRaw = rd.result;
+    c.frontCropped = rd.result; c.backCropped = rd.result;
+    syncIDControlsFromActive();
+    processActiveIDBoth();
+    openCropModal("front");
+    showToast("✂️ আগে Front ক্রপ করুন, এরপর Back বাটনে ক্লিক করে Back ক্রপ করুন।", "info");
   };
   rd.readAsDataURL(f);
+  ev.target.value = "";
 }
 
-function renderID() {
-  const sets = parseInt(document.getElementById("idSets").value, 10) || 1;
-  const bMode = document.getElementById("idBorder").value;
-  const enh = document.getElementById("idEnh").value;
-  document.getElementById("idEnhVal").textContent = enh + "%";
-  const bCls = bMode === "solid" ? "solid-b" : (bMode === "none" ? "no-b" : "");
-  const fStyle = `filter:brightness(${enh}%) contrast(${enh}%);`;
-  let html = "";
-  for (let i = 0; i < sets; i++) {
-    html += `<div class="id-card-box ${bCls}">${idFrontSrc ? `<img src="${idFrontSrc}" style="${fStyle}">` : `<div class="id-placeholder">🪪 Front Side<br>(85.6 × 54 mm)</div>`}</div>`;
-    html += `<div class="id-card-box ${bCls}">${idBackSrc ? `<img src="${idBackSrc}" style="${fStyle}">` : `<div class="id-placeholder">🪪 Back Side<br>(85.6 × 54 mm)</div>`}</div>`;
+// Batch Upload Multiple Files -> Pairs into multiple ID Cards automatically!
+function loadIDMultiFiles(ev){
+  const files = Array.from(ev.target.files || []).filter(f => f.type && f.type.startsWith("image/"));
+  if (!files.length) return;
+  Promise.all(files.map(f => new Promise(res => {
+    const rd = new FileReader(); rd.onload = () => res({ name: f.name.replace(/\.[^.]+$/,"").slice(0,18), url: rd.result }); rd.readAsDataURL(f);
+  }))).then(arr => {
+    // If the only existing card is completely empty, remove it first
+    if (idCards.length === 1 && !idCards[0].frontRaw && !idCards[0].backRaw) { idCards = []; idCardSeq = 0; }
+    for (let i = 0; i < arr.length; i += 2) {
+      const f = arr[i], b = arr[i + 1];
+      const c = makeIDCardObj(f.name || ("কার্ড #" + (idCardSeq + 1)));
+      c.frontRaw = f.url; c.frontCropped = f.url;
+      if (b) { c.backRaw = b.url; c.backCropped = b.url; }
+      idCards.push(c);
+      processCardSide(c, "front", () => processCardSide(c, "back", () => { renderIDCardList(); renderIDSheet(); }));
+    }
+    selectIDCard(idCards[idCards.length - 1].id);
+    showToast(`✅ ${Math.ceil(arr.length / 2)}টি কার্ড ব্যাচে যুক্ত হয়েছে! প্রতিটিতে ক্লিক করে ক্রপ/সোজা করুন।`, "ok");
+  });
+  ev.target.value = "";
+}
+
+function swapActiveID(){
+  const c = getActiveIDCard();
+  [c.frontRaw, c.backRaw] = [c.backRaw, c.frontRaw];
+  [c.frontCropped, c.backCropped] = [c.backCropped, c.frontCropped];
+  [c.frontOut, c.backOut] = [c.backOut, c.frontOut];
+  syncIDControlsFromActive(); renderIDCardList(); renderIDSheet();
+  showToast("⇄ Front ও Back অদলবদল হয়েছে।", "info");
+}
+
+function getIDPaperSpec(){
+  const key = document.getElementById("idPaper").value;
+  if (key === "custom") {
+    const w = Math.max(80, Math.min(420, parseFloat(document.getElementById("idCustPW").value) || 210));
+    const h = Math.max(80, Math.min(420, parseFloat(document.getElementById("idCustPH").value) || 297));
+    return { key, w, h, label: `Custom (${w}×${h} mm)` };
   }
-  document.getElementById("idSheet").innerHTML = html;
+  const p = PAPER_PRESETS[key] || PAPER_PRESETS["a4-p"];
+  return { key, w: p.w, h: p.h, label: p.label };
 }
 
-function clearID() {
-  idFrontSrc = ""; idBackSrc = "";
-  document.getElementById("idFrontFile").value = "";
-  document.getElementById("idBackFile").value = "";
-  renderID();
-}
-
-function printSheet(mode) {
-  const st = document.getElementById("pageSizeStyle");
-  if (mode === "pp" && document.getElementById("ppPaper").value === "4x6") {
-    st.textContent = "@media print { @page { size: 6in 4in; margin: 0; } }";
+function getIDCardDimsMM(){
+  const preset = document.getElementById("idCardPreset").value;
+  let bw = 85.6, bh = 54.0;
+  if (preset === "custom") {
+    bw = Math.max(40, Math.min(150, parseFloat(document.getElementById("idCustCW").value) || 85.6));
+    bh = Math.max(30, Math.min(120, parseFloat(document.getElementById("idCustCH").value) || 54));
   } else {
-    st.textContent = "@media print { @page { size: A4; margin: 0; } }";
+    [bw, bh] = preset.split("x").map(Number);
+  }
+  const scale = Math.max(90, Math.min(110, parseFloat(document.getElementById("idScale").value) || 100)) / 100;
+  return { w: +(bw * scale).toFixed(2), h: +(bh * scale).toFixed(2), ratio: bw / bh };
+}
+
+function syncIDCenterGap(val){
+  const v = Math.max(0, Math.min(60, parseFloat(val) || 0));
+  document.getElementById("idCenterGap").value = Math.min(35, v);
+  document.getElementById("idCenterGapNum").value = v;
+  document.getElementById("idCenterGapBadge").textContent = v + " mm";
+  renderIDSheet();
+}
+
+function onIDPaperChange(){
+  const key = document.getElementById("idPaper").value;
+  document.getElementById("idCustPaperBox").classList.toggle("hidden", key !== "custom");
+  if (key === "4x6-l") {
+    document.getElementById("idLayout").value = "stack";
+    syncIDCenterGap(3);
+  }
+  renderIDSheet();
+}
+function onIDPresetChange(){
+  document.getElementById("idCustCardBox").classList.toggle("hidden", document.getElementById("idCardPreset").value !== "custom");
+  renderIDSheet();
+}
+
+function getExpandedIDPairs(){
+  const pairs = [];
+  idCards.forEach(c => {
+    const cnt = Math.max(0, parseInt(c.copies, 10) || 0);
+    for (let i = 0; i < cnt; i++) pairs.push(c);
+  });
+  return pairs;
+}
+
+function renderIDSheet(){
+  const paper = getIDPaperSpec();
+  const dims = getIDCardDimsMM();
+  const centerGap = Math.max(0, parseFloat(document.getElementById("idCenterGapNum").value) || 0);
+  const rowGap = Math.max(0, parseFloat(document.getElementById("idRowGap").value) || 0);
+  const topMargin = Math.max(0, parseFloat(document.getElementById("idTopMargin").value) || 0);
+  const bCls = document.getElementById("idBorder").value;
+  const layout = document.getElementById("idLayout").value;
+  const showCenterLine = document.getElementById("idCenterLine").checked;
+  const mirror = document.getElementById("idMirror").checked;
+
+  const sheet = document.getElementById("idSheet");
+  sheet.style.width = paper.w + "mm";
+  sheet.style.minHeight = paper.h + "mm";
+  sheet.style.padding = `${topMargin}mm 6mm 8mm 6mm`;
+  sheet.style.gap = rowGap + "mm";
+
+  const pairs = getExpandedIDPairs();
+  // Capacity calculation
+  const rowH = layout === "stack" ? (dims.h * 2 + centerGap) : dims.h;
+  const rowW = layout === "stack" ? dims.w : (dims.w * 2 + centerGap);
+  const maxRows = Math.max(1, Math.floor((paper.h - topMargin - 4 + rowGap + 0.1) / (rowH + rowGap)));
+  const fitsWidth = rowW <= paper.w - 4;
+
+  document.getElementById("idInfo").textContent =
+    `${paper.label} · ${pairs.length} সেট · কার্ড: ${dims.w}×${dims.h} mm · মাঝের মার্জিন: ${centerGap} mm`;
+
+  const capBar = document.getElementById("idCapBar");
+  const capTxt = document.getElementById("idCapText");
+  const capAct = document.getElementById("idCapAction");
+  capBar.classList.remove("warn", "over");
+
+  if (!fitsWidth) {
+    capBar.classList.add("over");
+    capTxt.textContent = `⚠️ কার্ডের প্রস্থ + মাঝের মার্জিন (${rowW.toFixed(1)} mm) পেপারের (${paper.w} mm) চেয়ে বড় হয়ে গেছে!`;
+    capAct.innerHTML = `<button type="button" class="btn sm primary" onclick="syncIDCenterGap(4)">⚡ মার্জিন 4mm করুন</button>`;
+  } else if (pairs.length > maxRows) {
+    capBar.classList.add("over");
+    capTxt.textContent = `⚠️ মোট ${pairs.length} সেট দিয়েছেন, কিন্তু ${paper.label}-এ সর্বোচ্চ ${maxRows} সেট ধরবে`;
+    capAct.innerHTML = "";
+  } else if (pairs.length < maxRows) {
+    capBar.classList.add("warn");
+    capTxt.textContent = `মোট ${pairs.length} / ${maxRows} সেট — এই পেজে আরো ${maxRows - pairs.length}টি কার্ড যোগ করতে পারবেন`;
+    capAct.innerHTML = `<button type="button" class="btn sm" onclick="addNewIDCard()">➕ আরেকটি কার্ড যোগ করুন</button>`;
+  } else {
+    capTxt.textContent = `✅ পারফেক্ট! ${pairs.length} / ${maxRows} সেট — পেজে একদম সঠিক ফিট হয়েছে`;
+    capAct.innerHTML = "";
+  }
+
+  const halfGap = showCenterLine ? (centerGap / 2).toFixed(2) : centerGap;
+  let html = "";
+  pairs.forEach((p, idx) => {
+    const mCls = mirror ? "mirror" : "";
+    const rowStyle = `gap:${halfGap}mm;`;
+    html += `<div class="id-pair-row ${layout === 'stack' ? 'stacked' : ''}" style="${rowStyle}">`;
+    html += `<div class="id-card-box ${bCls} ${mCls}" style="width:${dims.w}mm;height:${dims.h}mm;">` +
+      (p.frontOut ? `<img src="${p.frontOut}">` : `<div class="id-placeholder">🪪 ${esc(p.label)}<br>Front #${idx+1}</div>`) + `</div>`;
+    if (showCenterLine) html += `<div class="id-center-divider"></div>`;
+    html += `<div class="id-card-box ${bCls} ${mCls}" style="width:${dims.w}mm;height:${dims.h}mm;">` +
+      (p.backOut ? `<img src="${p.backOut}">` : `<div class="id-placeholder">🪪 ${esc(p.label)}<br>Back #${idx+1}</div>`) + `</div>`;
+    html += `</div>`;
+  });
+  sheet.innerHTML = html;
+}
+
+// =========================================================================
+// ADVANCED ID CROPPER: RECTANGLE + 4-POINT PERSPECTIVE STRAIGHTENER (HOMOGRAPHY)
+// =========================================================================
+const crop = {
+  side: "front", mode: "rect", img: null, rot: 0, srcCanvas: null, dispScale: 1,
+  rect: { x: 20, y: 20, w: 200, h: 126 },
+  quad: [{x:20,y:20},{x:220,y:20},{x:220,y:146},{x:20,y:146}],
+  dragMode: null, dragIdx: -1, sx: 0, sy: 0, startRect: null, startQuad: null
+};
+
+function openCropModal(side){
+  const card = getActiveIDCard();
+  const raw = side === "front" ? card.frontRaw : card.backRaw;
+  if (!raw) return;
+  crop.side = side; crop.rot = 0;
+  document.getElementById("cropTitle").textContent =
+    `✂️ ${card.label} — ${side === "front" ? "Front Side" : "Back Side"} ক্রপ ও সোজা করুন`;
+  const img = new Image();
+  img.onload = () => {
+    crop.img = img;
+    rebuildCropCanvas(true);
+    document.getElementById("cropModal").classList.add("open");
+  };
+  img.src = raw;
+}
+function closeCropModal(){ document.getElementById("cropModal").classList.remove("open"); }
+function rotateCrop(deg){ crop.rot = (crop.rot + deg + 360) % 360; rebuildCropCanvas(true); }
+
+function setCropMode(mode){
+  crop.mode = mode;
+  document.getElementById("btnModeRect").classList.toggle("active-pill", mode === "rect");
+  document.getElementById("btnModeQuad").classList.toggle("active-pill", mode === "quad");
+  document.getElementById("cropRectOpt").classList.toggle("hidden", mode !== "rect");
+  document.getElementById("cropHint").textContent = mode === "quad"
+    ? "🪄 বাঁকা ছবির ৪টি কোণায় (১, ২, ৩, ৪) লাল-সাদা বিন্দুগুলো টেনে বসান — একদম সোজা কার্ড হয়ে যাবে!"
+    : "👆 নীল বক্সটির ভেতর ধরে সরান, অথবা ৪ কোণার সাদা হ্যান্ডেল টেনে কার্ডের মাপ ঠিক করুন";
+  if (mode === "quad") {
+    const r = crop.rect;
+    crop.quad = [{x:r.x,y:r.y}, {x:r.x+r.w,y:r.y}, {x:r.x+r.w,y:r.y+r.h}, {x:r.x,y:r.y+r.h}];
+  }
+  drawCropUI();
+}
+
+function rebuildCropCanvas(resetBox){
+  if (!crop.img) return;
+  const sw = (crop.rot % 180 === 0) ? crop.img.naturalWidth : crop.img.naturalHeight;
+  const sh = (crop.rot % 180 === 0) ? crop.img.naturalHeight : crop.img.naturalWidth;
+  const sc = document.createElement("canvas");
+  sc.width = sw; sc.height = sh;
+  const sctx = sc.getContext("2d");
+  sctx.translate(sw / 2, sh / 2);
+  sctx.rotate(crop.rot * Math.PI / 180);
+  sctx.drawImage(crop.img, -crop.img.naturalWidth / 2, -crop.img.naturalHeight / 2);
+  crop.srcCanvas = sc;
+
+  const maxW = Math.min(680, window.innerWidth - 64), maxH = Math.round(window.innerHeight * 0.52);
+  crop.dispScale = Math.min(maxW / sw, maxH / sh, 1);
+  const cv = document.getElementById("cropCanvas");
+  cv.width = Math.round(sw * crop.dispScale);
+  cv.height = Math.round(sh * crop.dispScale);
+  if (resetBox) resetCropSelection(); else drawCropUI();
+}
+
+function resetCropSelection(){
+  const cv = document.getElementById("cropCanvas");
+  const ratio = getIDCardDimsMM().ratio;
+  let rw = cv.width * 0.84, rh = rw / ratio;
+  if (rh > cv.height * 0.84) { rh = cv.height * 0.84; rw = rh * ratio; }
+  const x = (cv.width - rw) / 2, y = (cv.height - rh) / 2;
+  crop.rect = { x, y, w: rw, h: rh };
+  crop.quad = [{x, y}, {x: x+rw, y}, {x: x+rw, y: y+rh}, {x, y: y+rh}];
+  drawCropUI();
+}
+
+function drawCropUI(){
+  const cv = document.getElementById("cropCanvas");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(crop.srcCanvas, 0, 0, cv.width, cv.height);
+  ctx.fillStyle = "rgba(15,23,42,0.58)";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  if (crop.mode === "rect") {
+    const r = crop.rect;
+    ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+    ctx.drawImage(crop.srcCanvas, 0, 0, cv.width, cv.height); ctx.restore();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.strokeRect(r.x, r.y, r.w, r.h);
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(r.x + r.w/3, r.y); ctx.lineTo(r.x + r.w/3, r.y + r.h);
+    ctx.moveTo(r.x + 2*r.w/3, r.y); ctx.lineTo(r.x + 2*r.w/3, r.y + r.h);
+    ctx.moveTo(r.x, r.y + r.h/2); ctx.lineTo(r.x + r.w, r.y + r.h/2);
+    ctx.stroke();
+    const hs = 12;
+    [[r.x, r.y], [r.x+r.w, r.y], [r.x, r.y+r.h], [r.x+r.w, r.y+r.h]].forEach(([cx, cy]) => {
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.5;
+      ctx.fillRect(cx - hs/2, cy - hs/2, hs, hs); ctx.strokeRect(cx - hs/2, cy - hs/2, hs, hs);
+    });
+  } else {
+    const q = crop.quad;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(q[0].x, q[0].y); ctx.lineTo(q[1].x, q[1].y);
+    ctx.lineTo(q[2].x, q[2].y); ctx.lineTo(q[3].x, q[3].y);
+    ctx.closePath(); ctx.clip();
+    ctx.drawImage(crop.srcCanvas, 0, 0, cv.width, cv.height);
+    ctx.restore();
+
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(q[0].x, q[0].y); ctx.lineTo(q[1].x, q[1].y);
+    ctx.lineTo(q[2].x, q[2].y); ctx.lineTo(q[3].x, q[3].y);
+    ctx.closePath(); ctx.stroke();
+
+    q.forEach((pt, idx) => {
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#ef4444"; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 11px Inter, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(idx + 1), pt.x, pt.y);
+    });
+  }
+}
+
+(function initCropEvents(){
+  const cv = document.getElementById("cropCanvas");
+  function getPos(e){
+    const b = cv.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return { x: (p.clientX - b.left) * (cv.width / b.width), y: (p.clientY - b.top) * (cv.height / b.height) };
+  }
+  function onDown(e){
+    const { x, y } = getPos(e);
+    if (crop.mode === "quad") {
+      for (let i = 0; i < 4; i++) {
+        if (Math.hypot(x - crop.quad[i].x, y - crop.quad[i].y) <= 22) {
+          crop.dragMode = "quadPt"; crop.dragIdx = i; e.preventDefault(); return;
+        }
+      }
+      return;
+    }
+    const r = crop.rect, tol = 18;
+    if (Math.hypot(x - r.x, y - r.y) <= tol) crop.dragMode = "tl";
+    else if (Math.hypot(x - (r.x+r.w), y - r.y) <= tol) crop.dragMode = "tr";
+    else if (Math.hypot(x - r.x, y - (r.y+r.h)) <= tol) crop.dragMode = "bl";
+    else if (Math.hypot(x - (r.x+r.w), y - (r.y+r.h)) <= tol) crop.dragMode = "br";
+    else if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) crop.dragMode = "move";
+    else return;
+    crop.sx = x; crop.sy = y; crop.startRect = { ...crop.rect };
+    e.preventDefault();
+  }
+  function onMove(e){
+    if (!crop.dragMode) return;
+    const { x, y } = getPos(e);
+    if (crop.dragMode === "quadPt") {
+      crop.quad[crop.dragIdx] = {
+        x: Math.max(0, Math.min(cv.width, x)),
+        y: Math.max(0, Math.min(cv.height, y))
+      };
+      drawCropUI(); e.preventDefault(); return;
+    }
+    const dx = x - crop.sx, dy = y - crop.sy, sr = crop.startRect;
+    const lock = document.getElementById("cropLockRatio").checked;
+    const ratio = getIDCardDimsMM().ratio;
+    let nr = { ...sr };
+    if (crop.dragMode === "move") {
+      nr.x = Math.max(0, Math.min(cv.width - sr.w, sr.x + dx));
+      nr.y = Math.max(0, Math.min(cv.height - sr.h, sr.y + dy));
+    } else {
+      const minW = 50;
+      if (crop.dragMode === "br") {
+        nr.w = Math.max(minW, Math.min(cv.width - sr.x, sr.w + dx));
+        nr.h = lock ? nr.w / ratio : Math.max(32, Math.min(cv.height - sr.y, sr.h + dy));
+      } else if (crop.dragMode === "tr") {
+        nr.w = Math.max(minW, Math.min(cv.width - sr.x, sr.w + dx));
+        nr.h = lock ? nr.w / ratio : Math.max(32, sr.h - dy);
+        nr.y = sr.y + sr.h - nr.h;
+      } else if (crop.dragMode === "bl") {
+        nr.w = Math.max(minW, sr.w - dx); nr.x = sr.x + sr.w - nr.w;
+        nr.h = lock ? nr.w / ratio : Math.max(32, Math.min(cv.height - sr.y, sr.h + dy));
+      } else if (crop.dragMode === "tl") {
+        nr.w = Math.max(minW, sr.w - dx);
+        nr.h = lock ? nr.w / ratio : Math.max(32, sr.h - dy);
+        nr.x = sr.x + sr.w - nr.w; nr.y = sr.y + sr.h - nr.h;
+      }
+      if (nr.x < 0) { nr.w += nr.x; nr.x = 0; if (lock) nr.h = nr.w / ratio; }
+      if (nr.y < 0) { nr.h += nr.y; nr.y = 0; if (lock) nr.w = nr.h * ratio; }
+      if (nr.x + nr.w > cv.width) { nr.w = cv.width - nr.x; if (lock) nr.h = nr.w / ratio; }
+      if (nr.y + nr.h > cv.height) { nr.h = cv.height - nr.y; if (lock) nr.w = nr.h * ratio; }
+    }
+    crop.rect = nr; drawCropUI(); e.preventDefault();
+  }
+  function onUp(){ crop.dragMode = null; crop.dragIdx = -1; }
+  cv.addEventListener("mousedown", onDown);
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
+  cv.addEventListener("touchstart", onDown, { passive: false });
+  window.addEventListener("touchmove", onMove, { passive: false });
+  window.addEventListener("touchend", onUp);
+})();
+
+// Exact Closed-Form 4-Point Projective Homography Warp with Bilinear Sampling
+function warpQuadToCanvas(srcCanvas, pts, outW, outH){
+  const sCtx = srcCanvas.getContext("2d", { willReadFrequently: true });
+  const sw = srcCanvas.width, sh = srcCanvas.height;
+  const sData = sCtx.getImageData(0, 0, sw, sh).data;
+
+  const out = document.createElement("canvas");
+  out.width = outW; out.height = outH;
+  const oCtx = out.getContext("2d");
+  const oImg = oCtx.createImageData(outW, outH);
+  const d = oImg.data;
+
+  const [p0, p1, p2, p3] = pts;
+  const x0 = p0.x, y0 = p0.y, x1 = p1.x, y1 = p1.y, x2 = p2.x, y2 = p2.y, x3 = p3.x, y3 = p3.y;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+
+  let a, b, c, dd, e, f, g, h;
+  if (Math.abs(dx3) < 1e-6 && Math.abs(dy3) < 1e-6) {
+    a = x1 - x0; b = x3 - x0; c = x0;
+    dd = y1 - y0; e = y3 - y0; f = y0; g = 0; h = 0;
+  } else {
+    const det = dx1 * dy2 - dx2 * dy1 || 1e-9;
+    g = (dx3 * dy2 - dx2 * dy3) / det;
+    h = (dx1 * dy3 - dx3 * dy1) / det;
+    a = x1 - x0 + g * x1;
+    b = x3 - x0 + h * x3;
+    c = x0;
+    dd = y1 - y0 + g * y1;
+    e = y3 - y0 + h * y3;
+    f = y0;
+  }
+
+  const invW = 1 / Math.max(1, outW - 1), invH = 1 / Math.max(1, outH - 1);
+  for (let y = 0; y < outH; y++) {
+    const v = y * invH;
+    const bv_c = b * v + c, ev_f = e * v + f, hv_1 = h * v + 1;
+    for (let x = 0; x < outW; x++) {
+      const u = x * invW;
+      const den = g * u + hv_1;
+      const sx = (a * u + bv_c) / den;
+      const sy = (dd * u + ev_f) / den;
+      const oi = (y * outW + x) * 4;
+      const ix = sx | 0, iy = sy | 0;
+      if (ix >= 0 && iy >= 0 && ix < sw - 1 && iy < sh - 1) {
+        const fx = sx - ix, fy = sy - iy;
+        const fx1 = 1 - fx, fy1 = 1 - fy;
+        const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
+        const i00 = (iy * sw + ix) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4;
+        d[oi]   = sData[i00]*w00 + sData[i10]*w10 + sData[i01]*w01 + sData[i11]*w11;
+        d[oi+1] = sData[i00+1]*w00 + sData[i10+1]*w10 + sData[i01+1]*w01 + sData[i11+1]*w11;
+        d[oi+2] = sData[i00+2]*w00 + sData[i10+2]*w10 + sData[i01+2]*w01 + sData[i11+2]*w11;
+        d[oi+3] = 255;
+      } else {
+        d[oi] = d[oi+1] = d[oi+2] = d[oi+3] = 255;
+      }
+    }
+  }
+  oCtx.putImageData(oImg, 0, 0);
+  return out;
+}
+
+function applyCrop(){
+  if (!crop.srcCanvas) return;
+  const dims = getIDCardDimsMM();
+  const outW = Math.round(dims.w * MM_TO_PX_300);
+  const outH = Math.round(dims.h * MM_TO_PX_300);
+  const sc = 1 / crop.dispScale;
+  let outCanvas;
+
+  if (crop.mode === "quad") {
+    const srcPts = crop.quad.map(p => ({ x: p.x * sc, y: p.y * sc }));
+    outCanvas = warpQuadToCanvas(crop.srcCanvas, srcPts, outW, outH);
+  } else {
+    const r = crop.rect;
+    outCanvas = document.createElement("canvas");
+    outCanvas.width = outW; outCanvas.height = outH;
+    outCanvas.getContext("2d").drawImage(crop.srcCanvas, r.x*sc, r.y*sc, r.w*sc, r.h*sc, 0, 0, outW, outH);
+  }
+
+  const card = getActiveIDCard();
+  const dataUrl = outCanvas.toDataURL("image/jpeg", 0.96);
+  if (crop.side === "front") card.frontCropped = dataUrl; else card.backCropped = dataUrl;
+  closeCropModal();
+  processCardSide(card, crop.side, () => {
+    renderIDCardList();
+    renderIDSheet();
+    showToast(crop.mode === "quad" ? "🪄 বাঁকা কার্ড একদম সোজা করে 300 DPI সেভ হয়েছে!" : "✅ কার্ড 300 DPI-তে ক্রপ হয়েছে!", "ok");
+  });
+}
+
+function downloadSingleID(side){
+  const c = getActiveIDCard();
+  const src = side === "front" ? c.frontOut : c.backOut;
+  if (!src) { showToast("⚠️ এই পাশে কোনো ছবি নেই।", "err"); return; }
+  const a = document.createElement("a");
+  a.href = src;
+  a.download = `${(c.label||"ID").replace(/[^a-zA-Z0-9\u0980-\u09FF]+/g,"_")}_${side}_300DPI.jpg`;
+  a.click();
+}
+
+async function downloadIDSheet300(){
+  const pairs = getExpandedIDPairs();
+  if (!pairs.some(p => p.frontOut || p.backOut)) { showToast("⚠️ আগে কমপক্ষে একটি আইডি কার্ডের ছবি দিন।", "err"); return; }
+
+  const paper = getIDPaperSpec(), dims = getIDCardDimsMM();
+  const centerGap = Math.max(0, parseFloat(document.getElementById("idCenterGapNum").value) || 0);
+  const rowGap = Math.max(0, parseFloat(document.getElementById("idRowGap").value) || 0);
+  const topMargin = Math.max(0, parseFloat(document.getElementById("idTopMargin").value) || 0);
+  const bCls = document.getElementById("idBorder").value;
+  const layout = document.getElementById("idLayout").value;
+  const showCenterLine = document.getElementById("idCenterLine").checked;
+  const mirror = document.getElementById("idMirror").checked;
+
+  const c = document.createElement("canvas");
+  c.width = Math.round(paper.w * MM_TO_PX_300);
+  c.height = Math.round(paper.h * MM_TO_PX_300);
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+
+  const cw = Math.round(dims.w * MM_TO_PX_300), ch = Math.round(dims.h * MM_TO_PX_300);
+  const cGap = Math.round(centerGap * MM_TO_PX_300), rGap = Math.round(rowGap * MM_TO_PX_300);
+  const topY = Math.round(topMargin * MM_TO_PX_300);
+  const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+
+  const drawCard = (img, x, y) => {
+    if (img) {
+      ctx.save();
+      if (mirror) { ctx.translate(x + cw, y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, cw, ch); }
+      else ctx.drawImage(img, x, y, cw, ch);
+      ctx.restore();
+    }
+    if (bCls !== "b-none") {
+      ctx.save();
+      ctx.strokeStyle = bCls === "b-dashed" ? "#475569" : "#000000"; ctx.lineWidth = 3;
+      if (bCls === "b-dashed") ctx.setLineDash([12, 8]);
+      ctx.strokeRect(x, y, cw, ch);
+      ctx.restore();
+    }
+  };
+
+  let curY = topY;
+  for (let i = 0; i < pairs.length; i++) {
+    const fImg = await loadImg(pairs[i].frontOut), bImg = await loadImg(pairs[i].backOut);
+    if (layout === "stack") {
+      if (curY + ch * 2 + cGap > c.height + 20) break;
+      const x = Math.round((c.width - cw) / 2);
+      drawCard(fImg, x, curY);
+      if (showCenterLine) {
+        ctx.save(); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5; ctx.setLineDash([10, 8]);
+        const midY = curY + ch + Math.round(cGap / 2);
+        ctx.beginPath(); ctx.moveTo(x, midY); ctx.lineTo(x + cw, midY); ctx.stroke(); ctx.restore();
+      }
+      drawCard(bImg, x, curY + ch + cGap);
+      curY += ch * 2 + cGap + rGap;
+    } else {
+      if (curY + ch > c.height + 20) break;
+      const totalW = cw * 2 + cGap;
+      const leftX = Math.round((c.width - totalW) / 2);
+      drawCard(fImg, leftX, curY);
+      if (showCenterLine) {
+        ctx.save(); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5; ctx.setLineDash([10, 8]);
+        const midX = leftX + cw + Math.round(cGap / 2);
+        ctx.beginPath(); ctx.moveTo(midX, curY); ctx.lineTo(midX, curY + ch); ctx.stroke(); ctx.restore();
+      }
+      drawCard(bImg, leftX + cw + cGap, curY);
+      curY += ch + rGap;
+    }
+  }
+  const a = document.createElement("a");
+  a.href = c.toDataURL("image/jpeg", 0.96);
+  a.download = `MultiPVC_ID_${paper.key}_${pairs.length}sets_300DPI.jpg`;
+  a.click();
+  showToast("📥 300 DPI মাল্টি-আইডি কার্ড শিট ডাউনলোড হয়েছে!", "ok");
+}
+
+// =========================================================================
+// TAB 3: SIGNATURE CLEANER PRO
+// =========================================================================
+let sigImg = null, sigRot = 0;
+function loadSig(ev){
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader(); rd.onload = () => loadSigDataUrl(rd.result); rd.readAsDataURL(f);
+  ev.target.value = "";
+}
+function loadSigDataUrl(url){
+  const im = new Image();
+  im.onload = () => { sigImg = im; sigRot = 0; renderSig(); showToast("✒️ স্বাক্ষর পরিষ্কার হয়েছে!", "ok"); };
+  im.src = url;
+}
+function rotateSig(deg){ if (!sigImg) return; sigRot = (sigRot + deg + 360) % 360; renderSig(); }
+function clearSig(){ sigImg = null; sigRot = 0; document.getElementById("sigSizeInfo").textContent = ""; renderSig(); }
+
+function renderSig(){
+  const thr = parseInt(document.getElementById("sigThr").value, 10) || 158;
+  const ink = document.getElementById("sigInk").value;
+  const bold = (parseInt(document.getElementById("sigBold").value, 10) || 100) / 100;
+  const trim = document.getElementById("sigTrim").value === "1";
+  document.getElementById("sigThrVal").textContent = thr;
+  document.getElementById("sigBoldVal").textContent = Math.round(bold * 100) + "%";
+
+  const cv = document.getElementById("sigCanvas");
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  if (!sigImg) {
+    cv.width = 460; cv.height = 150;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 14px Inter, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("স্বাক্ষরের ছবি আপলোড করলে এখানে সাদা হয়ে দেখাবে", 230, 80);
+    return;
+  }
+
+  const sw = (sigRot % 180 === 0) ? sigImg.naturalWidth : sigImg.naturalHeight;
+  const sh = (sigRot % 180 === 0) ? sigImg.naturalHeight : sigImg.naturalWidth;
+  const maxW = 760;
+  const sc = sw > maxW ? (maxW / sw) : 1;
+  const w = Math.round(sw * sc), h = Math.round(sh * sc);
+
+  const tmp = document.createElement("canvas");
+  tmp.width = w; tmp.height = h;
+  const tctx = tmp.getContext("2d", { willReadFrequently: true });
+  tctx.fillStyle = "#ffffff"; tctx.fillRect(0, 0, w, h);
+  tctx.translate(w / 2, h / 2);
+  tctx.rotate(sigRot * Math.PI / 180);
+  tctx.drawImage(sigImg, -sigImg.naturalWidth * sc / 2, -sigImg.naturalHeight * sc / 2, sigImg.naturalWidth * sc, sigImg.naturalHeight * sc);
+
+  const imgData = tctx.getImageData(0, 0, w, h);
+  const d = imgData.data;
+  let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+      if (lum > thr) {
+        d[i] = 255; d[i+1] = 255; d[i+2] = 255;
+      } else {
+        found = true;
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        const f = Math.max(0, Math.min(1, (lum / thr) / bold));
+        if (ink === "black") { const v = Math.round(f * 60); d[i] = v; d[i+1] = v; d[i+2] = v; }
+        else if (ink === "blue") { d[i] = Math.round(10 + f*35); d[i+1] = Math.round(40 + f*65); d[i+2] = Math.round(160 + f*55); }
+      }
+    }
+  }
+  tctx.putImageData(imgData, 0, 0);
+
+  if (trim && found && maxX > minX + 10 && maxY > minY + 5) {
+    const pad = 16;
+    const tx = Math.max(0, minX - pad), ty = Math.max(0, minY - pad);
+    const tw = Math.min(w - tx, (maxX - minX) + pad * 2);
+    const th = Math.min(h - ty, (maxY - minY) + pad * 2);
+    cv.width = tw; cv.height = th;
+    ctx.drawImage(tmp, tx, ty, tw, th, 0, 0, tw, th);
+  } else {
+    cv.width = w; cv.height = h;
+    ctx.drawImage(tmp, 0, 0);
+  }
+  const kb = Math.round((cv.toDataURL("image/jpeg", 0.85).length * 3) / 4 / 1024);
+  document.getElementById("sigSizeInfo").textContent = `${cv.width}×${cv.height} px · আনুমানিক ${kb} KB`;
+}
+
+function downloadSig(targetKB){
+  if (!sigImg) { showToast("⚠️ আগে স্বাক্ষরের ছবি আপলোড করুন।", "err"); return; }
+  const cv = document.getElementById("sigCanvas");
+  const tmp = document.createElement("canvas");
+  const maxW = targetKB <= 20 ? 320 : 540;
+  const sc = cv.width > maxW ? (maxW / cv.width) : 1;
+  tmp.width = Math.round(cv.width * sc); tmp.height = Math.round(cv.height * sc);
+  tmp.getContext("2d").drawImage(cv, 0, 0, tmp.width, tmp.height);
+
+  let dataUrl = tmp.toDataURL("image/jpeg", 0.9);
+  for (let q = 0.9; q >= 0.30; q -= 0.06) {
+    dataUrl = tmp.toDataURL("image/jpeg", q);
+    if (Math.round((dataUrl.length * 3) / 4 / 1024) <= targetKB) break;
+  }
+  const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+  const a = document.createElement("a"); a.href = dataUrl; a.download = `Signature_Clean_${kb}KB.jpg`; a.click();
+  showToast(`📥 পরিষ্কার স্বাক্ষর ডাউনলোড হয়েছে (${kb} KB)!`, "ok");
+}
+
+function downloadSigPNG(){
+  if (!sigImg) { showToast("⚠️ আগে স্বাক্ষরের ছবি আপলোড করুন।", "err"); return; }
+  const cv = document.getElementById("sigCanvas");
+  const out = document.createElement("canvas");
+  out.width = cv.width; out.height = cv.height;
+  const ctx = out.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(cv, 0, 0);
+  const imgData = ctx.getImageData(0, 0, out.width, out.height);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i] > 240 && d[i+1] > 240 && d[i+2] > 240) d[i+3] = 0;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  const a = document.createElement("a"); a.href = out.toDataURL("image/png"); a.download = "Signature_Transparent.png"; a.click();
+  showToast("🪟 ট্রান্সপারেন্ট PNG স্বাক্ষর ডাউনলোড হয়েছে!", "ok");
+}
+
+// =========================================================================
+// DIRECT PRINT (Exact Physical Paper Size)
+// =========================================================================
+function printActive(mode){
+  document.body.classList.remove("print-pp", "print-id");
+  document.body.classList.add("print-" + mode);
+  const st = document.getElementById("pageSizeStyle");
+  if (mode === "pp") {
+    const paper = getPaperSpec();
+    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
+  } else {
+    const paper = getIDPaperSpec();
+    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
   }
   window.print();
 }
 
+// Init
 syncThemeBtn();
-renderPP();
-renderID();
+syncAccentDots();
+syncControlsFromItem(null);
+renderStageFromActive();
+renderPPSheet();
+getActiveIDCard();
+syncIDControlsFromActive();
+renderIDCardList();
+renderIDSheet();
+renderSig();
 </script>
-
-<script id="execAccentSync">
-(function(){
-  var ACCENT_KEY = 'ayatAccentTheme_v1';
-  function syncAccentDots(){
-    var cur = document.documentElement.getAttribute('data-theme') || 'blue';
-    document.querySelectorAll('.exec-swatches .sw-dot').forEach(function(b){
-      b.classList.toggle('active', b.getAttribute('data-accent') === cur);
-    });
-  }
-  window.setAccentTheme = function(name){
-    if(name === 'blue') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', name);
-    try{ localStorage.setItem(ACCENT_KEY, name); }catch(_){}
-    syncAccentDots();
-    if(typeof showToast === 'function'){
-      var lb = {blue:'Royal Sapphire', emerald:'Sovereign Emerald', indigo:'Imperial Indigo', slate:'Executive Slate & Gold'};
-      showToast('🎨 Theme: ' + (lb[name] || name), 'info');
-    }
-  };
-  window.addEventListener('storage', function(e){
-    if(e.key === ACCENT_KEY){
-      var v = e.newValue || 'blue';
-      if(v === 'blue') document.documentElement.removeAttribute('data-theme');
-      else document.documentElement.setAttribute('data-theme', v);
-      syncAccentDots();
-    }
-    if(e.key === 'ayatDarkMode'){
-      document.documentElement.classList.toggle('dark', e.newValue === '1');
-      if(typeof syncThemeBtn === 'function') syncThemeBtn();
-    }
-  });
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAccentDots);
-  else syncAccentDots();
-})();
-</script>
-
 </body>
 </html>
