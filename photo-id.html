@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>অ্যাডভান্সড পাসপোর্ট ফটো, মাল্টি-PVC ID ও স্বাক্ষর স্টুডিও PRO — AYAT GRAPHICS ZONE</title>
+<title>Advanced Passport Photo, Multi-PVC ID & Signature Studio PRO — AYAT GRAPHICS ZONE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root, html:not(.dark){
   --bg:#f4f6fa; --surface:#ffffff; --surface2:#f8fafc; --surface3:#eef2f7;
@@ -61,11 +61,11 @@ html.dark[data-theme="slate"]{ --brand:#eab308; --brand-hover:#facc15; --brand-s
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; font-family:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  margin:0; font-family:'Inter',system-ui,sans-serif;
   background:var(--bg-halo), var(--bg); background-attachment:fixed;
   color:var(--ink); line-height:1.48; padding-bottom:54px; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:'Plus Jakarta Sans','Inter','Hind Siliguri',sans-serif}
+h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700;transition:all .16s ease}
 button:active{transform:scale(.97)}
@@ -302,6 +302,23 @@ html.dark[data-theme="slate"] .btn.active-pill{color:#0f172a}
 }
 .sheet-info{font-size:12.6px;font-weight:700;color:var(--ink2)}
 .sheet-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gap-ctrl{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:9px;
+  background:var(--brand-soft);border:1px solid var(--brand-border);
+}
+.gap-ctrl .gc-lbl{font-size:11.3px;font-weight:800;color:var(--brand);padding:0 3px;white-space:nowrap}
+.gap-ctrl .gc-btn{
+  width:23px;height:23px;border-radius:6px;padding:0;font-size:13px;font-weight:800;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.gap-ctrl .gc-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.gap-ctrl .gc-inp{
+  width:42px!important;padding:2px 3px!important;text-align:center;font-size:12px!important;font-weight:800;
+  border-radius:6px!important;background:var(--surface)!important;border:1px solid var(--line-strong)!important;
+}
+.gap-ctrl .gc-inp::-webkit-outer-spin-button,.gap-ctrl .gc-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gap-ctrl .gc-unit{font-size:10.5px;font-weight:700;color:var(--muted);padding-right:2px}
 .paper-quick-sel{width:auto!important;padding:5.5px 10px!important;font-size:12px!important;font-weight:700;border-radius:8px!important}
 
 /* Printable Sheets (ALWAYS pure white paper) */
@@ -309,9 +326,13 @@ html.dark[data-theme="slate"] .btn.active-pill{color:#0f172a}
   background:#ffffff!important;color:#000!important;
   box-shadow:0 16px 40px -14px rgba(15,23,42,.36);
   border:1px solid #cbd5e1;
-  display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   overflow:hidden;
 }
+.pp-row{
+  display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;flex:none;
+}
+.bg-custom-inp.active{border-color:var(--brand)!important;box-shadow:0 0 0 2px var(--brand-ring);transform:scale(1.08)}
 .pp-tile{
   overflow:hidden;position:relative;background:#f8fafc;flex:none;
   display:flex;align-items:center;justify-content:center;
@@ -423,6 +444,7 @@ html.dark[data-theme="slate"] .btn.active-pill{color:#0f172a}
 
 /* PRINT MODE */
 @media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   body{background:#fff!important;padding:0!important;margin:0!important}
   .topbar,.tabs,.panel,.preview-top,.cap-bar,#toastBox,.modal-bg{display:none!important}
   .wrap,.grid-main,.preview-area{
@@ -431,7 +453,8 @@ html.dark[data-theme="slate"] .btn.active-pill{color:#0f172a}
   }
   body.print-pp #secID, body.print-pp #secSig{display:none!important}
   body.print-id #secPP, body.print-id #secSig{display:none!important}
-  .print-sheet,.id-sheet{box-shadow:none!important;border:none!important;margin:0 auto!important}
+  body.print-sig #secPP, body.print-sig #secID{display:none!important}
+  .print-sheet,.id-sheet{box-shadow:none!important;border:none!important;margin:0 auto!important;min-height:0!important;overflow:hidden!important}
 }
 </style>
 <style id="pageSizeStyle"></style>
@@ -448,26 +471,26 @@ try{
 <header class="topbar">
   <div class="tb-logo">📸</div>
   <div>
-    <h1>অ্যাডভান্সড পাসপোর্ট ফটো ও মাল্টি-PVC ID স্টুডিও PRO</h1>
+    <h1>Advanced Passport Photo & Multi-PVC ID Studio PRO</h1>
     <small>AYAT GRAPHICS ZONE · Perspective Straightener · Multi-Batch · 300 DPI</small>
   </div>
   <div class="tb-right">
-    <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান">
+    <div class="exec-swatches" title="Switch Official Color Theme">
       <button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button>
       <button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button>
       <button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button>
       <button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button>
     </div>
     <a href="dashboard.html" class="tb-btn">🏠 Dashboard</a>
-    <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
+    <button type="button" class="tb-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
   </div>
 </header>
 
 <main class="wrap">
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tabPP" onclick="switchTab('pp')">🪪 মাল্টি-পাসপোর্ট ফটো PRO <span class="pro-pill">BG + Retouch</span></button>
-    <button type="button" class="tab-btn" id="tabID" onclick="switchTab('id')">💳 মাল্টি-PVC ID কার্ড PRO <span class="pro-pill">4-Point Warp + Margin</span></button>
-    <button type="button" class="tab-btn" id="tabSig" onclick="switchTab('sig')">✒️ স্বাক্ষর ক্লিনার <span class="pro-pill">PAN / SSC</span></button>
+    <button type="button" class="tab-btn active" id="tabPP" onclick="switchTab('pp')">🪪 Multi-Passport Photo PRO <span class="pro-pill">BG + Retouch</span></button>
+    <button type="button" class="tab-btn" id="tabID" onclick="switchTab('id')">💳 Multi-PVC ID Card PRO <span class="pro-pill">4-Point Warp + Margin</span></button>
+    <button type="button" class="tab-btn" id="tabSig" onclick="switchTab('sig')">✒️ Signature Cleaner <span class="pro-pill">PAN / SSC</span></button>
   </div>
 
   <!-- ================================================================= -->
@@ -476,75 +499,65 @@ try{
   <section id="secPP" class="grid-main">
     <div class="panel panel-sticky">
       <!-- STEP 1: PAPER & PHOTO SIZE -->
-      <div class="sec-h"><span>1. পেপার সাইজ ও ছবির মাপ (Paper &amp; Size)</span></div>
+      <div class="sec-h"><span>1. Paper &amp; Photo Size</span></div>
       <div class="g2 fg">
         <div>
-          <label>পেপার সাইজ (Paper Size)</label>
+          <label>Paper Size</label>
           <select id="ppPaper" onchange="onPPPaperChange()">
-            <option value="4x6-l">4×6 Photo (আড়াআড়ি · 6×4")</option>
-            <option value="4x6-p">4×6 Photo (লম্বালম্বি · 4×6")</option>
-            <option value="5x7-l">5×7 Photo (আড়াআড়ি · 7×5")</option>
+            <option value="4x6-l">4×6 Photo (Landscape · 6×4")</option>
+            <option value="4x6-p">4×6 Photo (Portrait · 4×6")</option>
+            <option value="5x7-l">5×7 Photo (Landscape · 7×5")</option>
             <option value="a5-l">A5 Paper (210×148 mm)</option>
-            <option value="a4-p">A4 Paper (লম্বালম্বি · 210×297 mm)</option>
-            <option value="a4-l">A4 Paper (আড়াআড়ি · 297×210 mm)</option>
+            <option value="a4-p">A4 Paper (Portrait · 210×297 mm)</option>
+            <option value="a4-l">A4 Paper (Landscape · 297×210 mm)</option>
             <option value="letter-p">Letter (216×279 mm)</option>
-            <option value="custom">কাস্টম পেপার (Custom mm)</option>
+            <option value="custom">Custom Paper (mm)</option>
           </select>
         </div>
         <div>
-          <label>ফটো সাইজ (Photo Preset)</label>
+          <label>Photo Size Preset</label>
           <select id="ppSize" onchange="onPPSizeChange()">
+            <option value="30x40">30 × 40 mm (School / Form)</option>
             <option value="35x45">35 × 45 mm (Indian Passport)</option>
             <option value="25x35">25 × 35 mm (PAN Card)</option>
             <option value="35x35">35 × 35 mm (PAN Square)</option>
-            <option value="30x40">30 × 40 mm (School / Form)</option>
             <option value="25x30">25 × 30 mm (Stamp Size)</option>
             <option value="51x51">51 × 51 mm (US Visa 2×2")</option>
-            <option value="custom">কাস্টম ফটো সাইজ (mm)</option>
+            <option value="custom">Custom Photo Size (mm)</option>
           </select>
         </div>
       </div>
       <div id="ppCustomPaperBox" class="g2 fg hidden">
-        <div><label>পেপার প্রস্থ (mm)</label><input type="number" id="ppCustW" min="50" max="420" value="152" oninput="renderPPSheet()"></div>
-        <div><label>পেপার উচ্চতা (mm)</label><input type="number" id="ppCustH" min="50" max="420" value="102" oninput="renderPPSheet()"></div>
+        <div><label>Paper Width (mm)</label><input type="number" id="ppCustW" min="50" max="420" value="152" oninput="renderPPSheet()"></div>
+        <div><label>Paper Height (mm)</label><input type="number" id="ppCustH" min="50" max="420" value="102" oninput="renderPPSheet()"></div>
       </div>
       <div id="ppCustomPhotoBox" class="g2 fg hidden">
-        <div><label>ছবির প্রস্থ (mm)</label><input type="number" id="ppPhotoCustW" min="15" max="150" value="35" oninput="onPPSizeChange()"></div>
-        <div><label>ছবির উচ্চতা (mm)</label><input type="number" id="ppPhotoCustH" min="15" max="150" value="45" oninput="onPPSizeChange()"></div>
+        <div><label>Photo Width (mm)</label><input type="number" id="ppPhotoCustW" min="15" max="150" value="35" oninput="onPPSizeChange()"></div>
+        <div><label>Photo Height (mm)</label><input type="number" id="ppPhotoCustH" min="15" max="150" value="45" oninput="onPPSizeChange()"></div>
       </div>
-      <div class="g3 fg">
-        <div>
-          <label>ফাঁকা (Gap mm)</label>
-          <input type="number" id="ppGap" min="0" max="12" step="0.5" value="2.5" oninput="renderPPSheet()">
-        </div>
-        <div>
-          <label>মার্জিন (mm)</label>
-          <input type="number" id="ppPad" min="0" max="20" step="0.5" value="4" oninput="renderPPSheet()">
-        </div>
-        <div>
-          <label>বর্ডার / কাটার দাগ</label>
-          <select id="ppBorder" onchange="renderPPSheet()">
-            <option value="b-thin">হালকা বর্ডার</option>
-            <option value="b-black">কালো বর্ডার</option>
-            <option value="b-white-black">সাদা ফ্রেম + কালো বর্ডার</option>
-            <option value="b-crop">কোণায় কাটার দাগ</option>
-            <option value="b-none">বর্ডার ছাড়া</option>
-          </select>
-        </div>
+      <div class="fg">
+        <label>Border / Cut Marks</label>
+        <select id="ppBorder" onchange="renderPPSheet()">
+          <option value="b-thin">Thin Border</option>
+          <option value="b-black">Black Border</option>
+          <option value="b-white-black">White Frame + Black Border</option>
+          <option value="b-crop">Corner Crop Marks</option>
+          <option value="b-none">No Border</option>
+        </select>
       </div>
 
       <!-- STEP 2: MULTI-PHOTO UPLOAD & PER-PHOTO COPIES -->
       <div class="sec-h">
-        <span>2. মাল্টিপল ছবি আপলোড ও কপি সংখ্যা</span>
-        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="mpCountBadge">0টি ছবি</span>
+        <span>2. Multi-Photo Upload & Copies</span>
+        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="mpCountBadge">0 Photos</span>
       </div>
       <div class="dropzone" id="ppDrop" onclick="document.getElementById('ppFile').click()">
-        <b>📤 এক বা একাধিক ছবি একসাথে সিলেক্ট / ড্র্যাগ করুন</b>
-        <small>অথবা Ctrl+V দিয়ে পেস্ট করুন · প্রতিটি ছবির আলাদা কপি দেওয়া যাবে</small>
+        <b>📤 Select or Drag One or Multiple Photos</b>
+        <small>Or paste with Ctrl+V · Set individual copy counts per photo</small>
         <input type="file" id="ppFile" accept="image/*" multiple onchange="loadPPFiles(event)">
         <div class="dz-actions" onclick="event.stopPropagation()">
-          <button type="button" class="btn sm primary" onclick="document.getElementById('ppFile').click()">➕ একাধিক ছবি যোগ করুন</button>
-          <button type="button" class="btn sm" onclick="openWebcam('pp')">📷 ওয়েবক্যাম</button>
+          <button type="button" class="btn sm primary" onclick="document.getElementById('ppFile').click()">➕ Add Photos</button>
+          <button type="button" class="btn sm" onclick="openWebcam('pp')">📷 Webcam</button>
         </div>
       </div>
 
@@ -552,24 +565,24 @@ try{
         <div class="mp-list" id="mpList"></div>
         <div class="chip-row" style="margin-top:8px;justify-content:space-between;">
           <div class="chip-row">
-            <button type="button" class="btn sm" onclick="autoSplitCopies()">✨ সমান ভাগ করুন</button>
-            <button type="button" class="btn sm" onclick="applyStyleToAll()">🎨 BG/টোন সব ছবিতে</button>
+            <button type="button" class="btn sm" onclick="autoSplitCopies()">✨ Auto Split</button>
+            <button type="button" class="btn sm" onclick="applyStyleToAll()">🎨 Apply BG/Tone to All</button>
           </div>
-          <button type="button" class="btn sm danger" onclick="clearAllPP()">🗑️ সব মুছুন</button>
+          <button type="button" class="btn sm danger" onclick="clearAllPP()">🗑️ Clear All</button>
         </div>
       </div>
 
       <!-- STEP 3: SELECTED PHOTO LIVE FRAMING -->
       <div class="sec-h">
-        <span id="stageEditLbl">3. সিলেক্ট করা ছবির ফ্রেমিং ও এডিট</span>
-        <button type="button" class="btn sm" onclick="toggleGuide()" id="btnGuide">🎯 গাইড: ON</button>
+        <span id="stageEditLbl">3. Selected Photo Framing & Edit</span>
+        <button type="button" class="btn sm" onclick="toggleGuide()" id="btnGuide">🎯 Guide: ON</button>
       </div>
       <div class="stage-wrap">
         <div class="stage-frame" id="ppStageFrame" style="width:146px;height:188px;">
           <canvas id="ppStageCanvas" width="350" height="450" style="width:100%;height:100%;display:block;"></canvas>
           <div class="stage-guide" id="ppGuide"></div>
         </div>
-        <div class="stage-hint" id="ppStageHint">👆 ছবিটি টেনে মাথা মাঝখানে বসান (অথবা Arrow Key ব্যবহার করুন)</div>
+        <div class="stage-hint" id="ppStageHint">👆 Drag photo to center the head (or use Arrow Keys)</div>
         <div class="chip-row" style="justify-content:center;">
           <button type="button" class="btn xs" onclick="rotatePP(-90)">↺ 90°</button>
           <button type="button" class="btn xs" onclick="rotatePP(90)">↻ 90°</button>
@@ -582,111 +595,125 @@ try{
 
       <!-- STEP 4: BACKGROUND COLOR REPLACER + EYEDROPPER -->
       <div class="sec-h">
-        <span>4. স্মার্ট ব্যাকগ্রাউন্ড চেঞ্জার</span>
-        <button type="button" class="btn xs" id="btnPickBg" onclick="toggleBgPicker()" title="ছবির পেছনের রঙ নিখুঁতভাবে পিক করুন">💧 দেয়ালের রঙ পিক</button>
+        <span>4. Smart Background Changer</span>
+        <button type="button" class="btn xs" id="btnPickBg" onclick="toggleBgPicker()" title="Pick exact background color from photo">💧 Pick Wall Color</button>
       </div>
       <div class="fg">
         <div class="chip-row" id="ppBgChips">
-          <button type="button" class="bg-chip bg-chip-orig active" data-bg="none" onclick="setPPBg('none')" title="আসল ব্যাকগ্রাউন্ড"></button>
-          <button type="button" class="bg-chip" style="background:#ffffff" data-bg="#ffffff" onclick="setPPBg('#ffffff')" title="সাদা (Passport / PAN)"></button>
-          <button type="button" class="bg-chip" style="background:#dbeafe" data-bg="#dbeafe" onclick="setPPBg('#dbeafe')" title="হালকা আকাশী নীল"></button>
-          <button type="button" class="bg-chip" style="background:#38bdf8" data-bg="#38bdf8" onclick="setPPBg('#38bdf8')" title="স্টুডিও স্কাই ব্লু"></button>
-          <button type="button" class="bg-chip" style="background:#1d4ed8" data-bg="#1d4ed8" onclick="setPPBg('#1d4ed8')" title="রয়্যাল ব্লু"></button>
-          <button type="button" class="bg-chip" style="background:#e2e8f0" data-bg="#e2e8f0" onclick="setPPBg('#e2e8f0')" title="হালকা ধূসর"></button>
-          <button type="button" class="bg-chip" style="background:#dc2626" data-bg="#dc2626" onclick="setPPBg('#dc2626')" title="লাল"></button>
-          <input type="color" id="ppCustomBg" value="#60a5fa" title="কাস্টম রঙ" onchange="setPPBg(this.value)" style="width:27px;height:27px;padding:1px;border-radius:8px;border:1.5px solid var(--line-strong);cursor:pointer;">
+          <button type="button" class="bg-chip bg-chip-orig active" data-bg="none" onclick="setPPBg('none')" title="Original Background"></button>
+          <button type="button" class="bg-chip" style="background:#ffffff" data-bg="#ffffff" onclick="setPPBg('#ffffff')" title="White (Passport / PAN)"></button>
+          <button type="button" class="bg-chip" style="background:#dbeafe" data-bg="#dbeafe" onclick="setPPBg('#dbeafe')" title="Light Sky Blue"></button>
+          <button type="button" class="bg-chip" style="background:#38bdf8" data-bg="#38bdf8" onclick="setPPBg('#38bdf8')" title="Studio Sky Blue"></button>
+          <button type="button" class="bg-chip" style="background:#1d4ed8" data-bg="#1d4ed8" onclick="setPPBg('#1d4ed8')" title="Royal Blue"></button>
+          <button type="button" class="bg-chip" style="background:#e2e8f0" data-bg="#e2e8f0" onclick="setPPBg('#e2e8f0')" title="Light Gray"></button>
+          <button type="button" class="bg-chip" style="background:#dc2626" data-bg="#dc2626" onclick="setPPBg('#dc2626')" title="Red"></button>
+          <input type="color" id="ppCustomBg" class="bg-custom-inp" value="#60a5fa" title="Custom Color" onchange="setPPBg(this.value)" style="width:27px;height:27px;padding:1px;border-radius:8px;border:1.5px solid var(--line-strong);cursor:pointer;">
         </div>
       </div>
       <div class="fg hidden" id="ppBgTolWrap">
-        <label>ব্যাকগ্রাউন্ড সেন্সিটিভিটি (Tolerance): <b id="ppBgTolVal">38</b></label>
+        <label>Background Sensitivity (Tolerance): <b id="ppBgTolVal">38</b></label>
         <input type="range" id="ppBgTol" min="10" max="95" value="38" oninput="updatePPBgTol()">
       </div>
 
       <!-- STEP 5: PRO RETOUCH SLIDERS -->
-      <div class="sec-h"><span>5. জুম, টিল্ট ও স্টুডিও রিটাচ</span></div>
+      <div class="sec-h"><span>5. Zoom, Tilt & Studio Retouch</span></div>
       <div class="g2 fg">
         <div>
-          <label>জুম: <b id="ppZoomVal">100%</b></label>
+          <label>Zoom: <b id="ppZoomVal">100%</b></label>
           <input type="range" id="ppZoom" min="60" max="240" value="100" oninput="onPPSliderChange()">
         </div>
         <div>
-          <label>সোজাসুজি টিল্ট: <b id="ppTiltVal">0°</b></label>
+          <label>Straighten Tilt: <b id="ppTiltVal">0°</b></label>
           <input type="range" id="ppTilt" min="-15" max="15" value="0" oninput="onPPSliderChange()">
         </div>
       </div>
       <div class="g2 fg">
         <div>
-          <label>উজ্জ্বলতা: <b id="ppBriVal">100%</b></label>
+          <label>Brightness: <b id="ppBriVal">100%</b></label>
           <input type="range" id="ppBri" min="70" max="150" value="100" oninput="onPPSliderChange()">
         </div>
         <div>
-          <label>কনট্রাস্ট: <b id="ppConVal">100%</b></label>
+          <label>Contrast: <b id="ppConVal">100%</b></label>
           <input type="range" id="ppCon" min="70" max="150" value="100" oninput="onPPSliderChange()">
         </div>
       </div>
       <div class="g3 fg">
         <div>
-          <label>রঙ (Sat): <b id="ppSatVal">100%</b></label>
+          <label>Saturation: <b id="ppSatVal">100%</b></label>
           <input type="range" id="ppSat" min="50" max="160" value="100" oninput="onPPSliderChange()">
         </div>
         <div>
-          <label>স্কিন টোন: <b id="ppWarmVal">0</b></label>
+          <label>Skin Tone: <b id="ppWarmVal">0</b></label>
           <input type="range" id="ppWarm" min="-20" max="25" value="0" oninput="onPPSliderChange()">
         </div>
         <div>
-          <label>শার্পনেস: <b id="ppSharpVal">0%</b></label>
+          <label>Sharpness: <b id="ppSharpVal">0%</b></label>
           <input type="range" id="ppSharp" min="0" max="100" value="0" oninput="onPPSliderChange()">
         </div>
       </div>
 
       <!-- STEP 6: NAME & DATE STRIP -->
-      <div class="sec-h"><span>6. ছবির নিচে নাম ও তারিখ (Exam / Form)</span></div>
+      <div class="sec-h"><span>6. Name & Date Strip (Exam / Form)</span></div>
       <label class="toggle-line">
-        <span>📝 নাম ও তারিখ (DOP) যুক্ত করুন</span>
+        <span>📝 Add Name & Date (DOP)</span>
         <input type="checkbox" id="ppUseLabel" onchange="togglePPLabel()">
       </label>
       <div id="ppLabelFields" class="g2 fg hidden">
-        <div><label>নাম (Name)</label><input type="text" id="ppNameTxt" placeholder="ALAM HOSSAIN" oninput="onPPLabelInput()"></div>
-        <div><label>তারিখ (DOP)</label><input type="text" id="ppDateTxt" placeholder="05/12/2026" oninput="onPPLabelInput()"></div>
+        <div><label>Name</label><input type="text" id="ppNameTxt" placeholder="ALAM HOSSAIN" oninput="onPPLabelInput()"></div>
+        <div><label>Date (DOP)</label><input type="text" id="ppDateTxt" placeholder="05/12/2026" oninput="onPPLabelInput()"></div>
       </div>
 
       <!-- EXPORT & PRINT ACTIONS -->
       <div class="g2" style="margin-top:10px;">
-        <button type="button" class="btn primary" onclick="printActive('pp')">🖨️ সরাসরি প্রিন্ট</button>
-        <button type="button" class="btn ok" onclick="downloadPPSheet300()">📥 300 DPI শিট (JPG)</button>
+        <button type="button" class="btn primary" onclick="printActive('pp')">🖨️ Direct Print</button>
+        <button type="button" class="btn ok" onclick="downloadPPSheet300()">📥 300 DPI Sheet (JPG)</button>
       </div>
       <div class="g3" style="margin-top:7px;">
         <button type="button" class="btn sm" onclick="downloadSinglePP(20)">🌐 &lt;20 KB</button>
         <button type="button" class="btn sm" onclick="downloadSinglePP(50)">🌐 &lt;50 KB</button>
-        <button type="button" class="btn sm" onclick="downloadSinglePP(0)">🖼️ HD ফটো</button>
+        <button type="button" class="btn sm" onclick="downloadSinglePP(0)">🖼️ HD Photo</button>
       </div>
     </div>
 
     <!-- RIGHT LIVE PRINT SHEET PREVIEW -->
     <div class="preview-area">
       <div class="preview-top">
-        <div class="sheet-info" id="ppInfo">4×6 আড়াআড়ি পেপার · 35×45 mm</div>
+        <div class="sheet-info" id="ppInfo">4×6 Landscape Paper · 35×45 mm</div>
         <div class="sheet-actions">
-          <select id="ppPaperQuick" class="paper-quick-sel" onchange="syncPaperFromQuick(this.value)" title="দ্রুত পেপার সাইজ বদলান">
-            <option value="4x6-l">📄 4×6 (আড়াআড়ি)</option>
-            <option value="4x6-p">📄 4×6 (লম্বালম্বি)</option>
+          <select id="ppPaperQuick" class="paper-quick-sel" onchange="syncPaperFromQuick(this.value)" title="Quick Switch Paper Size">
+            <option value="4x6-l">📄 4×6 (Landscape)</option>
+            <option value="4x6-p">📄 4×6 (Portrait)</option>
             <option value="5x7-l">📄 5×7 Photo</option>
             <option value="a5-l">📄 A5 Paper</option>
-            <option value="a4-p">📄 A4 (লম্বালম্বি)</option>
-            <option value="a4-l">📄 A4 (আড়াআড়ি)</option>
+            <option value="a4-p">📄 A4 (Portrait)</option>
+            <option value="a4-l">📄 A4 (Landscape)</option>
             <option value="letter-p">📄 Letter</option>
             <option value="custom">📄 Custom mm</option>
           </select>
-          <button type="button" class="btn sm" onclick="setActivePhotoCopies(4)">৪ কপি</button>
-          <button type="button" class="btn sm" onclick="setActivePhotoCopies(6)">৬ কপি</button>
-          <button type="button" class="btn sm" onclick="setActivePhotoCopies(8)">৮ কপি</button>
-          <button type="button" class="btn sm" onclick="setActivePhotoCopies(12)">১২ কপি</button>
-          <button type="button" class="btn sm" onclick="fillRemainingWithActive()">⚡ খালি ভরুন</button>
+          <div class="gap-ctrl" title="Adjust Top Margin From Top Edge (mm)">
+            <span class="gc-lbl">↕️ Top</span>
+            <button type="button" class="gc-btn" onclick="stepPPTop(-1)" title="Decrease Top Margin by 1 mm">−</button>
+            <input type="number" class="gc-inp" id="ppTopMargin" min="0" max="240" step="0.5" value="4" oninput="setPPTop(this.value)">
+            <span class="gc-unit">mm</span>
+            <button type="button" class="gc-btn" onclick="stepPPTop(1)" title="Increase Top Margin by 1 mm">+</button>
+          </div>
+          <div class="gap-ctrl" title="Adjust Gap Margin Between Photos (mm)">
+            <span class="gc-lbl">↔️ Gap</span>
+            <button type="button" class="gc-btn" onclick="stepPPGap(-0.5)" title="Decrease Gap by 0.5 mm">−</button>
+            <input type="number" class="gc-inp" id="ppGap" min="0" max="20" step="0.5" value="2.5" oninput="setPPGap(this.value)">
+            <span class="gc-unit">mm</span>
+            <button type="button" class="gc-btn" onclick="stepPPGap(0.5)" title="Increase Gap by 0.5 mm">+</button>
+          </div>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(4)">4 pcs</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(6)">6 pcs</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(8)">8 pcs</button>
+          <button type="button" class="btn sm" onclick="setActivePhotoCopies(12)">12 pcs</button>
+          <button type="button" class="btn sm" onclick="fillRemainingWithActive()">⚡ Fill Empty</button>
         </div>
       </div>
 
       <div class="cap-bar" id="ppCapBar" style="width:100%;">
-        <span id="ppCapText">খালি পেপার</span>
+        <span id="ppCapText">Empty Paper</span>
         <span id="ppCapAction"></span>
       </div>
 
@@ -701,82 +728,82 @@ try{
     <div class="panel panel-sticky">
       <!-- 1. MULTI-CARD LIST MANAGER -->
       <div class="sec-h">
-        <span>1. মাল্টিপল আইডি কার্ড তালিকা (Multi-Card Studio)</span>
-        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="idTotalBadge">1টি কার্ড · 1 সেট</span>
+        <span>1. Multi-ID Card Queue (Multi-Card Studio)</span>
+        <span style="font-size:11px;color:var(--ok);font-weight:800;" id="idTotalBadge">1 Card · 1 Set</span>
       </div>
       <div class="chip-row fg" style="justify-content:space-between;">
         <div class="chip-row">
-          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ নতুন কার্ড যোগ করুন</button>
-          <button type="button" class="btn sm" onclick="document.getElementById('idMultiPairFiles').click()" title="একসাথে একাধিক কার্ডের ছবি দিন">📂 একসাথে অনেক ছবি</button>
+          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ Add New Card</button>
+          <button type="button" class="btn sm" onclick="document.getElementById('idMultiPairFiles').click()" title="Upload multiple card images at once">📂 Batch Upload</button>
           <input type="file" id="idMultiPairFiles" accept="image/*" multiple class="hidden" onchange="loadIDMultiFiles(event)">
         </div>
-        <button type="button" class="btn sm danger" onclick="clearAllIDCards()">🗑️ সব মুছুন</button>
+        <button type="button" class="btn sm danger" onclick="clearAllIDCards()">🗑️ Clear All</button>
       </div>
       <div class="mp-list" id="idCardList" style="max-height:215px;"></div>
 
       <!-- 2. ACTIVE CARD UPLOAD, CROP & 4-CORNER STRAIGHTEN -->
       <div class="sec-h">
-        <span id="idActiveTitle">2. কার্ড #1 — ছবি ও ক্রপ</span>
+        <span id="idActiveTitle">2. Card #1 — Photos & Crop</span>
         <div class="chip-row">
-          <button type="button" class="btn xs" onclick="swapActiveID()" title="Front ও Back অদলবদল">⇄ Swap</button>
-          <button type="button" class="btn xs" onclick="duplicateActiveID()" title="ডুপ্লিকেট">📄 Copy</button>
+          <button type="button" class="btn xs" onclick="swapActiveID()" title="Swap Front & Back">⇄ Swap</button>
+          <button type="button" class="btn xs" onclick="duplicateActiveID()" title="Duplicate Card">📄 Copy</button>
         </div>
       </div>
       <div class="fg">
-        <input type="text" id="idCardLabelInp" placeholder="কার্ডের নাম/লেবেল (যেমন: কাস্টমার ১ - Aadhaar / PAN)" oninput="onIDLabelChange()">
+        <input type="text" id="idCardLabelInp" placeholder="Card Name / Label (e.g. Customer 1 - Aadhaar / PAN)" oninput="onIDLabelChange()">
       </div>
       <div class="g2 fg">
-        <div class="dropzone" style="padding:10px 8px;" onclick="document.getElementById('idFrontFile').click()">
-          <b>🪪 সামনের দিক (Front)</b>
-          <small id="idFrontStat">সিলেক্ট করুন</small>
+        <div class="dropzone" id="idFrontDrop" style="padding:10px 8px;" onclick="document.getElementById('idFrontFile').click()">
+          <b>🪪 Front Side</b>
+          <small id="idFrontStat">Select Image</small>
           <input type="file" id="idFrontFile" accept="image/*" onchange="loadIDFile('front', event)">
           <div class="dz-actions" onclick="event.stopPropagation()">
-            <button type="button" class="btn xs primary" onclick="openCropModal('front')" id="btnCropF" disabled>✂️ ক্রপ / সোজা</button>
+            <button type="button" class="btn xs primary" onclick="openCropModal('front')" id="btnCropF" disabled>✂️ Crop / Straighten</button>
           </div>
         </div>
-        <div class="dropzone" style="padding:10px 8px;" onclick="document.getElementById('idBackFile').click()">
-          <b>🪪 পিছনের দিক (Back)</b>
-          <small id="idBackStat">সিলেক্ট করুন</small>
+        <div class="dropzone" id="idBackDrop" style="padding:10px 8px;" onclick="document.getElementById('idBackFile').click()">
+          <b>🪪 Back Side</b>
+          <small id="idBackStat">Select Image</small>
           <input type="file" id="idBackFile" accept="image/*" onchange="loadIDFile('back', event)">
           <div class="dz-actions" onclick="event.stopPropagation()">
-            <button type="button" class="btn xs primary" onclick="openCropModal('back')" id="btnCropB" disabled>✂️ ক্রপ / সোজা</button>
+            <button type="button" class="btn xs primary" onclick="openCropModal('back')" id="btnCropB" disabled>✂️ Crop / Straighten</button>
           </div>
         </div>
       </div>
-      <button type="button" class="btn sm full fg" onclick="document.getElementById('idBothFile').click()">📄 একটি স্ক্যান পেজ থেকেই Front ও Back আলাদা ক্রপ করুন</button>
+      <button type="button" class="btn sm full fg" onclick="document.getElementById('idBothFile').click()">📄 Crop Front & Back Separately from One Scanned Page</button>
       <input type="file" id="idBothFile" accept="image/*" class="hidden" onchange="loadIDBoth(event)">
 
       <!-- 3. ACTIVE CARD ENHANCE & FILTER PRESETS -->
       <div class="sec-h">
-        <span>3. কার্ড ক্লিয়ার ও এনহ্যান্স (এই কার্ডের জন্য)</span>
-        <button type="button" class="btn xs" onclick="applyIDEnhanceToAll()">🎨 সব কার্ডে</button>
+        <span>3. Card Clean & Enhance (Selected Card)</span>
+        <button type="button" class="btn xs" onclick="applyIDEnhanceToAll()">🎨 Apply to All</button>
       </div>
       <div class="chip-row fg">
-        <button type="button" class="btn xs" onclick="setIDPreset('orig')" id="idPrOrig">আসল</button>
-        <button type="button" class="btn xs primary" onclick="setIDPreset('vivid')" id="idPrVivid">✨ ঝকঝকে কালার</button>
-        <button type="button" class="btn xs ok" onclick="setIDPreset('scan')" id="idPrScan">📄 স্ক্যান ক্লিন</button>
-        <button type="button" class="btn xs" onclick="setIDPreset('bw')" id="idPrBw">🖨️ B&amp;W জেরক্স</button>
+        <button type="button" class="btn xs" onclick="setIDPreset('orig')" id="idPrOrig">Original</button>
+        <button type="button" class="btn xs primary" onclick="setIDPreset('vivid')" id="idPrVivid">✨ Vivid Color</button>
+        <button type="button" class="btn xs ok" onclick="setIDPreset('scan')" id="idPrScan">📄 Clean Scan</button>
+        <button type="button" class="btn xs" onclick="setIDPreset('bw')" id="idPrBw">🖨️ B&amp;W Xerox</button>
       </div>
       <div class="g3 fg">
         <div>
-          <label>উজ্জ্বলতা: <b id="idBriVal">105%</b></label>
+          <label>Brightness: <b id="idBriVal">105%</b></label>
           <input type="range" id="idBri" min="70" max="155" value="105" oninput="onIDEnhanceChange()">
         </div>
         <div>
-          <label>কনট্রাস্ট: <b id="idConVal">110%</b></label>
+          <label>Contrast: <b id="idConVal">110%</b></label>
           <input type="range" id="idCon" min="70" max="170" value="110" oninput="onIDEnhanceChange()">
         </div>
         <div>
-          <label>শার্পনেস: <b id="idSharpVal">0%</b></label>
+          <label>Sharpness: <b id="idSharpVal">0%</b></label>
           <input type="range" id="idSharp" min="0" max="100" value="0" oninput="onIDEnhanceChange()">
         </div>
       </div>
 
       <!-- 4. MIDDLE MARGIN (CENTER GAP) & PAGE SPACING CONTROLS -->
-      <div class="sec-h"><span>4. মাঝখানের মার্জিন ও পেজ সেটআপ</span></div>
+      <div class="sec-h"><span>4. Center Margin & Page Setup</span></div>
       <div class="margin-highlight">
         <div class="mh-top">
-          <b>↔️ মাঝখানের মার্জিন (Front–Back Gap)</b>
+          <b>↔️ Center Margin (Front–Back Gap)</b>
           <span class="mh-val" id="idCenterGapBadge">8 mm</span>
         </div>
         <div class="g2" style="align-items:center;gap:8px;">
@@ -784,111 +811,111 @@ try{
           <input type="number" id="idCenterGapNum" min="0" max="60" step="0.5" value="8" oninput="syncIDCenterGap(this.value)" style="padding:5px 8px;font-weight:800;text-align:center;">
         </div>
         <div class="chip-row" style="margin-top:7px;">
-          <button type="button" class="btn xs" onclick="syncIDCenterGap(0)">0 mm (ভাজ/ফোল্ড)</button>
-          <button type="button" class="btn xs" onclick="syncIDCenterGap(4)">4 mm (কাছাকাছি)</button>
-          <button type="button" class="btn xs" onclick="syncIDCenterGap(8)">8 mm (স্ট্যান্ডার্ড)</button>
-          <button type="button" class="btn xs" onclick="syncIDCenterGap(15)">15 mm (বড় ফাঁকা)</button>
-          <button type="button" class="btn xs" onclick="syncIDCenterGap(22)">22 mm (ল্যামিনেশন)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(0)">0 mm (Fold)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(4)">4 mm (Tight)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(8)">8 mm (Standard)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(15)">15 mm (Wide)</button>
+          <button type="button" class="btn xs" onclick="syncIDCenterGap(22)">22 mm (Lamination)</button>
         </div>
       </div>
 
       <div class="g3 fg">
         <div>
-          <label>সারির ফাঁকা (Row mm)</label>
+          <label>Row Gap (mm)</label>
           <input type="number" id="idRowGap" min="0" max="30" step="0.5" value="6" oninput="renderIDSheet()">
         </div>
         <div>
-          <label>উপরের মার্জিন (mm)</label>
+          <label>Top Margin (mm)</label>
           <input type="number" id="idTopMargin" min="0" max="30" step="0.5" value="8" oninput="renderIDSheet()">
         </div>
         <div>
-          <label>স্কেল ক্যালিব্রেশন (%)</label>
+          <label>Scale Calibration (%)</label>
           <input type="number" id="idScale" min="90" max="110" step="0.5" value="100" oninput="renderIDSheet()">
         </div>
       </div>
 
       <div class="g2 fg">
         <div>
-          <label>পেপার সাইজ</label>
+          <label>Paper Size</label>
           <select id="idPaper" onchange="onIDPaperChange()">
-            <option value="a4-p">A4 লম্বালম্বি (সর্বোচ্চ ৫ সেট)</option>
-            <option value="a4-l">A4 আড়াআড়ি (২–৩ সেট)</option>
-            <option value="4x6-l">4×6 Photo (১ সেট PVC)</option>
-            <option value="5x7-l">5×7 Photo (১–২ সেট)</option>
-            <option value="letter-p">Letter (সর্বোচ্চ ৪ সেট)</option>
-            <option value="custom">কাস্টম পেপার (mm)</option>
+            <option value="a4-p">A4 Portrait (Max 5 Sets)</option>
+            <option value="a4-l">A4 Landscape (2–3 Sets)</option>
+            <option value="4x6-l">4×6 Photo (1 PVC Set)</option>
+            <option value="5x7-l">5×7 Photo (1–2 Sets)</option>
+            <option value="letter-p">Letter (Max 4 Sets)</option>
+            <option value="custom">Custom Paper (mm)</option>
           </select>
         </div>
         <div>
-          <label>কার্ডের মাপ (Preset)</label>
+          <label>Card Size Preset</label>
           <select id="idCardPreset" onchange="onIDPresetChange()">
             <option value="85.6x54">CR80 PVC (85.6 × 54 mm)</option>
             <option value="86x54">PAN / DL (86 × 54 mm)</option>
-            <option value="88x56">ল্যামিনেশন বর্ডার (88 × 56 mm)</option>
-            <option value="custom">কাস্টম কার্ড (mm)</option>
+            <option value="88x56">Lamination Border (88 × 56 mm)</option>
+            <option value="custom">Custom Card (mm)</option>
           </select>
         </div>
       </div>
       <div id="idCustPaperBox" class="g2 fg hidden">
-        <div><label>পেপার প্রস্থ (mm)</label><input type="number" id="idCustPW" min="80" max="420" value="210" oninput="renderIDSheet()"></div>
-        <div><label>পেপার উচ্চতা (mm)</label><input type="number" id="idCustPH" min="80" max="420" value="297" oninput="renderIDSheet()"></div>
+        <div><label>Paper Width (mm)</label><input type="number" id="idCustPW" min="80" max="420" value="210" oninput="renderIDSheet()"></div>
+        <div><label>Paper Height (mm)</label><input type="number" id="idCustPH" min="80" max="420" value="297" oninput="renderIDSheet()"></div>
       </div>
       <div id="idCustCardBox" class="g2 fg hidden">
-        <div><label>কার্ড প্রস্থ (mm)</label><input type="number" id="idCustCW" min="40" max="150" step="0.5" value="85.6" oninput="renderIDSheet()"></div>
-        <div><label>কার্ড উচ্চতা (mm)</label><input type="number" id="idCustCH" min="30" max="120" step="0.5" value="54" oninput="renderIDSheet()"></div>
+        <div><label>Card Width (mm)</label><input type="number" id="idCustCW" min="40" max="150" step="0.5" value="85.6" oninput="renderIDSheet()"></div>
+        <div><label>Card Height (mm)</label><input type="number" id="idCustCH" min="30" max="120" step="0.5" value="54" oninput="renderIDSheet()"></div>
       </div>
 
       <div class="g2 fg">
         <div>
-          <label>বর্ডার / কাটার দাগ</label>
+          <label>Border / Cut Marks</label>
           <select id="idBorder" onchange="renderIDSheet()">
-            <option value="b-dashed">কাটার দাগ (Dashed + গোল কোণা)</option>
-            <option value="b-solid">কালো বর্ডার (Solid + গোল কোণা)</option>
-            <option value="b-sharp">কালো বর্ডার (চৌকো কোণা)</option>
-            <option value="b-none">বর্ডার ছাড়া</option>
+            <option value="b-dashed">Cut Line (Dashed + Rounded)</option>
+            <option value="b-solid">Black Border (Solid + Rounded)</option>
+            <option value="b-sharp">Black Border (Square Corners)</option>
+            <option value="b-none">No Border</option>
           </select>
         </div>
         <div>
-          <label>কার্ড সাজানো (Layout)</label>
+          <label>Card Layout</label>
           <select id="idLayout" onchange="renderIDSheet()">
-            <option value="side">পাশাপাশি (Front | Back)</option>
-            <option value="stack">উপর-নিচ (Front / Back)</option>
+            <option value="side">Side by Side (Front | Back)</option>
+            <option value="stack">Stacked (Front / Back)</option>
           </select>
         </div>
       </div>
 
       <label class="toggle-line">
-        <span>✂️ মাঝখানে কাটিং / ভাঁজ লাইন দেখান</span>
+        <span>✂️ Show Center Cut / Fold Line</span>
         <input type="checkbox" id="idCenterLine" onchange="renderIDSheet()">
       </label>
       <label class="toggle-line">
-        <span>🪞 মিরর ফ্লিপ (PVC হিট-ট্রান্সফার / ড্রাগন শিট)</span>
+        <span>🪞 Mirror Flip (PVC Heat-Transfer / Dragon Sheet)</span>
         <input type="checkbox" id="idMirror" onchange="renderIDSheet()">
       </label>
 
       <div class="g2" style="margin-top:10px;">
-        <button type="button" class="btn primary" onclick="printActive('id')">🖨️ ID কার্ড প্রিন্ট</button>
-        <button type="button" class="btn ok" onclick="downloadIDSheet300()">📥 300 DPI শিট (JPG)</button>
+        <button type="button" class="btn primary" onclick="printActive('id')">🖨️ Print ID Cards</button>
+        <button type="button" class="btn ok" onclick="downloadIDSheet300()">📥 300 DPI Sheet (JPG)</button>
       </div>
       <div class="g2" style="margin-top:7px;">
-        <button type="button" class="btn sm" onclick="downloadSingleID('front')">⬇️ সিলেক্টেড Front</button>
-        <button type="button" class="btn sm" onclick="downloadSingleID('back')">⬇️ সিলেক্টেড Back</button>
+        <button type="button" class="btn sm" onclick="downloadSingleID('front')">⬇️ Selected Front</button>
+        <button type="button" class="btn sm" onclick="downloadSingleID('back')">⬇️ Selected Back</button>
       </div>
     </div>
 
     <!-- RIGHT LIVE ID SHEET PREVIEW -->
     <div class="preview-area">
       <div class="preview-top">
-        <div class="sheet-info" id="idInfo">A4 পেজে 1 সেট · PVC সাইজ: 85.6 × 54 mm · মাঝের মার্জিন: 8 mm</div>
+        <div class="sheet-info" id="idInfo">A4 Sheet · 1 Set · PVC Size: 85.6 × 54 mm · Center Gap: 8 mm</div>
         <div class="sheet-actions">
-          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.max(0, (parseFloat(document.getElementById('idCenterGap').value)||0)-2))">↔️ মার্জিন −2mm</button>
-          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.min(60, (parseFloat(document.getElementById('idCenterGap').value)||0)+2))">↔️ মার্জিন +2mm</button>
-          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ কার্ড যোগ</button>
+          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.max(0, (parseFloat(document.getElementById('idCenterGapNum').value)||0)-2))">↔️ Margin −2mm</button>
+          <button type="button" class="btn sm" onclick="syncIDCenterGap(Math.min(60, (parseFloat(document.getElementById('idCenterGapNum').value)||0)+2))">↔️ Margin +2mm</button>
+          <button type="button" class="btn sm primary" onclick="addNewIDCard()">➕ Add Card</button>
         </div>
       </div>
 
       <div class="cap-bar" id="idCapBar" style="width:100%;">
-        <span id="idCapText">মোট ১ সেট</span>
+        <span id="idCapText">Total 1 Set</span>
         <span id="idCapAction"></span>
       </div>
 
@@ -901,54 +928,54 @@ try{
   <!-- ================================================================= -->
   <section id="secSig" class="grid-main hidden">
     <div class="panel panel-sticky">
-      <div class="sec-h"><span>✒️ স্বাক্ষর পরিষ্কার ও সাইজ মেকার (PAN / SSC / Portal)</span></div>
-      <div class="dropzone fg" onclick="document.getElementById('sigFile').click()">
-        <b>✍️ সাদা কাগজে করা স্বাক্ষরের ছবি সিলেক্ট বা ড্র্যাগ করুন</b>
-        <small>ধূসর কাগজকে একদম সাদা (#FFFFFF) ও কলমের কালি গাঢ় করবে</small>
+      <div class="sec-h"><span>✒️ Signature Cleaner & Resizer (PAN / SSC / Portal)</span></div>
+      <div class="dropzone fg" id="sigDrop" onclick="document.getElementById('sigFile').click()">
+        <b>✍️ Select or Drag a Signature Image on White Paper</b>
+        <small>Turns gray paper into pure white (#FFFFFF) and sharpens pen ink</small>
         <input type="file" id="sigFile" accept="image/*" onchange="loadSig(event)">
       </div>
       <div class="g2 fg">
         <div>
-          <label>সাদা ব্যাকগ্রাউন্ড লেভেল: <b id="sigThrVal">158</b></label>
+          <label>White Background Threshold: <b id="sigThrVal">158</b></label>
           <input type="range" id="sigThr" min="60" max="235" value="158" oninput="renderSig()">
         </div>
         <div>
-          <label>কালির রঙ (Ink Color)</label>
+          <label>Ink Color</label>
           <select id="sigInk" onchange="renderSig()">
-            <option value="black">গাঢ় কালো (Pure Black)</option>
-            <option value="blue">নীল কলম (Royal Blue)</option>
-            <option value="orig">আসল রঙ রাখুন</option>
+            <option value="black">Pure Black</option>
+            <option value="blue">Royal Blue</option>
+            <option value="orig">Keep Original Color</option>
           </select>
         </div>
       </div>
       <div class="g2 fg">
         <div>
-          <label>কালির গাঢ়ত্ব (Boldness): <b id="sigBoldVal">100%</b></label>
+          <label>Ink Boldness: <b id="sigBoldVal">100%</b></label>
           <input type="range" id="sigBold" min="60" max="160" value="100" oninput="renderSig()">
         </div>
         <div>
-          <label>অটো-ক্রপ সাদা ধার</label>
+          <label>Auto-Trim White Edges</label>
           <select id="sigTrim" onchange="renderSig()">
-            <option value="1">হ্যাঁ (অতিরিক্ত সাদা অংশ কাটুন)</option>
-            <option value="0">না (আসল মাপ রাখুন)</option>
+            <option value="1">Yes (Crop extra white margin)</option>
+            <option value="0">No (Keep original size)</option>
           </select>
         </div>
       </div>
       <div class="chip-row fg">
         <button type="button" class="btn sm" onclick="rotateSig(-90)">↺ 90°</button>
         <button type="button" class="btn sm" onclick="rotateSig(90)">↻ 90°</button>
-        <button type="button" class="btn sm danger" onclick="clearSig()">🗑️ মুছুন</button>
+        <button type="button" class="btn sm danger" onclick="clearSig()">🗑️ Clear</button>
       </div>
       <div class="g2" style="margin-top:8px;">
         <button type="button" class="btn ok" onclick="downloadSig(20)">📥 &lt;20 KB (SSC / PAN)</button>
         <button type="button" class="btn primary" onclick="downloadSig(50)">📥 &lt;50 KB (HD Sign)</button>
       </div>
-      <button type="button" class="btn full" style="margin-top:7px;" onclick="downloadSigPNG()">🪟 ট্রান্সপারেন্ট PNG (ডকুমেন্টে বসানোর জন্য)</button>
+      <button type="button" class="btn full" style="margin-top:7px;" onclick="downloadSigPNG()">🪟 Transparent PNG (For Documents)</button>
     </div>
 
     <div class="preview-area">
       <div class="preview-top">
-        <div class="sheet-info">✒️ পরিষ্কার করা স্বাক্ষর প্রিভিউ (১০০% অফলাইন প্রসেসিং)</div>
+        <div class="sheet-info">✒️ Cleaned Signature Preview (100% Offline Processing)</div>
         <span id="sigSizeInfo" style="font-size:12px;font-weight:700;color:var(--ok);"></span>
       </div>
       <div class="sig-stage">
@@ -962,16 +989,16 @@ try{
 <div class="modal-bg" id="camModal" onclick="if(event.target===this) closeWebcam()">
   <div class="modal-box" style="max-width:540px;">
     <div class="modal-head">
-      <h3>📷 লাইভ ওয়েবক্যাম ফটো ক্যাপচার</h3>
+      <h3>📷 Live Webcam Photo Capture</h3>
       <button type="button" class="btn sm" onclick="closeWebcam()">✕</button>
     </div>
     <div class="modal-body">
       <video id="camVideo" autoplay playsinline></video>
-      <div style="font-size:12px;color:var(--muted);font-weight:600;">মাথা সোজা রেখে নিচের ক্যাপচার বাটনে চাপুন</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:600;">Keep your head straight and click Capture below</div>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn" onclick="closeWebcam()">বাতিল</button>
-      <button type="button" class="btn primary" onclick="captureWebcam()">📸 ছবি তুলুন</button>
+      <button type="button" class="btn" onclick="closeWebcam()">Cancel</button>
+      <button type="button" class="btn primary" onclick="captureWebcam()">📸 Capture Photo</button>
     </div>
   </div>
 </div>
@@ -980,32 +1007,32 @@ try{
 <div class="modal-bg" id="cropModal" onclick="if(event.target===this) closeCropModal()">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="cropTitle">✂️ আইডি কার্ড ক্রপ ও সোজা করুন</h3>
+      <h3 id="cropTitle">✂️ Crop & Straighten ID Card</h3>
       <button type="button" class="btn sm" onclick="closeCropModal()">✕</button>
     </div>
     <div class="modal-body">
       <div class="chip-row" style="justify-content:center;">
-        <button type="button" class="btn sm active-pill" id="btnModeRect" onclick="setCropMode('rect')">📐 সাধারণ বক্স ক্রপ</button>
-        <button type="button" class="btn sm" id="btnModeQuad" onclick="setCropMode('quad')">🪄 ৪-কোণা বাঁকা কার্ড সোজা (Perspective)</button>
+        <button type="button" class="btn sm active-pill" id="btnModeRect" onclick="setCropMode('rect')">📐 Standard Box Crop</button>
+        <button type="button" class="btn sm" id="btnModeQuad" onclick="setCropMode('quad')">🪄 4-Corner Straighten (Perspective)</button>
         <button type="button" class="btn sm" onclick="rotateCrop(-90)">↺ 90°</button>
         <button type="button" class="btn sm" onclick="rotateCrop(90)">↻ 90°</button>
-        <button type="button" class="btn sm" onclick="resetCropSelection()">⛶ রিসেট</button>
+        <button type="button" class="btn sm" onclick="resetCropSelection()">⛶ Reset</button>
       </div>
       <div id="cropRectOpt" class="chip-row" style="justify-content:center;">
         <label style="display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;padding:4px 9px;background:var(--surface2);border-radius:8px;border:1px solid var(--line);">
-          <input type="checkbox" id="cropLockRatio" checked> PVC অনুপাত লক (1.585:1)
+          <input type="checkbox" id="cropLockRatio" checked> Lock PVC Aspect Ratio (1.585:1)
         </label>
       </div>
       <div class="crop-canvas-wrap">
         <canvas id="cropCanvas"></canvas>
       </div>
       <div id="cropHint" style="font-size:12px;color:var(--muted);font-weight:600;text-align:center;">
-        👆 নীল বক্সটি সরিয়ে বা কোণা টেনে কার্ডের মাপ ঠিক করুন
+        👆 Move the blue box or drag corners to fit the card
       </div>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn" onclick="closeCropModal()">বাতিল</button>
-      <button type="button" class="btn primary" onclick="applyCrop()">✅ ক্রপ ও 300 DPI সেভ করুন</button>
+      <button type="button" class="btn" onclick="closeCropModal()">Cancel</button>
+      <button type="button" class="btn primary" onclick="applyCrop()">✅ Crop & Save at 300 DPI</button>
     </div>
   </div>
 </div>
@@ -1017,12 +1044,12 @@ const MM_TO_PX_300 = 300 / 25.4;
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const PAPER_PRESETS = {
-  "4x6-l":    { w: 152.4, h: 101.6, pad: 4, label: "4×6 আড়াআড়ি" },
-  "4x6-p":    { w: 101.6, h: 152.4, pad: 4, label: "4×6 লম্বালম্বি" },
+  "4x6-l":    { w: 152.4, h: 101.6, pad: 4, label: "4×6 Landscape" },
+  "4x6-p":    { w: 101.6, h: 152.4, pad: 4, label: "4×6 Portrait" },
   "5x7-l":    { w: 177.8, h: 127.0, pad: 5, label: "5×7 Photo" },
-  "a5-l":     { w: 210.0, h: 148.0, pad: 6, label: "A5 আড়াআড়ি" },
-  "a4-p":     { w: 210.0, h: 297.0, pad: 8, label: "A4 লম্বালম্বি" },
-  "a4-l":     { w: 297.0, h: 210.0, pad: 8, label: "A4 আড়াআড়ি" },
+  "a5-l":     { w: 210.0, h: 148.0, pad: 6, label: "A5 Landscape" },
+  "a4-p":     { w: 210.0, h: 297.0, pad: 8, label: "A4 Portrait" },
+  "a4-l":     { w: 297.0, h: 210.0, pad: 8, label: "A4 Landscape" },
   "letter-p": { w: 215.9, h: 279.4, pad: 8, label: "Letter" }
 };
 
@@ -1071,7 +1098,7 @@ function applySharpenCanvas(canvas, amountPct){
 // =========================================================================
 function syncThemeBtn(){
   const d = document.documentElement.classList.contains("dark");
-  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+  document.getElementById("themeBtn").textContent = d ? "☀️ Light" : "🌙 Dark";
 }
 function toggleTheme(){
   const d = document.documentElement.classList.toggle("dark");
@@ -1102,6 +1129,22 @@ window.addEventListener("storage", e => {
 // TABS
 // =========================================================================
 let activeTab = "pp";
+function syncPrintPageMode(mode){
+  const m = mode || activeTab;
+  document.body.classList.remove("print-pp", "print-id", "print-sig");
+  document.body.classList.add("print-" + m);
+  const st = document.getElementById("pageSizeStyle");
+  if (m === "pp") {
+    const paper = getPaperSpec();
+    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
+  } else if (m === "id") {
+    const paper = getIDPaperSpec();
+    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
+  } else {
+    st.textContent = `@media print { @page { size: auto; margin: 10mm; } }`;
+  }
+}
+
 function switchTab(t){
   activeTab = t;
   ["pp","id","sig"].forEach(k => {
@@ -1109,7 +1152,9 @@ function switchTab(t){
     document.getElementById("sec" + cap).classList.toggle("hidden", k !== t);
     document.getElementById("tab" + cap).classList.toggle("active", k === t);
   });
+  syncPrintPageMode(t);
 }
+window.addEventListener("beforeprint", () => syncPrintPageMode(activeTab));
 
 // =========================================================================
 // GLOBAL PASTE (Ctrl+V), KEYBOARD NUDGE & DRAG-DROP
@@ -1121,12 +1166,12 @@ window.addEventListener("paste", e => {
       const f = it.getAsFile(); if (!f) continue;
       const rd = new FileReader();
       rd.onload = () => {
-        if (activeTab === "pp") { addPPPhoto(rd.result, "Pasted Photo"); showToast("📋 ক্লিপবোর্ড থেকে ছবি যোগ হয়েছে!", "ok"); }
+        if (activeTab === "pp") { addPPPhoto(rd.result, "Pasted Photo"); showToast("📋 Photo added from clipboard!", "ok"); }
         else if (activeTab === "id") {
           const card = getActiveIDCard();
           const target = !card.frontRaw ? "front" : "back";
           loadIDData(target, rd.result);
-          showToast(`📋 ক্লিপবোর্ড থেকে ${card.label} (${target === "front" ? "Front" : "Back"}) লোড হয়েছে!`, "ok");
+          showToast(`📋 Loaded ${card.label} (${target === "front" ? "Front" : "Back"}) from clipboard!`, "ok");
         } else if (activeTab === "sig") {
           loadSigDataUrl(rd.result);
         }
@@ -1138,6 +1183,11 @@ window.addEventListener("paste", e => {
 });
 
 window.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (document.getElementById("cropModal").classList.contains("open")) { closeCropModal(); return; }
+    if (document.getElementById("camModal").classList.contains("open")) { closeWebcam(); return; }
+    if (bgPickMode) { toggleBgPicker(false); return; }
+  }
   if (activeTab !== "pp") return;
   if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
   const item = getActivePP(); if (!item) return;
@@ -1147,18 +1197,33 @@ window.addEventListener("keydown", e => {
   else if (e.key === "ArrowUp") { item.offY = Math.max(-0.85, item.offY - step); e.preventDefault(); }
   else if (e.key === "ArrowDown") { item.offY = Math.min(0.85, item.offY + step); e.preventDefault(); }
   else return;
-  renderStageFromActive();
-  renderPPSheet();
+  renderStageFromActive(true);
 });
 
-(function setupDrop(){
-  const dz = document.getElementById("ppDrop");
-  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
-  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-  dz.addEventListener("drop", e => {
-    e.preventDefault(); dz.classList.remove("dragover");
-    const files = Array.from(e.dataTransfer.files || []).filter(f => f.type && f.type.startsWith("image/"));
-    if (files.length) ingestPPFiles(files);
+(function setupDrops(){
+  // Prevent accidental browser navigation when dropping files near a dropzone
+  window.addEventListener("dragover", e => e.preventDefault());
+  window.addEventListener("drop", e => e.preventDefault());
+
+  function bindZone(id, onFiles){
+    const dz = document.getElementById(id); if (!dz) return;
+    dz.addEventListener("dragover", e => { e.preventDefault(); e.stopPropagation(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault(); e.stopPropagation(); dz.classList.remove("dragover");
+      const files = Array.from(e.dataTransfer.files || []).filter(f => f.type && f.type.startsWith("image/"));
+      if (files.length) onFiles(files);
+    });
+  }
+  bindZone("ppDrop", files => ingestPPFiles(files));
+  bindZone("idFrontDrop", files => {
+    const rd = new FileReader(); rd.onload = () => loadIDData("front", rd.result); rd.readAsDataURL(files[0]);
+  });
+  bindZone("idBackDrop", files => {
+    const rd = new FileReader(); rd.onload = () => loadIDData("back", rd.result); rd.readAsDataURL(files[0]);
+  });
+  bindZone("sigDrop", files => {
+    const rd = new FileReader(); rd.onload = () => loadSigDataUrl(rd.result); rd.readAsDataURL(files[0]);
   });
 })();
 
@@ -1172,16 +1237,58 @@ let bgPickMode = false;
 
 function getActivePP(){ return ppList.find(p => p.id === activePPId) || ppList[0] || null; }
 
+function getPPTopMM(defaultPad){
+  const el = document.getElementById("ppTopMargin");
+  if (!el) return defaultPad || 4;
+  if (el.value === "") return 0;
+  const raw = parseFloat(el.value);
+  return Number.isFinite(raw) ? Math.max(0, Math.min(240, raw)) : (defaultPad || 4);
+}
+
+function setPPTop(val){
+  const raw = parseFloat(val);
+  if (!Number.isFinite(raw)) { renderPPSheet(); return; }
+  const clamped = Math.max(0, Math.min(240, Math.round(raw * 2) / 2));
+  if (raw < 0 || raw > 240) document.getElementById("ppTopMargin").value = clamped;
+  renderPPSheet();
+}
+
+function stepPPTop(delta){
+  const next = Math.max(0, Math.min(240, Math.round((getPPTopMM(4) + delta) * 2) / 2));
+  document.getElementById("ppTopMargin").value = next;
+  renderPPSheet();
+}
+
 function getPaperSpec(){
   const key = document.getElementById("ppPaper").value;
-  const pad = Math.max(0, parseFloat(document.getElementById("ppPad").value) || 0);
   if (key === "custom") {
     const w = Math.max(50, Math.min(420, parseFloat(document.getElementById("ppCustW").value) || 152));
     const h = Math.max(50, Math.min(420, parseFloat(document.getElementById("ppCustH").value) || 102));
-    return { key, w, h, pad, label: `Custom (${w}×${h} mm)` };
+    return { key, w, h, pad: 4, topPad: getPPTopMM(4), label: `Custom (${w}×${h} mm)` };
   }
   const p = PAPER_PRESETS[key] || PAPER_PRESETS["4x6-l"];
-  return { key, w: p.w, h: p.h, pad, label: p.label };
+  return { key, w: p.w, h: p.h, pad: p.pad, topPad: getPPTopMM(p.pad), label: p.label };
+}
+
+function getPPGapMM(){
+  const el = document.getElementById("ppGap");
+  if (!el || el.value === "") return 0;
+  const raw = parseFloat(el.value);
+  return Number.isFinite(raw) ? Math.max(0, Math.min(20, raw)) : 2.5;
+}
+
+function setPPGap(val){
+  const raw = parseFloat(val);
+  if (!Number.isFinite(raw)) { renderPPSheet(); return; }
+  const clamped = Math.max(0, Math.min(20, Math.round(raw * 2) / 2));
+  if (raw < 0 || raw > 20) document.getElementById("ppGap").value = clamped;
+  renderPPSheet();
+}
+
+function stepPPGap(delta){
+  const next = Math.max(0, Math.min(20, Math.round((getPPGapMM() + delta) * 2) / 2));
+  document.getElementById("ppGap").value = next;
+  renderPPSheet();
 }
 
 function getPPDimsMM(){
@@ -1198,11 +1305,11 @@ function getPPDimsMM(){
 function getSheetCapacity(){
   const paper = getPaperSpec();
   const { w, h } = getPPDimsMM();
-  const gap = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const gap = getPPGapMM();
   const availW = Math.max(0, paper.w - paper.pad * 2);
-  const availH = Math.max(0, paper.h - paper.pad * 2);
+  const availH = Math.max(0, paper.h - paper.topPad - paper.pad);
   const cols = Math.max(1, Math.floor((availW + gap + 0.05) / (w + gap)));
-  const rows = Math.max(1, Math.floor((availH + gap + 0.05) / (h + gap)));
+  const rows = Math.max(0, Math.floor((availH + gap + 0.05) / (h + gap)));
   return { cols, rows, max: cols * rows };
 }
 
@@ -1215,23 +1322,21 @@ function loadPPFiles(ev){
 function ingestPPFiles(files){
   const batchLen = files.length;
   const hadBefore = ppList.length;
-  const cap = getSheetCapacity().max;
+  const safeCap = Math.max(1, getSheetCapacity().max);
   const defaultCopies = (hadBefore === 0 && batchLen === 1)
-    ? Math.min(8, cap)
-    : Math.max(2, Math.min(6, Math.floor(cap / (hadBefore + batchLen)) || 4));
+    ? Math.min(8, safeCap)
+    : Math.max(2, Math.min(6, Math.floor(safeCap / (hadBefore + batchLen)) || 4));
 
-  let loaded = 0;
-  files.forEach(file => {
+  Promise.all(files.map(file => new Promise(res => {
     const rd = new FileReader();
-    rd.onload = () => {
-      const cleanName = (file.name || "Photo").replace(/\.[^.]+$/, "").slice(0, 22);
-      addPPPhoto(rd.result, cleanName, defaultCopies, loaded === files.length - 1);
-      loaded++;
-      if (loaded === files.length) {
-        showToast(batchLen > 1 ? `✅ ${batchLen}টি ছবি একসাথে যুক্ত হয়েছে! প্রতিটির কপি সেট করুন।` : "✅ ছবি যুক্ত হয়েছে!", "ok");
-      }
-    };
+    rd.onload = () => res({ name: (file.name || "Photo").replace(/\.[^.]+$/, "").slice(0, 22), url: rd.result });
+    rd.onerror = () => res(null);
     rd.readAsDataURL(file);
+  }))).then(results => {
+    const valid = results.filter(Boolean);
+    if (!valid.length) { showToast("❌ Could not read the selected image file.", "err"); return; }
+    valid.forEach((f, idx) => addPPPhoto(f.url, f.name, defaultCopies, idx === valid.length - 1));
+    showToast(valid.length > 1 ? `✅ Added ${valid.length} photos! Set copies for each.` : "✅ Photo added!", "ok");
   });
 }
 
@@ -1239,13 +1344,13 @@ function addPPPhoto(dataUrl, label, copiesOverride, selectIt){
   const img = new Image();
   img.onload = () => {
     ppSeq++;
-    const cap = getSheetCapacity().max;
+    const safeCap = Math.max(1, getSheetCapacity().max);
     const item = {
       id: "pp_" + Date.now() + "_" + ppSeq,
       name: label || ("Photo " + ppSeq),
       origImg: img,
       workCanvas: null, tileCanvas: null, tileDataUrl: "",
-      copies: copiesOverride || (ppList.length === 0 ? Math.min(8, cap) : 4),
+      copies: copiesOverride || (ppList.length === 0 ? Math.min(8, safeCap) : 4),
       bg: "none", bgTol: 38, bgSeedRGB: null,
       rot: 0, flip: 1, offX: 0, offY: 0,
       zoom: 100, tilt: 0, bri: 100, con: 100, sat: 100, warm: 0, sharp: 0,
@@ -1257,6 +1362,7 @@ function addPPPhoto(dataUrl, label, copiesOverride, selectIt){
     if (selectIt !== false || !activePPId) selectPP(item.id);
     else { renderMPList(); renderPPSheet(); }
   };
+  img.onerror = () => showToast("❌ Unsupported or corrupted image file.", "err");
   img.src = dataUrl;
 }
 
@@ -1273,7 +1379,7 @@ function selectPP(id){
 function syncControlsFromItem(item){
   const lbl = document.getElementById("stageEditLbl");
   if (!item) {
-    lbl.textContent = "3. সিলেক্ট করা ছবির ফ্রেমিং ও এডিট";
+    lbl.textContent = "3. Selected Photo Framing & Edit";
     document.getElementById("ppZoom").value = 100;
     document.getElementById("ppTilt").value = 0;
     document.getElementById("ppBri").value = 100;
@@ -1285,11 +1391,12 @@ function syncControlsFromItem(item){
     document.getElementById("ppLabelFields").classList.add("hidden");
     document.getElementById("ppBgTolWrap").classList.add("hidden");
     document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === "none"));
+    document.getElementById("ppCustomBg").classList.remove("active");
     updateSliderLabels();
     return;
   }
   const idx = ppList.indexOf(item) + 1;
-  lbl.textContent = `3. এডিটিং: #${idx} ${item.name}`;
+  lbl.textContent = `3. Editing: #${idx} ${item.name}`;
   document.getElementById("ppZoom").value = item.zoom;
   document.getElementById("ppTilt").value = item.tilt;
   document.getElementById("ppBri").value = item.bri;
@@ -1300,7 +1407,15 @@ function syncControlsFromItem(item){
   document.getElementById("ppBgTol").value = item.bgTol;
   document.getElementById("ppBgTolVal").textContent = item.bgTol;
   document.getElementById("ppBgTolWrap").classList.toggle("hidden", item.bg === "none");
-  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === item.bg));
+  let matchedPreset = false;
+  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => {
+    const isMatch = b.dataset.bg === item.bg;
+    b.classList.toggle("active", isMatch);
+    if (isMatch) matchedPreset = true;
+  });
+  const custBg = document.getElementById("ppCustomBg");
+  custBg.classList.toggle("active", !matchedPreset && item.bg !== "none");
+  if (!matchedPreset && /^#[0-9a-f]{6}$/i.test(item.bg || "")) custBg.value = item.bg;
   document.getElementById("ppUseLabel").checked = !!item.useLabel;
   document.getElementById("ppLabelFields").classList.toggle("hidden", !item.useLabel);
   document.getElementById("ppNameTxt").value = item.labelName || "";
@@ -1320,13 +1435,13 @@ function updateSliderLabels(){
 
 function toggleBgPicker(forceState){
   const item = getActivePP();
-  if (!item && forceState !== false) { showToast("⚠️ আগে ছবি আপলোড করুন।", "err"); return; }
+  if (!item && forceState !== false) { showToast("⚠️ Please upload a photo first.", "err"); return; }
   bgPickMode = (typeof forceState === "boolean") ? forceState : !bgPickMode;
   document.getElementById("ppStageFrame").classList.toggle("pick-mode", bgPickMode);
   document.getElementById("btnPickBg").classList.toggle("active-pill", bgPickMode);
   document.getElementById("ppStageHint").textContent = bgPickMode
-    ? "💧 ছবির পেছনের ব্যাকগ্রাউন্ডের যেকোনো জায়গায় ক্লিক করুন"
-    : "👆 ছবিটি টেনে মাথা মাঝখানে বসান (অথবা Arrow Key ব্যবহার করুন)";
+    ? "💧 Click anywhere on the photo background to sample its color"
+    : "👆 Drag photo to center the head (or use Arrow Keys)";
 }
 
 function changeItemCopies(id, delta){
@@ -1347,22 +1462,23 @@ function removePPItem(id){
   renderStageFromActive(); renderMPList(); renderPPSheet();
 }
 function clearAllPP(){
-  if (ppList.length && !confirm("আপলোড করা সব ছবি মুছতে চান?")) return;
+  if (ppList.length && !confirm("Remove all uploaded photos?")) return;
   ppList = []; activePPId = "";
   syncControlsFromItem(null); renderStageFromActive(); renderMPList(); renderPPSheet();
-  showToast("🗑️ সব ছবি মুছে ফেলা হয়েছে।", "info");
+  showToast("🗑️ All photos cleared.", "info");
 }
 function autoSplitCopies(){
   if (!ppList.length) return;
   const max = getSheetCapacity().max;
+  if (max <= 0) { showToast("⚠️ Top margin or gap is too large to fit photos on this sheet.", "err"); return; }
   const base = Math.max(1, Math.floor(max / ppList.length));
   let rem = Math.max(0, max - base * ppList.length);
   ppList.forEach(p => { p.copies = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; });
   renderMPList(); renderPPSheet();
-  showToast(`✨ পেজের ${max}টি জায়গা ${ppList.length}টি ছবিতে সমানভাবে ভাগ হয়েছে!`, "ok");
+  showToast(`✨ Evenly split ${max} slots across ${ppList.length} photos!`, "ok");
 }
 function applyStyleToAll(){
-  const cur = getActivePP(); if (!cur || ppList.length < 2) { showToast("ℹ️ কমপক্ষে ২টি ছবি থাকলে এটি কাজ করবে।", "info"); return; }
+  const cur = getActivePP(); if (!cur || ppList.length < 2) { showToast("ℹ️ Upload at least 2 photos to use this.", "info"); return; }
   ppList.forEach(p => {
     if (p.id === cur.id) return;
     p.bg = cur.bg; p.bgTol = cur.bgTol; p.bgSeedRGB = cur.bgSeedRGB;
@@ -1370,11 +1486,11 @@ function applyStyleToAll(){
     buildItemWorkCanvas(p); renderItemTile(p);
   });
   renderMPList(); renderPPSheet();
-  showToast("🎨 ব্যাকগ্রাউন্ড ও রিটাচ সব ছবিতে অ্যাপ্লাই হয়েছে!", "ok");
+  showToast("🎨 Background & retouch applied to all photos!", "ok");
 }
 function updateMPBadgeOnly(){
   const total = ppList.reduce((s, p) => s + (parseInt(p.copies, 10) || 0), 0);
-  document.getElementById("mpCountBadge").textContent = `${ppList.length}টি ছবি · মোট ${total} কপি`;
+  document.getElementById("mpCountBadge").textContent = `${ppList.length} Photo${ppList.length===1?"":"s"} · ${total} Copies`;
 }
 
 function renderMPList(){
@@ -1388,7 +1504,7 @@ function renderMPList(){
       <img class="mp-thumb" src="${p.tileDataUrl}" alt="">
       <div class="mp-meta">
         <div class="mp-title">#${i+1} ${esc(p.name)}</div>
-        <div class="mp-sub">${p.id === activePPId ? '✏️ এডিটিং চালু আছে' : 'ক্লিক করে ফ্রেমিং/BG এডিট করুন'}</div>
+        <div class="mp-sub">${p.id === activePPId ? '✏️ Currently Editing' : 'Click to edit framing / BG'}</div>
       </div>
       <div class="qty-box" onclick="event.stopPropagation()">
         <button type="button" class="qty-btn" onclick="changeItemCopies('${p.id}',-1)">−</button>
@@ -1425,9 +1541,10 @@ function buildItemWorkCanvas(item){
       sr /= seeds.length; sg /= seeds.length; sb /= seeds.length;
     }
     const hex = item.bg.replace("#", "");
-    const tr = parseInt(hex.slice(0,2), 16) || 255;
-    const tg = parseInt(hex.slice(2,4), 16) || 255;
-    const tb = parseInt(hex.slice(4,6), 16) || 255;
+    const parseHex = s => { const v = parseInt(s, 16); return Number.isNaN(v) ? 255 : v; };
+    const tr = parseHex(hex.slice(0,2));
+    const tg = parseHex(hex.slice(2,4));
+    const tb = parseHex(hex.slice(4,6));
     const tolSq = (item.bgTol * 2.4) * (item.bgTol * 2.4);
 
     const visited = new Uint8Array(w * h), mask = new Uint8Array(w * h), queue = new Int32Array(w * h);
@@ -1462,11 +1579,12 @@ function buildItemWorkCanvas(item){
         }
       }
     }
-    for (let y = 1; y < h - 1; y++) {
-      for (let x = 1; x < w - 1; x++) {
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
         const p = y * w + x;
         if (!mask[p]) continue;
-        const neighSum = mask[p-1] + mask[p+1] + mask[p-w] + mask[p+w];
+        const isEdge = (x === 0 || y === 0 || x === w - 1 || y === h - 1);
+        const neighSum = isEdge ? 4 : (mask[p-1] + mask[p+1] + mask[p-w] + mask[p+w]);
         const i4 = p * 4;
         const alpha = neighSum === 4 ? 1.0 : (0.45 + neighSum * 0.13);
         d[i4]   = Math.round(d[i4]   * (1 - alpha) + tr * alpha);
@@ -1503,7 +1621,7 @@ function drawItemToCanvas(item, canvas){
   } else {
     ctx.fillStyle = "#f1f5f9"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "#64748b"; ctx.font = `700 ${Math.round(W * 0.068)}px Inter, sans-serif`;
-    ctx.textAlign = "center"; ctx.fillText("ছবি আপলোড করুন", W / 2, H / 2);
+    ctx.textAlign = "center"; ctx.fillText("Upload Photo", W / 2, H / 2);
   }
   ctx.restore();
 
@@ -1540,28 +1658,37 @@ function renderItemTile(item){
   item.tileDataUrl = item.tileCanvas.toDataURL("image/jpeg", 0.95);
 }
 
-function renderStageFromActive(){
+function renderStageFromActive(updateSheetImgs){
   const { w, h } = getPPDimsMM();
   const stage = document.getElementById("ppStageCanvas");
   const frame = document.getElementById("ppStageFrame");
-  const fh = 186, fw = Math.round(fh * (w / h));
-  frame.style.width = fw + "px";
-  frame.style.height = fh + "px";
-  stage.width = Math.round(w * MM_TO_PX_300);
-  stage.height = Math.round(h * MM_TO_PX_300);
+  const maxW = 240, maxH = 186;
+  const sc = Math.min(maxW / w, maxH / h);
+  frame.style.width = Math.max(60, Math.round(w * sc)) + "px";
+  frame.style.height = Math.max(60, Math.round(h * sc)) + "px";
+  const tw = Math.round(w * MM_TO_PX_300), th = Math.round(h * MM_TO_PX_300);
+  stage.width = tw;
+  stage.height = th;
   const item = getActivePP();
-  drawItemToCanvas(item, stage);
   if (item) {
     renderItemTile(item);
+    stage.getContext("2d").drawImage(item.tileCanvas, 0, 0, tw, th);
     const activeCardImg = document.querySelector("#mpList .mp-card.active .mp-thumb");
     if (activeCardImg) activeCardImg.src = item.tileDataUrl;
+    if (updateSheetImgs) {
+      const imgs = document.querySelectorAll(`#ppSheet img[data-pp-id="${item.id}"]`);
+      if (imgs.length) imgs.forEach(im => { im.src = item.tileDataUrl; });
+      else renderPPSheet();
+    }
+  } else {
+    drawItemToCanvas(null, stage);
   }
 }
 
 function renderPPSheet(){
   const paper = getPaperSpec();
   const { w, h } = getPPDimsMM();
-  const gap = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const gap = getPPGapMM();
   const border = document.getElementById("ppBorder").value;
   const cap = getSheetCapacity();
 
@@ -1569,7 +1696,7 @@ function renderPPSheet(){
   const sheet = document.getElementById("ppSheet");
   sheet.style.width = paper.w + "mm";
   sheet.style.minHeight = paper.h + "mm";
-  sheet.style.padding = paper.pad + "mm";
+  sheet.style.padding = `${paper.topPad}mm ${paper.pad}mm ${paper.pad}mm ${paper.pad}mm`;
   sheet.style.gap = gap + "mm";
 
   const tiles = [];
@@ -1580,38 +1707,52 @@ function renderPPSheet(){
 
   const total = tiles.length;
   document.getElementById("ppInfo").textContent =
-    `${paper.label} (${paper.w}×${paper.h} mm) · ফটো: ${w}×${h} mm · ${cap.cols}×${cap.rows} গ্রিড`;
+    `${paper.label} (${paper.w}×${paper.h} mm) · Photo: ${w}×${h} mm · ${cap.cols}×${cap.rows} Grid · Top: ${paper.topPad} mm · Gap: ${gap} mm`;
 
   const capBar = document.getElementById("ppCapBar");
   const capTxt = document.getElementById("ppCapText");
   const capAct = document.getElementById("ppCapAction");
   capBar.classList.remove("warn", "over");
-  if (total === 0) {
-    capTxt.textContent = `খালি পেপার — এই পেপারে সর্বোচ্চ ${cap.max}টি ফটো ধরবে (১ বা একাধিক ছবি আপলোড করুন)`;
+  if (cap.max === 0) {
+    capBar.classList.add("over");
+    capTxt.textContent = `⚠️ Top margin (${paper.topPad} mm) is too large for ${paper.label} (${paper.h} mm height)`;
+    capAct.innerHTML = `<button type="button" class="btn sm primary" onclick="document.getElementById('ppTopMargin').value=${paper.pad};renderPPSheet()">↺ Reset Top (${paper.pad}mm)</button>`;
+  } else if (total === 0) {
+    capTxt.textContent = `Empty sheet — fits up to ${cap.max} photos (upload one or more photos)`;
     capAct.innerHTML = "";
   } else if (total > cap.max) {
     capBar.classList.add("over");
-    capTxt.textContent = `⚠️ মোট ${total}টি ফটো দিয়েছেন, কিন্তু ${paper.label}-এ ${cap.max}টি ধরবে (${total - cap.max}টি বেশি)`;
-    capAct.innerHTML = paper.key !== "a4-p" ? `<button type="button" class="btn sm primary" onclick="switchToA4Auto()">⚡ A4 পেপার নিন</button>` : "";
+    capTxt.textContent = `⚠️ Selected ${total} photos, but ${paper.label} fits max ${cap.max} (${total - cap.max} overflow)`;
+    capAct.innerHTML = paper.key !== "a4-p" ? `<button type="button" class="btn sm primary" onclick="switchToA4Auto()">⚡ Switch to A4</button>` : "";
   } else if (total < cap.max) {
     capBar.classList.add("warn");
-    capTxt.textContent = `মোট ${total} / ${cap.max}টি ফটো (${cap.max - total}টি জায়গা এখনো খালি আছে)`;
-    capAct.innerHTML = `<button type="button" class="btn sm" onclick="fillRemainingWithActive()">➕ খালি জায়গা ভরুন</button>`;
+    capTxt.textContent = `Total ${total} / ${cap.max} photos (${cap.max - total} empty slot${cap.max - total===1?"":"s"} remaining)`;
+    capAct.innerHTML = `<button type="button" class="btn sm" onclick="fillRemainingWithActive()">➕ Fill Empty Slots</button>`;
   } else {
-    capTxt.textContent = `✅ পারফেক্ট! মোট ${total} / ${cap.max}টি ফটো — পেজে একদম সঠিক ফিট হয়েছে`;
+    capTxt.textContent = `✅ Perfect! Total ${total} / ${cap.max} photos — fits the sheet cleanly`;
     capAct.innerHTML = "";
   }
 
   let html = "";
+  const cols = Math.max(1, cap.cols);
   if (total === 0) {
     const demoCnt = Math.min(cap.max, 8);
-    for (let i = 0; i < demoCnt; i++) {
-      html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><div class="pp-empty">Photo ${i+1}<br>${w}×${h}mm</div></div>`;
+    for (let i = 0; i < demoCnt; i += cols) {
+      html += `<div class="pp-row" style="gap:${gap}mm;">`;
+      for (let c = 0; c < cols && i + c < demoCnt; c++) {
+        html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><div class="pp-empty">Photo ${i+c+1}<br>${w}×${h}mm</div></div>`;
+      }
+      html += `</div>`;
     }
   } else {
-    tiles.forEach((p, idx) => {
-      html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><img src="${p.tileDataUrl}" alt="Photo ${idx+1}"></div>`;
-    });
+    for (let i = 0; i < total; i += cols) {
+      html += `<div class="pp-row" style="gap:${gap}mm;">`;
+      for (let c = 0; c < cols && i + c < total; c++) {
+        const p = tiles[i + c];
+        html += `<div class="pp-tile ${border}" style="width:${w}mm;height:${h}mm;"><img data-pp-id="${p.id}" src="${p.tileDataUrl}" alt="Photo ${i+c+1}"></div>`;
+      }
+      html += `</div>`;
+    }
   }
   sheet.innerHTML = html;
 }
@@ -1626,41 +1767,49 @@ function onPPSliderChange(){
   item.sat = parseFloat(document.getElementById("ppSat").value) || 100;
   item.warm = parseFloat(document.getElementById("ppWarm").value) || 0;
   item.sharp = parseFloat(document.getElementById("ppSharp").value) || 0;
-  renderStageFromActive(); renderPPSheet();
+  renderStageFromActive(true);
 }
 function setPPBg(color){
-  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => b.classList.toggle("active", b.dataset.bg === color));
+  let matchedPreset = false;
+  document.querySelectorAll("#ppBgChips .bg-chip").forEach(b => {
+    const isMatch = b.dataset.bg === color;
+    b.classList.toggle("active", isMatch);
+    if (isMatch) matchedPreset = true;
+  });
+  const custBg = document.getElementById("ppCustomBg");
+  custBg.classList.toggle("active", !matchedPreset && color !== "none");
+  if (!matchedPreset && /^#[0-9a-f]{6}$/i.test(color || "")) custBg.value = color;
   document.getElementById("ppBgTolWrap").classList.toggle("hidden", color === "none");
   const item = getActivePP(); if (!item) return;
   item.bg = color;
-  buildItemWorkCanvas(item); renderStageFromActive(); renderPPSheet();
+  buildItemWorkCanvas(item); renderStageFromActive(true);
 }
 function updatePPBgTol(){
   const v = parseInt(document.getElementById("ppBgTol").value, 10) || 38;
   document.getElementById("ppBgTolVal").textContent = v;
   const item = getActivePP(); if (!item) return;
   item.bgTol = v;
-  buildItemWorkCanvas(item); renderStageFromActive(); renderPPSheet();
+  buildItemWorkCanvas(item); renderStageFromActive(true);
 }
-function rotatePP(deg){ const item = getActivePP(); if (!item) return; item.rot = (item.rot + deg + 360) % 360; renderStageFromActive(); renderPPSheet(); }
-function flipPP(){ const item = getActivePP(); if (!item) return; item.flip *= -1; renderStageFromActive(); renderPPSheet(); }
+function rotatePP(deg){ const item = getActivePP(); if (!item) return; item.rot = (item.rot + deg + 360) % 360; renderStageFromActive(true); }
+function flipPP(){ const item = getActivePP(); if (!item) return; item.flip *= -1; renderStageFromActive(true); }
 function applyPPPreset(mode){
   const item = getActivePP(); if (!item) return;
   if (mode === "studio") { item.bri = 108; item.con = 109; item.sat = 106; item.warm = 4; item.sharp = 25; }
   else if (mode === "crisp") { item.bri = 104; item.con = 114; item.sat = 108; item.warm = 0; item.sharp = 55; }
-  syncControlsFromItem(item); renderStageFromActive(); renderPPSheet();
-  showToast(mode === "studio" ? "✨ Studio টোন সেট হয়েছে!" : "💎 Crisp HD শার্পনেস সেট হয়েছে!", "ok");
+  syncControlsFromItem(item); renderStageFromActive(true);
+  showToast(mode === "studio" ? "✨ Studio tone applied!" : "💎 Crisp HD sharpness applied!", "ok");
 }
 function resetPPAdjust(){
   const item = getActivePP(); if (!item) return;
   item.rot = 0; item.flip = 1; item.offX = 0; item.offY = 0;
   item.zoom = 100; item.tilt = 0; item.bri = 100; item.con = 100; item.sat = 100; item.warm = 0; item.sharp = 0;
   item.bg = "none"; item.bgTol = 38; item.bgSeedRGB = null;
-  buildItemWorkCanvas(item); syncControlsFromItem(item); renderStageFromActive(); renderPPSheet();
+  buildItemWorkCanvas(item); syncControlsFromItem(item); renderStageFromActive(true);
 }
 function toggleGuide(){
   const off = document.getElementById("ppGuide").classList.toggle("off");
-  document.getElementById("btnGuide").textContent = off ? "🎯 গাইড: OFF" : "🎯 গাইড: ON";
+  document.getElementById("btnGuide").textContent = off ? "🎯 Guide: OFF" : "🎯 Guide: ON";
 }
 function togglePPLabel(){
   const on = document.getElementById("ppUseLabel").checked;
@@ -1672,14 +1821,14 @@ function togglePPLabel(){
   }
   if (item) {
     item.useLabel = on; item.labelName = document.getElementById("ppNameTxt").value; item.labelDate = document.getElementById("ppDateTxt").value;
-    renderStageFromActive(); renderPPSheet();
+    renderStageFromActive(true);
   }
 }
 function onPPLabelInput(){
   const item = getActivePP(); if (!item) return;
   item.labelName = document.getElementById("ppNameTxt").value;
   item.labelDate = document.getElementById("ppDateTxt").value;
-  renderStageFromActive(); renderPPSheet();
+  renderStageFromActive(true);
 }
 function onPPSizeChange(){
   const isCust = document.getElementById("ppSize").value === "custom";
@@ -1690,13 +1839,13 @@ function onPPSizeChange(){
 function onPPPaperChange(){
   const key = document.getElementById("ppPaper").value;
   document.getElementById("ppCustomPaperBox").classList.toggle("hidden", key !== "custom");
-  if (PAPER_PRESETS[key]) document.getElementById("ppPad").value = PAPER_PRESETS[key].pad;
+  if (PAPER_PRESETS[key]) document.getElementById("ppTopMargin").value = PAPER_PRESETS[key].pad;
   renderPPSheet();
 }
 function syncPaperFromQuick(val){ document.getElementById("ppPaper").value = val; onPPPaperChange(); }
-function switchToA4Auto(){ document.getElementById("ppPaper").value = "a4-p"; onPPPaperChange(); showToast("📄 A4 পেপার সিলেক্ট হয়েছে!", "ok"); }
+function switchToA4Auto(){ document.getElementById("ppPaper").value = "a4-p"; onPPPaperChange(); showToast("📄 Switched to A4 paper!", "ok"); }
 function setActivePhotoCopies(n){
-  const item = getActivePP(); if (!item) { showToast("⚠️ আগে কমপক্ষে একটি ছবি আপলোড করুন।", "err"); return; }
+  const item = getActivePP(); if (!item) { showToast("⚠️ Please upload at least one photo first.", "err"); return; }
   item.copies = n; renderMPList(); renderPPSheet();
 }
 function fillRemainingWithActive(){
@@ -1706,7 +1855,7 @@ function fillRemainingWithActive(){
   if (total < cap) {
     item.copies = (parseInt(item.copies, 10) || 0) + (cap - total);
     renderMPList(); renderPPSheet();
-    showToast(`⚡ ${cap - total}টি খালি জায়গা ভরা হয়েছে!`, "ok");
+    showToast(`⚡ Filled ${cap - total} empty slot(s)!`, "ok");
   }
 }
 
@@ -1717,19 +1866,26 @@ function fillRemainingWithActive(){
   let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
 
   function pickAt(cx, cy){
-    const item = getActivePP(); if (!item) return;
+    const item = getActivePP(); if (!item || !item.origImg) return;
     const rect = stage.getBoundingClientRect();
     const px = Math.max(0, Math.min(stage.width - 1, Math.round((cx - rect.left) * (stage.width / rect.width))));
     const py = Math.max(0, Math.min(stage.height - 1, Math.round((cy - rect.top) * (stage.height / rect.height))));
-    const d = stage.getContext("2d", { willReadFrequently: true }).getImageData(px, py, 1, 1).data;
+    // Sample from original unmodified image with identical framing so re-picking always reads the real wall color
+    const origBg = item.bg;
+    item.bg = "none";
+    buildItemWorkCanvas(item);
+    const sampleCv = document.createElement("canvas");
+    sampleCv.width = stage.width; sampleCv.height = stage.height;
+    drawItemToCanvas(item, sampleCv);
+    const d = sampleCv.getContext("2d", { willReadFrequently: true }).getImageData(px, py, 1, 1).data;
     item.bgSeedRGB = [d[0], d[1], d[2]];
-    if (item.bg === "none") item.bg = "#ffffff";
+    item.bg = (origBg && origBg !== "none") ? origBg : "#ffffff";
     buildItemWorkCanvas(item);
     syncControlsFromItem(item);
     renderStageFromActive();
     renderPPSheet();
     toggleBgPicker(false);
-    showToast("💧 ব্যাকগ্রাউন্ডের রঙ নিখুঁতভাবে পিক হয়েছে!", "ok");
+    showToast("💧 Background color sampled accurately!", "ok");
   }
 
   function start(cx, cy){
@@ -1743,24 +1899,24 @@ function fillRemainingWithActive(){
     const rect = frame.getBoundingClientRect();
     item.offX = Math.max(-0.85, Math.min(0.85, ox + (cx - sx) / rect.width));
     item.offY = Math.max(-0.85, Math.min(0.85, oy + (cy - sy) / rect.height));
-    renderStageFromActive(); renderPPSheet();
+    renderStageFromActive(true);
   }
   function end(){ dragging = false; }
   frame.addEventListener("mousedown", e => start(e.clientX, e.clientY));
   window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
   window.addEventListener("mouseup", end);
   frame.addEventListener("touchstart", e => { if (e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-  window.addEventListener("touchmove", e => { if (dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if (dragging && e.touches[0]) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
   window.addEventListener("touchend", end);
 })();
 
 function downloadPPSheet300(){
   const tiles = [];
   ppList.forEach(p => { const cnt = Math.max(0, parseInt(p.copies, 10) || 0); for (let i = 0; i < cnt; i++) tiles.push(p); });
-  if (!tiles.length) { showToast("⚠️ আগে কমপক্ষে একটি ছবি আপলোড করুন।", "err"); return; }
+  if (!tiles.length) { showToast("⚠️ Please upload at least one photo first.", "err"); return; }
 
   const paper = getPaperSpec(), { w, h } = getPPDimsMM();
-  const gapMM = Math.max(0, parseFloat(document.getElementById("ppGap").value) || 0);
+  const gapMM = getPPGapMM();
   const border = document.getElementById("ppBorder").value;
 
   const c = document.createElement("canvas");
@@ -1769,7 +1925,7 @@ function downloadPPSheet300(){
   const ctx = c.getContext("2d");
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
 
-  const pad = Math.round(paper.pad * MM_TO_PX_300), gap = Math.round(gapMM * MM_TO_PX_300);
+  const pad = Math.round(paper.pad * MM_TO_PX_300), topPad = Math.round(paper.topPad * MM_TO_PX_300), gap = Math.round(gapMM * MM_TO_PX_300);
   const tw = Math.round(w * MM_TO_PX_300), th = Math.round(h * MM_TO_PX_300);
   const cols = Math.max(1, Math.floor((c.width - pad * 2 + gap + 2) / (tw + gap)));
 
@@ -1778,7 +1934,7 @@ function downloadPPSheet300(){
     const rowCount = Math.min(cols, tiles.length - drawn);
     const rowW = rowCount * tw + (rowCount - 1) * gap;
     const startX = Math.round((c.width - rowW) / 2);
-    const y = pad + r * (th + gap);
+    const y = topPad + r * (th + gap);
     if (y + th > c.height - pad + 15) break;
     for (let col = 0; col < rowCount; col++) {
       const p = tiles[drawn], x = startX + col * (tw + gap);
@@ -1811,32 +1967,48 @@ function downloadPPSheet300(){
   a.href = c.toDataURL("image/jpeg", 0.96);
   a.download = `MultiPassport_${paper.key}_${drawn}pcs_300DPI.jpg`;
   a.click();
-  showToast(`📥 300 DPI শিট (${drawn}টি ফটো) ডাউনলোড হয়েছে!`, "ok");
+  showToast(`📥 300 DPI sheet (${drawn} photos) downloaded!`, "ok");
+}
+
+function dataUrlBytes(url){
+  const idx = url.indexOf(",");
+  const b64 = idx >= 0 ? url.slice(idx + 1) : url;
+  const pad = b64.endsWith("==") ? 2 : (b64.endsWith("=") ? 1 : 0);
+  return Math.max(0, Math.floor((b64.length * 3) / 4) - pad);
+}
+
+function compressCanvasToKB(srcCanvas, targetKB, initMaxW){
+  let curW = srcCanvas.width > initMaxW ? initMaxW : srcCanvas.width;
+  let dataUrl = srcCanvas.toDataURL("image/jpeg", 0.92);
+  for (let pass = 0; pass < 4; pass++) {
+    const sc = curW / srcCanvas.width;
+    const tmp = document.createElement("canvas");
+    tmp.width = Math.max(80, Math.round(srcCanvas.width * sc));
+    tmp.height = Math.max(40, Math.round(srcCanvas.height * sc));
+    tmp.getContext("2d").drawImage(srcCanvas, 0, 0, tmp.width, tmp.height);
+    for (let q = 0.92; q >= 0.28; q -= 0.05) {
+      dataUrl = tmp.toDataURL("image/jpeg", q);
+      if (dataUrlBytes(dataUrl) / 1024 <= targetKB) return dataUrl;
+    }
+    curW = Math.round(curW * 0.82);
+  }
+  return dataUrl;
 }
 
 function downloadSinglePP(targetKB){
   const item = getActivePP();
-  if (!item || !item.tileCanvas) { showToast("⚠️ আগে ছবি আপলোড করুন।", "err"); return; }
+  if (!item || !item.tileCanvas) { showToast("⚠️ Please upload a photo first.", "err"); return; }
   const tile = item.tileCanvas;
-  let dataUrl = tile.toDataURL("image/jpeg", 0.95);
-  if (targetKB > 0) {
-    const tmp = document.createElement("canvas");
-    const maxW = targetKB <= 20 ? 220 : 300;
-    const scale = tile.width > maxW ? (maxW / tile.width) : 1;
-    tmp.width = Math.round(tile.width * scale); tmp.height = Math.round(tile.height * scale);
-    tmp.getContext("2d").drawImage(tile, 0, 0, tmp.width, tmp.height);
-    for (let q = 0.92; q >= 0.30; q -= 0.05) {
-      dataUrl = tmp.toDataURL("image/jpeg", q);
-      if (Math.round((dataUrl.length * 3) / 4 / 1024) <= targetKB) break;
-    }
-  }
-  const kbFinal = Math.round((dataUrl.length * 3) / 4 / 1024);
-  const safe = (item.name || "Photo").replace(/[^a-zA-Z0-9\u0980-\u09FF]+/g, "_");
+  const dataUrl = targetKB > 0
+    ? compressCanvasToKB(tile, targetKB, targetKB <= 20 ? 220 : 320)
+    : tile.toDataURL("image/jpeg", 0.95);
+  const kbFinal = Math.max(1, Math.round(dataUrlBytes(dataUrl) / 1024));
+  const safe = (item.name || "Photo").replace(/[^a-zA-Z0-9]+/g, "_");
   const a = document.createElement("a");
   a.href = dataUrl;
   a.download = targetKB > 0 ? `${safe}_Online_${kbFinal}KB.jpg` : `${safe}_HD.jpg`;
   a.click();
-  showToast(`📥 সিঙ্গেল ফটো ডাউনলোড হয়েছে (${kbFinal} KB)!`, "ok");
+  showToast(`📥 Single photo downloaded (${kbFinal} KB)!`, "ok");
 }
 
 // =========================================================================
@@ -1849,7 +2021,7 @@ async function openWebcam(target){
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } } });
     document.getElementById("camVideo").srcObject = camStream;
     document.getElementById("camModal").classList.add("open");
-  } catch (_) { showToast("❌ ক্যামেরা চালু করা যায়নি। ব্রাউজার পারমিশন চেক করুন।", "err"); }
+  } catch (_) { showToast("❌ Unable to open camera. Check browser permissions.", "err"); }
 }
 function closeWebcam(){
   if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
@@ -1877,7 +2049,7 @@ function makeIDCardObj(label){
   idCardSeq++;
   return {
     id: "idc_" + Date.now() + "_" + idCardSeq,
-    label: label || ("কার্ড #" + idCardSeq),
+    label: label || ("Card #" + idCardSeq),
     frontRaw: "", backRaw: "",
     frontCropped: "", backCropped: "",
     frontOut: "", backOut: "",
@@ -1889,7 +2061,7 @@ function makeIDCardObj(label){
 
 function getActiveIDCard(){
   if (!idCards.length) {
-    const c = makeIDCardObj("কার্ড #1");
+    const c = makeIDCardObj("Card #1");
     idCards.push(c); activeIDCardId = c.id;
   }
   return idCards.find(c => c.id === activeIDCardId) || idCards[0];
@@ -1899,7 +2071,7 @@ function addNewIDCard(label){
   const c = makeIDCardObj(label);
   idCards.push(c);
   selectIDCard(c.id);
-  showToast(`➕ ${c.label} যুক্ত হয়েছে! Front ও Back ছবি দিন।`, "ok");
+  showToast(`➕ ${c.label} added! Upload Front & Back images.`, "ok");
 }
 
 function duplicateActiveID(){
@@ -1908,7 +2080,7 @@ function duplicateActiveID(){
   const copy = { ...cur, id: "idc_" + Date.now() + "_" + idCardSeq, label: cur.label + " (Copy)" };
   idCards.push(copy);
   selectIDCard(copy.id);
-  showToast("📄 কার্ড ডুপ্লিকেট হয়েছে!", "ok");
+  showToast("📄 Card duplicated!", "ok");
 }
 
 function selectIDCard(id){
@@ -1922,7 +2094,7 @@ function removeIDCard(id){
   const idx = idCards.findIndex(c => c.id === id); if (idx < 0) return;
   idCards.splice(idx, 1);
   if (!idCards.length) {
-    const fresh = makeIDCardObj("কার্ড #1");
+    const fresh = makeIDCardObj("Card #1");
     idCards.push(fresh); activeIDCardId = fresh.id;
   } else if (activeIDCardId === id) {
     activeIDCardId = idCards[Math.max(0, idx - 1)].id;
@@ -1931,12 +2103,12 @@ function removeIDCard(id){
 }
 
 function clearAllIDCards(){
-  if (!confirm("সব আইডি কার্ড মুছে নতুন করে শুরু করতে চান?")) return;
+  if (!confirm("Clear all ID cards and start fresh?")) return;
   idCards = []; idCardSeq = 0;
-  const fresh = makeIDCardObj("কার্ড #1");
+  const fresh = makeIDCardObj("Card #1");
   idCards.push(fresh); activeIDCardId = fresh.id;
   syncIDControlsFromActive(); renderIDCardList(); renderIDSheet();
-  showToast("🗑️ সব কার্ড মুছে ফেলা হয়েছে।", "info");
+  showToast("🗑️ All ID cards cleared.", "info");
 }
 
 function moveIDCard(id, dir){
@@ -1961,10 +2133,10 @@ function setIDCardCopies(id, val){
 function syncIDControlsFromActive(){
   const c = getActiveIDCard();
   const idx = idCards.indexOf(c) + 1;
-  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — ছবি ও ক্রপ`;
+  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — Photos & Crop`;
   document.getElementById("idCardLabelInp").value = c.label || "";
-  document.getElementById("idFrontStat").textContent = c.frontCropped ? "✅ লোড আছে" : "সিলেক্ট করুন";
-  document.getElementById("idBackStat").textContent = c.backCropped ? "✅ লোড আছে" : "সিলেক্ট করুন";
+  document.getElementById("idFrontStat").textContent = c.frontCropped ? "✅ Loaded" : "Select Image";
+  document.getElementById("idBackStat").textContent = c.backCropped ? "✅ Loaded" : "Select Image";
   document.getElementById("btnCropF").disabled = !c.frontRaw;
   document.getElementById("btnCropB").disabled = !c.backRaw;
 
@@ -1983,15 +2155,15 @@ function syncIDControlsFromActive(){
 
 function onIDLabelChange(){
   const c = getActiveIDCard();
-  c.label = document.getElementById("idCardLabelInp").value.trim() || "কার্ড";
+  c.label = document.getElementById("idCardLabelInp").value.trim() || "Card";
   const idx = idCards.indexOf(c) + 1;
-  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — ছবি ও ক্রপ`;
+  document.getElementById("idActiveTitle").textContent = `2. ${c.label} (#${idx}) — Photos & Crop`;
   renderIDCardList();
 }
 
 function updateIDTotalBadge(){
   const totalSets = idCards.reduce((s, c) => s + (parseInt(c.copies, 10) || 0), 0);
-  document.getElementById("idTotalBadge").textContent = `${idCards.length}টি কার্ড · মোট ${totalSets} সেট`;
+  document.getElementById("idTotalBadge").textContent = `${idCards.length} Card${idCards.length===1?"":"s"} · ${totalSets} Set${totalSets===1?"":"s"}`;
 }
 
 function renderIDCardList(){
@@ -2005,11 +2177,11 @@ function renderIDCardList(){
       </div>
       <div class="mp-meta">
         <div class="mp-title">#${idx+1} ${esc(c.label)}</div>
-        <div class="mp-sub">${c.id === activeIDCardId ? '✏️ সিলেক্টেড' : 'ক্লিক করে এডিট করুন'}</div>
+        <div class="mp-sub">${c.id === activeIDCardId ? '✏️ Selected' : 'Click to edit'}</div>
       </div>
       <div class="qty-box" onclick="event.stopPropagation()">
         <button type="button" class="qty-btn" onclick="changeIDCardCopies('${c.id}',-1)">−</button>
-        <input type="number" class="qty-inp" min="0" max="10" value="${c.copies}" oninput="setIDCardCopies('${c.id}',this.value)" title="কয় সেট">
+        <input type="number" class="qty-inp" min="0" max="10" value="${c.copies}" oninput="setIDCardCopies('${c.id}',this.value)" title="Number of sets">
         <button type="button" class="qty-btn" onclick="changeIDCardCopies('${c.id}',1)">+</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:2px;" onclick="event.stopPropagation()">
@@ -2043,6 +2215,7 @@ function processCardSide(card, side, cb){
     if (side === "front") card.frontOut = url; else card.backOut = url;
     if (cb) cb();
   };
+  im.onerror = () => { if (cb) cb(); };
   im.src = src;
 }
 
@@ -2079,14 +2252,14 @@ function onIDEnhanceChange(){
 }
 
 function applyIDEnhanceToAll(){
-  if (idCards.length < 2) { showToast("ℹ️ কমপক্ষে ২টি কার্ড থাকলে এটি কাজ করবে।", "info"); return; }
+  if (idCards.length < 2) { showToast("ℹ️ Add at least 2 cards to use this.", "info"); return; }
   const cur = getActiveIDCard();
   let rem = idCards.length;
   idCards.forEach(c => {
     c.preset = cur.preset; c.bri = cur.bri; c.con = cur.con; c.sharp = cur.sharp; c.bw = cur.bw;
     processCardSide(c, "front", () => processCardSide(c, "back", () => {
       rem--;
-      if (rem === 0) { renderIDCardList(); renderIDSheet(); showToast("🎨 সব কার্ডে একই কালার ও শার্পনেস অ্যাপ্লাই হয়েছে!", "ok"); }
+      if (rem === 0) { renderIDCardList(); renderIDSheet(); showToast("🎨 Enhancement applied to all cards!", "ok"); }
     }));
   });
 }
@@ -2116,7 +2289,7 @@ function loadIDBoth(ev){
     syncIDControlsFromActive();
     processActiveIDBoth();
     openCropModal("front");
-    showToast("✂️ আগে Front ক্রপ করুন, এরপর Back বাটনে ক্লিক করে Back ক্রপ করুন।", "info");
+    showToast("✂️ Crop Front first, then click Back to crop the back side.", "info");
   };
   rd.readAsDataURL(f);
   ev.target.value = "";
@@ -2133,14 +2306,14 @@ function loadIDMultiFiles(ev){
     if (idCards.length === 1 && !idCards[0].frontRaw && !idCards[0].backRaw) { idCards = []; idCardSeq = 0; }
     for (let i = 0; i < arr.length; i += 2) {
       const f = arr[i], b = arr[i + 1];
-      const c = makeIDCardObj(f.name || ("কার্ড #" + (idCardSeq + 1)));
+      const c = makeIDCardObj(f.name || ("Card #" + (idCardSeq + 1)));
       c.frontRaw = f.url; c.frontCropped = f.url;
       if (b) { c.backRaw = b.url; c.backCropped = b.url; }
       idCards.push(c);
       processCardSide(c, "front", () => processCardSide(c, "back", () => { renderIDCardList(); renderIDSheet(); }));
     }
     selectIDCard(idCards[idCards.length - 1].id);
-    showToast(`✅ ${Math.ceil(arr.length / 2)}টি কার্ড ব্যাচে যুক্ত হয়েছে! প্রতিটিতে ক্লিক করে ক্রপ/সোজা করুন।`, "ok");
+    showToast(`✅ Added ${Math.ceil(arr.length / 2)} card(s) in batch! Click each to crop/straighten.`, "ok");
   });
   ev.target.value = "";
 }
@@ -2151,7 +2324,7 @@ function swapActiveID(){
   [c.frontCropped, c.backCropped] = [c.backCropped, c.frontCropped];
   [c.frontOut, c.backOut] = [c.backOut, c.frontOut];
   syncIDControlsFromActive(); renderIDCardList(); renderIDSheet();
-  showToast("⇄ Front ও Back অদলবদল হয়েছে।", "info");
+  showToast("⇄ Front & Back swapped.", "info");
 }
 
 function getIDPaperSpec(){
@@ -2192,6 +2365,9 @@ function onIDPaperChange(){
   if (key === "4x6-l") {
     document.getElementById("idLayout").value = "stack";
     syncIDCenterGap(3);
+    return;
+  } else if (key === "a4-p" || key === "a4-l" || key === "letter-p") {
+    document.getElementById("idLayout").value = "side";
   }
   renderIDSheet();
 }
@@ -2234,7 +2410,7 @@ function renderIDSheet(){
   const fitsWidth = rowW <= paper.w - 4;
 
   document.getElementById("idInfo").textContent =
-    `${paper.label} · ${pairs.length} সেট · কার্ড: ${dims.w}×${dims.h} mm · মাঝের মার্জিন: ${centerGap} mm`;
+    `${paper.label} · ${pairs.length} Set${pairs.length===1?"":"s"} · Card: ${dims.w}×${dims.h} mm · Center Gap: ${centerGap} mm`;
 
   const capBar = document.getElementById("idCapBar");
   const capTxt = document.getElementById("idCapText");
@@ -2243,18 +2419,18 @@ function renderIDSheet(){
 
   if (!fitsWidth) {
     capBar.classList.add("over");
-    capTxt.textContent = `⚠️ কার্ডের প্রস্থ + মাঝের মার্জিন (${rowW.toFixed(1)} mm) পেপারের (${paper.w} mm) চেয়ে বড় হয়ে গেছে!`;
-    capAct.innerHTML = `<button type="button" class="btn sm primary" onclick="syncIDCenterGap(4)">⚡ মার্জিন 4mm করুন</button>`;
+    capTxt.textContent = `⚠️ Card width + center gap (${rowW.toFixed(1)} mm) exceeds paper width (${paper.w} mm)!`;
+    capAct.innerHTML = `<button type="button" class="btn sm primary" onclick="syncIDCenterGap(4)">⚡ Set Gap to 4mm</button>`;
   } else if (pairs.length > maxRows) {
     capBar.classList.add("over");
-    capTxt.textContent = `⚠️ মোট ${pairs.length} সেট দিয়েছেন, কিন্তু ${paper.label}-এ সর্বোচ্চ ${maxRows} সেট ধরবে`;
+    capTxt.textContent = `⚠️ Selected ${pairs.length} sets, but ${paper.label} fits max ${maxRows} set(s)`;
     capAct.innerHTML = "";
   } else if (pairs.length < maxRows) {
     capBar.classList.add("warn");
-    capTxt.textContent = `মোট ${pairs.length} / ${maxRows} সেট — এই পেজে আরো ${maxRows - pairs.length}টি কার্ড যোগ করতে পারবেন`;
-    capAct.innerHTML = `<button type="button" class="btn sm" onclick="addNewIDCard()">➕ আরেকটি কার্ড যোগ করুন</button>`;
+    capTxt.textContent = `Total ${pairs.length} / ${maxRows} sets — you can add ${maxRows - pairs.length} more card(s) on this page`;
+    capAct.innerHTML = `<button type="button" class="btn sm" onclick="addNewIDCard()">➕ Add Another Card</button>`;
   } else {
-    capTxt.textContent = `✅ পারফেক্ট! ${pairs.length} / ${maxRows} সেট — পেজে একদম সঠিক ফিট হয়েছে`;
+    capTxt.textContent = `✅ Perfect! ${pairs.length} / ${maxRows} sets — fits cleanly on the page`;
     capAct.innerHTML = "";
   }
 
@@ -2290,7 +2466,7 @@ function openCropModal(side){
   if (!raw) return;
   crop.side = side; crop.rot = 0;
   document.getElementById("cropTitle").textContent =
-    `✂️ ${card.label} — ${side === "front" ? "Front Side" : "Back Side"} ক্রপ ও সোজা করুন`;
+    `✂️ ${card.label} — Crop & Straighten ${side === "front" ? "Front Side" : "Back Side"}`;
   const img = new Image();
   img.onload = () => {
     crop.img = img;
@@ -2308,8 +2484,8 @@ function setCropMode(mode){
   document.getElementById("btnModeQuad").classList.toggle("active-pill", mode === "quad");
   document.getElementById("cropRectOpt").classList.toggle("hidden", mode !== "rect");
   document.getElementById("cropHint").textContent = mode === "quad"
-    ? "🪄 বাঁকা ছবির ৪টি কোণায় (১, ২, ৩, ৪) লাল-সাদা বিন্দুগুলো টেনে বসান — একদম সোজা কার্ড হয়ে যাবে!"
-    : "👆 নীল বক্সটির ভেতর ধরে সরান, অথবা ৪ কোণার সাদা হ্যান্ডেল টেনে কার্ডের মাপ ঠিক করুন";
+    ? "🪄 Drag the 4 corner dots (1, 2, 3, 4) onto the tilted card corners to straighten it!"
+    : "👆 Drag inside the blue box to move, or drag the 4 white corner handles to resize";
   if (mode === "quad") {
     const r = crop.rect;
     crop.quad = [{x:r.x,y:r.y}, {x:r.x+r.w,y:r.y}, {x:r.x+r.w,y:r.y+r.h}, {x:r.x,y:r.y+r.h}];
@@ -2460,10 +2636,13 @@ function drawCropUI(){
         nr.h = lock ? nr.w / ratio : Math.max(32, sr.h - dy);
         nr.x = sr.x + sr.w - nr.w; nr.y = sr.y + sr.h - nr.h;
       }
-      if (nr.x < 0) { nr.w += nr.x; nr.x = 0; if (lock) nr.h = nr.w / ratio; }
-      if (nr.y < 0) { nr.h += nr.y; nr.y = 0; if (lock) nr.w = nr.h * ratio; }
-      if (nr.x + nr.w > cv.width) { nr.w = cv.width - nr.x; if (lock) nr.h = nr.w / ratio; }
-      if (nr.y + nr.h > cv.height) { nr.h = cv.height - nr.y; if (lock) nr.w = nr.h * ratio; }
+      const minH = lock ? (minW / ratio) : 32;
+      if (nr.w < minW) { if (crop.dragMode === "tl" || crop.dragMode === "bl") nr.x -= (minW - nr.w); nr.w = minW; if (lock) nr.h = nr.w / ratio; }
+      if (nr.h < minH) { if (crop.dragMode === "tl" || crop.dragMode === "tr") nr.y -= (minH - nr.h); nr.h = minH; if (lock) nr.w = nr.h * ratio; }
+      if (nr.x < 0) { nr.w += nr.x; nr.x = 0; if (lock) { const nh = nr.w / ratio; if (crop.dragMode === "tl" || crop.dragMode === "tr") nr.y += (nr.h - nh); nr.h = nh; } }
+      if (nr.y < 0) { nr.h += nr.y; nr.y = 0; if (lock) { const nw = nr.h * ratio; if (crop.dragMode === "tl" || crop.dragMode === "bl") nr.x += (nr.w - nw); nr.w = nw; } }
+      if (nr.x + nr.w > cv.width) { nr.w = cv.width - nr.x; if (lock) { const nh = nr.w / ratio; if (crop.dragMode === "tl" || crop.dragMode === "tr") nr.y += (nr.h - nh); nr.h = nh; } }
+      if (nr.y + nr.h > cv.height) { nr.h = cv.height - nr.y; if (lock) { const nw = nr.h * ratio; if (crop.dragMode === "tl" || crop.dragMode === "bl") nr.x += (nr.w - nw); nr.w = nw; } }
     }
     crop.rect = nr; drawCropUI(); e.preventDefault();
   }
@@ -2519,9 +2698,11 @@ function warpQuadToCanvas(srcCanvas, pts, outW, outH){
       const sx = (a * u + bv_c) / den;
       const sy = (dd * u + ev_f) / den;
       const oi = (y * outW + x) * 4;
-      const ix = sx | 0, iy = sy | 0;
-      if (ix >= 0 && iy >= 0 && ix < sw - 1 && iy < sh - 1) {
-        const fx = sx - ix, fy = sy - iy;
+      if (sx >= 0 && sy >= 0 && sx <= sw - 1 && sy <= sh - 1) {
+        const ix = Math.min(sw - 2, Math.max(0, Math.floor(sx)));
+        const iy = Math.min(sh - 2, Math.max(0, Math.floor(sy)));
+        const fx = Math.max(0, Math.min(1, sx - ix));
+        const fy = Math.max(0, Math.min(1, sy - iy));
         const fx1 = 1 - fx, fy1 = 1 - fy;
         const w00 = fx1 * fy1, w10 = fx * fy1, w01 = fx1 * fy, w11 = fx * fy;
         const i00 = (iy * sw + ix) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4;
@@ -2563,23 +2744,23 @@ function applyCrop(){
   processCardSide(card, crop.side, () => {
     renderIDCardList();
     renderIDSheet();
-    showToast(crop.mode === "quad" ? "🪄 বাঁকা কার্ড একদম সোজা করে 300 DPI সেভ হয়েছে!" : "✅ কার্ড 300 DPI-তে ক্রপ হয়েছে!", "ok");
+    showToast(crop.mode === "quad" ? "🪄 Card straightened & saved at 300 DPI!" : "✅ Card cropped at 300 DPI!", "ok");
   });
 }
 
 function downloadSingleID(side){
   const c = getActiveIDCard();
   const src = side === "front" ? c.frontOut : c.backOut;
-  if (!src) { showToast("⚠️ এই পাশে কোনো ছবি নেই।", "err"); return; }
+  if (!src) { showToast("⚠️ No image uploaded for this side.", "err"); return; }
   const a = document.createElement("a");
   a.href = src;
-  a.download = `${(c.label||"ID").replace(/[^a-zA-Z0-9\u0980-\u09FF]+/g,"_")}_${side}_300DPI.jpg`;
+  a.download = `${(c.label||"ID").replace(/[^a-zA-Z0-9]+/g,"_")}_${side}_300DPI.jpg`;
   a.click();
 }
 
 async function downloadIDSheet300(){
   const pairs = getExpandedIDPairs();
-  if (!pairs.some(p => p.frontOut || p.backOut)) { showToast("⚠️ আগে কমপক্ষে একটি আইডি কার্ডের ছবি দিন।", "err"); return; }
+  if (!pairs.some(p => p.frontOut || p.backOut)) { showToast("⚠️ Please upload at least one ID card image first.", "err"); return; }
 
   const paper = getIDPaperSpec(), dims = getIDCardDimsMM();
   const centerGap = Math.max(0, parseFloat(document.getElementById("idCenterGapNum").value) || 0);
@@ -2601,18 +2782,32 @@ async function downloadIDSheet300(){
   const topY = Math.round(topMargin * MM_TO_PX_300);
   const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
 
+  const rPx = (bCls === "b-sharp") ? 0 : Math.round(3.2 * MM_TO_PX_300);
+  const traceRounded = (x, y, w, h, r) => {
+    ctx.beginPath();
+    if (r <= 0) { ctx.rect(x, y, w, h); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
   const drawCard = (img, x, y) => {
     if (img) {
       ctx.save();
+      traceRounded(x, y, cw, ch, rPx);
+      ctx.clip();
       if (mirror) { ctx.translate(x + cw, y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, cw, ch); }
       else ctx.drawImage(img, x, y, cw, ch);
       ctx.restore();
     }
     if (bCls !== "b-none") {
       ctx.save();
-      ctx.strokeStyle = bCls === "b-dashed" ? "#475569" : "#000000"; ctx.lineWidth = 3;
-      if (bCls === "b-dashed") ctx.setLineDash([12, 8]);
-      ctx.strokeRect(x, y, cw, ch);
+      ctx.strokeStyle = bCls === "b-dashed" ? "#475569" : "#000000"; ctx.lineWidth = 3.5;
+      if (bCls === "b-dashed") ctx.setLineDash([14, 9]);
+      traceRounded(x, y, cw, ch, rPx);
+      ctx.stroke();
       ctx.restore();
     }
   };
@@ -2649,7 +2844,7 @@ async function downloadIDSheet300(){
   a.href = c.toDataURL("image/jpeg", 0.96);
   a.download = `MultiPVC_ID_${paper.key}_${pairs.length}sets_300DPI.jpg`;
   a.click();
-  showToast("📥 300 DPI মাল্টি-আইডি কার্ড শিট ডাউনলোড হয়েছে!", "ok");
+  showToast("📥 300 DPI Multi-ID sheet downloaded!", "ok");
 }
 
 // =========================================================================
@@ -2663,7 +2858,8 @@ function loadSig(ev){
 }
 function loadSigDataUrl(url){
   const im = new Image();
-  im.onload = () => { sigImg = im; sigRot = 0; renderSig(); showToast("✒️ স্বাক্ষর পরিষ্কার হয়েছে!", "ok"); };
+  im.onload = () => { sigImg = im; sigRot = 0; renderSig(); showToast("✒️ Signature cleaned!", "ok"); };
+  im.onerror = () => showToast("❌ Unsupported or corrupted image file.", "err");
   im.src = url;
 }
 function rotateSig(deg){ if (!sigImg) return; sigRot = (sigRot + deg + 360) % 360; renderSig(); }
@@ -2683,7 +2879,7 @@ function renderSig(){
     cv.width = 460; cv.height = 150;
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = "#94a3b8"; ctx.font = "700 14px Inter, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("স্বাক্ষরের ছবি আপলোড করলে এখানে সাদা হয়ে দেখাবে", 230, 80);
+    ctx.fillText("Upload a signature image to preview here", 230, 80);
     return;
   }
 
@@ -2734,31 +2930,21 @@ function renderSig(){
     cv.width = w; cv.height = h;
     ctx.drawImage(tmp, 0, 0);
   }
-  const kb = Math.round((cv.toDataURL("image/jpeg", 0.85).length * 3) / 4 / 1024);
-  document.getElementById("sigSizeInfo").textContent = `${cv.width}×${cv.height} px · আনুমানিক ${kb} KB`;
+  const kb = Math.max(1, Math.round(dataUrlBytes(cv.toDataURL("image/jpeg", 0.85)) / 1024));
+  document.getElementById("sigSizeInfo").textContent = `${cv.width}×${cv.height} px · approx. ${kb} KB`;
 }
 
 function downloadSig(targetKB){
-  if (!sigImg) { showToast("⚠️ আগে স্বাক্ষরের ছবি আপলোড করুন।", "err"); return; }
+  if (!sigImg) { showToast("⚠️ Please upload a signature image first.", "err"); return; }
   const cv = document.getElementById("sigCanvas");
-  const tmp = document.createElement("canvas");
-  const maxW = targetKB <= 20 ? 320 : 540;
-  const sc = cv.width > maxW ? (maxW / cv.width) : 1;
-  tmp.width = Math.round(cv.width * sc); tmp.height = Math.round(cv.height * sc);
-  tmp.getContext("2d").drawImage(cv, 0, 0, tmp.width, tmp.height);
-
-  let dataUrl = tmp.toDataURL("image/jpeg", 0.9);
-  for (let q = 0.9; q >= 0.30; q -= 0.06) {
-    dataUrl = tmp.toDataURL("image/jpeg", q);
-    if (Math.round((dataUrl.length * 3) / 4 / 1024) <= targetKB) break;
-  }
-  const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+  const dataUrl = compressCanvasToKB(cv, targetKB, targetKB <= 20 ? 320 : 540);
+  const kb = Math.max(1, Math.round(dataUrlBytes(dataUrl) / 1024));
   const a = document.createElement("a"); a.href = dataUrl; a.download = `Signature_Clean_${kb}KB.jpg`; a.click();
-  showToast(`📥 পরিষ্কার স্বাক্ষর ডাউনলোড হয়েছে (${kb} KB)!`, "ok");
+  showToast(`📥 Cleaned signature downloaded (${kb} KB)!`, "ok");
 }
 
 function downloadSigPNG(){
-  if (!sigImg) { showToast("⚠️ আগে স্বাক্ষরের ছবি আপলোড করুন।", "err"); return; }
+  if (!sigImg) { showToast("⚠️ Please upload a signature image first.", "err"); return; }
   const cv = document.getElementById("sigCanvas");
   const out = document.createElement("canvas");
   out.width = cv.width; out.height = cv.height;
@@ -2771,23 +2957,14 @@ function downloadSigPNG(){
   }
   ctx.putImageData(imgData, 0, 0);
   const a = document.createElement("a"); a.href = out.toDataURL("image/png"); a.download = "Signature_Transparent.png"; a.click();
-  showToast("🪟 ট্রান্সপারেন্ট PNG স্বাক্ষর ডাউনলোড হয়েছে!", "ok");
+  showToast("🪟 Transparent PNG signature downloaded!", "ok");
 }
 
 // =========================================================================
 // DIRECT PRINT (Exact Physical Paper Size)
 // =========================================================================
 function printActive(mode){
-  document.body.classList.remove("print-pp", "print-id");
-  document.body.classList.add("print-" + mode);
-  const st = document.getElementById("pageSizeStyle");
-  if (mode === "pp") {
-    const paper = getPaperSpec();
-    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
-  } else {
-    const paper = getIDPaperSpec();
-    st.textContent = `@media print { @page { size: ${paper.w}mm ${paper.h}mm; margin: 0; } }`;
-  }
+  syncPrintPageMode(mode);
   window.print();
 }
 
@@ -2802,6 +2979,7 @@ syncIDControlsFromActive();
 renderIDCardList();
 renderIDSheet();
 renderSig();
+syncPrintPageMode('pp');
 </script>
 </body>
 </html>
