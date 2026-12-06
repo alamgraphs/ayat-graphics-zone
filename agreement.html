@@ -1399,11 +1399,12 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
         <select id="agType" onchange="onAgTypeChange()">
           <option value="ShopRent">1. দোকান / ঘর ভাড়ার চুক্তিনামা (Shop Rent Agreement)</option>
           <option value="HouseRent">2. বাড়ি / বাসা ভাড়ার চুক্তিনামা (House Rent Agreement)</option>
-          <option value="LandSale">3. জমি / রাবার বাগান বিক্রয় ও বায়না (Land / Rubber Garden Sale)</option>
-          <option value="VehicleSale">4. গাড়ি / বাইক বিক্রয় চুক্তিনামা (Vehicle Sale Agreement)</option>
-          <option value="MoneyLoan">5. টাকা ধার / ঋণ চুক্তিনামা (Money Loan / Handnote)</option>
-          <option value="Compromise">6. আপসনামা / মীমাংসা চুক্তিনামা (Compromise / Apasnama)</option>
-          <option value="Custom">7. অন্যান্য / অংশীদারিত্ব / কাস্টম চুক্তিনামা (Custom Agreement)</option>
+          <option value="LandRent">3. জমি ভাড়ার চুক্তিপত্র (Land Rent Agreement)</option>
+          <option value="LandSale">4. জমি / রাবার বাগান বিক্রয় ও বায়না (Land / Rubber Garden Sale)</option>
+          <option value="VehicleSale">5. গাড়ি / বাইক বিক্রয় চুক্তিনামা (Vehicle Sale Agreement)</option>
+          <option value="MoneyLoan">6. টাকা ধার / ঋণ চুক্তিনামা (Money Loan / Handnote)</option>
+          <option value="Compromise">7. আপসনামা / মীমাংসা চুক্তিনামা (Compromise / Apasnama)</option>
+          <option value="Custom">8. অন্যান্য / অংশীদারিত্ব / কাস্টম চুক্তিনামা (Custom Agreement)</option>
         </select>
       </div>
       <div class="grid-2">
@@ -1427,7 +1428,7 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
         <div>
           <label>e-Stamp মূল্য ও নম্বর (ঐচ্ছিক)</label>
           <div style="display:flex;gap:5px;">
-            <input type="text" id="agStampVal" list="stampValList" value="100" placeholder="মূল্য (যেমন: 100)" style="flex:0.95;">
+            <input type="text" id="agStampVal" list="stampValList" value="200" placeholder="মূল্য (যেমন: 200)" style="flex:0.95;">
             <input type="text" id="agStampNo" placeholder="Cert No. (ঐচ্ছিক)" style="flex:1.35;">
           </div>
         </div>
@@ -1547,11 +1548,11 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
     <!-- AGREEMENT SPECIFIC DETAILS -->
     <h4 class="section-title">চুক্তির মূল বিবরণ (Agreement Details)</h4>
 
-    <!-- 1 & 2: RENT SECTION -->
+    <!-- 1, 2 & 3: RENT SECTION (Shop, House & Land) -->
     <fieldset id="secRent">
-      <legend id="rentLegend">দোকান / বাড়ি ভাড়ার তথ্য (Rent Details)</legend>
+      <legend id="rentLegend">দোকান / বাড়ি / জমি ভাড়ার তথ্য (Rent Details)</legend>
       <div class="fg">
-        <label>ভাড়া দেওয়া ঘর / দোকানের ঠিকানা (Premises Address) <span>*</span></label>
+        <label id="rnPremisesLbl">ভাড়া দেওয়া ঘর / দোকানের ঠিকানা (Premises Address) <span>*</span></label>
         <input type="text" id="rn_premises" placeholder="যেমন: সোনামুড়া বাজার, কোর্ট সংলগ্ন, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা">
       </div>
       <div class="grid-2 fg">
@@ -1578,16 +1579,17 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
       </div>
       <div class="grid-3 fg">
         <div>
-          <label>মেয়াদ (মাস)</label>
-          <input type="number" id="rn_months" value="11" min="1" max="120" oninput="calcRentEndDate()">
+          <label>মেয়াদ (বৎসর — অটো)</label>
+          <input type="text" id="rn_months" placeholder="তারিখ দিলে অটো হবে" oninput="calcRentEndDate()">
+          <div class="words-hint" id="rn_dur_hint"></div>
         </div>
         <div>
           <label>শুরুর তারিখ</label>
-          <input type="text" id="rn_start" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); calcRentEndDate()">
+          <input type="text" id="rn_start" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); onRentDateChange('start')">
         </div>
         <div>
           <label>শেষের তারিখ</label>
-          <input type="text" id="rn_end" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this)">
+          <input type="text" id="rn_end" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); onRentDateChange('end')">
         </div>
       </div>
       <div class="grid-3 fg">
@@ -1604,13 +1606,32 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
           <select id="rn_elec">
             <option value="separate">ভাড়াটিয়া আলাদা দেবেন</option>
             <option value="included">ভাড়ার মধ্যে অন্তর্ভুক্ত</option>
+            <option value="own_arrange">ভাড়াটিয়া নিজ খরচে ব্যবস্থা করবেন</option>
           </select>
+        </div>
+      </div>
+
+      <div id="rnLandExtraWrap" class="hidden" style="border:1.5px dashed #5ba888;border-radius:11px;padding:10px 11px 4px;margin-bottom:10px;">
+        <label style="color:var(--ok);font-size:12.5px;margin-bottom:8px;">🏗️ জমির বিশেষ শর্তাবলি (Land Rent Terms)</label>
+        <div class="grid-2 fg">
+          <div>
+            <label>অস্থায়ী ছাউনি / শেড নির্মাণের অনুমতি</label>
+            <select id="rn_tempStruct">
+              <option value="temp_allowed">অস্থায়ী টিনের ছাউনি / শেড তৈরি করা যাবে (মেয়াদ শেষে সরাতে হবে)</option>
+              <option value="no_struct">কোনো স্থায়ী বা অস্থায়ী স্থাপনা নির্মাণ করা যাবে না</option>
+              <option value="owner_consent">মালিকের লিখিত অনুমতি ছাড়া কোনো স্থাপনা নয়</option>
+            </select>
+          </div>
+          <div>
+            <label>মালামাল / কাজের অতিরিক্ত বিবরণ (ঐচ্ছিক)</label>
+            <input type="text" id="rn_landWorkNote" placeholder="যেমন: সিমেন্টের পালা, রিং, পিলার তৈরি, বালু-পাথর মজুত ও বিক্রয়">
+          </div>
         </div>
       </div>
 
       <div class="chk-row" style="margin-top:8px;">
         <input type="checkbox" id="rn_useSched" onchange="toggleRentSched()">
-        <label for="rn_useSched">📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
+        <label for="rn_useSched" id="rnSchedChkLbl">📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
       </div>
       <div id="rnSchedWrap" class="hidden" style="margin-top:6px;">
         <label style="color:var(--navy3);margin-bottom:5px;">📍 জমির তফসিল (Schedule of Property — ঐচ্ছিক)</label>
@@ -2070,11 +2091,12 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
                 <option value="all">📂 সব চুক্তিনামা (All)</option>
                 <option value="ShopRent">1. Shop Rent (দোকান ভাড়া)</option>
                 <option value="HouseRent">2. House Rent (বাড়ি ভাড়া)</option>
-                <option value="LandSale">3. Land / Rubber Garden</option>
-                <option value="VehicleSale">4. Vehicle Sale (গাড়ি)</option>
-                <option value="MoneyLoan">5. Money Loan (টাকা ধার)</option>
-                <option value="Compromise">6. Compromise (আপসনামা)</option>
-                <option value="Custom">7. Custom Agreement</option>
+                <option value="LandRent">3. Land Rent (জমি ভাড়া)</option>
+                <option value="LandSale">4. Land / Rubber Garden</option>
+                <option value="VehicleSale">5. Vehicle Sale (গাড়ি)</option>
+                <option value="MoneyLoan">6. Money Loan (টাকা ধার)</option>
+                <option value="Compromise">7. Compromise (আপসনামা)</option>
+                <option value="Custom">8. Custom Agreement</option>
             </select>
             <button type="button" class="btn-backup" onclick="exportBackupJSON()">📥 ব্যাকআপ</button>
             <button type="button" class="btn-restore" onclick="document.getElementById('backupFileInput').click()">📤 রিস্টোর</button>
@@ -2369,6 +2391,9 @@ function setLang(lang, silent) {
   }
   updateAmountHints();
   updateLandStepsWords();
+  if (typeof calcRentDurationFromDates === "function" && parseDmyStrict(val("rn_start")) && parseDmyStrict(val("rn_end"))) {
+    calcRentDurationFromDates(true);
+  }
   generateAgreement();
 }
 function onLangChange() { setLang(curLang()); }
@@ -2401,6 +2426,7 @@ function setTermRows(boxId, arr, placeholder) {
 const ROLE_LABELS = {
   ShopRent:    ["প্রথম পক্ষ (First Party — দোকান মালিক)",      "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
   HouseRent:   ["প্রথম পক্ষ (First Party — বাড়ির মালিক)",     "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
+  LandRent:    ["প্রথম পক্ষ (First Party — জমির মালিক)",       "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
   LandSale:    ["প্রথম পক্ষ (First Party — বিক্রেতা / Seller)", "দ্বিতীয় পক্ষ (Second Party — ক্রেতা / Buyer)"],
   VehicleSale: ["প্রথম পক্ষ (First Party — গাড়ির বিক্রেতা)",   "দ্বিতীয় পক্ষ (Second Party — গাড়ির ক্রেতা)"],
   MoneyLoan:   ["প্রথম পক্ষ (First Party — ঋণদাতা / Lender)",  "দ্বিতীয় পক্ষ (Second Party — ঋণগ্রহীতা / Borrower)"],
@@ -2411,6 +2437,7 @@ const ROLE_LABELS = {
 const ADD_PARTY_LABELS = {
   ShopRent:    ["➕ আরও দোকান মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
   HouseRent:   ["➕ আরও বাড়ির মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
+  LandRent:    ["➕ আরও জমির মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
   LandSale:    ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
   VehicleSale: ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
   MoneyLoan:   ["➕ আরও ঋণদাতা যোগ করুন", "➕ আরও ঋণগ্রহীতা যোগ করুন"],
@@ -2426,7 +2453,7 @@ function onAgTypeChange() {
   if (b1 && ADD_PARTY_LABELS[t]) b1.textContent = ADD_PARTY_LABELS[t][0];
   if (b2 && ADD_PARTY_LABELS[t]) b2.textContent = ADD_PARTY_LABELS[t][1];
 
-  const isRent = t === "ShopRent" || t === "HouseRent";
+  const isRent = t === "ShopRent" || t === "HouseRent" || t === "LandRent";
   document.getElementById("secRent").classList.toggle("hidden", !isRent);
   document.getElementById("secLand").classList.toggle("hidden", t !== "LandSale");
   document.getElementById("secVehicle").classList.toggle("hidden", t !== "VehicleSale");
@@ -2434,10 +2461,46 @@ function onAgTypeChange() {
   document.getElementById("secCompromise").classList.toggle("hidden", t !== "Compromise");
   document.getElementById("secCustom").classList.toggle("hidden", t !== "Custom");
 
+  const landExtra = document.getElementById("rnLandExtraWrap");
+  if (landExtra) landExtra.classList.toggle("hidden", t !== "LandRent");
+
   if (isRent) {
-    document.getElementById("rentLegend").textContent =
-      t === "ShopRent" ? "দোকান ভাড়ার তথ্য (Shop Rent Details)" : "বাড়ি ভাড়ার তথ্য (House Rent Details)";
-    document.getElementById("rnPurposeLbl").textContent = t === "ShopRent" ? "ব্যবসার ধরণ (Business Purpose)" : "ব্যবহারের ধরণ (Residential Purpose)";
+    const premLbl = document.getElementById("rnPremisesLbl");
+    const sizeLbl = document.getElementById("rnSizeLbl");
+    const purpLbl = document.getElementById("rnPurposeLbl");
+    const premInp = document.getElementById("rn_premises");
+    const sizeInp = document.getElementById("rn_size");
+    const purpInp = document.getElementById("rn_purpose");
+    const schedLbl = document.getElementById("rnSchedChkLbl");
+
+    if (t === "LandRent") {
+      document.getElementById("rentLegend").textContent = "জমি ভাড়ার তথ্য (Land Rent Details)";
+      if (premLbl) premLbl.innerHTML = 'ভাড়া দেওয়া জমির ঠিকানা / অবস্থান (Land Location) <span>*</span>';
+      if (sizeLbl) sizeLbl.textContent = "জমির পরিমাণ ও বিবরণ (Land Area / Size)";
+      if (purpLbl) purpLbl.textContent = "জমি ব্যবহারের উদ্দেশ্য (Land Usage / Business)";
+      if (premInp) premInp.placeholder = "যেমন: সোনামুড়া মেইন রোড সংলগ্ন, মৌজা-সোনামুড়া, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা";
+      if (sizeInp) sizeInp.placeholder = "যেমন: ১০ শতক / ৪০ ফুট × ৬০ ফুট জমি";
+      if (purpInp) purpInp.placeholder = "যেমন: সিমেন্টের পালা, রিং, পিলার ইত্যাদি তৈরি ও বিক্রয় ব্যবসা";
+      if (schedLbl) schedLbl.textContent = "📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন";
+    } else if (t === "ShopRent") {
+      document.getElementById("rentLegend").textContent = "দোকান ভাড়ার তথ্য (Shop Rent Details)";
+      if (premLbl) premLbl.innerHTML = 'ভাড়া দেওয়া ঘর / দোকানের ঠিকানা (Premises Address) <span>*</span>';
+      if (sizeLbl) sizeLbl.textContent = "ঘর / দোকানের বিবরণ (Room / Size)";
+      if (purpLbl) purpLbl.textContent = "ব্যবসার ধরণ (Business Purpose)";
+      if (premInp) premInp.placeholder = "যেমন: সোনামুড়া বাজার, কোর্ট সংলগ্ন, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা";
+      if (sizeInp) sizeInp.placeholder = "যেমন: ১০ ফুট × ১২ ফুট একটি পাকা দোকান ঘর";
+      if (purpInp) purpInp.placeholder = "যেমন: জেরক্স, স্টেশনারি ও সিএসসি ব্যবসা";
+      if (schedLbl) schedLbl.textContent = "📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)";
+    } else {
+      document.getElementById("rentLegend").textContent = "বাড়ি ভাড়ার তথ্য (House Rent Details)";
+      if (premLbl) premLbl.innerHTML = 'ভাড়া দেওয়া বাড়ি / বাসার ঠিকানা (House Address) <span>*</span>';
+      if (sizeLbl) sizeLbl.textContent = "বাড়ি / ঘরের বিবরণ (House / Rooms)";
+      if (purpLbl) purpLbl.textContent = "ব্যবহারের ধরণ (Residential Purpose)";
+      if (premInp) premInp.placeholder = "যেমন: সোনামুড়া, ওয়ার্ড নং-৩, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা";
+      if (sizeInp) sizeInp.placeholder = "যেমন: ২ রুম, রান্নাঘর ও বাথরুমসহ পাকা বসতঘর";
+      if (purpInp) purpInp.placeholder = "যেমন: সপরিবারে বসবাসের উদ্দেশ্যে";
+      if (schedLbl) schedLbl.textContent = "📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)";
+    }
   }
   generateAgreement();
 }
@@ -2698,9 +2761,13 @@ function buildRentScheduleHtml(isBn) {
   const hasBound = !!(north || south || east || west);
   if (!hasSched && !hasBound) return "";
 
+  const isLandRent = document.getElementById("agType").value === "LandRent";
   let html = "";
   if (isBn) {
-    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${hasSched ? "তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries)" : "চৌহদ্দি (Four Boundaries)"}</u></div>`;
+    const bnHead = isLandRent
+      ? (hasSched ? "ভাড়া দেওয়া জমির তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries)" : "ভাড়া দেওয়া জমির চৌহদ্দি (Four Boundaries)")
+      : (hasSched ? "তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries)" : "চৌহদ্দি (Four Boundaries)");
+    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${bnHead}</u></div>`;
     if (hasSched) {
       const parts = ["রাজ্য-ত্রিপুরা", `জেলা-<b>${dist}</b>`];
       if (subdiv) parts.push(`মহকুমা-<b>${subdiv}</b>`);
@@ -2719,7 +2786,10 @@ function buildRentScheduleHtml(isBn) {
       </table>`;
     }
   } else {
-    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${hasSched ? "SCHEDULE OF PROPERTY &amp; BOUNDARIES" : "FOUR BOUNDARIES OF DEMISED PREMISES"}</u></div>`;
+    const enHead = isLandRent
+      ? (hasSched ? "SCHEDULE OF DEMISED LAND &amp; BOUNDARIES" : "FOUR BOUNDARIES OF DEMISED LAND")
+      : (hasSched ? "SCHEDULE OF PROPERTY &amp; BOUNDARIES" : "FOUR BOUNDARIES OF DEMISED PREMISES");
+    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${enHead}</u></div>`;
     if (hasSched) {
       const parts = [];
       if (mouja) parts.push(`Mouja: <b>${mouja}</b>`);
@@ -2770,15 +2840,150 @@ function calcVehBalance() {
   generateAgreement();
 }
 
+function fromBnDigits(s) {
+  return String(s == null ? "" : s).replace(/[০-৯]/g, ch => String(BN_DIGITS.indexOf(ch)));
+}
+function parseDmyStrict(s) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(fromBnDigits(String(s || "").trim()));
+  if (!m) return null;
+  const dd = +m[1], mm = +m[2], yy = +m[3];
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || yy < 1900 || yy > 2200) return null;
+  const dt = new Date(yy, mm - 1, dd);
+  if (dt.getFullYear() !== yy || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return null;
+  return dt;
+}
+function diffYMD(d1, d2) {
+  let y = d2.getFullYear() - d1.getFullYear();
+  let m = d2.getMonth() - d1.getMonth();
+  let d = d2.getDate() - d1.getDate();
+  if (d < 0) {
+    const prevDays = new Date(d2.getFullYear(), d2.getMonth(), 0).getDate();
+    d += prevDays;
+    m -= 1;
+  }
+  if (m < 0) {
+    m += 12;
+    y -= 1;
+  }
+  return { y, m, d };
+}
+function calcRentSpan(startStr, endStr) {
+  const sDt = parseDmyStrict(startStr), eDt = parseDmyStrict(endStr);
+  if (!sDt || !eDt) return null;
+  if (eDt < sDt) return { invalid: true };
+  const ePlus1 = new Date(eDt.getFullYear(), eDt.getMonth(), eDt.getDate() + 1);
+  const inc = diffYMD(sDt, ePlus1);
+  const exc = diffYMD(sDt, eDt);
+  if (inc.d === 0) return inc;
+  if (exc.d === 0 && (exc.y > 0 || exc.m > 0)) return exc;
+  return inc;
+}
+function formatSpanShort(sp, isBn) {
+  if (!sp || sp.invalid) return "";
+  const parts = [];
+  if (isBn) {
+    if (sp.y) parts.push(`${toBnDigits(sp.y)} বৎসর`);
+    if (sp.m) parts.push(`${toBnDigits(sp.m)} মাস`);
+    if (sp.d) parts.push(`${toBnDigits(sp.d)} দিন`);
+  } else {
+    if (sp.y) parts.push(`${sp.y} ${sp.y === 1 ? "Year" : "Years"}`);
+    if (sp.m) parts.push(`${sp.m} ${sp.m === 1 ? "Month" : "Months"}`);
+    if (sp.d) parts.push(`${sp.d} ${sp.d === 1 ? "Day" : "Days"}`);
+  }
+  return parts.join(" ");
+}
+function formatSpanLegal(sp, isBn) {
+  if (!sp || sp.invalid) return "";
+  const parts = [];
+  if (isBn) {
+    if (sp.y) parts.push(`${toBnDigits(sp.y)} (${numToBnWords(sp.y)}) বৎসর`);
+    if (sp.m) parts.push(`${toBnDigits(sp.m)} (${numToBnWords(sp.m)}) মাস`);
+    if (sp.d) parts.push(`${toBnDigits(sp.d)} (${numToBnWords(sp.d)}) দিন`);
+  } else {
+    if (sp.y) parts.push(`${sp.y} (${numToEnWords(sp.y)}) ${sp.y === 1 ? "year" : "years"}`);
+    if (sp.m) parts.push(`${sp.m} (${numToEnWords(sp.m)}) ${sp.m === 1 ? "month" : "months"}`);
+    if (sp.d) parts.push(`${sp.d} (${numToEnWords(sp.d)}) ${sp.d === 1 ? "day" : "days"}`);
+  }
+  return parts.join(" ");
+}
+function parseDurationTextToSpan(raw) {
+  const s = fromBnDigits(String(raw || "").trim());
+  if (!s) return null;
+  if (/^\d+$/.test(s)) {
+    const n = parseInt(s, 10);
+    return n > 0 ? { y: n, m: 0, d: 0 } : null;
+  }
+  const ym = s.match(/(\d+)\s*(?:বৎসর|বছর|years?|yrs?)/i);
+  const mm = s.match(/(\d+)\s*(?:মাস|months?|mos?)/i);
+  const dm = s.match(/(\d+)\s*(?:দিন|days?)/i);
+  if (ym || mm || dm) {
+    return { y: ym ? +ym[1] : 0, m: mm ? +mm[1] : 0, d: dm ? +dm[1] : 0 };
+  }
+  return null;
+}
+function formatRentDurationDoc(isBn) {
+  const sp = calcRentSpan(val("rn_start"), val("rn_end"));
+  if (sp && !sp.invalid) {
+    const txt = formatSpanLegal(sp, isBn);
+    if (txt) return txt;
+  }
+  const raw = val("rn_months");
+  if (!raw) return isBn ? "[মেয়াদ]" : "[DURATION]";
+  const parsed = parseDurationTextToSpan(raw);
+  if (parsed && (parsed.y || parsed.m || parsed.d)) {
+    return formatSpanLegal(parsed, isBn);
+  }
+  return isBn ? toBnDigits(esc(raw)) : esc(raw);
+}
+function updateRentDurHint(sp) {
+  const h = document.getElementById("rn_dur_hint");
+  if (!h) return;
+  const isBn = curLang() === "bn";
+  if (!sp) { h.textContent = ""; h.style.color = ""; return; }
+  if (sp.invalid) {
+    h.style.color = "var(--danger)";
+    h.textContent = "⚠️ শেষের তারিখ শুরুর তারিখের আগে হতে পারবে না";
+    return;
+  }
+  h.style.color = "";
+  h.textContent = "✅ " + formatSpanLegal(sp, isBn);
+}
+function calcRentDurationFromDates(silent) {
+  const sp = calcRentSpan(val("rn_start"), val("rn_end"));
+  updateRentDurHint(sp);
+  if (!sp || sp.invalid) {
+    if (!silent) generateAgreement();
+    return;
+  }
+  const isBn = curLang() === "bn";
+  const inp = document.getElementById("rn_months");
+  if (inp) inp.value = formatSpanShort(sp, isBn);
+  if (!silent) generateAgreement();
+}
+function onRentDateChange(which) {
+  const hasStart = !!parseDmyStrict(val("rn_start"));
+  const hasEnd = !!parseDmyStrict(val("rn_end"));
+  if (hasStart && hasEnd) {
+    calcRentDurationFromDates();
+  } else if (which === "start" && hasStart && !val("rn_end") && val("rn_months")) {
+    calcRentEndDate();
+  } else {
+    updateRentDurHint(null);
+    generateAgreement();
+  }
+}
 function calcRentEndDate() {
-  const s = val("rn_start"), m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
-  const mons = parseInt(val("rn_months"), 10);
-  if (!m || !mons) return;
-  const dt = new Date(+m[3], +m[2] - 1, +m[1]);
-  dt.setMonth(dt.getMonth() + mons);
-  dt.setDate(dt.getDate() - 1);
+  const sDt = parseDmyStrict(val("rn_start"));
+  const sp = parseDurationTextToSpan(val("rn_months"));
+  if (!sDt || !sp || (!sp.y && !sp.m && !sp.d)) {
+    updateRentDurHint(sp && (sp.y || sp.m || sp.d) ? sp : null);
+    generateAgreement();
+    return;
+  }
+  const dt = new Date(sDt.getFullYear() + sp.y, sDt.getMonth() + sp.m, sDt.getDate() + sp.d - 1);
   const pad = n => (n < 10 ? "0" : "") + n;
   document.getElementById("rn_end").value = `${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
+  updateRentDurHint(sp);
   generateAgreement();
 }
 
@@ -3208,40 +3413,70 @@ function buildEnglishAgreement() {
   let role1 = "FIRST PARTY", role2 = "SECOND PARTY";
   let recital = "", clauses = [], scheduleHtml = "";
 
-  if (t === "ShopRent" || t === "HouseRent") {
+  if (t === "ShopRent" || t === "HouseRent" || t === "LandRent") {
     const isShop = t === "ShopRent";
-    docTitle = isShop ? "SHOP RENT AGREEMENT" : "HOUSE RENT AGREEMENT";
-    role1 = "FIRST PARTY / OWNER";
+    const isLand = t === "LandRent";
+    docTitle = isLand ? "LAND RENT AGREEMENT" : (isShop ? "SHOP RENT AGREEMENT" : "HOUSE RENT AGREEMENT");
+    role1 = isLand ? "FIRST PARTY / LAND OWNER" : "FIRST PARTY / OWNER";
     role2 = "SECOND PARTY / TENANT";
-    const prem = esc(val("rn_premises")) || "[PREMISES ADDRESS]";
-    const size = esc(val("rn_size")) || (isShop ? "one shop room" : "a residential portion / house");
-    const purp = esc(val("rn_purpose")) || (isShop ? "running lawful commercial business" : "residential / family living purposes");
+    const prem = esc(val("rn_premises")) || (isLand ? "[LAND LOCATION / ADDRESS]" : "[PREMISES ADDRESS]");
+    const size = esc(val("rn_size")) || (isLand ? "a piece of land" : (isShop ? "one shop room" : "a residential portion / house"));
+    const purp = esc(val("rn_purpose")) || (isLand ? "manufacturing and selling cement pillars, concrete rings, and lawful commercial purposes" : (isShop ? "running lawful commercial business" : "residential / family living purposes"));
+    const workNote = esc(val("rn_landWorkNote"));
     const rentStr = fmtRsEn(val("rn_rent"), "[MONTHLY RENT]");
     const depNum = Number(val("rn_deposit")) || 0;
     const depStr = fmtRsEn(val("rn_deposit"), "Rs. 0/-");
-    const mons = esc(val("rn_months") || "11");
+    const durEn = formatRentDurationDoc(false);
     const st = esc(val("rn_start") || "[START DATE]");
     const en = esc(val("rn_end") || "[END DATE]");
     const payDay = esc(val("rn_payDay") || "5th");
     const notice = esc(val("rn_notice") || "1");
-    const elec = val("rn_elec") === "included"
+    const elecMode = val("rn_elec");
+    const elec = elecMode === "included"
       ? `That the monthly electricity charges are included within the aforesaid monthly rent.`
-      : `That the Tenant shall pay the actual electricity consumption charges regularly as per sub-meter / TSECL bill in addition to the monthly rent.`;
+      : (elecMode === "own_arrange"
+          ? `That the Second Party shall arrange electricity and water connection at his/her own expense (with no-objection from the First Party if required) and shall bear all recurring utility bills directly.`
+          : `That the Tenant shall pay the actual electricity consumption charges regularly as per sub-meter / TSECL bill in addition to the monthly rent.`);
 
-    recital = `WHEREAS the First Party is the absolute and lawful owner in peaceful possession of ${size}, situated at <b>${prem}</b> (hereinafter referred to as the <b>"Demised Premises"</b>). AND WHEREAS the Second Party has approached the First Party to take the said Demised Premises on rent for <b>${purp}</b>, and the First Party has agreed to let out the same on the following mutually agreed terms and conditions:`;
+    if (isLand) {
+      const tempMode = val("rn_tempStruct") || "temp_allowed";
+      const structClause = tempMode === "no_struct"
+        ? `<b>No Permanent or Temporary Construction:</b> That the Second Party shall not erect any permanent or temporary building, shed, or structure on the Demised Land, nor alter the natural character of the land in any manner.`
+        : (tempMode === "owner_consent"
+            ? `<b>Construction Only with Written Consent:</b> That the Second Party shall not construct any permanent or temporary shed/structure or carry out earth-cutting/filling on the Demised Land without the prior written consent of the First Party.`
+            : `<b>Temporary Shed / No Permanent Construction:</b> That for carrying out the aforesaid business, the Second Party may erect only a temporary tin-shed / open shade on the Demised Land at his/her own cost, but shall strictly NOT construct any permanent concrete/brick structure without prior written consent of the First Party. Upon expiry or termination of this agreement, the Second Party shall dismantle and remove all temporary sheds, moulds, cement pillars, rings, raw materials, and goods at his/her own expense and restore the land to its original clean condition.`);
 
-    clauses = [
-      `<b>Tenancy Period:</b> That the tenancy shall be for a period of <b>${mons} (${numToEnWords(mons)}) months</b> commencing from <b>${st}</b> and expiring on <b>${en}</b>, which may be renewed further on mutually agreed terms and revised rent.`,
-      `<b>Monthly Rent:</b> That the Second Party shall pay a monthly rent of <b>${rentStr}</b> regularly on or before the <b>${payDay}</b> day of every English calendar month.`,
-      depNum > 0
-        ? `<b>Security Deposit:</b> That the Second Party has paid an interest-free refundable security deposit / advance of <b>${depStr}</b> to the First Party, receipt whereof the First Party hereby acknowledges. The said deposit shall be refunded at the time of vacating and handing over peaceful possession of the Demised Premises after deducting any unpaid rent, electricity dues, or damages.`
-        : `<b>Advance / Security:</b> That no refundable security deposit has been paid by the Second Party to the First Party under this agreement.`,
-      `<b>Electricity &amp; Utilities:</b> ${elec}`,
-      `<b>Use of Premises:</b> That the Second Party shall use the Demised Premises strictly for <b>${purp}</b> and shall not carry out any illegal, hazardous, or anti-social activity therein.`,
-      `<b>No Sub-letting or Structural Alteration:</b> That the Second Party shall not sub-let, assign, or part with possession of the Demised Premises to any third party, nor make any structural additions or alterations without the prior written consent of the First Party.`,
-      `<b>Maintenance:</b> That day-to-day minor repairs shall be borne by the Second Party, whereas major structural repairs shall be the responsibility of the First Party. The Second Party shall maintain the premises in neat and clean condition.`,
-      `<b>Termination &amp; Notice:</b> That either party may terminate this agreement prior to expiry by serving <b>${notice} (${numToEnWords(notice)}) month(s)</b> prior written notice to the other party. On expiry or termination, the Second Party shall hand over vacant and peaceful possession of the Demised Premises to the First Party.`
-    ];
+      recital = `WHEREAS the First Party is the absolute and lawful owner in peaceful possession of ${size}, situated at <b>${prem}</b> (hereinafter referred to as the <b>"Demised Land"</b>). AND WHEREAS the Second Party has approached the First Party to take the said Demised Land on monthly rent for <b>${purp}</b>${workNote ? ` (${workNote})` : ""}, and the First Party has agreed to let out the same on the following mutually agreed terms and conditions:`;
+
+      clauses = [
+        `<b>Tenancy Period:</b> That the tenancy of the Demised Land shall be for a period of <b>${durEn}</b> commencing from <b>${st}</b> and expiring on <b>${en}</b>, which may be renewed further on mutually agreed terms and revised rent.`,
+        `<b>Monthly Rent:</b> That the Second Party shall pay a monthly rent of <b>${rentStr}</b> regularly on or before the <b>${payDay}</b> day of every English calendar month.`,
+        depNum > 0
+          ? `<b>Security Deposit:</b> That the Second Party has paid an interest-free refundable security deposit / advance of <b>${depStr}</b> to the First Party, receipt whereof the First Party hereby acknowledges. The said deposit shall be refunded at the time of vacating and handing over peaceful possession of the Demised Land after deducting any unpaid rent, utility dues, or land clearance/damage expenses.`
+          : `<b>Advance / Security:</b> That no refundable security deposit has been paid by the Second Party to the First Party under this agreement.`,
+        `<b>Permitted Commercial Use:</b> That the Second Party shall use the Demised Land strictly for <b>${purp}</b>${workNote ? ` (${workNote})` : ""} and shall not carry out any illegal, hazardous, polluting, or anti-social activity therein, nor cause nuisance or obstruction to neighbouring residents or public pathways.`,
+        structClause,
+        `<b>Electricity &amp; Water:</b> ${elec}`,
+        `<b>No Sub-letting &amp; No Ownership Rights:</b> That the Second Party shall not sub-let, assign, mortgage, or part with possession of the Demised Land or any portion thereof to any third party without the prior written consent of the First Party. This agreement grants only temporary permissive tenancy for the agreed term and shall never confer any ownership, title, or permanent occupancy right upon the Second Party.`,
+        `<b>Maintenance &amp; Cleanliness:</b> That during the tenancy period, the Second Party shall keep the Demised Land properly maintained and safely manage all commercial raw materials and waste (such as sand, stone chips, cement residue, or broken items).`,
+        `<b>Termination &amp; Handover of Land:</b> That either party may terminate this agreement prior to expiry by serving <b>${notice} (${numToEnWords(notice)}) month(s)</b> prior written notice to the other party. On expiry or termination, the Second Party shall remove all goods, materials, and temporary structures at his/her own cost and hand over completely clear and peaceful possession of the Demised Land to the First Party.`
+      ];
+    } else {
+      recital = `WHEREAS the First Party is the absolute and lawful owner in peaceful possession of ${size}, situated at <b>${prem}</b> (hereinafter referred to as the <b>"Demised Premises"</b>). AND WHEREAS the Second Party has approached the First Party to take the said Demised Premises on rent for <b>${purp}</b>, and the First Party has agreed to let out the same on the following mutually agreed terms and conditions:`;
+
+      clauses = [
+        `<b>Tenancy Period:</b> That the tenancy shall be for a period of <b>${durEn}</b> commencing from <b>${st}</b> and expiring on <b>${en}</b>, which may be renewed further on mutually agreed terms and revised rent.`,
+        `<b>Monthly Rent:</b> That the Second Party shall pay a monthly rent of <b>${rentStr}</b> regularly on or before the <b>${payDay}</b> day of every English calendar month.`,
+        depNum > 0
+          ? `<b>Security Deposit:</b> That the Second Party has paid an interest-free refundable security deposit / advance of <b>${depStr}</b> to the First Party, receipt whereof the First Party hereby acknowledges. The said deposit shall be refunded at the time of vacating and handing over peaceful possession of the Demised Premises after deducting any unpaid rent, electricity dues, or damages.`
+          : `<b>Advance / Security:</b> That no refundable security deposit has been paid by the Second Party to the First Party under this agreement.`,
+        `<b>Electricity &amp; Utilities:</b> ${elec}`,
+        `<b>Use of Premises:</b> That the Second Party shall use the Demised Premises strictly for <b>${purp}</b> and shall not carry out any illegal, hazardous, or anti-social activity therein.`,
+        `<b>No Sub-letting or Structural Alteration:</b> That the Second Party shall not sub-let, assign, or part with possession of the Demised Premises to any third party, nor make any structural additions or alterations without the prior written consent of the First Party.`,
+        `<b>Maintenance:</b> That day-to-day minor repairs shall be borne by the Second Party, whereas major structural repairs shall be the responsibility of the First Party. The Second Party shall maintain the premises in neat and clean condition.`,
+        `<b>Termination &amp; Notice:</b> That either party may terminate this agreement prior to expiry by serving <b>${notice} (${numToEnWords(notice)}) month(s)</b> prior written notice to the other party. On expiry or termination, the Second Party shall hand over vacant and peaceful possession of the Demised Premises to the First Party.`
+      ];
+    }
     scheduleHtml = buildRentScheduleHtml(false);
   } else if (t === "LandSale") {
     const pType = val("ls_propType") || "Land with Rubber Garden";
@@ -3486,42 +3721,71 @@ function buildBanglaAgreement() {
   let role1 = "প্রথম পক্ষ", role2 = "দ্বিতীয় পক্ষ";
   let recital = "", clauses = [], scheduleHtml = "";
 
-  if (t === "ShopRent" || t === "HouseRent") {
+  if (t === "ShopRent" || t === "HouseRent" || t === "LandRent") {
     const isShop = t === "ShopRent";
-    docTitle = isShop ? "দোকান ঘর ভাড়ার চুক্তিনামা" : "বসতবাড়ি ভাড়ার চুক্তিনামা";
-    role1 = isShop ? "প্রথম পক্ষ / দোকান মালিক" : "প্রথম পক্ষ / বাড়ির মালিক";
+    const isLand = t === "LandRent";
+    docTitle = isLand ? "জমি ভাড়ার চুক্তিপত্র" : (isShop ? "দোকান ঘর ভাড়ার চুক্তিনামা" : "বসতবাড়ি ভাড়ার চুক্তিনামা");
+    role1 = isLand ? "প্রথম পক্ষ / জমির মালিক" : (isShop ? "প্রথম পক্ষ / দোকান মালিক" : "প্রথম পক্ষ / বাড়ির মালিক");
     role2 = "দ্বিতীয় পক্ষ / ভাড়াটিয়া";
-    const prem = esc(val("rn_premises")) || "[ভাড়া দেওয়া ঘর/দোকানের ঠিকানা]";
-    const size = esc(val("rn_size")) || (isShop ? "একটি পাকা দোকান ঘর" : "একটি বসতঘর / ফ্ল্যাট");
-    const purp = esc(val("rn_purpose")) || (isShop ? "আইনানুগ ব্যবসা পরিচালনার উদ্দেশ্যে" : "সপরিবারে বসবাসের উদ্দেশ্যে");
+    const prem = esc(val("rn_premises")) || (isLand ? "[ভাড়া দেওয়া জমির ঠিকানা / অবস্থান]" : "[ভাড়া দেওয়া ঘর/দোকানের ঠিকানা]");
+    const size = esc(val("rn_size")) || (isLand ? "এক খণ্ড জমি" : (isShop ? "একটি পাকা দোকান ঘর" : "একটি বসতঘর / ফ্ল্যাট"));
+    const purp = esc(val("rn_purpose")) || (isLand ? "সিমেন্টের পালা, রিং ইত্যাদি তৈরি ও বিক্রয় এবং বৈধ ব্যবসায়িক উদ্দেশ্যে" : (isShop ? "আইনানুগ ব্যবসা পরিচালনার উদ্দেশ্যে" : "সপরিবারে বসবাসের উদ্দেশ্যে"));
+    const workNote = esc(val("rn_landWorkNote"));
     const rentStr = fmtRsBn(val("rn_rent"), "[মাসিক ভাড়া]");
     const depNum = Number(val("rn_deposit")) || 0;
     const depStr = fmtRsBn(val("rn_deposit"), "০/- টাকা");
-    const monsNum = val("rn_months") || "11";
-    const monsBn = `${toBnDigits(monsNum)} (${numToBnWords(monsNum)}) মাস`;
+    const durBn = formatRentDurationDoc(true);
     const st = toBnDigits(esc(val("rn_start") || "[শুরুর তারিখ]"));
     const en = toBnDigits(esc(val("rn_end") || "[শেষের তারিখ]"));
     const payDay = toBnDigits(esc(val("rn_payDay") || "৫"));
     const notNum = val("rn_notice") || "1";
     const notBn = `${toBnDigits(notNum)} (${numToBnWords(notNum)}) মাস`;
-    const elec = val("rn_elec") === "included"
-      ? `উক্ত ঘরের মাসিক বিদ্যুৎ বিল উপরোক্ত মাসিক ভাড়ার মধ্যেই অন্তর্ভুক্ত থাকিবে।`
-      : `দ্বিতীয় পক্ষ (ভাড়াটিয়া) প্রতি মাসে ব্যবহৃত বিদ্যুতের বিল সাব-মিটার / TSECL-এর বিল অনুযায়ী মাসিক ভাড়ার অতিরিক্ত হিসাবে আলাদাভাবে পরিশোধ করিতে বাধ্য থাকিবেন।`;
+    const elecMode = val("rn_elec");
+    const elec = elecMode === "included"
+      ? (isLand ? `উক্ত জমিতে ব্যবহৃত মাসিক বিদ্যুৎ বিল উপরোক্ত মাসিক ভাড়ার মধ্যেই অন্তর্ভুক্ত থাকিবে।` : `উক্ত ঘরের মাসিক বিদ্যুৎ বিল উপরোক্ত মাসিক ভাড়ার মধ্যেই অন্তর্ভুক্ত থাকিবে।`)
+      : (elecMode === "own_arrange"
+          ? `ব্যবসার প্রয়োজনে বিদ্যুৎ ও জলের ব্যবস্থা দ্বিতীয় পক্ষকে নিজ খরচে (প্রয়োজনে প্রথম পক্ষের অনাপত্তি সাপেক্ষে) করিতে হইবে এবং তাহার যাবতীয় বিল দ্বিতীয় পক্ষ নিজেই পরিশোধ করিবেন।`
+          : `দ্বিতীয় পক্ষ (ভাড়াটিয়া) প্রতি মাসে ব্যবহৃত বিদ্যুতের বিল সাব-মিটার / TSECL-এর বিল অনুযায়ী মাসিক ভাড়ার অতিরিক্ত হিসাবে আলাদাভাবে পরিশোধ করিতে বাধ্য থাকিবেন।`);
 
-    recital = `যেহেতু প্রথম পক্ষ <b>${prem}</b>-এ অবস্থিত ${size}-এর নিরঙ্কুশ আইনানুগ মালিক ও দখলকার বটেন এবং যেহেতু দ্বিতীয় পক্ষ <b>${purp}</b> উক্ত ঘরটি মাসিক ভাড়ায় লইবার প্রস্তাব করিলে প্রথম পক্ষ নিম্নলিখিত শর্তাবলি সাপেক্ষে ভাড়া দিতে সম্মত হইয়াছেন:`;
+    if (isLand) {
+      const tempMode = val("rn_tempStruct") || "temp_allowed";
+      const structClauseBn = tempMode === "no_struct"
+        ? `<b>স্থায়ী বা অস্থায়ী স্থাপনা নির্মাণ নিষেধ:</b> দ্বিতীয় পক্ষ উক্ত জমিতে কোনো প্রকার স্থায়ী বা অস্থায়ী ঘর, ছাউনি বা স্থাপনা নির্মাণ করিতে পারিবেন না এবং জমিটির মূল প্রকৃতি পরিবর্তন করিতে পারিবেন না।`
+        : (tempMode === "owner_consent"
+            ? `<b>মালিকের অনুমতি ব্যতীত স্থাপনা নির্মাণ নিষেধ:</b> প্রথম পক্ষের পূর্ব লিখিত অনুমতি ব্যতীত দ্বিতীয় পক্ষ উক্ত জমিতে কোনো প্রকার স্থায়ী বা অস্থায়ী ছাউনি/স্থাপনা নির্মাণ বা মাটি কাটা-ভরাটের কাজ করিতে পারিবেন না।`
+            : `<b>অস্থায়ী ছাউনি ও পাকা স্থাপনা নিষেধ:</b> দ্বিতীয় পক্ষ ব্যবসার প্রয়োজনে নিজ খরচে উক্ত জমিতে কেবলমাত্র অস্থায়ী টিনের ছাউনি বা শেড নির্মাণ করিতে পারিবেন, তবে প্রথম পক্ষের লিখিত অনুমতি ব্যতীত কোনো প্রকার পাকা বা স্থায়ী স্থাপনা নির্মাণ করিতে পারিবেন না। চুক্তির মেয়াদ শেষে বা জমি ছাড়িয়া দেওয়ার সময় দ্বিতীয় পক্ষ নিজ খরচে সমস্ত অস্থায়ী ছাউনি, ছাঁচ, সিমেন্টের পালা-রিং, কাঁচামাল ও মালামাল সরাইয়া জমিটি পূর্বের ন্যায় পরিষ্কার অবস্থায় প্রথম পক্ষকে বুঝাইয়া দিতে বাধ্য থাকিবেন।`);
 
-    clauses = [
-      `<b>ভাড়ার মেয়াদ:</b> অত্র ভাড়া চুক্তির মেয়াদ আগামী <b>${monsBn}</b> অর্থাৎ ইং <b>${st}</b> তারিখ হইতে ইং <b>${en}</b> তারিখ পর্যন্ত বলবৎ থাকিবে। মেয়াদ শেষে উভয় পক্ষের সম্মতিক্রমে পুনরায় নবীকরণ করা যাইবে।`,
-      `<b>মাসিক ভাড়া:</b> দ্বিতীয় পক্ষ উক্ত ঘরের মাসিক ভাড়া বাবদ <b>${rentStr}</b> প্রতি ইংরেজি মাসের <b>${payDay}</b> তারিখের মধ্যে প্রথম পক্ষকে নিয়মিত পরিশোধ করিবেন।`,
-      depNum > 0
-        ? `<b>জামানত / অগ্রিম টাকা:</b> দ্বিতীয় পক্ষ জামানত (Security Deposit) বাবদ <b>${depStr}</b> প্রথম পক্ষকে প্রদান করিয়াছেন এবং প্রথম পক্ষ উহা প্রাপ্ত হইয়াছেন। ঘর ছাড়িয়া দেওয়ার সময় বকেয়া ভাড়া, বিদ্যুৎ বিল বা কোনো ক্ষয়ক্ষতি থাকিলে তাহা সমন্বয় করিয়া অবশিষ্ট জামানতের টাকা বিনা সুদে ফেরত দেওয়া হইবে।`
-        : `<b>জামানত:</b> অত্র ভাড়া চুক্তির বিপরীতে কোনো অগ্রিম জামানতের টাকা প্রদান করা হয় নাই।`,
-      `<b>বিদ্যুৎ বিল:</b> ${elec}`,
-      `<b>ঘরের ব্যবহার:</b> দ্বিতীয় পক্ষ উক্ত ঘরটি কেবলমাত্র <b>${purp}</b> ব্যবহার করিবেন এবং ঘরের ভিতরে কোনো প্রকার বেআইনি, নিষিদ্ধ বা অসামাজিক কার্যকলাপ করিতে পারিবেন না।`,
-      `<b>সাব-লেট ও কাঠামোগত পরিবর্তন নিষেধ:</b> প্রথম পক্ষের লিখিত অনুমতি ব্যতীত দ্বিতীয় পক্ষ উক্ত ঘরটি অন্য কাহাকেও উপ-ভাড়া (Sub-let) দিতে বা হস্তান্তর করিতে পারিবেন না এবং ঘরের কোনো মূল কাঠামোর পরিবর্তন বা ভাঙচুর করিতে পারিবেন না।`,
-      `<b>রক্ষণাবেক্ষণ:</b> ঘরটি পরিষ্কার-পরিচ্ছন্ন ও সুষ্ঠু অবস্থায় রাখিবার দায়িত্ব দ্বিতীয় পক্ষের। দৈনন্দিন ছোটখাটো মেরামতির খরচ দ্বিতীয় পক্ষ এবং বড় ধরনের কাঠামোগত মেরামতির খরচ প্রথম পক্ষ বহন করিবেন।`,
-      `<b>চুক্তি বাতিল ও নোটিশ:</b> মেয়াদ পূর্তির পূর্বে কোনো পক্ষ চুক্তি বাতিল করিতে চাহিলে অপর পক্ষকে অন্তত <b>${notBn}</b> পূর্বে লিখিত নোটিশ প্রদান করিতে হইবে। মেয়াদ শেষে বা চুক্তি বাতিল হইলে দ্বিতীয় পক্ষ শান্তিপূর্ণভাবে ঘরের দখল প্রথম পক্ষকে বুঝাইয়া দিতে বাধ্য থাকিবেন।`
-    ];
+      recital = `যেহেতু প্রথম পক্ষ <b>${prem}</b>-এ অবস্থিত ${size}-এর নিরঙ্কুশ আইনানুগ মালিক ও শান্তিপূর্ণ ভোগদখলকার বটেন এবং যেহেতু দ্বিতীয় পক্ষ <b>${purp}</b>${workNote ? ` (${workNote})` : ""} উক্ত জমিটি মাসিক ভাড়ায় লইবার প্রস্তাব করিলে প্রথম পক্ষ নিম্নলিখিত শর্তাবলি সাপেক্ষে ভাড়া দিতে সম্মত হইয়াছেন:`;
+
+      clauses = [
+        `<b>ভাড়ার মেয়াদ:</b> অত্র জমি ভাড়ার চুক্তির মেয়াদ আগামী <b>${durBn}</b> অর্থাৎ ইং <b>${st}</b> তারিখ হইতে ইং <b>${en}</b> তারিখ পর্যন্ত বলবৎ থাকিবে। মেয়াদ শেষে উভয় পক্ষের সম্মতিক্রমে নতুন শর্ত ও ভাড়া নির্ধারণপূর্বক পুনরায় নবীকরণ করা যাইবে।`,
+        `<b>মাসিক ভাড়া:</b> দ্বিতীয় পক্ষ উক্ত জমির মাসিক ভাড়া বাবদ <b>${rentStr}</b> প্রতি ইংরেজি মাসের <b>${payDay}</b> তারিখের মধ্যে প্রথম পক্ষকে নিয়মিত পরিশোধ করিতে বাধ্য থাকিবেন।`,
+        depNum > 0
+          ? `<b>জামানত / অগ্রিম টাকা:</b> দ্বিতীয় পক্ষ জামানত (Security Deposit) বাবদ <b>${depStr}</b> প্রথম পক্ষকে প্রদান করিয়াছেন এবং প্রথম পক্ষ উহা প্রাপ্ত হইয়াছেন। জমি ছাড়িয়া দেওয়ার সময় বকেয়া ভাড়া, বিদ্যুৎ বিল বা জমির কোনো ক্ষয়ক্ষতি/আবর্জনা পরিষ্কারের খরচ থাকিলে তাহা সমন্বয় করিয়া অবশিষ্ট জামানতের টাকা বিনা সুদে ফেরত দেওয়া হইবে।`
+          : `<b>জামানত:</b> অত্র জমি ভাড়া চুক্তির বিপরীতে কোনো অগ্রিম জামানতের টাকা প্রদান করা হয় নাই।`,
+        `<b>জমির ব্যবহার:</b> দ্বিতীয় পক্ষ উক্ত জমিটি কেবলমাত্র <b>${purp}</b>${workNote ? ` (${workNote})` : ""} ব্যবহার করিবেন। জমিতে কোনো প্রকার বেআইনি, নিষিদ্ধ, পরিবেশের জন্য ক্ষতিকর বা অসামাজিক কার্যকলাপ করিতে পারিবেন না এবং আশেপাশের প্রতিবেশীদের বা চলাচলের পথে কোনো প্রকার অসুবিধা সৃষ্টি করিবেন না।`,
+        structClauseBn,
+        `<b>বিদ্যুৎ ও জলের ব্যবস্থা:</b> ${elec}`,
+        `<b>উপ-ভাড়া (Sub-let) ও মালিকানা দাবি নিষেধ:</b> প্রথম পক্ষের লিখিত অনুমতি ব্যতীত দ্বিতীয় পক্ষ উক্ত জমি বা ইহার কোনো অংশ অন্য কাহাকেও উপ-ভাড়া (Sub-let) বা হস্তান্তর করিতে পারিবেন না। অত্র চুক্তির ফলে উক্ত জমির উপর দ্বিতীয় পক্ষের কেবলমাত্র ভাড়াটিয়া হিসাবে নির্ধারিত মেয়াদের অস্থায়ী ব্যবহারের অধিকার থাকিবে, কোনো প্রকার মালিকানা বা স্থায়ী দখলস্বত্ব জন্মাইবে না।`,
+        `<b>রক্ষণাবেক্ষণ ও পরিচ্ছন্নতা:</b> ভাড়ার মেয়াদ চলাকালীন জমিটি পরিষ্কার-পরিচ্ছন্ন ও সুষ্ঠু অবস্থায় রাখিবার এবং ব্যবসার কাজে ব্যবহৃত কাঁচামাল ও বর্জ্য (সিমেন্ট, বালু, পাথর, ভাঙা অংশ ইত্যাদি) নিরাপদভাবে ব্যবস্থাপনার সম্পূর্ণ দায়িত্ব দ্বিতীয় পক্ষের।`,
+        `<b>চুক্তি বাতিল ও জমির দখল হস্তান্তর:</b> মেয়াদ পূর্তির পূর্বে কোনো পক্ষ চুক্তি বাতিল করিতে চাহিলে অপর পক্ষকে অন্তত <b>${notBn}</b> পূর্বে লিখিত নোটিশ প্রদান করিতে হইবে। মেয়াদ শেষে বা চুক্তি বাতিল হইলে দ্বিতীয় পক্ষ নিজস্ব সমস্ত মালামাল ও অস্থায়ী ছাউনি নিজ খরচে সরাইয়া শান্তিপূর্ণভাবে জমির দখল প্রথম পক্ষকে বুঝাইয়া দিতে বাধ্য থাকিবেন।`
+      ];
+    } else {
+      recital = `যেহেতু প্রথম পক্ষ <b>${prem}</b>-এ অবস্থিত ${size}-এর নিরঙ্কুশ আইনানুগ মালিক ও দখলকার বটেন এবং যেহেতু দ্বিতীয় পক্ষ <b>${purp}</b> উক্ত ঘরটি মাসিক ভাড়ায় লইবার প্রস্তাব করিলে প্রথম পক্ষ নিম্নলিখিত শর্তাবলি সাপেক্ষে ভাড়া দিতে সম্মত হইয়াছেন:`;
+
+      clauses = [
+        `<b>ভাড়ার মেয়াদ:</b> অত্র ভাড়া চুক্তির মেয়াদ আগামী <b>${durBn}</b> অর্থাৎ ইং <b>${st}</b> তারিখ হইতে ইং <b>${en}</b> তারিখ পর্যন্ত বলবৎ থাকিবে। মেয়াদ শেষে উভয় পক্ষের সম্মতিক্রমে পুনরায় নবীকরণ করা যাইবে।`,
+        `<b>মাসিক ভাড়া:</b> দ্বিতীয় পক্ষ উক্ত ঘরের মাসিক ভাড়া বাবদ <b>${rentStr}</b> প্রতি ইংরেজি মাসের <b>${payDay}</b> তারিখের মধ্যে প্রথম পক্ষকে নিয়মিত পরিশোধ করিবেন।`,
+        depNum > 0
+          ? `<b>জামানত / অগ্রিম টাকা:</b> দ্বিতীয় পক্ষ জামানত (Security Deposit) বাবদ <b>${depStr}</b> প্রথম পক্ষকে প্রদান করিয়াছেন এবং প্রথম পক্ষ উহা প্রাপ্ত হইয়াছেন। ঘর ছাড়িয়া দেওয়ার সময় বকেয়া ভাড়া, বিদ্যুৎ বিল বা কোনো ক্ষয়ক্ষতি থাকিলে তাহা সমন্বয় করিয়া অবশিষ্ট জামানতের টাকা বিনা সুদে ফেরত দেওয়া হইবে।`
+          : `<b>জামানত:</b> অত্র ভাড়া চুক্তির বিপরীতে কোনো অগ্রিম জামানতের টাকা প্রদান করা হয় নাই।`,
+        `<b>বিদ্যুৎ বিল:</b> ${elec}`,
+        `<b>ঘরের ব্যবহার:</b> দ্বিতীয় পক্ষ উক্ত ঘরটি কেবলমাত্র <b>${purp}</b> ব্যবহার করিবেন এবং ঘরের ভিতরে কোনো প্রকার বেআইনি, নিষিদ্ধ বা অসামাজিক কার্যকলাপ করিতে পারিবেন না।`,
+        `<b>সাব-লেট ও কাঠামোগত পরিবর্তন নিষেধ:</b> প্রথম পক্ষের লিখিত অনুমতি ব্যতীত দ্বিতীয় পক্ষ উক্ত ঘরটি অন্য কাহাকেও উপ-ভাড়া (Sub-let) দিতে বা হস্তান্তর করিতে পারিবেন না এবং ঘরের কোনো মূল কাঠামোর পরিবর্তন বা ভাঙচুর করিতে পারিবেন না।`,
+        `<b>রক্ষণাবেক্ষণ:</b> ঘরটি পরিষ্কার-পরিচ্ছন্ন ও সুষ্ঠু অবস্থায় রাখিবার দায়িত্ব দ্বিতীয় পক্ষের। দৈনন্দিন ছোটখাটো মেরামতির খরচ দ্বিতীয় পক্ষ এবং বড় ধরনের কাঠামোগত মেরামতির খরচ প্রথম পক্ষ বহন করিবেন।`,
+        `<b>চুক্তি বাতিল ও নোটিশ:</b> মেয়াদ পূর্তির পূর্বে কোনো পক্ষ চুক্তি বাতিল করিতে চাহিলে অপর পক্ষকে অন্তত <b>${notBn}</b> পূর্বে লিখিত নোটিশ প্রদান করিতে হইবে। মেয়াদ শেষে বা চুক্তি বাতিল হইলে দ্বিতীয় পক্ষ শান্তিপূর্ণভাবে ঘরের দখল প্রথম পক্ষকে বুঝাইয়া দিতে বাধ্য থাকিবেন।`
+      ];
+    }
     scheduleHtml = buildRentScheduleHtml(true);
   } else if (t === "LandSale") {
     const pTypeBn = PROP_BN[val("ls_propType") || "Land with Rubber Garden"] || esc(val("ls_propType"));
@@ -3854,6 +4118,8 @@ function applyState(st) {
   onLandKhasChange();
   onLandDealTypeChange();
   toggleRentSched();
+  if (parseDmyStrict(val("rn_start")) && parseDmyStrict(val("rn_end"))) calcRentDurationFromDates(true);
+  else updateRentDurHint(null);
   toggleVehDealMode();
   toggleLoanInt();
   updateAmountHints();
@@ -4591,12 +4857,12 @@ function clearForm(ask) {
   if (ask && !confirm("ফর্মের সব তথ্য মুছে নতুন চুক্তিনামা শুরু করতে চান?")) return;
   const isBn = curLang() === "bn";
   document.querySelectorAll("#agForm input[type='text'], #agForm input[type='number'], #agForm textarea").forEach(el => {
-    if (["agPlace","agStampVal","rn_months","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
+    if (["agPlace","agStampVal","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
     el.value = "";
   });
   document.getElementById("shopMuhuriName").value = "";
   document.getElementById("agDate").value = todayDmy();
-  document.getElementById("agStampVal").value = "100";
+  document.getElementById("agStampVal").value = "200";
   document.getElementById("agPlace").value = isBn ? "সোনামুড়া, সিপাহীজলা, ত্রিপুরা" : "Sonamura, Sepahijala, Tripura";
   document.getElementById("ls_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("rn_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
@@ -4610,6 +4876,9 @@ function clearForm(ask) {
   document.getElementById("ls_dist").value = "Sepahijala";
   document.getElementById("rn_dist").value = "Sepahijala";
   document.getElementById("rn_useSched").checked = false;
+  document.getElementById("rn_elec").value = "separate";
+  document.getElementById("rn_tempStruct").value = "temp_allowed";
+  updateRentDurHint(null);
   document.getElementById("ls_isKhas").checked = false;
   document.getElementById("ls_dealType").value = "bayna";
   document.getElementById("ls_balMode").value = "single";
