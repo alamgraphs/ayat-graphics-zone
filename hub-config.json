@@ -1,6 +1,6 @@
 {
   "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
-  "updatedAt": "2026-12-06T03:47:04.939Z",
+  "updatedAt": "2026-12-06T03:47:35.768Z",
   "hubPortals": [
     {
       "id": "csc",
@@ -228,17 +228,6 @@
         "WhatsApp Alert",
         "Cash Memo"
       ]
-    },
-    {
-      "id": "tool_1796528824238",
-      "icon": "🛠️",
-      "title": "Passport Photo",
-      "titleBn": "Passport Photo",
-      "desc": "",
-      "descBn": "",
-      "url": "photo-id.html",
-      "grad": "g-blue",
-      "tags": []
     }
   ]
 }
