@@ -1216,7 +1216,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     <div class="app-logo">📑</div>
     <div>
         <div class="app-title">Notary Affidavit Generator Pro</div>
-        <div class="app-sub">AYAT GRAPHICS ZONE · 24 Formats</div>
+        <div class="app-sub">AYAT GRAPHICS ZONE · SHOP PRO</div>
     </div>
     <div class="hdr-suite-nav">
         <a href="dashboard.html" class="hdr-suite-link">🏠 Dashboard</a>
@@ -1229,6 +1229,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     </div>
     <div class="hdr-contact"><b>ALAM HOSSAIN</b><span>📞 +91 9436925172 · ✉️ alamsnmcsc@gmail.com</span></div>
     <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান"><button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button><button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button><button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button><button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button></div>
+    <button type="button" class="btn-theme" id="langBtn" onclick="toggleLang()" title="Switch Language (English / বাংলা)">🌐 বাংলা</button>
     <button type="button" class="btn-theme" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক / লাইট মোড বদলান">🌙 ডার্ক</button>
 </div>
 
@@ -2360,10 +2361,134 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             e.preventDefault();
             const ab = document.getElementById("actionButtons");
             if (ab && ab.style.display !== "none") saveCurrent();
-            else showToast("⚠️ আগে সব আবশ্যক তথ্য পূরণ করুন", "err");
+            else showToast(L("⚠️ Please fill in all required fields first.", "⚠️ আগে সব আবশ্যক তথ্য পূরণ করুন"), "err");
         }
     });
 
+
+    // === Bilingual Switch Language Engine (Synced with Dashboard) ===
+    const LANG_KEY = "ayatHubLang_v1";
+    let _lang = (function(){
+        try { return localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en"; } catch (_) { return "en"; }
+    })();
+    function L(en, bn) { return _lang === "bn" ? bn : en; }
+    function setPh(el, en, bn) {
+        if (!el) return;
+        el.dataset.enPh = en;
+        el.dataset.bnPh = bn;
+        el.placeholder = L(en, bn);
+    }
+    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","1. New Birth Certificate (জন্ম)":"1. New Birth Certificate","2. Digital Birth Certificate (ডিজিটাল জন্ম)":"2. Digital Birth Certificate","3. Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"3. Birth Certificate Correction & Digital","4. New Death Certificate (মৃত্যু)":"4. New Death Certificate","5. Non-Study Affidavit (নন-স্টাডি)":"5. Non-Study Affidavit","6. Central OBC (সেন্ট্রাল ওবিসি)":"6. Central OBC","7. OBC Non-Creamy Layer (এনসিএল)":"7. OBC Non-Creamy Layer (NCL)","8. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"8. Same Person Affidavit","9. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"9. Vehicle Ownership Transfer","10. Lost Document Affidavit (হারানো ডকুমেন্ট)":"10. Lost Document Affidavit","11. Gap Certificate (পড়াশোনার বিরতি)":"11. Gap Certificate (Education Gap)","12. Address Proof / Residence (ঠিকানার প্রমাণ)":"12. Address Proof / Residence","13. Income Affidavit - General (সাধারণ আয়)":"13. Income Affidavit - General","14. Date of Birth Correction (জন্মতারিখ সংশোধন)":"14. Date of Birth Correction","15. Name Change Affidavit (নাম পরিবর্তন)":"15. Name Change Affidavit","16. Unmarried / Single Status (অবিবাহিত সনদ)":"16. Unmarried / Single Status","17. Unemployment Affidavit (বেকারত্ব সনদ)":"17. Unemployment Affidavit","18. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"18. Character / No Criminal Case","19. Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"19. Survival Certificate (Legal Heirs)","20. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"20. NOC Affidavit (Business / Meter / Address)","21. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"21. School Certificate / TC / Admission Register Correction","22. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"22. Panchayat ROR Correction","23. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"23. Panchayat ROR New Name Inclusion","24. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"24. Ishan Uday Scholarship (Annexure-IV)","12. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"12. Same Person Affidavit","13. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"13. Vehicle Ownership Transfer","14. Lost Document Affidavit (হারানো ডকুমেন্ট)":"14. Lost Document Affidavit","15. Gap Certificate (পড়াশোনার বিরতি)":"15. Gap Certificate","16. Address Proof / Residence (ঠিকানার প্রমাণ)":"16. Address Proof / Residence","17. Income Affidavit - General (সাধারণ আয়)":"17. Income Affidavit - General","18. Date of Birth Correction (জন্মতারিখ সংশোধন)":"18. Date of Birth Correction","19. Name Change Affidavit (নাম পরিবর্তন)":"19. Name Change Affidavit","20. Unmarried / Single Status (অবিবাহিত সনদ)":"20. Unmarried / Single Status","21. Unemployment Affidavit (বেকারত্ব সনদ)":"21. Unemployment Affidavit","22. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"22. Character / No Criminal Case","23. Survival Certificate - For Father (বাবার জন্য)":"23. Survival Certificate - For Father","24. Survival Certificate - For Mother (মায়ের জন্য)":"24. Survival Certificate - For Mother","25. Survival Certificate - Wife Applicant (স্বামীর জন্য)":"25. Survival Certificate - For Husband (Wife Applicant)","26. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"26. NOC Affidavit (Business / Meter / Address)","27. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"27. School Certificate / TC / Admission Register Correction","28. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"28. Panchayat ROR Correction","29. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"29. Panchayat ROR New Name Inclusion","30. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"30. Ishan Uday Scholarship (Annexure-IV)","1. New Birth (জন্ম)":"1. New Birth","2. Digital Birth (ডিজিটাল জন্ম)":"2. Digital Birth","3. Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"3. Birth Corr & Digital","4. New Death (মৃত্যু)":"4. New Death","5. Non-Study (নন-স্টাডি)":"5. Non-Study","6. Central OBC (ওবিসি)":"6. Central OBC","7. OBC NCL (এনসিএল)":"7. OBC NCL","8. Same Person (এক ও অভিন্ন)":"8. Same Person","9. Ownership Transfer (গাড়ি)":"9. Ownership Transfer","10. Lost Document (হারানো ডকুমেন্ট)":"10. Lost Document","11. Gap Certificate (শিক্ষা বিরতি)":"11. Gap Certificate","12. Address Proof (ঠিকানার প্রমাণ)":"12. Address Proof","13. Income General (সাধারণ আয়)":"13. Income General","14. DOB Correction (জন্মতারিখ)":"14. DOB Correction","15. Name Change (নাম পরিবর্তন)":"15. Name Change","16. Unmarried (অবিবাহিত)":"16. Unmarried","17. Unemployment (বেকারত্ব)":"17. Unemployment","18. Character / Job (চাকরি ও চরিত্র)":"18. Character / Job","19. Survival Certificate (সারভাইভাল)":"19. Survival Certificate","20. NOC Affidavit (অনাপত্তি পত্র)":"20. NOC Affidavit","21. School Correction (স্কুল সংশোধন)":"21. School Correction","22. Panchayat ROR (পঞ্চায়েত ROR)":"22. Panchayat ROR","23. Panchayat ROR New Name (ROR-এ নতুন নাম)":"23. Panchayat ROR New Name","24. Ishan Uday Scholarship (ঈশান উদয়)":"24. Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Unmarried (অবিবাহিত)":"Unmarried","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *"};
+
+    function applyLangToNode(root) {
+        if (!root) return;
+        const skipEl = (el) => {
+            if (!el || el.nodeType !== 1) return false;
+            if (el.id === "output" || el.id === "outputM" || el.id === "langBtn") return true;
+            const tn = el.tagName;
+            return tn === "SCRIPT" || tn === "STYLE" || tn === "NOSCRIPT";
+        };
+        function walk(node) {
+            if (node.nodeType === 1) {
+                if (skipEl(node)) return;
+                if ("placeholder" in node && node.placeholder) {
+                    if (node.dataset && node.dataset.enPh !== undefined && node.dataset.bnPh !== undefined) {
+                        node.placeholder = _lang === "bn" ? node.dataset.bnPh : node.dataset.enPh;
+                    } else {
+                        if (node.dataset && node.dataset.bnPh === undefined && /[\u0980-\u09FF]/.test(node.placeholder)) {
+                            const bn = node.placeholder;
+                            const tr = BN_TO_EN[bn.trim()];
+                            if (tr) { node.dataset.bnPh = bn; node.dataset.enPh = tr; }
+                        }
+                        if (node.dataset && node.dataset.enPh !== undefined) {
+                            node.placeholder = _lang === "bn" ? node.dataset.bnPh : node.dataset.enPh;
+                        }
+                    }
+                }
+                if (node.title) {
+                    if (node.dataset && node.dataset.enTitle !== undefined && node.dataset.bnTitle !== undefined) {
+                        node.title = _lang === "bn" ? node.dataset.bnTitle : node.dataset.enTitle;
+                    } else {
+                        if (node.dataset && node.dataset.bnTitle === undefined && /[\u0980-\u09FF]/.test(node.title)) {
+                            const bn = node.title;
+                            const tr = BN_TO_EN[bn.trim()];
+                            if (tr) { node.dataset.bnTitle = bn; node.dataset.enTitle = tr; }
+                        }
+                        if (node.dataset && node.dataset.enTitle !== undefined) {
+                            node.title = _lang === "bn" ? node.dataset.bnTitle : node.dataset.enTitle;
+                        }
+                    }
+                }
+                for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+            } else if (node.nodeType === 3) {
+                if (node._enRaw !== undefined && node._bnRaw !== undefined) {
+                    node.nodeValue = _lang === "bn" ? node._bnRaw : node._enRaw;
+                } else if (/[\u0980-\u09FF]/.test(node.nodeValue || "")) {
+                    const raw = node.nodeValue;
+                    const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                    if (m && m[2]) {
+                        const tr = BN_TO_EN[m[2]];
+                        if (tr) {
+                            node._bnRaw = raw;
+                            node._enRaw = m[1] + tr + m[3];
+                            node.nodeValue = _lang === "bn" ? node._bnRaw : node._enRaw;
+                        }
+                    }
+                }
+            }
+        }
+        walk(root);
+    }
+
+    function applyLang() {
+        document.documentElement.lang = _lang;
+        const lb = document.getElementById("langBtn");
+        if (lb) lb.textContent = _lang === "en" ? "🌐 বাংলা" : "🌐 English";
+        applyLangToNode(document.body);
+        if (typeof syncThemeBtn === "function") syncThemeBtn();
+        if (typeof syncSidePanelUI === "function") syncSidePanelUI();
+        if (typeof syncLeftWideBtn === "function") syncLeftWideBtn();
+        if (typeof syncOnlineBtnUI === "function") syncOnlineBtnUI();
+        if (typeof updateHistorySelectUI === "function") updateHistorySelectUI();
+        if (typeof syncEasyDates === "function") syncEasyDates();
+        const sdm = document.getElementById("btnSheetDeleteMode");
+        if (sdm && typeof _sheetDeleteMode !== "undefined") {
+            sdm.textContent = _sheetDeleteMode ? L("✕ Hide Delete", "✕ ডিলিট বন্ধ") : "⚙️";
+            sdm.title = _sheetDeleteMode ? L("Hide delete buttons", "ডিলিট অপশন লুকান") : L("Show online file delete buttons", "অনলাইন ফাইল ডিলিট অপশন দেখান");
+        }
+
+        if (typeof syncAffUI === "function") syncAffUI();
+        if (typeof updateSpouseRequirement === "function") updateSpouseRequirement();
+        if (typeof onBcIssuerTypeChange === "function") onBcIssuerTypeChange();
+        if (typeof onRnBirthTypeChange === "function") onRnBirthTypeChange();
+        if (typeof renumberSp === "function") renumberSp();
+        if (typeof renumberSvDeceased === "function") renumberSvDeceased();
+        if (typeof updateAllCorrRowPlaceholders === "function") updateAllCorrRowPlaceholders();
+        const paLeg = document.getElementById("presentAddressLegend");
+        if (paLeg) {
+            const t = document.getElementById("affidavitType") ? document.getElementById("affidavitType").value : "";
+            paLeg.textContent = (t === "OwnershipTransfer") ? L("Seller's Address", "বিক্রেতার ঠিকানা (Seller's Address)") : L("Present Address", "Present Address (বর্তমান ঠিকানা)");
+        }
+        const ageInp = document.getElementById("age");
+        if (ageInp && document.getElementById("affidavitType") && document.getElementById("affidavitType").value === "IshanUday") {
+            ageInp.placeholder = L("Optional", "ঐচ্ছিক (Optional)");
+        }
+
+        if (typeof renderHistory === "function") renderHistory();
+        if (typeof renderSheetList === "function") renderSheetList();
+        if (typeof refresh === "function") refresh();
+    }
+
+    function toggleLang() {
+        _lang = _lang === "en" ? "bn" : "en";
+        try { localStorage.setItem(LANG_KEY, _lang); } catch (_) {}
+        applyLang();
+        showToast(_lang === "en" ? "🌐 Switched to English" : "🌐 বাংলা ভাষায় পরিবর্তন করা হয়েছে", "info");
+    }
+    window._setHubLang = function(nl) {
+        _lang = nl === "bn" ? "bn" : "en";
+        applyLang();
+    };
 
     // === Common helpers ===
     function val(id){ const e = document.getElementById(id); return e ? e.value.trim() : ''; }
@@ -2429,7 +2554,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             const wrap = document.createElement('div'); wrap.className = 'easy-date';
             const inp = document.createElement('input');
             inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 10;
-            inp.placeholder = 'DD / MM / YYYY  (যেমন 15/08/1995)';
+            setPh(inp, 'DD / MM / YYYY  (e.g. 15/08/1995)', 'DD / MM / YYYY  (যেমন 15/08/1995)');
             const hint = document.createElement('div'); hint.className = 'easy-date-hint';
             wrap.appendChild(inp); wrap.appendChild(hint);
             const row = sd.parentElement;
@@ -2449,19 +2574,19 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 inp.value = out;
                 if (digits.length < 8) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show(digits.length ? 'সংখ্যা লিখতে থাকুন…  (দিন / মাস / সাল)' : '', '');
+                    show(digits.length ? L('Keep typing… (DD / MM / YYYY)', 'সংখ্যা লিখতে থাকুন…  (দিন / মাস / সাল)') : '', '');
                     return;
                 }
                 const dd = +digits.slice(0, 2), mm = +digits.slice(2, 4), yy = +digits.slice(4);
                 const dim = new Date(yy, mm, 0).getDate();
                 if (mm < 1 || mm > 12 || dd < 1 || dd > dim) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show('❌ তারিখ ঠিক নয়, আবার দেখুন', 'bad');
+                    show(L('❌ Invalid date, please check again', '❌ তারিখ ঠিক নয়, আবার দেখুন'), 'bad');
                     return;
                 }
                 if (yy < minY || yy > maxY) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show('❌ সাল ' + minY + ' থেকে ' + maxY + ' এর মধ্যে হতে হবে', 'bad');
+                    show(L('❌ Year must be between ' + minY + ' and ' + maxY, '❌ সাল ' + minY + ' থেকে ' + maxY + ' এর মধ্যে হতে হবে'), 'bad');
                     return;
                 }
                 const p = n => (n < 10 ? '0' : '') + n;
@@ -2493,6 +2618,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         syncEasyDates();
         applyLayoutFit();
         syncAutoShopSyncBtn();
+        applyLang();
         loadFromSheet(true);
         _pollTimer = setInterval(() => {
             if (_autoPollOn && !document.hidden) {
@@ -2551,6 +2677,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         el.querySelector('.sp-correct').value = p.correct || '';
         (p.rows && p.rows.length ? p.rows : [{}]).forEach(r => addSpRow(el, r.wrong, r.doc, r.owner, r.ownerName));
         spRelChanged(el.querySelector('.sp-rel'), true);
+        applyLangToNode(el);
         renumberSp();
     }
     function addSpRow(person, wrong, doc, owner, ownerName) {
@@ -2569,6 +2696,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         row.querySelector('.sp-owner-name').value = ownerName || '';
         spOwnerChanged(row.querySelector('.sp-owner'), true);
         box.appendChild(row);
+        applyLangToNode(row);
     }
     function spOwnerChanged(sel, silent) {
         const row = sel.closest('.sp-row');
@@ -2643,7 +2771,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function renumberSp() {
         const all = document.querySelectorAll('#spPersons .sp-person');
         all.forEach((el, i) => {
-            el.querySelector('.sp-title').textContent = '👤 ব্যক্তি ' + (i + 1);
+            el.querySelector('.sp-title').textContent = L('👤 Person ', '👤 ব্যক্তি ') + (i + 1);
             el.querySelector('.sp-del').style.display = all.length > 1 ? '' : 'none';
             const cpBtn = el.querySelector('.sp-copy-doc');
             if (cpBtn) cpBtn.style.display = i > 0 ? '' : 'none';
@@ -2745,13 +2873,13 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (issWrap) issWrap.style.display = isHome ? 'none' : '';
         if (homeWrap) homeWrap.style.display = isHome ? '' : 'none';
         if (lbl) {
-            lbl.innerHTML = 'Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে) <span style="color:red;">*</span>';
+            lbl.innerHTML = L('Hospital Name (Issuing Hospital)', 'Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)') + ' <span style="color:red;">*</span>';
         }
         if (inp) {
             inp.placeholder = 'e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital';
         }
-        if (panLbl) panLbl.innerHTML = isHome ? 'Panchayat / Council Name (পঞ্চায়েত) <span style="color:red;">*</span>' : 'Panchayat / Council Name (ঐচ্ছিক)';
-        if (blkLbl) blkLbl.innerHTML = isHome ? 'Block / Sub-Division Name (ব্লক) <span style="color:red;">*</span>' : 'Block / Sub-Division Name (ঐচ্ছিক)';
+        if (panLbl) panLbl.innerHTML = isHome ? L('Panchayat / Council Name', 'Panchayat / Council Name (পঞ্চায়েত)') + ' <span style="color:red;">*</span>' : L('Panchayat / Council Name (Optional)', 'Panchayat / Council Name (ঐচ্ছিক)');
+        if (blkLbl) blkLbl.innerHTML = isHome ? L('Block / Sub-Division Name', 'Block / Sub-Division Name (ব্লক)') + ' <span style="color:red;">*</span>' : L('Block / Sub-Division Name (Optional)', 'Block / Sub-Division Name (ঐচ্ছিক)');
         toggleBcSameAddr();
         bcChanged();
     }
@@ -2823,29 +2951,30 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         row.querySelector('.bc-correct').value = it.correct || '';
         updateBcRowUI(row);
         box.appendChild(row);
+        applyLangToNode(row);
     }
     function updateBcRowUI(row) {
         const fv = row.querySelector('.bc-field').value;
         const w = row.querySelector('.bc-wrong');
         const c = row.querySelector('.bc-correct');
         if (fv === 'dob') {
-            w.placeholder = 'ভুল জন্মতারিখ (DD/MM/YYYY) *';
-            c.placeholder = 'সঠিক জন্মতারিখ (DD/MM/YYYY) *';
+            setPh(w, 'Wrong DOB (DD/MM/YYYY) *', 'ভুল জন্মতারিখ (DD/MM/YYYY) *');
+            setPh(c, 'Correct DOB (DD/MM/YYYY) *', 'সঠিক জন্মতারিখ (DD/MM/YYYY) *');
             w.maxLength = 10; c.maxLength = 10;
             w.inputMode = 'numeric'; c.inputMode = 'numeric';
         } else if (fv === 'pin_code') {
-            w.placeholder = 'ভুল পিন কোড (৬ ডিজিট, যেমন: 799131) *';
-            c.placeholder = 'সঠিক পিন কোড (৬ ডিজিট) *';
+            setPh(w, 'Wrong PIN Code (6 digits, e.g. 799131) *', 'ভুল পিন কোড (৬ ডিজিট, যেমন: 799131) *');
+            setPh(c, 'Correct PIN Code (6 digits) *', 'সঠিক পিন কোড (৬ ডিজিট) *');
             w.maxLength = 6; c.maxLength = 6;
             w.inputMode = 'numeric'; c.inputMode = 'numeric';
         } else if (fv === 'address') {
-            w.placeholder = 'ভুল ঠিকানা (Birth Certificate-এ যেমন আছে) *';
-            c.placeholder = 'সঠিক ঠিকানা *';
+            setPh(w, 'Wrong Address (as in Birth Certificate) *', 'ভুল ঠিকানা (Birth Certificate-এ যেমন আছে) *');
+            setPh(c, 'Correct Address *', 'সঠিক ঠিকানা *');
             w.maxLength = 240; c.maxLength = 240;
             w.inputMode = 'text'; c.inputMode = 'text';
         } else {
-            w.placeholder = 'ভুল নাম (Birth Certificate-এ যেমন আছে) *';
-            c.placeholder = 'সঠিক নাম *';
+            setPh(w, 'Wrong Name (as in Birth Certificate) *', 'ভুল নাম (Birth Certificate-এ যেমন আছে) *');
+            setPh(c, 'Correct Name *', 'সঠিক নাম *');
             w.maxLength = 120; c.maxLength = 120;
             w.inputMode = 'text'; c.inputMode = 'text';
         }
@@ -2932,9 +3061,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const sameWrap = document.getElementById('rnSamePanWrap');
         const sameChk = document.getElementById('rn_samePan');
         if (lbl) lbl.innerHTML = (isHome
-            ? 'Issuing Panchayat / Council Name (কোন গ্রাম পঞ্চায়েত থেকে Birth Certificate দেওয়া হয়েছে)'
-            : 'Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)') + ' <span style="color:red;">*</span>';
-        if (inp) inp.placeholder = isHome ? 'e.g. Sonapur / Urmai (পঞ্চায়েতের নাম)' : 'e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital';
+            ? L('Issuing Panchayat / Council Name (Birth Certificate)', 'Issuing Panchayat / Council Name (কোন গ্রাম পঞ্চায়েত থেকে Birth Certificate দেওয়া হয়েছে)')
+            : L('Hospital Name (Issuing Hospital)', 'Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)')) + ' <span style="color:red;">*</span>';
+        if (inp) setPh(inp, isHome ? 'e.g. Sonapur / Urmai (Panchayat Name)' : 'e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital', isHome ? 'e.g. Sonapur / Urmai (পঞ্চায়েতের নাম)' : 'e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital');
         if (sel) sel.style.display = isHome ? '' : 'none';
         if (sameWrap) sameWrap.style.display = isHome ? 'flex' : 'none';
         if (!isHome && sameChk && sameChk.checked) {
@@ -3050,14 +3179,20 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         row.querySelector('.sc-correct').value = it.correct || '';
         updateCorrRowPlaceholders(row, 'sc');
         box.appendChild(row);
+        applyLangToNode(row);
+    }
+    function updateAllCorrRowPlaceholders() {
+        document.querySelectorAll("#bcItems .bc-row").forEach(r => updateBcRowUI(r));
+        document.querySelectorAll("#scItems .sc-row").forEach(r => updateCorrRowPlaceholders(r, "sc"));
+        document.querySelectorAll("#rorItems .ror-row").forEach(r => updateRorRowUI(r));
     }
     function updateCorrRowPlaceholders(row, pre) {
         const fv = row.querySelector('.' + pre + '-field').value;
         const w = row.querySelector('.' + pre + '-wrong');
         const c = row.querySelector('.' + pre + '-correct');
         const isDob = fv === 'dob';
-        w.placeholder = isDob ? 'ভুল জন্মতারিখ (DD/MM/YYYY) *' : (pre === 'sc' ? 'ভুল নাম (স্কুল রেকর্ডে যেমন আছে) *' : 'ভুল নাম (ROR-এ যেমন আছে) *');
-        c.placeholder = isDob ? 'সঠিক জন্মতারিখ (DD/MM/YYYY) *' : 'সঠিক নাম *';
+        setPh(w, isDob ? 'Wrong DOB (DD/MM/YYYY) *' : (pre === 'sc' ? 'Wrong Name (as in School Record) *' : 'Wrong Name (as in ROR) *'), isDob ? 'ভুল জন্মতারিখ (DD/MM/YYYY) *' : (pre === 'sc' ? 'ভুল নাম (স্কুল রেকর্ডে যেমন আছে) *' : 'ভুল নাম (ROR-এ যেমন আছে) *'));
+        setPh(c, isDob ? 'Correct DOB (DD/MM/YYYY) *' : 'Correct Name *', isDob ? 'সঠিক জন্মতারিখ (DD/MM/YYYY) *' : 'সঠিক নাম *');
         w.maxLength = isDob ? 10 : 120;
         c.maxLength = isDob ? 10 : 120;
         w.inputMode = isDob ? 'numeric' : 'text';
@@ -3204,6 +3339,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         row.querySelector('.ror-correct-bn').value = it.correctBn || '';
         updateRorRowUI(row);
         box.appendChild(row);
+        applyLangToNode(row);
     }
     function updateRorRowUI(row) {
         updateCorrRowPlaceholders(row, 'ror');
@@ -3213,11 +3349,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const c = row.querySelector('.ror-correct');
         const bn = row.querySelector('.ror-correct-bn');
         if (isDob) {
-            w.placeholder = 'ভুল জন্মতারিখ (DD/MM/YYYY বা XX/XX/1990) *';
+            setPh(w, 'Wrong DOB (DD/MM/YYYY or XX/XX/1990) *', 'ভুল জন্মতারিখ (DD/MM/YYYY বা XX/XX/1990) *');
             w.inputMode = 'text';
         } else {
-            w.placeholder = 'ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *';
-            c.placeholder = 'সঠিক নাম (ইংরেজি) *';
+            setPh(w, 'Wrong Name (as in ROR — English or Bengali) *', 'ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *');
+            setPh(c, 'Correct Name (English) *', 'সঠিক নাম (ইংরেজি) *');
         }
         if (bn) {
             bn.style.display = isDob ? 'none' : '';
@@ -3398,6 +3534,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         el.querySelector('.sv-gname').value = d.gName || '';
         el.querySelector('.sv-dod').value = d.dod || '';
         el.querySelector('.sv-nocert').checked = !!d.noCert;
+        applyLangToNode(el);
         return el;
     }
 
@@ -3448,7 +3585,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             c.classList.toggle('primary', i === 0);
             const relSel = c.querySelector('.sv-rel');
             const relTxt = relSel.options[relSel.selectedIndex] ? relSel.options[relSel.selectedIndex].text : '';
-            c.querySelector('.sv-card-title').textContent = (i === 0 ? '⭐ প্রধান মৃত ব্যক্তি ১: ' : `🕊️ মৃত ব্যক্তি ${i + 1}: `) + relTxt;
+            c.querySelector('.sv-card-title').textContent = (i === 0 ? L('⭐ Primary Deceased #1: ', '⭐ প্রধান মৃত ব্যক্তি ১: ') : L(`🕊️ Deceased #${i + 1}: `, `🕊️ মৃত ব্যক্তি ${i + 1}: `)) + relTxt;
             c.querySelector('.sv-del').style.display = cards.length > 1 ? '' : 'none';
             c.querySelector('.sv-up').style.display = i > 0 ? '' : 'none';
             c.querySelector('.sv-dn').style.display = i < cards.length - 1 ? '' : 'none';
@@ -3510,6 +3647,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         row.querySelector('.sv-h-rel').value = h.rel || '';
         row.querySelector('.sv-h-age').value = h.age || '';
         box.appendChild(row);
+        applyLangToNode(row);
     }
 
     function renderSvHeirs(arr) {
@@ -3592,10 +3730,10 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     // === AFFIDAVIT ===
     // === AFFIDAVIT TYPE GROUPS ===
     const AFF_GROUPS = {
-        NonStudy: [["NonStudyBen","Bengali (বাংলা)"],["NonStudyEng","English (ইংরেজি)"],["NonStudyThumb","Thumb (টিপসই)"]],
-        OBC:      [["OBCSelf","Self (নিজের)"],["OBCParents","For Child (সন্তানের)"]],
-        OBCNCL:   [["OBCNCLSelf","Self (নিজের)"],["OBCNCLParents","For Child (সন্তানের)"]],
-        Survival: [["SurvivalFather","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)"],["SurvivalMother","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)"],["SurvivalWife","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)"]]
+        NonStudy: [["NonStudyBen","Bengali","Bengali (বাংলা)"],["NonStudyEng","English","English (ইংরেজি)"],["NonStudyThumb","Thumb Impression","Thumb (টিপসই)"]],
+        OBC:      [["OBCSelf","Self","Self (নিজের)"],["OBCParents","For Child","For Child (সন্তানের)"]],
+        OBCNCL:   [["OBCNCLSelf","Self","Self (নিজের)"],["OBCNCLParents","For Child","For Child (সন্তানের)"]],
+        Survival: [["SurvivalFather","For Father (Child Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)"],["SurvivalMother","For Mother (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)"],["SurvivalWife","For Husband (Wife Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)"]]
     };
     function affGroupOf(t) { for (const g in AFF_GROUPS) if (AFF_GROUPS[g].some(v => v[0] === t)) return g; return t; }
     function syncAffUI() {
@@ -3603,7 +3741,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         document.getElementById("affidavitGroup").value = g;
         const wrap = document.getElementById("affVariantWrap"), sel = document.getElementById("affidavitVariant");
         if (AFF_GROUPS[g]) {
-            sel.innerHTML = AFF_GROUPS[g].map(v => `<option value="${v[0]}">${v[1]}</option>`).join("");
+            sel.innerHTML = AFF_GROUPS[g].map(v => `<option value="${v[0]}">${L(v[1], v[2])}</option>`).join("");
             sel.value = t; wrap.style.display = "block";
         } else { wrap.style.display = "none"; }
     }
@@ -3708,7 +3846,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         document.getElementById("birthCorrSection").style.display = (type === "BirthCorrDigital") ? "block" : "none";
         document.getElementById("ishanUdaySection").style.display = (type === "IshanUday") ? "block" : "none";
         const paLeg = document.getElementById("presentAddressLegend");
-        if (paLeg) paLeg.textContent = (type === "OwnershipTransfer") ? "বিক্রেতার ঠিকানা (Seller's Address)" : "Present Address (বর্তমান ঠিকানা)";
+        if (paLeg) paLeg.textContent = (type === "OwnershipTransfer") ? L("Seller's Address", "বিক্রেতার ঠিকানা (Seller's Address)") : L("Present Address", "Present Address (বর্তমান ঠিকানা)");
 
         const dobWrapper = document.getElementById("dobWrapper");
         const ageInput = document.getElementById("age");
@@ -3745,7 +3883,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             ageInput.readOnly = false; ageInput.style.backgroundColor = "#fff"; ageInput.placeholder = "Age (e.g. 39)";
         } else if (type === "IshanUday") {
             dobWrapper.style.display = "none";
-            ageInput.readOnly = false; ageInput.style.backgroundColor = "#fff"; ageInput.placeholder = "ঐচ্ছিক (Optional)";
+            ageInput.readOnly = false; ageInput.style.backgroundColor = "#fff"; setPh(ageInput, "Optional", "ঐচ্ছিক (Optional)");
             const iuSel = document.getElementById("iu_parentRole");
             if (iuSel) iuSel.value = (document.getElementById("gender").value === "Female") ? "mother" : "father";
         } else {
@@ -3784,8 +3922,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function PO(v){ return v ? `P.O. ${v}, ` : ""; }
     function PIN(v){ return v ? `, Pin-${v}` : ""; }
     function updatePoPinUI(){
-        const r = poPinRequired(), m = r ? " *" : " (ঐচ্ছিক)";
-        ["p","ot"].forEach(q => { const a = document.getElementById(q+"_po"), b = document.getElementById(q+"_pin"); if(a) a.placeholder = "P.O." + m; if(b) b.placeholder = "PIN Code" + m; });
+        const r = poPinRequired();
+        ["p","ot"].forEach(q => { const a = document.getElementById(q+"_po"), b = document.getElementById(q+"_pin"); if(a) setPh(a, "P.O." + (r ? " *" : " (Optional)"), "P.O." + (r ? " *" : " (ঐচ্ছিক)")); if(b) setPh(b, "PIN Code" + (r ? " *" : " (Optional)"), "PIN Code" + (r ? " *" : " (ঐচ্ছিক)")); });
     }
     function isNonStudy(){ return document.getElementById("affidavitType").value.indexOf("NonStudy") === 0; }
     function isUnmarriedAff(){ return document.getElementById("affidavitType").value === "Unmarried"; }
@@ -3847,10 +3985,10 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const hideSpouse = isUnmarriedAff() || (isNonStudy() && gender === "Male") || isFemaleUnmarried();
         document.getElementById("spouseName").parentElement.style.display = hideSpouse ? "none" : "";
         if (hideSpouse) document.getElementById("spouseName").value = "";
-        document.getElementById("spouseLabel").innerHTML = (gender === "Female" ? 'Spouse Name (স্বামীর নাম)' : 'Spouse Name (স্ত্রীর নাম)') + (sp ? star : ' (Optional)');
-        document.getElementById("spouseName").placeholder = sp ? (gender === "Female" ? "অবশ্যই স্বামীর নাম লিখুন" : "অবশ্যই স্ত্রীর নাম লিখুন") : "স্বামী/স্ত্রীর নাম (ঐচ্ছিক)";
+        document.getElementById("spouseLabel").innerHTML = (gender === "Female" ? L("Husband's Name", "Spouse Name (স্বামীর নাম)") : L("Wife's Name", "Spouse Name (স্ত্রীর নাম)")) + (sp ? star : ' (Optional)');
+        setPh(document.getElementById("spouseName"), sp ? (gender === "Female" ? "Enter Husband's Name (Required)" : "Enter Wife's Name (Required)") : "Spouse Name (Optional)", sp ? (gender === "Female" ? "অবশ্যই স্বামীর নাম লিখুন" : "অবশ্যই স্ত্রীর নাম লিখুন") : "স্বামী/স্ত্রীর নাম (ঐচ্ছিক)");
         document.getElementById("fatherLabel").innerHTML = "Father's Name" + (fa ? star : ' (Optional)');
-        document.getElementById("fatherName").placeholder = fa ? "বাবার নাম (বাধ্যতামূলক)" : "বাবার নাম (ঐচ্ছিক)";
+        setPh(document.getElementById("fatherName"), fa ? "Father's Name (Required)" : "Father's Name (Optional)", fa ? "বাবার নাম (বাধ্যতামূলক)" : "বাবার নাম (ঐচ্ছিক)");
         generateDraft();
     }
 
@@ -5304,14 +5442,14 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
         // Validations (with exact Bengali missing field list)
         const miss = [];
-        if (!nameVal) miss.push("আবেদনকারীর নাম");
-        if (!affidavitType.includes("OBC") && affidavitType !== "IshanUday" && !(dDayVal && dMonthVal && dYearVal)) miss.push("জন্মতারিখ");
-        if (affidavitType !== "IshanUday" && (!ageRaw || !(ageVal >= 18))) miss.push("বয়স (১৮+)");
-        if (fatherRequired() && !fatherVal) miss.push("বাবার নাম");
-        if (spouseRequired() && !spouseVal) miss.push("স্বামী/স্ত্রীর নাম");
-        if (!professionVal) miss.push("পেশা");
-        const _paLbl = affidavitType === "OwnershipTransfer" ? "বিক্রেতার" : "বর্তমান";
-        if (!p_villVal) miss.push(_paLbl + " গ্রাম/ওয়ার্ড");
+        if (!nameVal) miss.push(L("Applicant's Name", "আবেদনকারীর নাম"));
+        if (!affidavitType.includes("OBC") && affidavitType !== "IshanUday" && !(dDayVal && dMonthVal && dYearVal)) miss.push(L("Date of Birth", "জন্মতারিখ"));
+        if (affidavitType !== "IshanUday" && (!ageRaw || !(ageVal >= 18))) miss.push(L("Age (18+)", "বয়স (১৮+)"));
+        if (fatherRequired() && !fatherVal) miss.push(L("Father's Name", "বাবার নাম"));
+        if (spouseRequired() && !spouseVal) miss.push(L("Spouse Name", "স্বামী/স্ত্রীর নাম"));
+        if (!professionVal) miss.push(L("Profession", "পেশা"));
+        const _paLbl = affidavitType === "OwnershipTransfer" ? L("Seller's", "বিক্রেতার") : L("Present", "বর্তমান");
+        if (!p_villVal) miss.push(_paLbl + L(" Vill/Ward", " গ্রাম/ওয়ার্ড"));
         if (poPinRequired() && !p_poVal) miss.push(_paLbl + " P.O.");
         if (!p_psVal) miss.push(_paLbl + " P.S.");
         if (poPinRequired() && !p_pinVal) miss.push(_paLbl + " PIN");
@@ -5320,61 +5458,61 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (affidavitType === "Birth" || affidavitType.includes("DigiBirth")) {
             const pobType = document.getElementById("pobType").value;
             if (pobType === "Hospital" && affidavitType.includes("DigiBirth")) {
-                if (!document.getElementById("hospitalName").value.trim()) miss.push("হাসপাতালের নাম");
+                if (!document.getElementById("hospitalName").value.trim()) miss.push(L("Hospital Name", "হাসপাতালের নাম"));
             } else {
-                if (!document.getElementById("b_vill").value.trim()) miss.push("জন্মস্থানের গ্রাম");
-                if (!document.getElementById("b_po").value.trim()) miss.push("জন্মস্থানের P.O.");
-                if (!document.getElementById("b_ps").value.trim()) miss.push("জন্মস্থানের P.S.");
-                if (!document.getElementById("b_pin").value.trim()) miss.push("জন্মস্থানের PIN");
-                if (!document.getElementById("auth1_name").value.trim()) miss.push("পঞ্চায়েত/কাউন্সিল");
-                if (!document.getElementById("auth2_name").value.trim()) miss.push("ব্লক/সাব-ডিভিশন");
+                if (!document.getElementById("b_vill").value.trim()) miss.push(L("Birth Place Vill/Ward", "জন্মস্থানের গ্রাম"));
+                if (!document.getElementById("b_po").value.trim()) miss.push(L("Birth Place P.O.", "জন্মস্থানের P.O."));
+                if (!document.getElementById("b_ps").value.trim()) miss.push(L("Birth Place P.S.", "জন্মস্থানের P.S."));
+                if (!document.getElementById("b_pin").value.trim()) miss.push(L("Birth Place PIN", "জন্মস্থানের PIN"));
+                if (!document.getElementById("auth1_name").value.trim()) miss.push(L("Panchayat/Council", "পঞ্চায়েত/কাউন্সিল"));
+                if (!document.getElementById("auth2_name").value.trim()) miss.push(L("Block/Sub-Division", "ব্লক/সাব-ডিভিশন"));
             }
             if (kChild) {
-                if (!childNameVal) miss.push("সন্তানের নাম");
-                if (!(c_dDay && c_dMonth && c_dYear)) miss.push("সন্তানের জন্মতারিখ");
+                if (!childNameVal) miss.push(L("Child's Name", "সন্তানের নাম"));
+                if (!(c_dDay && c_dMonth && c_dYear)) miss.push(L("Child's DOB", "সন্তানের জন্মতারিখ"));
             }
             if (affidavitType.includes("DigiBirth")) {
-                if (!document.getElementById("oldRegNo").value.trim()) miss.push("পুরনো Reg No");
+                if (!document.getElementById("oldRegNo").value.trim()) miss.push(L("Registration No.", "পুরনো Reg No"));
                 if (!(document.getElementById("regDay").value && document.getElementById("regMonth").value && document.getElementById("regYear").value)) miss.push("Reg Date");
             }
         } else if (affidavitType === "Death") {
-            if (!document.getElementById("decName").value.trim()) miss.push("মৃত ব্যক্তির নাম");
-            if (!document.getElementById("decGuardianName").value.trim()) miss.push("মৃত ব্যক্তির অভিভাবক");
-            if (!document.getElementById("dodDay").value) miss.push("মৃত্যুর তারিখ");
-            if (!document.getElementById("podPrefix").value.trim()) miss.push("মৃত্যুর স্থান");
-            if (!document.getElementById("d_vill").value.trim() || !document.getElementById("d_po").value.trim() || !document.getElementById("d_ps").value.trim() || !document.getElementById("d_pin").value.trim()) miss.push("মৃত্যুর স্থানের ঠিকানা");
-            if (!document.getElementById("auth1_name").value.trim() || !document.getElementById("auth2_name").value.trim()) miss.push("Authority তথ্য");
+            if (!document.getElementById("decName").value.trim()) miss.push(L("Deceased's Name", "মৃত ব্যক্তির নাম"));
+            if (!document.getElementById("decGuardianName").value.trim()) miss.push(L("Deceased's Guardian", "মৃত ব্যক্তির অভিভাবক"));
+            if (!document.getElementById("dodDay").value) miss.push(L("Date of Death", "মৃত্যুর তারিখ"));
+            if (!document.getElementById("podPrefix").value.trim()) miss.push(L("Place of Death", "মৃত্যুর স্থান"));
+            if (!document.getElementById("d_vill").value.trim() || !document.getElementById("d_po").value.trim() || !document.getElementById("d_ps").value.trim() || !document.getElementById("d_pin").value.trim()) miss.push(L("Place of Death Address", "মৃত্যুর স্থানের ঠিকানা"));
+            if (!document.getElementById("auth1_name").value.trim() || !document.getElementById("auth2_name").value.trim()) miss.push(L("Local Authority Details", "Authority তথ্য"));
         } else if (affidavitType.includes("OBC")) {
-            if (!document.getElementById("obcCommunity").value.trim()) miss.push("সাব-কাস্ট");
-            if (!document.getElementById("obcIncomeNum").value.trim() || !document.getElementById("obcIncomeWords").value.trim()) miss.push("বার্ষিক আয়");
-            if (affidavitType.includes("Parents") && !childNameVal) miss.push("সন্তানের নাম");
+            if (!document.getElementById("obcCommunity").value.trim()) miss.push(L("Community / Sub-Caste", "সাব-কাস্ট"));
+            if (!document.getElementById("obcIncomeNum").value.trim() || !document.getElementById("obcIncomeWords").value.trim()) miss.push(L("Annual Family Income", "বার্ষিক আয়"));
+            if (affidavitType.includes("Parents") && !childNameVal) miss.push(L("Child's Name", "সন্তানের নাম"));
         }
 
-        if (affidavitType === "SamePerson" && !spPersonsValid()) miss.push("Same Person-এর সঠিক ও ভুল নাম/ডকুমেন্ট");
-        if (affidavitType === "OwnershipTransfer" && !otValid()) miss.push("গাড়ি ও ক্রেতার সম্পূর্ণ তথ্য");
-        if (affidavitType === "LostDoc" && (!val("ld_docName") || !isValidIsoDate4(val("ld_date")) || !val("ld_place"))) miss.push("হারানো ডকুমেন্টের নাম, তারিখ ও স্থান");
-        if (affidavitType === "GapCert" && (!val("gc_lastExam") || !val("gc_passYear") || !val("gc_institution") || !val("gc_fromYear") || !val("gc_toYear") || !val("gc_reason"))) miss.push("শিক্ষা বিরতির সম্পূর্ণ তথ্য");
-        if (affidavitType === "AddressProof" && (!val("ap_years") || !val("ap_purpose"))) miss.push("বসবাসের সময়কাল ও উদ্দেশ্য");
-        if (affidavitType === "IncomeGen" && (!val("ig_amount") || !val("ig_words") || !val("ig_source") || !val("ig_purpose"))) miss.push("আয়ের পরিমাণ, উৎস ও উদ্দেশ্য");
-        if (affidavitType === "DobCorrection" && (!/^\d{2}\/\d{2}\/\d{4}$/.test(val("dc_wrongDob")) || !val("dc_wrongDoc") || !val("dc_proofDoc"))) miss.push("ভুল জন্মতারিখ (DD/MM/YYYY) ও ডকুমেন্টের নাম");
-        if (affidavitType === "NameChange" && (!val("nc_oldName") || !val("nc_newName"))) miss.push("আগের নাম ও নতুন নাম");
-        if (affidavitType === "Unmarried" && !val("um_purpose")) miss.push("অবিবাহিত সনদের উদ্দেশ্য");
-        if (affidavitType === "Unemployment" && !val("ue_purpose")) miss.push("বেকারত্ব সনদের উদ্দেশ্য");
-        if (affidavitType === "FirstJob" && !val("fj_dept")) miss.push("দপ্তর বা প্রতিষ্ঠানের নাম");
-        if (isSurvivalType(affidavitType) && !svDeceasedValid()) miss.push("মৃত ব্যক্তিদের নাম, অভিভাবক ও তারিখ (DD/MM/YYYY)");
-        if (isSurvivalType(affidavitType) && !svHeirsValid()) miss.push("সব জীবিত ওয়ারিশের নাম, সম্পর্ক ও বয়স");
-        if (affidavitType === "RentNOC" && (!val("noc_benName") || !val("noc_benRel") || !nocPurposeVal())) miss.push("NOC প্রাপকের নাম, সম্পর্ক ও উদ্দেশ্য");
-        if (affidavitType === "SchoolCorr" && ((val("sc_for") !== "self" && !val("sc_studentName")) || !scDocTypeVal() || !scItemsValid())) miss.push("স্কুল সংশোধনের তথ্য (শিক্ষার্থীর নাম / ভুল ও সঠিক তথ্য)");
-        if (affidavitType === "PanchayatROR" && ((val("ror_for") !== "self" && !val("ror_memberName")) || !val("ror_panchayat") || !val("ror_block") || !rorItemsValid())) miss.push("পঞ্চায়েত ROR সংশোধনের তথ্য (সদস্যের নাম / পঞ্চায়েত / ব্লক / ভুল ও সঠিক তথ্য)");
-        if (affidavitType === "PanchayatRORNew" && ((val("rn_for") !== "self" && (!val("rn_childName") || !isValidDmyDate(val("rn_childDob")))) || !val("rn_panchayat") || !val("rn_block") || !val("rn_issuerName") || !val("rn_regNo") || !isValidDmyDate(val("rn_regDate")) || !rnReasonVal())) miss.push("পঞ্চায়েত ROR নতুন নামের তথ্য (সন্তানের তথ্য / পঞ্চায়েত / ব্লক / ইস্যুকারী / রেজিস্ট্রেশন নম্বর ও তারিখ)");
-        if (affidavitType === "IshanUday" && !val("iu_candidateName")) miss.push("প্রার্থীর নাম (Candidate Name)");
-        if (affidavitType === "BirthCorrDigital" && ((val("bc_for") !== "self" && (!val("bc_holderName") || !isValidDmyDate(val("bc_holderDob")))) || (val("bc_issuerPlaceType") === "Home" ? (!val("bc_panchayat") || !val("bc_block") || (!document.getElementById("bc_sameAddr").checked && !val("bc_birthAddr"))) : !val("bc_issuerName")) || !val("bc_regNo") || !isValidDmyDate(val("bc_regDate")) || !bcItemsValid())) miss.push("Birth Certificate সংশোধন ও ডিজিটালের তথ্য (নাম/জন্মতারিখ / হাসপাতাল বা পঞ্চায়েত-ব্লক / রেজিস্ট্রেশন নম্বর ও তারিখ / ভুল ও সঠিক তথ্য)");
+        if (affidavitType === "SamePerson" && !spPersonsValid()) miss.push(L("Same Person correct & wrong name/documents", "Same Person-এর সঠিক ও ভুল নাম/ডকুমেন্ট"));
+        if (affidavitType === "OwnershipTransfer" && !otValid()) miss.push(L("Vehicle & Buyer details", "গাড়ি ও ক্রেতার সম্পূর্ণ তথ্য"));
+        if (affidavitType === "LostDoc" && (!val("ld_docName") || !isValidIsoDate4(val("ld_date")) || !val("ld_place"))) miss.push(L("Lost document name, date & place", "হারানো ডকুমেন্টের নাম, তারিখ ও স্থান"));
+        if (affidavitType === "GapCert" && (!val("gc_lastExam") || !val("gc_passYear") || !val("gc_institution") || !val("gc_fromYear") || !val("gc_toYear") || !val("gc_reason"))) miss.push(L("Education gap details", "শিক্ষা বিরতির সম্পূর্ণ তথ্য"));
+        if (affidavitType === "AddressProof" && (!val("ap_years") || !val("ap_purpose"))) miss.push(L("Residing duration & purpose", "বসবাসের সময়কাল ও উদ্দেশ্য"));
+        if (affidavitType === "IncomeGen" && (!val("ig_amount") || !val("ig_words") || !val("ig_source") || !val("ig_purpose"))) miss.push(L("Income amount, source & purpose", "আয়ের পরিমাণ, উৎস ও উদ্দেশ্য"));
+        if (affidavitType === "DobCorrection" && (!/^\d{2}\/\d{2}\/\d{4}$/.test(val("dc_wrongDob")) || !val("dc_wrongDoc") || !val("dc_proofDoc"))) miss.push(L("Wrong DOB (DD/MM/YYYY) & document names", "ভুল জন্মতারিখ (DD/MM/YYYY) ও ডকুমেন্টের নাম"));
+        if (affidavitType === "NameChange" && (!val("nc_oldName") || !val("nc_newName"))) miss.push(L("Old & new name", "আগের নাম ও নতুন নাম"));
+        if (affidavitType === "Unmarried" && !val("um_purpose")) miss.push(L("Unmarried declaration purpose", "অবিবাহিত সনদের উদ্দেশ্য"));
+        if (affidavitType === "Unemployment" && !val("ue_purpose")) miss.push(L("Unemployment declaration purpose", "বেকারত্ব সনদের উদ্দেশ্য"));
+        if (affidavitType === "FirstJob" && !val("fj_dept")) miss.push(L("Post / Department / Organization", "দপ্তর বা প্রতিষ্ঠানের নাম"));
+        if (isSurvivalType(affidavitType) && !svDeceasedValid()) miss.push(L("Deceased persons name, guardian & date (DD/MM/YYYY)", "মৃত ব্যক্তিদের নাম, অভিভাবক ও তারিখ (DD/MM/YYYY)"));
+        if (isSurvivalType(affidavitType) && !svHeirsValid()) miss.push(L("All surviving heirs name, relation & age", "সব জীবিত ওয়ারিশের নাম, সম্পর্ক ও বয়স"));
+        if (affidavitType === "RentNOC" && (!val("noc_benName") || !val("noc_benRel") || !nocPurposeVal())) miss.push(L("NOC beneficiary name, relation & purpose", "NOC প্রাপকের নাম, সম্পর্ক ও উদ্দেশ্য"));
+        if (affidavitType === "SchoolCorr" && ((val("sc_for") !== "self" && !val("sc_studentName")) || !scDocTypeVal() || !scItemsValid())) miss.push(L("School correction details (student name / wrong & correct entries)", "স্কুল সংশোধনের তথ্য (শিক্ষার্থীর নাম / ভুল ও সঠিক তথ্য)"));
+        if (affidavitType === "PanchayatROR" && ((val("ror_for") !== "self" && !val("ror_memberName")) || !val("ror_panchayat") || !val("ror_block") || !rorItemsValid())) miss.push(L("Panchayat ROR correction details (member / panchayat / block / entries)", "পঞ্চায়েত ROR সংশোধনের তথ্য (সদস্যের নাম / পঞ্চায়েত / ব্লক / ভুল ও সঠিক তথ্য)"));
+        if (affidavitType === "PanchayatRORNew" && ((val("rn_for") !== "self" && (!val("rn_childName") || !isValidDmyDate(val("rn_childDob")))) || !val("rn_panchayat") || !val("rn_block") || !val("rn_issuerName") || !val("rn_regNo") || !isValidDmyDate(val("rn_regDate")) || !rnReasonVal())) miss.push(L("Panchayat ROR new name details (child / panchayat / block / issuer / reg no & date)", "পঞ্চায়েত ROR নতুন নামের তথ্য (সন্তানের তথ্য / পঞ্চায়েত / ব্লক / ইস্যুকারী / রেজিস্ট্রেশন নম্বর ও তারিখ)"));
+        if (affidavitType === "IshanUday" && !val("iu_candidateName")) miss.push(L("Candidate Name", "প্রার্থীর নাম (Candidate Name)"));
+        if (affidavitType === "BirthCorrDigital" && ((val("bc_for") !== "self" && (!val("bc_holderName") || !isValidDmyDate(val("bc_holderDob")))) || (val("bc_issuerPlaceType") === "Home" ? (!val("bc_panchayat") || !val("bc_block") || (!document.getElementById("bc_sameAddr").checked && !val("bc_birthAddr"))) : !val("bc_issuerName")) || !val("bc_regNo") || !isValidDmyDate(val("bc_regDate")) || !bcItemsValid())) miss.push(L("Birth Certificate correction & digital details (holder / hospital or panchayat-block / reg no & date / corrections)", "Birth Certificate সংশোধন ও ডিজিটালের তথ্য (নাম/জন্মতারিখ / হাসপাতাল বা পঞ্চায়েত-ব্লক / রেজিস্ট্রেশন নম্বর ও তারিখ / ভুল ও সঠিক তথ্য)"));
 
         const isValid = miss.length === 0;
         document.getElementById("actionButtons").style.display = isValid ? "flex" : "none";
         const wMsg = document.getElementById("warningMsg");
         wMsg.style.display = isValid ? "none" : "block";
-        if (!isValid) wMsg.innerHTML = "⚠️ <b>প্রিন্টের আগে পূরণ করুন:</b> " + miss.join(" · ");
+        if (!isValid) wMsg.innerHTML = L("⚠️ <b>Required before printing:</b> ", "⚠️ <b>প্রিন্টের আগে পূরণ করুন:</b> ") + miss.join(" · ");
     }
 
     function saveToHistory(keepForm) {
@@ -5486,7 +5624,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
         if (keepForm) { renderHistory(); return; }
 
-        showToast("💾 কাজটি রেকর্ড খাতায় সেভ হয়েছে!", "ok");
+        showToast(L("💾 Record saved successfully!", "💾 কাজটি রেকর্ড খাতায় সেভ হয়েছে!"), "ok");
 
         document.querySelectorAll('#affForm input').forEach(input => {
             if(input.type !== 'checkbox' && !['signYear','podPrefix','pobType','obcCategory'].includes(input.id)) { input.value = ''; }
@@ -5526,15 +5664,15 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function importCustomerData() {
         const text = document.getElementById("importBox").value;
         const match = text.match(/CODE:\[(.*?)\]/);
-        if (!(match && match[1])) { showToast("❌ মেসেজে সঠিক ম্যাজিক কোড পাওয়া যায়নি!", "err"); return; }
+        if (!(match && match[1])) { showToast(L("❌ Valid import code not found in message!", "❌ মেসেজে সঠিক ম্যাজিক কোড পাওয়া যায়নি!"), "err"); return; }
         try {
             const data = JSON.parse(decodeURIComponent(atob(match[1])));
             clearActiveSheetSelection();
             loadFormData(data);
             document.getElementById("importBox").value = "";
-            showToast("✨ কাস্টমারের সব তথ্য বসে গেছে" + (data.muhuriName ? " (প্রেরক: " + data.muhuriName + ")" : "") + "!", "ok");
+            showToast(L("✨ Customer details auto-filled" + (data.muhuriName ? " (Sender: " + data.muhuriName + ")" : "") + "!", "✨ কাস্টমারের সব তথ্য বসে গেছে" + (data.muhuriName ? " (প্রেরক: " + data.muhuriName + ")" : "") + "!"), "ok");
         } catch (e) {
-            showToast("❌ ডেটা ইমপোর্ট করতে সমস্যা হয়েছে।", "err");
+            showToast(L("❌ Failed to import customer data.", "❌ ডেটা ইমপোর্ট করতে সমস্যা হয়েছে।"), "err");
         }
     }
 
@@ -5547,7 +5685,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (data.affidavitType === 'DigiBirthSelf') { data.affidavitType = 'DigiBirth'; data.appType = 'Self'; }
         else if (data.affidavitType === 'DigiBirthParents') { data.affidavitType = 'DigiBirth'; data.appType = 'Child'; }
         if (data.docKind === 'marriage') {
-            showToast("💍 এটি Marriage Declaration ডেটা! দয়া করে marriage.html ফাইলে ওপেন করুন।", "err");
+            showToast(L("💍 This is Marriage Declaration data! Please open it in marriage.html.", "💍 এটি Marriage Declaration ডেটা! দয়া করে marriage.html ফাইলে ওপেন করুন।"), "err");
             return;
         }
         {
@@ -5637,17 +5775,17 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const btnMode = document.getElementById("btnHistorySelectMode");
         if (btnMode) {
             btnMode.classList.toggle("active", _historySelectMode);
-            btnMode.textContent = _historySelectMode ? "✕ বাতিল" : "☑️ সিলেক্ট";
+            btnMode.textContent = _historySelectMode ? L("✕ Cancel", "✕ বাতিল") : L("☑️ Select", "☑️ সিলেক্ট");
         }
         const btnAll = document.getElementById("btnHistorySelectAll");
         if (btnAll) {
             btnAll.classList.toggle("active", _historySelectMode && allSelected);
-            btnAll.textContent = (_historySelectMode && allSelected) ? "☐ আনসিলেক্ট" : "☑️ অল সিলেক্ট";
+            btnAll.textContent = (_historySelectMode && allSelected) ? L("☐ Unselect", "☐ আনসিলেক্ট") : L("☑️ Select All", "☑️ অল সিলেক্ট");
         }
         const btnDel = document.getElementById("btnHistoryDeleteSelected");
         if (btnDel) {
             btnDel.classList.toggle("hidden", selectedCount === 0);
-            btnDel.textContent = `🗑️ ডিলিট (${selectedCount})`;
+            btnDel.textContent = L(`🗑️ Delete (${selectedCount})`, `🗑️ ডিলিট (${selectedCount})`);
         }
         const th = document.getElementById("historySelectTh");
         if (th) th.classList.toggle("hidden", !_historySelectMode);
@@ -5661,7 +5799,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function toggleHistorySelectMode(forceState) {
         const next = (typeof forceState === "boolean") ? forceState : !_historySelectMode;
         if (next && _visibleHistoryKeys.length === 0) {
-            showToast("সিলেক্ট করার মতো কোনো রেকর্ড নেই।", "info");
+            showToast(L("No records available to select.", "সিলেক্ট করার মতো কোনো রেকর্ড নেই।"), "info");
             return;
         }
         _historySelectMode = next;
@@ -5671,7 +5809,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
     function toggleSelectAllHistory(forceChecked) {
         if (_visibleHistoryKeys.length === 0) {
-            showToast("সিলেক্ট করার মতো কোনো রেকর্ড নেই।", "info");
+            showToast(L("No records available to select.", "সিলেক্ট করার মতো কোনো রেকর্ড নেই।"), "info");
             updateHistorySelectUI();
             return;
         }
@@ -5707,10 +5845,10 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function deleteSelectedHistory() {
         const keys = _visibleHistoryKeys.filter(key => _selectedHistoryKeys.has(key));
         if (!keys.length) {
-            showToast("অন্তত একটি রেকর্ড সিলেক্ট করুন।", "info");
+            showToast(L("Please select at least one record.", "অন্তত একটি রেকর্ড সিলেক্ট করুন।"), "info");
             return;
         }
-        if (!confirm(`আপনি কি নিশ্চিত যে সিলেক্ট করা ${keys.length} টি রেকর্ড একসাথে মুছে ফেলতে চান?`)) return;
+        if (!confirm(L(`Are you sure you want to delete ${keys.length} selected record(s)?`, `আপনি কি নিশ্চিত যে সিলেক্ট করা ${keys.length} টি রেকর্ড একসাথে মুছে ফেলতে চান?`))) return;
         const affDel = new Set();
         const marDel = new Set();
         keys.forEach(key => {
@@ -5732,7 +5870,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         _selectedHistoryKeys.clear();
         _historySelectMode = false;
         renderHistory();
-        showToast(`🗑️ ${keys.length} টি রেকর্ড সফলভাবে মুছে ফেলা হয়েছে!`, "ok");
+        showToast(L(`🗑️ ${keys.length} record(s) deleted successfully!`, `🗑️ ${keys.length} টি রেকর্ড সফলভাবে মুছে ফেলা হয়েছে!`), "ok");
     }
 
     function renderHistory() {
@@ -5754,7 +5892,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         tbody.innerHTML = "";
         if (!all.length) {
             const isFiltered = Boolean(q || typeFilter !== 'all');
-            tbody.innerHTML = `<tr><td colspan='${_historySelectMode ? 4 : 3}' style='text-align:center; color:#888;'>${isFiltered ? 'এই ফিল্টার বা নামে কোনো রেকর্ড পাওয়া যায়নি।' : 'এখনও কোনো রেকর্ড সেভ করা হয়নি।'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan='${_historySelectMode ? 4 : 3}' style='text-align:center; color:#888;'>${isFiltered ? L('No matching records found for this filter or search.', 'এই ফিল্টার বা নামে কোনো রেকর্ড পাওয়া যায়নি।') : L('No records saved yet.', 'এখনও কোনো রেকর্ড সেভ করা হয়নি।')}</td></tr>`;
             updateHistorySelectUI();
             return;
         }
@@ -5766,13 +5904,13 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 <tr class="${isSel ? 'history-row-selected' : ''}" onclick="onHistoryRowClick(event,'${key}')"${_historySelectMode ? ' style="cursor:pointer;"' : ''}>
                     ${_historySelectMode ? `<td class="history-chk-col"><input type="checkbox" class="history-chk history-row-chk" ${isSel ? 'checked' : ''} onchange="toggleHistoryRowSelect('${key}',this)"></td>` : ''}
                     <td>${esc(r.date)}</td>
-                    <td><span class="kind-badge ${k === 'm' ? 'm' : ''}">${k === 'm' ? 'Marriage' : 'Affidavit'}</span><b>${esc(r.name)}</b>${_mName ? `<br><span class="muhuri-badge">👤 প্রেরক: ${esc(_mName)}</span>` : ''}</td>
+                    <td><span class="kind-badge ${k === 'm' ? 'm' : ''}">${k === 'm' ? 'Marriage' : 'Affidavit'}</span><b>${esc(r.name)}</b>${_mName ? `<br><span class="muhuri-badge">${L("👤 Sender: ", "👤 প্রেরক: ")}${esc(_mName)}</span>` : ''}</td>
                     <td>
                         <button class="btn-print btn-sm" onclick="printHistory('${k}',${i})">🖨️ Print</button>
                         <button class="btn-edit btn-sm" onclick="editHistory('${k}',${i})">✏️ Edit</button>
-                        <button class="btn-new-work btn-sm" onclick="newWorkForCustomer('${k}',${i})" title="একই কাস্টমারের তথ্য কপি করে নতুন কাজ শুরু করুন">➕ নতুন কাজ</button>
+                        <button class="btn-new-work btn-sm" onclick="newWorkForCustomer('${k}',${i})" title="${L('Copy customer details to start a new affidavit', 'একই কাস্টমারের তথ্য কপি করে নতুন কাজ শুরু করুন')}">${L('➕ New Work', '➕ নতুন কাজ')}</button>
                         <button class="btn-word btn-sm" onclick="downloadHistoryWord('${k}',${i})">📄 Word</button>
-                        <button class="btn-online btn-sm" onclick="syncHistoryToOnline('${k}',${i},this)" title="এই রেকর্ডটি অনলাইন লিস্টে পাঠান">☁️ Online</button>
+                        <button class="btn-online btn-sm" onclick="syncHistoryToOnline('${k}',${i},this)" title="${L('Send this record to Online List', 'এই রেকর্ডটি অনলাইন লিস্টে পাঠান')}">☁️ Online</button>
                         <button class="btn-sm" style="background:#dc3545; color:white;" onclick="deleteHistory('${k}',${i})">🗑️ Delete</button>
                     </td>
                 </tr>`;
@@ -5802,7 +5940,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function editHistory(k, i) {
         const r = getRec(k, i);
         if (!r || !r.data) {
-            alert("এই রেকর্ডের এডিট ডেটা পাওয়া যায়নি (সম্ভবত পুরোনো রেকর্ড)।");
+            alert(L("Editable data not found for this record (possibly an older entry).", "এই রেকর্ডের এডিট ডেটা পাওয়া যায়নি (সম্ভবত পুরোনো রেকর্ড)।"));
             return;
         }
         clearActiveSheetSelection();
@@ -5812,7 +5950,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     }
 
     function deleteHistory(k, i) {
-        if (!confirm("আপনি কি নিশ্চিত যে এই ক্লায়েন্টের রেকর্ডটি মুছে ফেলতে চান?")) return;
+        if (!confirm(L("Are you sure you want to delete this client's record?", "আপনি কি নিশ্চিত যে এই ক্লায়েন্টের রেকর্ডটি মুছে ফেলতে চান?"))) return;
         const h = JSON.parse(localStorage.getItem(hKey(k))) || [];
         h.splice(i, 1);
         localStorage.setItem(hKey(k), JSON.stringify(h));
@@ -6027,7 +6165,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         layoutFit.line = 1.3;
         layoutFit.top = 4;
         applyLayoutFit();
-        showToast("⚡ 1-Page Fit চালু হয়েছে (10pt · 1.3 · Top 4cm)", "info");
+        showToast(L("⚡ 1-Page Fit enabled (10pt · 1.3 · Top 4cm)", "⚡ 1-Page Fit চালু হয়েছে (10pt · 1.3 · Top 4cm)"), "info");
     }
 
     function resetLayoutFit() {
@@ -6035,7 +6173,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         layoutFit.line = 1.5;
         layoutFit.top = 5;
         applyLayoutFit();
-        showToast("↺ স্ট্যান্ডার্ড A4 সেটিংস রিসেট হয়েছে", "info");
+        showToast(L("↺ Standard A4 layout settings restored", "↺ স্ট্যান্ডার্ড A4 সেটিংস রিসেট হয়েছে"), "info");
     }
 
     // === Saved Records Backup & Restore ===
@@ -6056,7 +6194,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("📥 সব রেকর্ডের ব্যাকআপ ডাউনলোড হয়েছে!", "ok");
+        showToast(L("📥 All records backup downloaded!", "📥 সব রেকর্ডের ব্যাকআপ ডাউনলোড হয়েছে!"), "ok");
     }
 
     function importBackupJSON(e) {
@@ -6067,7 +6205,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             try {
                 const obj = JSON.parse(reader.result);
                 if (!obj || (!Array.isArray(obj.affidavitHistory) && !Array.isArray(obj.marriageHistory))) {
-                    showToast("❌ এটি সঠিক ব্যাকআপ ফাইল নয়।", "err"); return;
+                    showToast(L("❌ Invalid backup file.", "❌ এটি সঠিক ব্যাকআপ ফাইল নয়।"), "err"); return;
                 }
                 const mergeList = (key, incoming) => {
                     if (!Array.isArray(incoming)) return 0;
@@ -6087,9 +6225,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 _selectedHistoryKeys.clear();
                 renderHistory();
                 renderSheetList();
-                showToast(`📤 ব্যাকআপ রিস্টোর সফল! (${aAdd + mAdd}টি নতুন রেকর্ড যুক্ত হয়েছে)`, "ok");
+                showToast(L(`📤 Backup restored! (${aAdd + mAdd} new record(s) added)`, `📤 ব্যাকআপ রিস্টোর সফল! (${aAdd + mAdd}টি নতুন রেকর্ড যুক্ত হয়েছে)`), "ok");
             } catch (_) {
-                showToast("❌ ফাইলটি পড়া যায়নি।", "err");
+                showToast(L("❌ Could not read the file.", "❌ ফাইলটি পড়া যায়নি।"), "err");
             } finally {
                 e.target.value = "";
             }
@@ -6102,7 +6240,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     // দোকানের গোপন চাবি: কোডে নয়, শুধু এই ব্রাউজারে সেভ থাকে
     function getShopKey() { try { return localStorage.getItem('ayatShopKey') || ''; } catch (_) { return window._shopKey || ''; } }
     function setShopKey(k) { window._shopKey = k; try { localStorage.setItem('ayatShopKey', k); } catch (_) {} }
-    const SHOP_KEY_MSG = "🔑 চাবি ভুল বা দেওয়া হয়নি। অনলাইন লিস্টের 🔄 Refresh চেপে চাবি লিখুন।";
+    function shopKeyMsg() { return L("🔑 Secret key is missing or incorrect. Click 🔄 Refresh in Online List and enter the key.", "🔑 চাবি ভুল বা দেওয়া হয়নি। অনলাইন লিস্টের 🔄 Refresh চেপে চাবি লিখুন।"); }
     let _sheetCache = [];
     let _knownSheetKeys = new Set();
     let _sheetFirstLoaded = false;
@@ -6117,8 +6255,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const b = document.getElementById("btnSheetDeleteMode");
         if (b) {
             b.classList.toggle("active", _sheetDeleteMode);
-            b.textContent = _sheetDeleteMode ? "✕ ডিলিট বন্ধ" : "⚙️";
-            b.title = _sheetDeleteMode ? "ডিলিট অপশন লুকান" : "অনলাইন ফাইল ডিলিট অপশন দেখান";
+            b.textContent = _sheetDeleteMode ? L("✕ Hide Delete", "✕ ডিলিট বন্ধ") : "⚙️";
+            b.title = _sheetDeleteMode ? L("Hide delete buttons", "ডিলিট অপশন লুকান") : L("Show online file delete buttons", "অনলাইন ফাইল ডিলিট অপশন দেখান");
         }
         renderSheetList();
     }
@@ -6155,8 +6293,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const isUpdate = !!window._activeSheetItem;
         if (btn && !btn.disabled) {
             btn.classList.toggle("is-update", isUpdate);
-            btn.textContent = isUpdate ? "🔄 আগেরটি আপডেট" : "☁️ অনলাইন লিস্টে পাঠান";
-            btn.title = isUpdate ? "কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হবে" : "নতুন ফাইল হিসেবে অনলাইন লিস্টে পাঠান";
+            btn.textContent = isUpdate ? L("🔄 Update Existing", "🔄 আগেরটি আপডেট") : L("☁️ Send to Online List", "☁️ অনলাইন লিস্টে পাঠান");
+            btn.title = isUpdate ? L("Update the corrected data in the existing online record", "কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হবে") : L("Save as a new file in Online List", "নতুন ফাইল হিসেবে অনলাইন লিস্টে পাঠান");
         }
         if (newBtn) {
             newBtn.classList.toggle("hidden", !isUpdate);
@@ -6181,7 +6319,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         _autoShopSyncOn = !_autoShopSyncOn;
         try { localStorage.setItem('ayatAutoShopSync', _autoShopSyncOn ? '1' : '0'); } catch (_) {}
         syncAutoShopSyncBtn();
-        showToast(_autoShopSyncOn ? "☁️ Auto-Sync ON: Shop files will sync automatically on Save/Print." : "⏸️ Auto-Sync OFF: Use the Online button to sync manually.", "info");
+        showToast(_autoShopSyncOn ? L("☁️ Auto-Sync ON: Shop files will sync automatically on Save/Print.", "☁️ Auto-Sync চালু: সেভ বা প্রিন্ট করলে অটো অনলাইন লিস্টে যুক্ত হবে।") : L("⏸️ Auto-Sync OFF: Use the Online button to sync manually.", "⏸️ Auto-Sync বন্ধ: ম্যানুয়ালি Online বোতামে ক্লিক করে পাঠান।"), "info");
     }
     function getSyncedShopCodes() {
         try { const arr = JSON.parse(localStorage.getItem('ayatShopSyncedCodes') || '[]'); return Array.isArray(arr) ? arr : []; } catch (_) { return []; }
@@ -6229,16 +6367,16 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const isUpdate = !!(target && target.oldCode);
 
         if (isUpdate && code === target.oldCode && (info.name || '') === (target.name || '')) {
-            if (!opts.silent) showToast("ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।", "info");
+            if (!opts.silent) showToast(L("ℹ️ No changes detected — online file is already up to date.", "ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।"), "info");
             return true;
         }
         if (!isUpdate && getSyncedShopCodes().includes(code)) {
-            if (!opts.silent) showToast("ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।", "info");
+            if (!opts.silent) showToast(L("ℹ️ This file is already in the Online List.", "ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।"), "info");
             return true;
         }
         const btn = opts.btn;
         const origTxt = btn ? btn.textContent : "";
-        if (btn) { btn.disabled = true; btn.textContent = isUpdate ? "⏳ আপডেট হচ্ছে..." : "⏳ পাঠানো হচ্ছে..."; }
+        if (btn) { btn.disabled = true; btn.textContent = isUpdate ? L("⏳ Updating...", "⏳ আপডেট হচ্ছে...") : L("⏳ Sending...", "⏳ পাঠানো হচ্ছে..."); }
         try {
             const payload = {
                 action: isUpdate ? "update" : "create",
@@ -6263,7 +6401,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             let resJson = null;
             try { resJson = await res.json(); } catch (_) {}
 
-            if (resJson && resJson.status === "unauthorized") { showToast(SHOP_KEY_MSG, "err"); return false; }
+            if (resJson && resJson.status === "unauthorized") { showToast(shopKeyMsg(), "err"); return false; }
             if (resJson && resJson.status === "error") throw new Error(resJson.message || "Script error");
 
             rememberSyncedCode(code);
@@ -6278,11 +6416,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                         if (resJson.rowId) window._activeSheetItem.rowId = resJson.rowId;
                         window._activeSheetKey = sheetItemKey({ date: window._activeSheetItem.date, name: payload.name, code: code });
                     }
-                    showToast("✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!", "ok");
+                    showToast(L("✅ Corrected data updated in existing online file!", "✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!"), "ok");
                 } else if (resJson && resJson.status === "created" && resJson.fallback) {
-                    showToast("☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।", "info");
+                    showToast(L("☁️ Previous file was not found online, so saved as a new entry.", "☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।"), "info");
                 } else {
-                    showToast("⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।", "err");
+                    showToast(L("⚠️ Added as a new row because latest Apps Script is not deployed.", "⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।"), "err");
                 }
             } else {
                 if (opts.switchActiveToNew) {
@@ -6297,16 +6435,16 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     };
                     window._activeSheetKey = null;
                     syncOnlineBtnUI();
-                    showToast("➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!", "ok");
+                    showToast(L("➕ Saved online as a separate new file!", "➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!"), "ok");
                 } else {
-                    showToast("☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!", "ok");
+                    showToast(L("☁️ File added to Online List!", "☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!"), "ok");
                 }
             }
             setTimeout(() => loadFromSheet(true), 600);
             return true;
         } catch (err) {
-            if (!opts.silent) showToast("❌ অনলাইন লিস্টে পাঠানো যায়নি। ইন্টারনেট চেক করুন।", "err");
-            else showToast("⚠️ লোকাল রেকর্ডে সেভ হয়েছে, তবে অনলাইন সিঙ্ক ব্যর্থ হয়েছে।", "err");
+            if (!opts.silent) showToast(L("❌ Failed to send to Online List. Check internet connection.", "❌ অনলাইন লিস্টে পাঠানো যায়নি। ইন্টারনেট চেক করুন।"), "err");
+            else showToast(L("⚠️ Saved locally, but online sync failed.", "⚠️ লোকাল রেকর্ডে সেভ হয়েছে, তবে অনলাইন সিঙ্ক ব্যর্থ হয়েছে।"), "err");
             return false;
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = origTxt; syncOnlineBtnUI(); }
@@ -6315,7 +6453,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncCurrentToOnlineList() {
         const ab = document.getElementById("actionButtons");
         if (ab && ab.style.display === "none") {
-            showToast("⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।", "err");
+            showToast(L("⚠️ Please fill in all required form fields first.", "⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।"), "err");
             return;
         }
         const info = buildCurrentShopPayload();
@@ -6325,7 +6463,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncCurrentAsNewOnline() {
         const ab = document.getElementById("actionButtons");
         if (ab && ab.style.display === "none") {
-            showToast("⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।", "err");
+            showToast(L("⚠️ Please fill in all required form fields first.", "⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।"), "err");
             return;
         }
         const info = buildCurrentShopPayload();
@@ -6333,7 +6471,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         await pushToOnlineList(info, { silent: false, btn: btn, updateTarget: null, switchActiveToNew: true });
     }
     async function deleteSheetItem(item, key, cleanName, btn) {
-        if (!confirm(`আপনি কি নিশ্চিত যে "${cleanName}"-এর ফাইলটি অনলাইন লিস্ট (Google Sheet) থেকে স্থায়ীভাবে মুছে ফেলতে চান?`)) return;
+        if (!confirm(L(`Are you sure you want to permanently delete "${cleanName}" from the Online List (Google Sheet)?`, `আপনি কি নিশ্চিত যে "${cleanName}"-এর ফাইলটি অনলাইন লিস্ট (Google Sheet) থেকে স্থায়ীভাবে মুছে ফেলতে চান?`))) return;
         const origTxt = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
         try {
@@ -6363,18 +6501,18 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 }
                 updateSheetSenderDatalist();
                 renderSheetList();
-                showToast("🗑️ অনলাইন লিস্ট থেকে ফাইলটি মুছে ফেলা হয়েছে!", "ok");
+                showToast(L("🗑️ File deleted from Online List!", "🗑️ অনলাইন লিস্ট থেকে ফাইলটি মুছে ফেলা হয়েছে!"), "ok");
                 setTimeout(() => loadFromSheet(true), 700);
             } else if (resJson && resJson.status === "unauthorized") {
-                showToast(SHOP_KEY_MSG, "err");
+                showToast(shopKeyMsg(), "err");
             } else if (resJson && resJson.status === "not_found") {
-                showToast("ℹ️ ফাইলটি ইতিমধ্যেই অনলাইন লিস্ট থেকে মুছে গেছে।", "info");
+                showToast(L("ℹ️ This file has already been deleted from Online List.", "ℹ️ ফাইলটি ইতিমধ্যেই অনলাইন লিস্ট থেকে মুছে গেছে।"), "info");
                 loadFromSheet(true);
             } else {
-                showToast("⚠️ ডিলিট চালু করতে Google Apps Script-এ নতুন কোড পেস্ট করে Deploy করুন।", "err");
+                showToast(L("⚠️ Deploy the updated Google Apps Script to enable delete.", "⚠️ ডিলিট চালু করতে Google Apps Script-এ নতুন কোড পেস্ট করে Deploy করুন।"), "err");
             }
         } catch (err) {
-            showToast("❌ অনলাইন থেকে ডিলিট করা যায়নি। ইন্টারনেট চেক করুন।", "err");
+            showToast(L("❌ Failed to delete online. Check internet connection.", "❌ অনলাইন থেকে ডিলিট করা যায়নি। ইন্টারনেট চেক করুন।"), "err");
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = origTxt; }
         }
@@ -6382,7 +6520,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncHistoryToOnline(k, i, btn) {
         const r = getRec(k, i);
         if (!r || !r.data) {
-            showToast("❌ এই পুরোনো রেকর্ডের ডাটা অনলাইন লিস্টে পাঠানো যাবে না।", "err");
+            showToast(L("❌ This older record cannot be sent to Online List.", "❌ এই পুরোনো রেকর্ডের ডাটা অনলাইন লিস্টে পাঠানো যাবে না।"), "err");
             return;
         }
         const d = r.data;
@@ -6498,7 +6636,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             btn.classList.toggle("on", _autoPollOn);
             btn.textContent = _autoPollOn ? "⏱️ Auto: ON" : "⏱️ Auto: OFF";
         }
-        showToast(_autoPollOn ? "⏱️ Auto-Refresh ON (every 30s)" : "⏸️ Auto-Refresh OFF", "info");
+        showToast(_autoPollOn ? L("⏱️ Auto-Refresh ON (every 30s)", "⏱️ Auto-Refresh চালু (প্রতি ৩০ সেকেন্ডে)") : L("⏸️ Auto-Refresh OFF", "⏸️ Auto-Refresh বন্ধ"), "info");
     }
 
     function clearSheetFilters() {
@@ -6540,7 +6678,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     btn.textContent = prev === "✅" ? "📋" : prev;
                 }, 1400);
             }
-            showToast("📋 নাম কপি হয়েছে: " + clean, "ok");
+            showToast(L("📋 Name copied: ", "📋 নাম কপি হয়েছে: ") + clean, "ok");
         };
         const fallbackCopy = () => {
             try {
@@ -6554,9 +6692,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 const ok = document.execCommand("copy");
                 document.body.removeChild(ta);
                 if (ok) onCopied();
-                else showToast("❌ নাম কপি করা যায়নি।", "err");
+                else showToast(L("❌ Failed to copy name.", "❌ নাম কপি করা যায়নি।"), "err");
             } catch (_) {
-                showToast("❌ নাম কপি করা যায়নি।", "err");
+                showToast(L("❌ Failed to copy name.", "❌ নাম কপি করা যায়নি।"), "err");
             }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -6626,11 +6764,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             row.innerHTML = `
                 <div class="si-top">
                     <div class="si-title-wrap">
-                        <b class="si-name" title="ক্লিক করলে পুরো নাম কপি হবে">${esc(upperName)}</b>${nmInfo.isRev ? '<span class="si-rev">Rev</span>' : ''}
+                        <b class="si-name" title="${L('Click to copy full name', 'ক্লিক করলে পুরো নাম কপি হবে')}">${esc(upperName)}</b>${nmInfo.isRev ? '<span class="si-rev">Rev</span>' : ''}
                     </div>
                     <div class="si-actions">
-                        <button type="button" class="btn-mini-copy" title="পুরো নাম কপি করুন">📋</button>
-                        ${_sheetDeleteMode ? `<button type="button" class="btn-mini-del" title="অনলাইন লিস্ট থেকে ডিলিট করুন">🗑️</button>` : ''}
+                        <button type="button" class="btn-mini-copy" title="${L('Copy full name', 'পুরো নাম কপি করুন')}">📋</button>
+                        ${_sheetDeleteMode ? `<button type="button" class="btn-mini-del" title="${L('Delete from Online List', 'অনলাইন লিস্ট থেকে ডিলিট করুন')}">🗑️</button>` : ''}
                         <button type="button" class="btn-fill-card">✨ Fill</button>
                     </div>
                 </div>
@@ -6664,7 +6802,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     loadFormData(data);
                     syncOnlineBtnUI();
                     renderSheetList();
-                    showToast("✨ " + upperName + " লোড হয়েছে (আগেরটি আপডেট বা নতুন ফাইল—দুটি অপশনই নিচে আছে)", "ok");
+                    showToast(L("✨ Loaded " + upperName + " (Update Existing or Save as New options are available below)", "✨ " + upperName + " লোড হয়েছে (আগেরটি আপডেট বা নতুন ফাইল—দুটি অপশনই নিচে আছে)"), "ok");
                 } catch (e) {
                     showToast("❌ Failed to load submission data.", "err");
                 }
@@ -6690,12 +6828,12 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             };
             let list = await fetchList();
             if (list && list.status === "unauthorized" && !silent) {
-                const k = (prompt("🔑 দোকানের গোপন চাবি লিখুন:") || "").trim();
+                const k = (prompt(L("🔑 Enter Shop Secret Key:", "🔑 দোকানের গোপন চাবি লিখুন:")) || "").trim();
                 if (k) { setShopKey(k); list = await fetchList(); }
             }
             if (list && list.status === "unauthorized") {
                 _sheetCache = [];
-                box.innerHTML = "<div class='sheet-err'>" + SHOP_KEY_MSG + "</div>";
+                box.innerHTML = "<div class='sheet-err'>" + shopKeyMsg() + "</div>";
                 return;
             }
             if (!Array.isArray(list)) throw new Error("Invalid list");
@@ -6754,7 +6892,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function newWorkForCustomer(k, i) {
         const r = getRec(k, i);
         if (!r || !r.data) {
-            showToast("❌ এই পুরোনো রেকর্ডের কাস্টমার তথ্য পাওয়া যায়নি।", "err");
+            showToast(L("❌ Customer details not found for this older record.", "❌ এই পুরোনো রেকর্ডের কাস্টমার তথ্য পাওয়া যায়নি।"), "err");
             return;
         }
         const d = r.data;
@@ -6849,7 +6987,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             setV('p_pin', d.mg_pin || '');
             setV('auth1_name', d.mg_gp || '');
             setV('auth2_name', d.mg_sd || '');
-            copiedName = d.gName || r.rawName || 'কাস্টমার';
+            copiedName = d.gName || r.rawName || L('Customer', 'কাস্টমার');
         } else {
             
             const copyIds = [
@@ -6862,7 +7000,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             if (!d.maritalStatus) {
                 setV('maritalStatus', (d.gender === 'Female' && !d.spouseName) ? 'Unmarried' : 'Married');
             }
-            copiedName = d.name || r.rawName || 'কাস্টমার';
+            copiedName = d.name || r.rawName || L('Customer', 'কাস্টমার');
         }
 
         toggleAffidavitType();
@@ -6889,14 +7027,14 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         }
         if (grp) setTimeout(() => { try { grp.focus(); } catch (_) {} }, 300);
 
-        showToast("➕ " + copiedName + "-এর তথ্য কপি হয়েছে! এখন নতুন অ্যাফিডেভিটের ধরণ সিলেক্ট করুন।", "ok");
+        showToast(L("➕ Details copied for " + copiedName + "! Now select a new affidavit type.", "➕ " + copiedName + "-এর তথ্য কপি হয়েছে! এখন নতুন অ্যাফিডেভিটের ধরণ সিলেক্ট করুন।"), "ok");
     }
 
     // === Dark Mode Toggle ===
     function syncThemeBtn() {
         const isDark = document.documentElement.classList.contains('dark');
         const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = isDark ? '☀️ লাইট' : '🌙 ডার্ক';
+        if (btn) btn.textContent = isDark ? L('☀️ Light', '☀️ লাইট') : L('🌙 Dark', '🌙 ডার্ক');
     }
     function toggleTheme() {
         const isDark = document.documentElement.classList.toggle('dark');
@@ -6943,13 +7081,13 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (btnL) {
             btnL.classList.toggle('is-hidden-state', hideL);
             btnL.textContent = hideL ? '▶ Show Form' : '◀ Form';
-            btnL.title = hideL ? 'বা দিকের ফর্ম প্যানেল দেখান' : 'বা দিকের ফর্ম প্যানেল হাইড করুন';
+            btnL.title = hideL ? L('Show Left Form Panel', 'বা দিকের ফর্ম প্যানেল দেখান') : L('Hide Left Form Panel', 'বা দিকের ফর্ম প্যানেল হাইড করুন');
         }
         if (btnR) {
             btnR.classList.toggle('is-hidden-state', hideR);
             const lbl = document.getElementById('btnRightPanelLabel');
             if (lbl) lbl.textContent = hideR ? '◀ Show Online' : 'Online List ▶';
-            btnR.title = hideR ? 'ডান দিকের Online List দেখান' : 'ডান দিকের Online List হাইড করুন';
+            btnR.title = hideR ? L('Show Right Online List', 'ডান দিকের Online List দেখান') : L('Hide Right Online List', 'ডান দিকের Online List হাইড করুন');
         }
     }
     function toggleSidePanel(side, forceHide) {
@@ -6979,7 +7117,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const customW = document.documentElement.style.getPropertyValue('--left-form-w');
         const isWide = document.body.classList.contains('wide-left-panel') || (customW && parseInt(customW, 10) >= 590);
         btn.classList.toggle('active', isWide);
-        btn.textContent = isWide ? '↔ স্বাভাবিক' : '↔ আরও চওড়া';
+        btn.textContent = isWide ? L('↔ Normal', '↔ স্বাভাবিক') : L('↔ Wider', '↔ আরও চওড়া');
     }
     function toggleLeftFormWide() {
         const customW = document.documentElement.style.getPropertyValue('--left-form-w');
@@ -7043,7 +7181,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 localStorage.removeItem('ayatLeftFormWide');
             } catch (_) {}
             syncLeftWideBtn();
-            if (typeof showToast === 'function') showToast('↺ ফর্ম প্যানেলের প্রস্থ ডিফল্টে রিসেট হয়েছে।', 'info');
+            if (typeof showToast === 'function') showToast(L('↺ Form panel width reset to default.', '↺ ফর্ম প্যানেলের প্রস্থ ডিফল্টে রিসেট হয়েছে।'), 'info');
         });
     })();
 
@@ -7097,6 +7235,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     if(e.key === 'ayatDarkMode'){
       document.documentElement.classList.toggle('dark', e.newValue === '1');
       if(typeof syncThemeBtn === 'function') syncThemeBtn();
+    }
+    if(e.key === 'ayatHubLang_v1'){
+      if(typeof window._setHubLang === 'function') window._setHubLang(e.newValue === 'bn' ? 'bn' : 'en');
     }
   });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAccentDots);
