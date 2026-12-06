@@ -288,12 +288,13 @@ html.dark[data-theme="slate"] .chk-tab.active{color:#0f172a}
   <div class="top-tools">
     <span class="shop-pill"><span class="live-dot"></span> Near Sonamura Court, Tripura</span>
     <div class="top-right">
-      <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান">
+      <div class="exec-swatches" id="execSwatches" title="অফিশিয়াল কালার থিম বদলান">
         <button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button>
         <button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button>
         <button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button>
         <button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button>
       </div>
+      <button type="button" class="theme-btn" id="langBtn" onclick="toggleLang()" title="Switch to English">🌐 English</button>
       <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 ডার্ক</button>
     </div>
   </div>
@@ -301,13 +302,13 @@ html.dark[data-theme="slate"] .chk-tab.active{color:#0f172a}
     <svg class="svg-i" style="width:30px;height:30px;" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01"></path><path d="M9 12h.01"></path><path d="M9 15h.01"></path><path d="M9 18h.01"></path></svg>
   </div>
   <h1>AYAT GRAPHICS ZONE</h1>
-  <p>অনলাইন ডকুমেন্ট ফর্ম পোর্টাল — আপনার প্রয়োজনীয় ফর্মটি বেছে নিয়ে সঠিক তথ্য পাঠান, দোকানে গিয়েই ঝটপট প্রিন্ট নিন।</p>
+  <p data-i18n="heroDesc">অনলাইন ডকুমেন্ট ফর্ম পোর্টাল — আপনার প্রয়োজনীয় ফর্মটি বেছে নিয়ে সঠিক তথ্য পাঠান, দোকানে গিয়েই ঝটপট প্রিন্ট নিন।</p>
 </header>
 
 <main class="wrap">
   <!-- Sender / Muhuri Name -->
   <section class="sender-card">
-    <div class="s-lbl">👤 প্রেরকের / মুহুরীর নাম (ঐচ্ছিক):</div>
+    <div class="s-lbl" data-i18n="senderLbl">👤 প্রেরকের / মুহুরীর নাম (ঐচ্ছিক):</div>
     <input type="text" id="senderName" placeholder="আপনার নাম লিখুন (যেমন: Muhuri / Customer Name)" oninput="saveSender()">
     <span class="sender-hint" id="senderSaved"></span>
   </section>
@@ -315,46 +316,46 @@ html.dark[data-theme="slate"] .chk-tab.active{color:#0f172a}
   <!-- 3 Separate Form Menus -->
   <h2 class="sec-heading">
     <span class="sec-ico"><svg class="svg-i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
-    কোন ফর্মটি পূরণ করতে চান? (Select Form)
+    <span data-i18n="secFormHead">কোন ফর্মটি পূরণ করতে চান? (Select Form)</span>
   </h2>
   <section class="menu-grid">
     <a href="customer-affidavit.html" class="srv-card">
       <div class="srv-top">
         <div class="srv-ico c-blue">✒️</div>
-        <span class="srv-tag">২৪টি ফরম্যাট</span>
+        <span class="srv-tag" data-i18n="c1Tag">২৪টি ফরম্যাট</span>
       </div>
       <div>
-        <h2>Affidavit (অ্যাফিডেভিট)</h2>
-        <div class="en-sub">Notary &amp; 1st Class Magistrate</div>
+        <h2 data-i18n="c1Title">Affidavit (অ্যাফিডেভিট)</h2>
+        <div class="en-sub" data-i18n="c1Sub">Notary &amp; 1st Class Magistrate</div>
       </div>
-      <p>জন্ম/মৃত্যু সার্টিফিকেট, নাম সংশোধন, ROR, PRTC, OBC, Survival, স্কুল সার্টিফিকেট সংশোধনসহ ২৪ রকমের অ্যাফিডেভিট ফর্ম।</p>
-      <div class="srv-cta">অ্যাফিডেভিট ফর্ম খুলুন →</div>
+      <p data-i18n="c1Desc">জন্ম/মৃত্যু সার্টিফিকেট, নাম সংশোধন, ROR, PRTC, OBC, Survival, স্কুল সার্টিফিকেট সংশোধনসহ ২৪ রকমের অ্যাফিডেভিট ফর্ম।</p>
+      <div class="srv-cta" data-i18n="c1Cta">অ্যাফিডেভিট ফর্ম খুলুন →</div>
     </a>
 
     <a href="customer-marriage.html" class="srv-card">
       <div class="srv-top">
         <div class="srv-ico c-rose">💍</div>
-        <span class="srv-tag">বয়স অটো-চেক</span>
+        <span class="srv-tag" data-i18n="c2Tag">বয়স অটো-চেক</span>
       </div>
       <div>
-        <h2>Marriage Declaration</h2>
-        <div class="en-sub">ম্যারেজ ডিক্লারেশন ফর্ম</div>
+        <h2 data-i18n="c2Title">Marriage Declaration</h2>
+        <div class="en-sub" data-i18n="c2Sub">ম্যারেজ ডিক্লারেশন ফর্ম</div>
       </div>
-      <p>বর (২১+) ও কনের (১৮+) সম্পূর্ণ তথ্য, বিয়ের তারিখ, ধর্ম ও সাক্ষীদের তথ্যসহ নির্ভুল ম্যারেজ ডিক্লারেশন ফর্ম।</p>
-      <div class="srv-cta">ম্যারেজ ফর্ম খুলুন →</div>
+      <p data-i18n="c2Desc">বর (২১+) ও কনের (১৮+) সম্পূর্ণ তথ্য, বিয়ের তারিখ, ধর্ম ও সাক্ষীদের তথ্যসহ নির্ভুল ম্যারেজ ডিক্লারেশন ফর্ম।</p>
+      <div class="srv-cta" data-i18n="c2Cta">ম্যারেজ ফর্ম খুলুন →</div>
     </a>
 
     <a href="customer-agreement.html" class="srv-card">
       <div class="srv-top">
         <div class="srv-ico c-gold">📜</div>
-        <span class="srv-tag">বাংলা + English</span>
+        <span class="srv-tag" data-i18n="c3Tag">বাংলা + English</span>
       </div>
       <div>
-        <h2>Agreement (চুক্তিনামা)</h2>
-        <div class="en-sub">ভাড়া · জমি/রাবার বাগান · গাড়ি · ঋণ</div>
+        <h2 data-i18n="c3Title">Agreement (চুক্তিনামা)</h2>
+        <div class="en-sub" data-i18n="c3Sub">ভাড়া · জমি/রাবার বাগান · গাড়ি · ঋণ</div>
       </div>
-      <p>দোকান/বাড়ি ভাড়া, জমি ও রাবার বাগান বিক্রয়/বায়না (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি বিক্রয় (কিস্তিসহ), ঋণ ও আপসনামা।</p>
-      <div class="srv-cta">চুক্তিনামা ফর্ম খুলুন →</div>
+      <p data-i18n="c3Desc">দোকান/বাড়ি ভাড়া, জমি ও রাবার বাগান বিক্রয়/বায়না (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি বিক্রয় (কিস্তিসহ), ঋণ ও আপসনামা।</p>
+      <div class="srv-cta" data-i18n="c3Cta">চুক্তিনামা ফর্ম খুলুন →</div>
     </a>
   </section>
 
@@ -362,7 +363,7 @@ html.dark[data-theme="slate"] .chk-tab.active{color:#0f172a}
   <section class="info-panel">
     <h2 class="sec-heading">
       <span class="sec-ico"><svg class="svg-i" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
-      দোকানে আসার আগে কী কী কাগজপত্র আনবেন?
+      <span data-i18n="secDocsHead">দোকানে আসার আগে কী কী কাগজপত্র আনবেন?</span>
     </h2>
     <div class="chk-tabs" id="chkTabs"></div>
     <div class="chk-body" id="chkBody"></div>
@@ -375,43 +376,156 @@ html.dark[data-theme="slate"] .chk-tab.active{color:#0f172a}
       <small>Near Sonamura Court, Sepahijala, Tripura · ✉️ alamsnmcsc@gmail.com</small>
     </div>
     <div class="foot-btns">
-      <a href="tel:+919436925172" class="f-btn">📞 কল করুন</a>
-      <a href="https://wa.me/919436925172" target="_blank" rel="noopener" class="f-btn wa">💬 WhatsApp</a>
+      <a href="tel:+919436925172" class="f-btn" data-i18n="btnCall">📞 কল করুন</a>
+      <a href="https://wa.me/919436925172" target="_blank" rel="noopener" class="f-btn wa" data-i18n="btnWa">💬 WhatsApp</a>
     </div>
   </footer>
 </main>
 
 <script>
+const LANG_KEY = "ayatCustomerHubLang_v1";
+let _lang = (function () {
+  try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "bn"; } catch (_) { return "bn"; }
+})();
+let _senderState = ""; // "", "loaded", or "saved"
+
+const I18N = {
+  bn: {
+    pageTitle: "AYAT GRAPHICS ZONE — অনলাইন ফর্ম পোর্টাল (Affidavit, Marriage, Agreement)",
+    swatchesTitle: "অফিশিয়াল কালার থিম বদলান",
+    langBtnText: "🌐 English",
+    langBtnTitle: "Switch to English",
+    themeLight: "☀️ লাইট",
+    themeDark: "🌙 ডার্ক",
+    heroDesc: "অনলাইন ডকুমেন্ট ফর্ম পোর্টাল — আপনার প্রয়োজনীয় ফর্মটি বেছে নিয়ে সঠিক তথ্য পাঠান, দোকানে গিয়েই ঝটপট প্রিন্ট নিন।",
+    senderLbl: "👤 প্রেরকের / মুহুরীর নাম (ঐচ্ছিক):",
+    senderPh: "আপনার নাম লিখুন (যেমন: Muhuri / Customer Name)",
+    senderSavedInput: "✅ সেভ হয়েছে",
+    senderSavedLoad: "✅ সেভ আছে",
+    secFormHead: "কোন ফর্মটি পূরণ করতে চান? (Select Form)",
+    c1Tag: "২৪টি ফরম্যাট",
+    c1Title: "Affidavit (অ্যাফিডেভিট)",
+    c1Sub: "Notary & 1st Class Magistrate",
+    c1Desc: "জন্ম/মৃত্যু সার্টিফিকেট, নাম সংশোধন, ROR, PRTC, OBC, Survival, স্কুল সার্টিফিকেট সংশোধনসহ ২৪ রকমের অ্যাফিডেভিট ফর্ম।",
+    c1Cta: "অ্যাফিডেভিট ফর্ম খুলুন →",
+    c2Tag: "বয়স অটো-চেক",
+    c2Title: "Marriage Declaration",
+    c2Sub: "ম্যারেজ ডিক্লারেশন ফর্ম",
+    c2Desc: "বর (২১+) ও কনের (১৮+) সম্পূর্ণ তথ্য, বিয়ের তারিখ, ধর্ম ও সাক্ষীদের তথ্যসহ নির্ভুল ম্যারেজ ডিক্লারেশন ফর্ম।",
+    c2Cta: "ম্যারেজ ফর্ম খুলুন →",
+    c3Tag: "বাংলা + English",
+    c3Title: "Agreement (চুক্তিনামা)",
+    c3Sub: "ভাড়া · জমি/রাবার বাগান · গাড়ি · ঋণ",
+    c3Desc: "দোকান/বাড়ি ভাড়া, জমি ও রাবার বাগান বিক্রয়/বায়না (খাস ভূমি ও ধাপে ধাপে পেমেন্টসহ), গাড়ি বিক্রয় (কিস্তিসহ), ঋণ ও আপসনামা।",
+    c3Cta: "চুক্তিনামা ফর্ম খুলুন →",
+    secDocsHead: "দোকানে আসার আগে কী কী কাগজপত্র আনবেন?",
+    btnCall: "📞 কল করুন",
+    btnWa: "💬 WhatsApp"
+  },
+  en: {
+    pageTitle: "AYAT GRAPHICS ZONE — Online Form Portal (Affidavit, Marriage, Agreement)",
+    swatchesTitle: "Switch Official Color Theme",
+    langBtnText: "🌐 বাংলা",
+    langBtnTitle: "বাংলায় পরিবর্তন করুন",
+    themeLight: "☀️ Light",
+    themeDark: "🌙 Dark",
+    heroDesc: "Online Document Form Portal — Select your required form, submit accurate details online, and collect your quick print at the shop.",
+    senderLbl: "👤 Sender / Muhuri Name (Optional):",
+    senderPh: "Enter your name (e.g., Muhuri / Customer Name)",
+    senderSavedInput: "✅ Saved",
+    senderSavedLoad: "✅ Saved",
+    secFormHead: "Which Form Do You Want to Fill?",
+    c1Tag: "24 Formats",
+    c1Title: "Affidavit Form",
+    c1Sub: "Notary & 1st Class Magistrate",
+    c1Desc: "24 types of Affidavit forms including Birth/Death Certificate, Name Correction, ROR, PRTC, OBC, Survival & School Certificate correction.",
+    c1Cta: "Open Affidavit Form →",
+    c2Tag: "Auto Age-Check",
+    c2Title: "Marriage Declaration",
+    c2Sub: "Groom & Bride Joint Form",
+    c2Desc: "Accurate Marriage Declaration form with Groom (21+) & Bride (18+) details, marriage date, religion & witness information.",
+    c2Cta: "Open Marriage Form →",
+    c3Tag: "English + বাংলা",
+    c3Title: "Agreement & Deeds",
+    c3Sub: "Rent · Land/Rubber Garden · Vehicle · Loan",
+    c3Desc: "Shop/House Rent, Land & Rubber Garden Sale/Bayna (with Khas land & step-wise payment), Vehicle EMI Sale, Money Loan & Compromise deeds.",
+    c3Cta: "Open Agreement Form →",
+    secDocsHead: "What Documents Should You Bring to the Shop?",
+    btnCall: "📞 Call Now",
+    btnWa: "💬 WhatsApp"
+  }
+};
+
 const DOCS = [
-  { key:"aff", label:"অ্যাফিডেভিট", text:"• আবেদনকারীর Aadhaar Card ও Voter ID\n• যে কাগজে ভুল/সংশোধন (যেমন Birth Cert, School Admit, ROR) তার কপি\n• বাবা/মায়ের পরিচয়পত্র (জন্ম বা Survival-এর ক্ষেত্রে)" },
-  { key:"mar", label:"ম্যারেজ ডিক্লারেশন", text:"• বর (বয়স ২১+) ও কনের (বয়স ১৮+) Aadhaar Card ও Voter ID\n• বয়সের প্রমাণপত্র (Birth Certificate / Madhyamik Admit / PAN)\n• ২ কপি যৌথ (Joint) পাসপোর্ট ফটো\n• ৩ থেকে ৫ জন সাক্ষীর পরিচয়পত্র" },
-  { key:"agr", label:"চুক্তিনামা / বায়না", text:"• ১ম পক্ষ (বিক্রেতা/মালিক) ও ২য় পক্ষ (ক্রেতা/ভাড়াটিয়া)-এর সঠিক নাম, পিতার নাম ও ঠিকানা\n• জমি/রাবার বাগানের পর্চা (খতিয়ান, দাগ নং, পরিমাণ) ও ৪ দিকের চৌহদ্দি\n• গাড়ির ক্ষেত্রে RC কপি ও ফাইন্যান্স কিস্তির বিবরণ\n• ২–৩ জন সাক্ষী ও e-Stamp পেপার (আমাদের দোকানেই পাওয়া যাবে)" },
-  { key:"csc", label:"PRTC / PAN / OBC", text:"• Aadhaar Card, Voter ID ও রেশন কার্ড\n• জমির পর্চা (Khatian) ও Panchayat ROR কপি\n• ২ কপি পাসপোর্ট সাইজ ফটো ও চালু মোবাইল নম্বর" }
+  {
+    key: "aff",
+    labelBn: "অ্যাফিডেভিট",
+    labelEn: "Affidavit",
+    textBn: "• আবেদনকারীর Aadhaar Card ও Voter ID\n• যে কাগজে ভুল/সংশোধন (যেমন Birth Cert, School Admit, ROR) তার কপি\n• বাবা/মায়ের পরিচয়পত্র (জন্ম বা Survival-এর ক্ষেত্রে)",
+    textEn: "• Applicant's Aadhaar Card & Voter ID\n• Copy of the document with error/correction (e.g., Birth Cert, School Admit, ROR)\n• Father/Mother's ID proof (for Birth or Survival cases)"
+  },
+  {
+    key: "mar",
+    labelBn: "ম্যারেজ ডিক্লারেশন",
+    labelEn: "Marriage Declaration",
+    textBn: "• বর (বয়স ২১+) ও কনের (বয়স ১৮+) Aadhaar Card ও Voter ID\n• বয়সের প্রমাণপত্র (Birth Certificate / Madhyamik Admit / PAN)\n• ২ কপি যৌথ (Joint) পাসপোর্ট ফটো\n• ৩ থেকে ৫ জন সাক্ষীর পরিচয়পত্র",
+    textEn: "• Groom (Age 21+) & Bride (Age 18+) Aadhaar Card & Voter ID\n• Age proof (Birth Certificate / Madhyamik Admit Card / PAN)\n• 2 copies of Joint Passport Size Photo\n• Identity proof of 3 to 5 witnesses"
+  },
+  {
+    key: "agr",
+    labelBn: "চুক্তিনামা / বায়না",
+    labelEn: "Agreement / Bayna",
+    textBn: "• ১ম পক্ষ (বিক্রেতা/মালিক) ও ২য় পক্ষ (ক্রেতা/ভাড়াটিয়া)-এর সঠিক নাম, পিতার নাম ও ঠিকানা\n• জমি/রাবার বাগানের পর্চা (খতিয়ান, দাগ নং, পরিমাণ) ও ৪ দিকের চৌহদ্দি\n• গাড়ির ক্ষেত্রে RC কপি ও ফাইন্যান্স কিস্তির বিবরণ\n• ২–৩ জন সাক্ষী ও e-Stamp পেপার (আমাদের দোকানেই পাওয়া যাবে)",
+    textEn: "• Full Name, Father's Name & Address of 1st Party (Seller/Owner) & 2nd Party (Buyer/Tenant)\n• Land/Rubber Garden Khatian (Mouja, Khatian, Dag No., Area) & 4-side boundaries\n• Vehicle RC copy & finance installment details (for vehicle sale)\n• 2–3 witnesses & e-Stamp paper (available at our shop)"
+  },
+  {
+    key: "csc",
+    labelBn: "PRTC / PAN / OBC",
+    labelEn: "PRTC / PAN / OBC",
+    textBn: "• Aadhaar Card, Voter ID ও রেশন কার্ড\n• জমির পর্চা (Khatian) ও Panchayat ROR কপি\n• ২ কপি পাসপোর্ট সাইজ ফটো ও চালু মোবাইল নম্বর",
+    textEn: "• Aadhaar Card, Voter ID & Ration Card\n• Land Record (Khatian) & Panchayat ROR copy\n• 2 Passport Size Photos & active mobile number"
+  }
 ];
 let _curDoc = "aff";
 
+function t(k) { return (I18N[_lang] && I18N[_lang][k]) || I18N.bn[k] || k; }
+
 function renderDocs() {
-  document.getElementById("chkTabs").innerHTML = DOCS.map(d =>
-    `<button type="button" class="chk-tab ${d.key === _curDoc ? 'active' : ''}" onclick="_curDoc='${d.key}';renderDocs()">${d.label}</button>`
-  ).join("");
-  document.getElementById("chkBody").textContent = (DOCS.find(d => d.key === _curDoc) || DOCS[0]).text;
+  document.getElementById("chkTabs").innerHTML = DOCS.map(d => {
+    const lbl = _lang === "en" ? d.labelEn : d.labelBn;
+    return `<button type="button" class="chk-tab ${d.key === _curDoc ? 'active' : ''}" onclick="_curDoc='${d.key}';renderDocs()">${lbl}</button>`;
+  }).join("");
+  const cur = DOCS.find(d => d.key === _curDoc) || DOCS[0];
+  document.getElementById("chkBody").textContent = _lang === "en" ? cur.textEn : cur.textBn;
+}
+
+function updateSenderHint() {
+  const el = document.getElementById("senderSaved");
+  if (_senderState === "saved") el.textContent = t("senderSavedInput");
+  else if (_senderState === "loaded") el.textContent = t("senderSavedLoad");
+  else el.textContent = "";
 }
 
 function saveSender() {
   const v = document.getElementById("senderName").value.trim();
   try { localStorage.setItem("ayatMuhuriName", v); } catch (_) {}
-  document.getElementById("senderSaved").textContent = v ? "✅ সেভ হয়েছে" : "";
+  _senderState = v ? "saved" : "";
+  updateSenderHint();
 }
 function loadSender() {
   try {
     const v = localStorage.getItem("ayatMuhuriName") || "";
-    if (v) { document.getElementById("senderName").value = v; document.getElementById("senderSaved").textContent = "✅ সেভ আছে"; }
+    if (v) {
+      document.getElementById("senderName").value = v;
+      _senderState = "loaded";
+      updateSenderHint();
+    }
   } catch (_) {}
 }
 
 function syncThemeBtn() {
   const d = document.documentElement.classList.contains("dark");
-  document.getElementById("themeBtn").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+  document.getElementById("themeBtn").textContent = d ? t("themeLight") : t("themeDark");
 }
 function toggleTheme() {
   const d = document.documentElement.classList.toggle("dark");
@@ -432,10 +546,32 @@ function setAccentTheme(name) {
   syncAccentDots();
 }
 
-syncThemeBtn();
+function applyLang() {
+  document.documentElement.lang = _lang;
+  document.title = t("pageTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (k) el.textContent = t(k);
+  });
+  document.getElementById("senderName").placeholder = t("senderPh");
+  document.getElementById("execSwatches").title = t("swatchesTitle");
+  const lb = document.getElementById("langBtn");
+  lb.textContent = t("langBtnText");
+  lb.title = t("langBtnTitle");
+  syncThemeBtn();
+  updateSenderHint();
+  renderDocs();
+}
+
+function toggleLang() {
+  _lang = _lang === "bn" ? "en" : "bn";
+  try { localStorage.setItem(LANG_KEY, _lang); } catch (_) {}
+  applyLang();
+}
+
 syncAccentDots();
 loadSender();
-renderDocs();
+applyLang();
 </script>
 </body>
 </html>
