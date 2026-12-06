@@ -29,6 +29,7 @@ body.wide-left-panel { --left-form-w:620px; }
 body.resizing-left-panel { user-select:none; cursor:col-resize !important; }
 body.resizing-left-panel * { cursor:col-resize !important; }
 .hidden { display:none !important; }
+html[lang="en"] .lang-bn-sub { display:none !important; }
 h2 { text-align:center; color:var(--navy); margin:0 0 18px; font-size:19px; font-family:'Playfair Display',Georgia,serif; font-weight:700; }
 
 button {
@@ -1229,6 +1230,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     </div>
     <div class="hdr-contact"><b>ALAM HOSSAIN</b><span>📞 +91 9436925172 · ✉️ alamsnmcsc@gmail.com</span></div>
     <div class="exec-swatches" title="অফিশিয়াল কালার থিম বদলান"><button type="button" class="sw-dot sw-blue" data-accent="blue" onclick="setAccentTheme('blue')" aria-label="Royal Sapphire"></button><button type="button" class="sw-dot sw-emerald" data-accent="emerald" onclick="setAccentTheme('emerald')" aria-label="Sovereign Emerald"></button><button type="button" class="sw-dot sw-indigo" data-accent="indigo" onclick="setAccentTheme('indigo')" aria-label="Imperial Indigo"></button><button type="button" class="sw-dot sw-slate" data-accent="slate" onclick="setAccentTheme('slate')" aria-label="Executive Slate &amp; Gold"></button></div>
+    <button type="button" class="btn-theme" id="langBtn" onclick="toggleLang()" title="Switch Language (English / বাংলা)">🌐 বাংলা</button>
     <button type="button" class="btn-theme" id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক / লাইট মোড বদলান">🌙 ডার্ক</button>
 </div>
 
@@ -1275,7 +1277,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
         <div id="marriagePartyContainer">
         <div id="groomSection">
-        <h4 class="section-title">🤵 বরের তথ্য <small>Groom Details</small><span class="party-role-badge" id="groomApplicantTag">Applicant</span></h4>
+        <h4 class="section-title">🤵 বরের তথ্য <small class="lang-bn-sub">Groom Details</small><span class="party-role-badge" id="groomApplicantTag">Applicant</span></h4>
         <div class="grid-2 form-group">
             <div><label>Groom's Name <span>*</span></label><input type="text" id="gName" placeholder="বরের নাম"></div>
             <div><label>Father's Name <span>*</span></label><input type="text" id="gFather" placeholder="বরের বাবার নাম"></div>
@@ -1311,7 +1313,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         </div>
 
         <div id="brideSection">
-        <h4 class="section-title">👰 কনের তথ্য <small>Bride Details</small><span class="party-role-badge hidden" id="brideApplicantTag">Applicant</span></h4>
+        <h4 class="section-title">👰 কনের তথ্য <small class="lang-bn-sub">Bride Details</small><span class="party-role-badge hidden" id="brideApplicantTag">Applicant</span></h4>
         <div class="grid-2 form-group">
             <div><label>Bride's Name <span>*</span></label><input type="text" id="bName" placeholder="কনের নাম"></div>
             <div><label>Father's Name <span>*</span></label><input type="text" id="bFather" placeholder="কনের বাবার নাম"></div>
@@ -1347,7 +1349,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         </div>
         </div>
 
-        <h4 class="section-title">💍 বিয়ের তথ্য <small>Marriage Details</small></h4>
+        <h4 class="section-title">💍 বিয়ের তথ্য <small class="lang-bn-sub">Marriage Details</small></h4>
         <div class="grid-2 form-group">
             <div><label>Religion / Faith <span>*</span></label>
                 <select id="mReligion" onchange="checkMReligion()">
@@ -1493,10 +1495,119 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             e.preventDefault();
             const ab = document.getElementById("actionButtons");
             if (ab && ab.style.display !== "none") saveCurrent();
-            else showToast("⚠️ আগে সব আবশ্যক তথ্য পূরণ করুন", "err");
+            else showToast(L("⚠️ Please fill in all required fields first.", "⚠️ আগে সব আবশ্যক তথ্য পূরণ করুন"), "err");
         }
     });
 
+
+    // === Bilingual Switch Language Engine (Synced with Dashboard) ===
+    const LANG_KEY = "ayatHubLang_v1";
+    let _lang = (function(){
+        try { return localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en"; } catch (_) { return "en"; }
+    })();
+    function L(en, bn) { return _lang === "bn" ? bn : en; }
+    function setPh(el, en, bn) {
+        if (!el) return;
+        el.dataset.enPh = en;
+        el.dataset.bnPh = bn;
+        el.placeholder = L(en, bn);
+    }
+    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","💍 ম্যারেজ রেকর্ড":"💍 Marriage Records","আবেদনকারী অনুযায়ী ফিল্টার":"Filter by Applicant","💍 সব ম্যারেজ রেকর্ড":"💍 All Marriage Records","🤵 Groom Version (বর)":"🤵 Groom Version","👰 Bride Version (কনে)":"👰 Bride Version","Applicant (আবেদন কারী)":"Applicant","Groom version (বরের নামে)":"Groom Version","Bride version (কনের নামে)":"Bride Version","2 copies (PDF-এর মতো)":"2 Copies (Standard)","Marriage Place (বিয়ের স্থান)":"Marriage Place","বরের ঠিকানার মতোই (Groom's address)":"Same as Groom's Address","কনের ঠিকানার মতোই (Bride's address)":"Same as Bride's Address","অন্য ঠিকানা (Different address)":"Different Address","Marriage Place Address (বিয়ের স্থানের ঠিকানা)":"Marriage Place Address","🤵 বরের তথ্য":"🤵 Groom Details","বরের নাম":"Groom's Name","বরের বাবার নাম":"Groom's Father's Name","Groom's Date of Birth (বরের জন্মতারিখ)":"Groom's Date of Birth","Age (বয়স - অটো)":"Age (Auto)","Auto (২১+ হতে হবে)":"Auto (21+ required)","Groom's Present Address (বরের ঠিকানা)":"Groom's Present Address","👰 কনের তথ্য":"👰 Bride Details","কনের নাম":"Bride's Name","কনের বাবার নাম":"Bride's Father's Name","Bride's Date of Birth (কনের জন্মতারিখ)":"Bride's Date of Birth","Auto (১৮+ হতে হবে)":"Auto (18+ required)","Bride's Present Address (কনের ঠিকানা)":"Bride's Present Address","💍 বিয়ের তথ্য":"💍 Marriage Details"};
+
+    function applyLangToNode(root) {
+        if (!root) return;
+        const skipEl = (el) => {
+            if (!el || el.nodeType !== 1) return false;
+            if (el.id === "output" || el.id === "outputM" || el.id === "langBtn") return true;
+            const tn = el.tagName;
+            return tn === "SCRIPT" || tn === "STYLE" || tn === "NOSCRIPT";
+        };
+        function walk(node) {
+            if (node.nodeType === 1) {
+                if (skipEl(node)) return;
+                if ("placeholder" in node && node.placeholder) {
+                    if (node.dataset && node.dataset.enPh !== undefined && node.dataset.bnPh !== undefined) {
+                        node.placeholder = _lang === "bn" ? node.dataset.bnPh : node.dataset.enPh;
+                    } else {
+                        if (node.dataset && node.dataset.bnPh === undefined && /[\u0980-\u09FF]/.test(node.placeholder)) {
+                            const bn = node.placeholder;
+                            const tr = BN_TO_EN[bn.trim()];
+                            if (tr) { node.dataset.bnPh = bn; node.dataset.enPh = tr; }
+                        }
+                        if (node.dataset && node.dataset.enPh !== undefined) {
+                            node.placeholder = _lang === "bn" ? node.dataset.bnPh : node.dataset.enPh;
+                        }
+                    }
+                }
+                if (node.title) {
+                    if (node.dataset && node.dataset.enTitle !== undefined && node.dataset.bnTitle !== undefined) {
+                        node.title = _lang === "bn" ? node.dataset.bnTitle : node.dataset.enTitle;
+                    } else {
+                        if (node.dataset && node.dataset.bnTitle === undefined && /[\u0980-\u09FF]/.test(node.title)) {
+                            const bn = node.title;
+                            const tr = BN_TO_EN[bn.trim()];
+                            if (tr) { node.dataset.bnTitle = bn; node.dataset.enTitle = tr; }
+                        }
+                        if (node.dataset && node.dataset.enTitle !== undefined) {
+                            node.title = _lang === "bn" ? node.dataset.bnTitle : node.dataset.enTitle;
+                        }
+                    }
+                }
+                for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+            } else if (node.nodeType === 3) {
+                if (node._enRaw !== undefined && node._bnRaw !== undefined) {
+                    node.nodeValue = _lang === "bn" ? node._bnRaw : node._enRaw;
+                } else if (/[\u0980-\u09FF]/.test(node.nodeValue || "")) {
+                    const raw = node.nodeValue;
+                    const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                    if (m && m[2]) {
+                        const tr = BN_TO_EN[m[2]];
+                        if (tr) {
+                            node._bnRaw = raw;
+                            node._enRaw = m[1] + tr + m[3];
+                            node.nodeValue = _lang === "bn" ? node._bnRaw : node._enRaw;
+                        }
+                    }
+                }
+            }
+        }
+        walk(root);
+    }
+
+    function applyLang() {
+        document.documentElement.lang = _lang;
+        const lb = document.getElementById("langBtn");
+        if (lb) lb.textContent = _lang === "en" ? "🌐 বাংলা" : "🌐 English";
+        applyLangToNode(document.body);
+        if (typeof syncThemeBtn === "function") syncThemeBtn();
+        if (typeof syncSidePanelUI === "function") syncSidePanelUI();
+        if (typeof syncLeftWideBtn === "function") syncLeftWideBtn();
+        if (typeof syncOnlineBtnUI === "function") syncOnlineBtnUI();
+        if (typeof updateHistorySelectUI === "function") updateHistorySelectUI();
+        if (typeof syncEasyDates === "function") syncEasyDates();
+        const sdm = document.getElementById("btnSheetDeleteMode");
+        if (sdm && typeof _sheetDeleteMode !== "undefined") {
+            sdm.textContent = _sheetDeleteMode ? L("✕ Hide Delete", "✕ ডিলিট বন্ধ") : "⚙️";
+            sdm.title = _sheetDeleteMode ? L("Hide delete buttons", "ডিলিট অপশন লুকান") : L("Show online file delete buttons", "অনলাইন ফাইল ডিলিট অপশন দেখান");
+        }
+
+        if (typeof calculateMarriageAges === "function") calculateMarriageAges(true);
+
+        if (typeof renderHistory === "function") renderHistory();
+        if (typeof renderSheetList === "function") renderSheetList();
+        if (typeof refresh === "function") refresh();
+    }
+
+    function toggleLang() {
+        _lang = _lang === "en" ? "bn" : "en";
+        try { localStorage.setItem(LANG_KEY, _lang); } catch (_) {}
+        applyLang();
+        showToast(_lang === "en" ? "🌐 Switched to English" : "🌐 বাংলা ভাষায় পরিবর্তন করা হয়েছে", "info");
+    }
+    window._setHubLang = function(nl) {
+        _lang = nl === "bn" ? "bn" : "en";
+        applyLang();
+    };
 
     // === Common helpers ===
     function val(id){ const e = document.getElementById(id); return e ? e.value.trim() : ''; }
@@ -1537,7 +1648,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             const wrap = document.createElement('div'); wrap.className = 'easy-date';
             const inp = document.createElement('input');
             inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 10;
-            inp.placeholder = 'DD / MM / YYYY  (যেমন 15/08/1995)';
+            setPh(inp, 'DD / MM / YYYY  (e.g. 15/08/1995)', 'DD / MM / YYYY  (যেমন 15/08/1995)');
             const hint = document.createElement('div'); hint.className = 'easy-date-hint';
             wrap.appendChild(inp); wrap.appendChild(hint);
             const row = sd.parentElement;
@@ -1557,19 +1668,19 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 inp.value = out;
                 if (digits.length < 8) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show(digits.length ? 'সংখ্যা লিখতে থাকুন…  (দিন / মাস / সাল)' : '', '');
+                    show(digits.length ? L('Keep typing… (DD / MM / YYYY)', 'সংখ্যা লিখতে থাকুন…  (দিন / মাস / সাল)') : '', '');
                     return;
                 }
                 const dd = +digits.slice(0, 2), mm = +digits.slice(2, 4), yy = +digits.slice(4);
                 const dim = new Date(yy, mm, 0).getDate();
                 if (mm < 1 || mm > 12 || dd < 1 || dd > dim) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show('❌ তারিখ ঠিক নয়, আবার দেখুন', 'bad');
+                    show(L('❌ Invalid date, please check again', '❌ তারিখ ঠিক নয়, আবার দেখুন'), 'bad');
                     return;
                 }
                 if (yy < minY || yy > maxY) {
                     setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show('❌ সাল ' + minY + ' থেকে ' + maxY + ' এর মধ্যে হতে হবে', 'bad');
+                    show(L('❌ Year must be between ' + minY + ' and ' + maxY, '❌ সাল ' + minY + ' থেকে ' + maxY + ' এর মধ্যে হতে হবে'), 'bad');
                     return;
                 }
                 const p = n => (n < 10 ? '0' : '') + n;
@@ -1600,6 +1711,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         syncEasyDates();
         applyLayoutFit();
         syncAutoShopSyncBtn();
+        applyLang();
         loadFromSheet(true);
         _pollTimer = setInterval(() => {
             if (_autoPollOn && !document.hidden) {
@@ -1700,14 +1812,14 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             const gA = calcExactAgeOn(gDob, today);
             document.getElementById('gAge').value = gA >= 0 ? gA : '';
             if (gDob.date > today) {
-                res.gMsg = '❌ বরের জন্মতারিখ আজকের তারিখের পরে হতে পারবে না!';
+                res.gMsg = L('❌ Groom\'s DOB cannot be in the future!', '❌ বরের জন্মতারিখ আজকের তারিখের পরে হতে পারবে না!');
                 setAgeMsg('gAgeWarn', res.gMsg, 'bad');
             } else if (gA < 21) {
-                res.gMsg = `❌ বরের বয়স ২১+ হতে হবে (বর্তমানে ${gA} বছর · ২১ বছর হবে ${addYearsDmy(gDob, 21)})`;
+                res.gMsg = L(`❌ Groom must be 21+ years old (Current: ${gA} yrs · Turns 21 on ${addYearsDmy(gDob, 21)})`, `❌ বরের বয়স ২১+ হতে হবে (বর্তমানে ${gA} বছর · ২১ বছর হবে ${addYearsDmy(gDob, 21)})`);
                 setAgeMsg('gAgeWarn', res.gMsg, 'bad');
             } else {
                 res.gOk = true;
-                setAgeMsg('gAgeWarn', `✅ বরের বর্তমান বয়স: ${gA} বছর`, 'ok');
+                setAgeMsg('gAgeWarn', L(`✅ Groom's Current Age: ${gA} years`, `✅ বরের বর্তমান বয়স: ${gA} বছর`), 'ok');
             }
         } else {
             if (!preserveLegacyAge) document.getElementById('gAge').value = '';
@@ -1718,14 +1830,14 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             const bA = calcExactAgeOn(bDob, today);
             document.getElementById('bAge').value = bA >= 0 ? bA : '';
             if (bDob.date > today) {
-                res.bMsg = '❌ কনের জন্মতারিখ আজকের তারিখের পরে হতে পারবে না!';
+                res.bMsg = L('❌ Bride\'s DOB cannot be in the future!', '❌ কনের জন্মতারিখ আজকের তারিখের পরে হতে পারবে না!');
                 setAgeMsg('bAgeWarn', res.bMsg, 'bad');
             } else if (bA < 18) {
-                res.bMsg = `❌ কনের বয়স ১৮+ হতে হবে (বর্তমানে ${bA} বছর · ১৮ বছর হবে ${addYearsDmy(bDob, 18)})`;
+                res.bMsg = L(`❌ Bride must be 18+ years old (Current: ${bA} yrs · Turns 18 on ${addYearsDmy(bDob, 18)})`, `❌ কনের বয়স ১৮+ হতে হবে (বর্তমানে ${bA} বছর · ১৮ বছর হবে ${addYearsDmy(bDob, 18)})`);
                 setAgeMsg('bAgeWarn', res.bMsg, 'bad');
             } else {
                 res.bOk = true;
-                setAgeMsg('bAgeWarn', `✅ কনের বর্তমান বয়স: ${bA} বছর`, 'ok');
+                setAgeMsg('bAgeWarn', L(`✅ Bride's Current Age: ${bA} years`, `✅ কনের বর্তমান বয়স: ${bA} বছর`), 'ok');
             }
         } else {
             if (!preserveLegacyAge) document.getElementById('bAge').value = '';
@@ -1735,28 +1847,28 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (mDt) {
             const errs = [];
             if (mDt.date > today) {
-                errs.push('বিয়ের তারিখ আজকের তারিখের পরে হতে পারবে না');
+                errs.push(L('Marriage date cannot be in the future', 'বিয়ের তারিখ আজকের তারিখের পরে হতে পারবে না'));
             } else {
                 let gAtM = null, bAtM = null;
                 if (gDob) {
                     gAtM = calcExactAgeOn(gDob, mDt.date);
                     if (gAtM < 21) {
                         errs.push(gAtM < 0
-                            ? `বিয়ের তারিখ বরের জন্মের আগে! (সঠিক তারিখ: ${addYearsDmy(gDob, 21)} বা তার পরে)`
-                            : `বিয়ের তারিখে বরের বয়স ${gAtM} বছর হচ্ছে — কমপক্ষে ২১ বছর হতে হবে (${addYearsDmy(gDob, 21)} বা তার পরে)`);
+                            ? L(`Marriage date is before Groom's birth! (Must be on or after ${addYearsDmy(gDob, 21)})`, `বিয়ের তারিখ বরের জন্মের আগে! (সঠিক তারিখ: ${addYearsDmy(gDob, 21)} বা তার পরে)`)
+                            : L(`Groom's age at marriage is ${gAtM} yrs — must be at least 21 (${addYearsDmy(gDob, 21)} or later)`, `বিয়ের তারিখে বরের বয়স ${gAtM} বছর হচ্ছে — কমপক্ষে ২১ বছর হতে হবে (${addYearsDmy(gDob, 21)} বা তার পরে)`));
                     }
                 }
                 if (bDob) {
                     bAtM = calcExactAgeOn(bDob, mDt.date);
                     if (bAtM < 18) {
                         errs.push(bAtM < 0
-                            ? `বিয়ের তারিখ কনের জন্মের আগে! (সঠিক তারিখ: ${addYearsDmy(bDob, 18)} বা তার পরে)`
-                            : `বিয়ের তারিখে কনের বয়স ${bAtM} বছর হচ্ছে — কমপক্ষে ১৮ বছর হতে হবে (${addYearsDmy(bDob, 18)} বা তার পরে)`);
+                            ? L(`Marriage date is before Bride's birth! (Must be on or after ${addYearsDmy(bDob, 18)})`, `বিয়ের তারিখ কনের জন্মের আগে! (সঠিক তারিখ: ${addYearsDmy(bDob, 18)} বা তার পরে)`)
+                            : L(`Bride's age at marriage is ${bAtM} yrs — must be at least 18 (${addYearsDmy(bDob, 18)} or later)`, `বিয়ের তারিখে কনের বয়স ${bAtM} বছর হচ্ছে — কমপক্ষে ১৮ বছর হতে হবে (${addYearsDmy(bDob, 18)} বা তার পরে)`));
                     }
                 }
                 if (!errs.length && gDob && bDob) {
                     res.mOk = true;
-                    setAgeMsg('mDateAgeWarn', `✅ বিয়ের সময় বয়স সঠিক (বর: ${gAtM} বছর, কনে: ${bAtM} বছর)`, 'ok');
+                    setAgeMsg('mDateAgeWarn', L(`✅ Valid ages at marriage (Groom: ${gAtM} yrs, Bride: ${bAtM} yrs)`, `✅ বিয়ের সময় বয়স সঠিক (বর: ${gAtM} বছর, কনে: ${bAtM} বছর)`), 'ok');
                 } else if (!errs.length) {
                     res.mOk = true;
                     setAgeMsg('mDateAgeWarn', '', '');
@@ -1776,27 +1888,27 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const ageRes = calculateMarriageAges(true);
         const m = [];
         const addGroom = () => {
-            if (!val('gName')) m.push('বরের নাম');
-            if (!val('gFather')) m.push('বরের বাবার নাম');
-            if (!parseDmyDate('gDobDay','gDobMonth','gDobYear')) m.push('বরের জন্মতারিখ');
-            else if (!ageRes.gOk) m.push('বরের বয়স ২১+ হতে হবে');
-            if (!profOf('g')) m.push('বরের পেশা');
-            if (!addrOk('g')) m.push('বরের ঠিকানা (সব ঘর)');
+            if (!val('gName')) m.push(L('Groom\'s Name', 'বরের নাম'));
+            if (!val('gFather')) m.push(L('Groom\'s Father\'s Name', 'বরের বাবার নাম'));
+            if (!parseDmyDate('gDobDay','gDobMonth','gDobYear')) m.push(L('Groom\'s DOB', 'বরের জন্মতারিখ'));
+            else if (!ageRes.gOk) m.push(L('Groom must be 21+', 'বরের বয়স ২১+ হতে হবে'));
+            if (!profOf('g')) m.push(L('Groom\'s Profession', 'বরের পেশা'));
+            if (!addrOk('g')) m.push(L('Groom\'s Address (All Fields)', 'বরের ঠিকানা (সব ঘর)'));
         };
         const addBride = () => {
-            if (!val('bName')) m.push('কনের নাম');
-            if (!val('bFather')) m.push('কনের বাবার নাম');
-            if (!parseDmyDate('bDobDay','bDobMonth','bDobYear')) m.push('কনের জন্মতারিখ');
-            else if (!ageRes.bOk) m.push('কনের বয়স ১৮+ হতে হবে');
-            if (!profOf('b')) m.push('কনের পেশা');
-            if (!addrOk('b')) m.push('কনের ঠিকানা (সব ঘর)');
+            if (!val('bName')) m.push(L('Bride\'s Name', 'কনের নাম'));
+            if (!val('bFather')) m.push(L('Bride\'s Father\'s Name', 'কনের বাবার নাম'));
+            if (!parseDmyDate('bDobDay','bDobMonth','bDobYear')) m.push(L('Bride\'s DOB', 'কনের জন্মতারিখ'));
+            else if (!ageRes.bOk) m.push(L('Bride must be 18+', 'কনের বয়স ১৮+ হতে হবে'));
+            if (!profOf('b')) m.push(L('Bride\'s Profession', 'কনের পেশা'));
+            if (!addrOk('b')) m.push(L('Bride\'s Address (All Fields)', 'কনের ঠিকানা (সব ঘর)'));
         };
         if (val('applicant') === 'Bride') { addBride(); addGroom(); }
         else { addGroom(); addBride(); }
-        if (!mRelName()) m.push('ধর্ম');
-        if (!marriageDate(false)) m.push('বিয়ের তারিখ');
+        if (!mRelName()) m.push(L('Religion', 'ধর্ম'));
+        if (!marriageDate(false)) m.push(L('Marriage Date', 'বিয়ের তারিখ'));
         else if (!ageRes.mOk && ageRes.mMsg) m.push(ageRes.mMsg.replace(/^❌\s*/, ''));
-        if (!addrOk('m')) m.push('বিয়ের স্থানের ঠিকানা (সব ঘর)');
+        if (!addrOk('m')) m.push(L('Marriage Place Address (All Fields)', 'বিয়ের স্থানের ঠিকানা (সব ঘর)'));
         return m;
     }
 
@@ -1874,7 +1986,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         document.getElementById('actionButtons').style.display = ok ? 'flex' : 'none';
         const wMsgM = document.getElementById('warningMsg');
         wMsgM.style.display = ok ? 'none' : 'block';
-        if (!ok) wMsgM.innerHTML = "⚠️ <b>প্রিন্টের আগে পূরণ করুন:</b> " + missM.join(" · ");
+        if (!ok) wMsgM.innerHTML = L("⚠️ <b>Required before printing:</b> ", "⚠️ <b>প্রিন্টের আগে পূরণ করুন:</b> ") + missM.join(" · ");
         if (typeof applyLayoutFit === 'function') applyLayoutFit();
     }
 
@@ -1904,7 +2016,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             }
         }
         if (keepForm) { renderHistory(); return; }
-        showToast("💾 কাজটি রেকর্ড খাতায় সেভ হয়েছে!", "ok");
+        showToast(L("💾 Record saved successfully!", "💾 কাজটি রেকর্ড খাতায় সেভ হয়েছে!"), "ok");
         document.querySelectorAll('#marriageForm input[type="text"], #marriageForm input[type="number"], #marriageForm input[type="tel"]').forEach(i => i.value = '');
         const _sm = document.getElementById("shopMuhuriName"); if (_sm) _sm.value = "";
         clearActiveSheetSelection();
@@ -1920,21 +2032,21 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function importCustomerData() {
         const text = document.getElementById("importBox").value;
         const match = text.match(/CODE:\[(.*?)\]/);
-        if (!(match && match[1])) { showToast("❌ মেসেজে সঠিক ম্যাজিক কোড পাওয়া যায়নি!", "err"); return; }
+        if (!(match && match[1])) { showToast(L("❌ Valid import code not found in message!", "❌ মেসেজে সঠিক ম্যাজিক কোড পাওয়া যায়নি!"), "err"); return; }
         try {
             const data = JSON.parse(decodeURIComponent(atob(match[1])));
             clearActiveSheetSelection();
             loadFormData(data);
             document.getElementById("importBox").value = "";
-            showToast("✨ কাস্টমারের সব তথ্য বসে গেছে" + (data.muhuriName ? " (প্রেরক: " + data.muhuriName + ")" : "") + "!", "ok");
+            showToast(L("✨ Customer details auto-filled" + (data.muhuriName ? " (Sender: " + data.muhuriName + ")" : "") + "!", "✨ কাস্টমারের সব তথ্য বসে গেছে" + (data.muhuriName ? " (প্রেরক: " + data.muhuriName + ")" : "") + "!"), "ok");
         } catch (e) {
-            showToast("❌ ডেটা ইমপোর্ট করতে সমস্যা হয়েছে।", "err");
+            showToast(L("❌ Failed to import customer data.", "❌ ডেটা ইমপোর্ট করতে সমস্যা হয়েছে।"), "err");
         }
     }
 
     function loadFormData(data) {
         if (!data || data.docKind !== 'marriage') {
-            showToast("📑 এটি Affidavit ডেটা! দয়া করে affidavit.html ফাইলে ওপেন করুন।", "err");
+            showToast(L("📑 This is Affidavit data! Please open it in affidavit.html.", "📑 এটি Affidavit ডেটা! দয়া করে affidavit.html ফাইলে ওপেন করুন।"), "err");
             return;
         }
         const _smEl = document.getElementById("shopMuhuriName");
@@ -1979,17 +2091,17 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const btnMode = document.getElementById("btnHistorySelectMode");
         if (btnMode) {
             btnMode.classList.toggle("active", _historySelectMode);
-            btnMode.textContent = _historySelectMode ? "✕ বাতিল" : "☑️ সিলেক্ট";
+            btnMode.textContent = _historySelectMode ? L("✕ Cancel", "✕ বাতিল") : L("☑️ Select", "☑️ সিলেক্ট");
         }
         const btnAll = document.getElementById("btnHistorySelectAll");
         if (btnAll) {
             btnAll.classList.toggle("active", _historySelectMode && allSelected);
-            btnAll.textContent = (_historySelectMode && allSelected) ? "☐ আনসিলেক্ট" : "☑️ অল সিলেক্ট";
+            btnAll.textContent = (_historySelectMode && allSelected) ? L("☐ Unselect", "☐ আনসিলেক্ট") : L("☑️ Select All", "☑️ অল সিলেক্ট");
         }
         const btnDel = document.getElementById("btnHistoryDeleteSelected");
         if (btnDel) {
             btnDel.classList.toggle("hidden", selectedCount === 0);
-            btnDel.textContent = `🗑️ ডিলিট (${selectedCount})`;
+            btnDel.textContent = L(`🗑️ Delete (${selectedCount})`, `🗑️ ডিলিট (${selectedCount})`);
         }
         const th = document.getElementById("historySelectTh");
         if (th) th.classList.toggle("hidden", !_historySelectMode);
@@ -2003,7 +2115,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function toggleHistorySelectMode(forceState) {
         const next = (typeof forceState === "boolean") ? forceState : !_historySelectMode;
         if (next && _visibleHistoryKeys.length === 0) {
-            showToast("সিলেক্ট করার মতো কোনো রেকর্ড নেই।", "info");
+            showToast(L("No records available to select.", "সিলেক্ট করার মতো কোনো রেকর্ড নেই।"), "info");
             return;
         }
         _historySelectMode = next;
@@ -2013,7 +2125,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
     function toggleSelectAllHistory(forceChecked) {
         if (_visibleHistoryKeys.length === 0) {
-            showToast("সিলেক্ট করার মতো কোনো রেকর্ড নেই।", "info");
+            showToast(L("No records available to select.", "সিলেক্ট করার মতো কোনো রেকর্ড নেই।"), "info");
             updateHistorySelectUI();
             return;
         }
@@ -2049,10 +2161,10 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function deleteSelectedHistory() {
         const keys = _visibleHistoryKeys.filter(key => _selectedHistoryKeys.has(key));
         if (!keys.length) {
-            showToast("অন্তত একটি রেকর্ড সিলেক্ট করুন।", "info");
+            showToast(L("Please select at least one record.", "অন্তত একটি রেকর্ড সিলেক্ট করুন।"), "info");
             return;
         }
-        if (!confirm(`আপনি কি নিশ্চিত যে সিলেক্ট করা ${keys.length} টি রেকর্ড একসাথে মুছে ফেলতে চান?`)) return;
+        if (!confirm(L(`Are you sure you want to delete ${keys.length} selected record(s)?`, `আপনি কি নিশ্চিত যে সিলেক্ট করা ${keys.length} টি রেকর্ড একসাথে মুছে ফেলতে চান?`))) return;
         const affDel = new Set();
         const marDel = new Set();
         keys.forEach(key => {
@@ -2074,7 +2186,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         _selectedHistoryKeys.clear();
         _historySelectMode = false;
         renderHistory();
-        showToast(`🗑️ ${keys.length} টি রেকর্ড সফলভাবে মুছে ফেলা হয়েছে!`, "ok");
+        showToast(L(`🗑️ ${keys.length} record(s) deleted successfully!`, `🗑️ ${keys.length} টি রেকর্ড সফলভাবে মুছে ফেলা হয়েছে!`), "ok");
     }
 
     function renderHistory() {
@@ -2096,7 +2208,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         tbody.innerHTML = "";
         if (!all.length) {
             const isFiltered = Boolean(q || typeFilter !== 'all');
-            tbody.innerHTML = `<tr><td colspan='${_historySelectMode ? 4 : 3}' style='text-align:center; color:#888;'>${isFiltered ? 'এই ফিল্টার বা নামে কোনো রেকর্ড পাওয়া যায়নি।' : 'এখনও কোনো রেকর্ড সেভ করা হয়নি।'}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan='${_historySelectMode ? 4 : 3}' style='text-align:center; color:#888;'>${isFiltered ? L('No matching records found for this filter or search.', 'এই ফিল্টার বা নামে কোনো রেকর্ড পাওয়া যায়নি।') : L('No records saved yet.', 'এখনও কোনো রেকর্ড সেভ করা হয়নি।')}</td></tr>`;
             updateHistorySelectUI();
             return;
         }
@@ -2108,13 +2220,13 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 <tr class="${isSel ? 'history-row-selected' : ''}" onclick="onHistoryRowClick(event,'${key}')"${_historySelectMode ? ' style="cursor:pointer;"' : ''}>
                     ${_historySelectMode ? `<td class="history-chk-col"><input type="checkbox" class="history-chk history-row-chk" ${isSel ? 'checked' : ''} onchange="toggleHistoryRowSelect('${key}',this)"></td>` : ''}
                     <td>${esc(r.date)}</td>
-                    <td><span class="kind-badge ${k === 'm' ? 'm' : ''}">${k === 'm' ? 'Marriage' : 'Affidavit'}</span><b>${esc(r.name)}</b>${_mName ? `<br><span class="muhuri-badge">👤 প্রেরক: ${esc(_mName)}</span>` : ''}</td>
+                    <td><span class="kind-badge ${k === 'm' ? 'm' : ''}">${k === 'm' ? 'Marriage' : 'Affidavit'}</span><b>${esc(r.name)}</b>${_mName ? `<br><span class="muhuri-badge">${L("👤 Sender: ", "👤 প্রেরক: ")}${esc(_mName)}</span>` : ''}</td>
                     <td>
                         <button class="btn-print btn-sm" onclick="printHistory('${k}',${i})">🖨️ Print</button>
                         <button class="btn-edit btn-sm" onclick="editHistory('${k}',${i})">✏️ Edit</button>
 
                         <button class="btn-word btn-sm" onclick="downloadHistoryWord('${k}',${i})">📄 Word</button>
-                        <button class="btn-online btn-sm" onclick="syncHistoryToOnline('${k}',${i},this)" title="এই রেকর্ডটি অনলাইন লিস্টে পাঠান">☁️ Online</button>
+                        <button class="btn-online btn-sm" onclick="syncHistoryToOnline('${k}',${i},this)" title="${L('Send this record to Online List', 'এই রেকর্ডটি অনলাইন লিস্টে পাঠান')}">☁️ Online</button>
                         <button class="btn-sm" style="background:#dc3545; color:white;" onclick="deleteHistory('${k}',${i})">🗑️ Delete</button>
                     </td>
                 </tr>`;
@@ -2141,7 +2253,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function editHistory(k, i) {
         const r = getRec(k, i);
         if (!r || !r.data) {
-            alert("এই রেকর্ডের এডিট ডেটা পাওয়া যায়নি (সম্ভবত পুরোনো রেকর্ড)।");
+            alert(L("Editable data not found for this record (possibly an older entry).", "এই রেকর্ডের এডিট ডেটা পাওয়া যায়নি (সম্ভবত পুরোনো রেকর্ড)।"));
             return;
         }
         clearActiveSheetSelection();
@@ -2151,7 +2263,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     }
 
     function deleteHistory(k, i) {
-        if (!confirm("আপনি কি নিশ্চিত যে এই ক্লায়েন্টের রেকর্ডটি মুছে ফেলতে চান?")) return;
+        if (!confirm(L("Are you sure you want to delete this client's record?", "আপনি কি নিশ্চিত যে এই ক্লায়েন্টের রেকর্ডটি মুছে ফেলতে চান?"))) return;
         const h = JSON.parse(localStorage.getItem(hKey(k))) || [];
         h.splice(i, 1);
         localStorage.setItem(hKey(k), JSON.stringify(h));
@@ -2366,7 +2478,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         layoutFit.line = 1.3;
         layoutFit.top = 4;
         applyLayoutFit();
-        showToast("⚡ 1-Page Fit চালু হয়েছে (10pt · 1.3 · Top 4cm)", "info");
+        showToast(L("⚡ 1-Page Fit enabled (10pt · 1.3 · Top 4cm)", "⚡ 1-Page Fit চালু হয়েছে (10pt · 1.3 · Top 4cm)"), "info");
     }
 
     function resetLayoutFit() {
@@ -2374,7 +2486,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         layoutFit.line = 1.5;
         layoutFit.top = 5;
         applyLayoutFit();
-        showToast("↺ স্ট্যান্ডার্ড A4 সেটিংস রিসেট হয়েছে", "info");
+        showToast(L("↺ Standard A4 layout settings restored", "↺ স্ট্যান্ডার্ড A4 সেটিংস রিসেট হয়েছে"), "info");
     }
 
     // === Saved Records Backup & Restore ===
@@ -2395,7 +2507,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("📥 সব রেকর্ডের ব্যাকআপ ডাউনলোড হয়েছে!", "ok");
+        showToast(L("📥 All records backup downloaded!", "📥 সব রেকর্ডের ব্যাকআপ ডাউনলোড হয়েছে!"), "ok");
     }
 
     function importBackupJSON(e) {
@@ -2406,7 +2518,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             try {
                 const obj = JSON.parse(reader.result);
                 if (!obj || (!Array.isArray(obj.affidavitHistory) && !Array.isArray(obj.marriageHistory))) {
-                    showToast("❌ এটি সঠিক ব্যাকআপ ফাইল নয়।", "err"); return;
+                    showToast(L("❌ Invalid backup file.", "❌ এটি সঠিক ব্যাকআপ ফাইল নয়।"), "err"); return;
                 }
                 const mergeList = (key, incoming) => {
                     if (!Array.isArray(incoming)) return 0;
@@ -2426,9 +2538,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 _selectedHistoryKeys.clear();
                 renderHistory();
                 renderSheetList();
-                showToast(`📤 ব্যাকআপ রিস্টোর সফল! (${aAdd + mAdd}টি নতুন রেকর্ড যুক্ত হয়েছে)`, "ok");
+                showToast(L(`📤 Backup restored! (${aAdd + mAdd} new record(s) added)`, `📤 ব্যাকআপ রিস্টোর সফল! (${aAdd + mAdd}টি নতুন রেকর্ড যুক্ত হয়েছে)`), "ok");
             } catch (_) {
-                showToast("❌ ফাইলটি পড়া যায়নি।", "err");
+                showToast(L("❌ Could not read the file.", "❌ ফাইলটি পড়া যায়নি।"), "err");
             } finally {
                 e.target.value = "";
             }
@@ -2441,7 +2553,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     // দোকানের গোপন চাবি: কোডে নয়, শুধু এই ব্রাউজারে সেভ থাকে
     function getShopKey() { try { return localStorage.getItem('ayatShopKey') || ''; } catch (_) { return window._shopKey || ''; } }
     function setShopKey(k) { window._shopKey = k; try { localStorage.setItem('ayatShopKey', k); } catch (_) {} }
-    const SHOP_KEY_MSG = "🔑 চাবি ভুল বা দেওয়া হয়নি। অনলাইন লিস্টের 🔄 Refresh চেপে চাবি লিখুন।";
+    function shopKeyMsg() { return L("🔑 Secret key is missing or incorrect. Click 🔄 Refresh in Online List and enter the key.", "🔑 চাবি ভুল বা দেওয়া হয়নি। অনলাইন লিস্টের 🔄 Refresh চেপে চাবি লিখুন।"); }
     let _sheetCache = [];
     let _knownSheetKeys = new Set();
     let _sheetFirstLoaded = false;
@@ -2456,8 +2568,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const b = document.getElementById("btnSheetDeleteMode");
         if (b) {
             b.classList.toggle("active", _sheetDeleteMode);
-            b.textContent = _sheetDeleteMode ? "✕ ডিলিট বন্ধ" : "⚙️";
-            b.title = _sheetDeleteMode ? "ডিলিট অপশন লুকান" : "অনলাইন ফাইল ডিলিট অপশন দেখান";
+            b.textContent = _sheetDeleteMode ? L("✕ Hide Delete", "✕ ডিলিট বন্ধ") : "⚙️";
+            b.title = _sheetDeleteMode ? L("Hide delete buttons", "ডিলিট অপশন লুকান") : L("Show online file delete buttons", "অনলাইন ফাইল ডিলিট অপশন দেখান");
         }
         renderSheetList();
     }
@@ -2494,8 +2606,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const isUpdate = !!window._activeSheetItem;
         if (btn && !btn.disabled) {
             btn.classList.toggle("is-update", isUpdate);
-            btn.textContent = isUpdate ? "🔄 আগেরটি আপডেট" : "☁️ অনলাইন লিস্টে পাঠান";
-            btn.title = isUpdate ? "কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হবে" : "নতুন ফাইল হিসেবে অনলাইন লিস্টে পাঠান";
+            btn.textContent = isUpdate ? L("🔄 Update Existing", "🔄 আগেরটি আপডেট") : L("☁️ Send to Online List", "☁️ অনলাইন লিস্টে পাঠান");
+            btn.title = isUpdate ? L("Update the corrected data in the existing online record", "কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হবে") : L("Save as a new file in Online List", "নতুন ফাইল হিসেবে অনলাইন লিস্টে পাঠান");
         }
         if (newBtn) {
             newBtn.classList.toggle("hidden", !isUpdate);
@@ -2520,7 +2632,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         _autoShopSyncOn = !_autoShopSyncOn;
         try { localStorage.setItem('ayatAutoShopSync', _autoShopSyncOn ? '1' : '0'); } catch (_) {}
         syncAutoShopSyncBtn();
-        showToast(_autoShopSyncOn ? "☁️ Auto-Sync ON: Shop files will sync automatically on Save/Print." : "⏸️ Auto-Sync OFF: Use the Online button to sync manually.", "info");
+        showToast(_autoShopSyncOn ? L("☁️ Auto-Sync ON: Shop files will sync automatically on Save/Print.", "☁️ Auto-Sync চালু: সেভ বা প্রিন্ট করলে অটো অনলাইন লিস্টে যুক্ত হবে।") : L("⏸️ Auto-Sync OFF: Use the Online button to sync manually.", "⏸️ Auto-Sync বন্ধ: ম্যানুয়ালি Online বোতামে ক্লিক করে পাঠান।"), "info");
     }
     function getSyncedShopCodes() {
         try { const arr = JSON.parse(localStorage.getItem('ayatShopSyncedCodes') || '[]'); return Array.isArray(arr) ? arr : []; } catch (_) { return []; }
@@ -2550,16 +2662,16 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const isUpdate = !!(target && target.oldCode);
 
         if (isUpdate && code === target.oldCode && (info.name || '') === (target.name || '')) {
-            if (!opts.silent) showToast("ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।", "info");
+            if (!opts.silent) showToast(L("ℹ️ No changes detected — online file is already up to date.", "ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।"), "info");
             return true;
         }
         if (!isUpdate && getSyncedShopCodes().includes(code)) {
-            if (!opts.silent) showToast("ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।", "info");
+            if (!opts.silent) showToast(L("ℹ️ This file is already in the Online List.", "ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।"), "info");
             return true;
         }
         const btn = opts.btn;
         const origTxt = btn ? btn.textContent : "";
-        if (btn) { btn.disabled = true; btn.textContent = isUpdate ? "⏳ আপডেট হচ্ছে..." : "⏳ পাঠানো হচ্ছে..."; }
+        if (btn) { btn.disabled = true; btn.textContent = isUpdate ? L("⏳ Updating...", "⏳ আপডেট হচ্ছে...") : L("⏳ Sending...", "⏳ পাঠানো হচ্ছে..."); }
         try {
             const payload = {
                 action: isUpdate ? "update" : "create",
@@ -2584,7 +2696,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             let resJson = null;
             try { resJson = await res.json(); } catch (_) {}
 
-            if (resJson && resJson.status === "unauthorized") { showToast(SHOP_KEY_MSG, "err"); return false; }
+            if (resJson && resJson.status === "unauthorized") { showToast(shopKeyMsg(), "err"); return false; }
             if (resJson && resJson.status === "error") throw new Error(resJson.message || "Script error");
 
             rememberSyncedCode(code);
@@ -2599,11 +2711,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                         if (resJson.rowId) window._activeSheetItem.rowId = resJson.rowId;
                         window._activeSheetKey = sheetItemKey({ date: window._activeSheetItem.date, name: payload.name, code: code });
                     }
-                    showToast("✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!", "ok");
+                    showToast(L("✅ Corrected data updated in existing online file!", "✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!"), "ok");
                 } else if (resJson && resJson.status === "created" && resJson.fallback) {
-                    showToast("☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।", "info");
+                    showToast(L("☁️ Previous file was not found online, so saved as a new entry.", "☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।"), "info");
                 } else {
-                    showToast("⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।", "err");
+                    showToast(L("⚠️ Added as a new row because latest Apps Script is not deployed.", "⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।"), "err");
                 }
             } else {
                 if (opts.switchActiveToNew) {
@@ -2618,16 +2730,16 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     };
                     window._activeSheetKey = null;
                     syncOnlineBtnUI();
-                    showToast("➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!", "ok");
+                    showToast(L("➕ Saved online as a separate new file!", "➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!"), "ok");
                 } else {
-                    showToast("☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!", "ok");
+                    showToast(L("☁️ File added to Online List!", "☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!"), "ok");
                 }
             }
             setTimeout(() => loadFromSheet(true), 600);
             return true;
         } catch (err) {
-            if (!opts.silent) showToast("❌ অনলাইন লিস্টে পাঠানো যায়নি। ইন্টারনেট চেক করুন।", "err");
-            else showToast("⚠️ লোকাল রেকর্ডে সেভ হয়েছে, তবে অনলাইন সিঙ্ক ব্যর্থ হয়েছে।", "err");
+            if (!opts.silent) showToast(L("❌ Failed to send to Online List. Check internet connection.", "❌ অনলাইন লিস্টে পাঠানো যায়নি। ইন্টারনেট চেক করুন।"), "err");
+            else showToast(L("⚠️ Saved locally, but online sync failed.", "⚠️ লোকাল রেকর্ডে সেভ হয়েছে, তবে অনলাইন সিঙ্ক ব্যর্থ হয়েছে।"), "err");
             return false;
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = origTxt; syncOnlineBtnUI(); }
@@ -2636,7 +2748,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncCurrentToOnlineList() {
         const ab = document.getElementById("actionButtons");
         if (ab && ab.style.display === "none") {
-            showToast("⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।", "err");
+            showToast(L("⚠️ Please fill in all required form fields first.", "⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।"), "err");
             return;
         }
         const info = buildCurrentShopPayload();
@@ -2646,7 +2758,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncCurrentAsNewOnline() {
         const ab = document.getElementById("actionButtons");
         if (ab && ab.style.display === "none") {
-            showToast("⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।", "err");
+            showToast(L("⚠️ Please fill in all required form fields first.", "⚠️ আগে ফর্মের সব আবশ্যক তথ্য পূরণ করুন।"), "err");
             return;
         }
         const info = buildCurrentShopPayload();
@@ -2654,7 +2766,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         await pushToOnlineList(info, { silent: false, btn: btn, updateTarget: null, switchActiveToNew: true });
     }
     async function deleteSheetItem(item, key, cleanName, btn) {
-        if (!confirm(`আপনি কি নিশ্চিত যে "${cleanName}"-এর ফাইলটি অনলাইন লিস্ট (Google Sheet) থেকে স্থায়ীভাবে মুছে ফেলতে চান?`)) return;
+        if (!confirm(L(`Are you sure you want to permanently delete "${cleanName}" from the Online List (Google Sheet)?`, `আপনি কি নিশ্চিত যে "${cleanName}"-এর ফাইলটি অনলাইন লিস্ট (Google Sheet) থেকে স্থায়ীভাবে মুছে ফেলতে চান?`))) return;
         const origTxt = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
         try {
@@ -2684,18 +2796,18 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 }
                 updateSheetSenderDatalist();
                 renderSheetList();
-                showToast("🗑️ অনলাইন লিস্ট থেকে ফাইলটি মুছে ফেলা হয়েছে!", "ok");
+                showToast(L("🗑️ File deleted from Online List!", "🗑️ অনলাইন লিস্ট থেকে ফাইলটি মুছে ফেলা হয়েছে!"), "ok");
                 setTimeout(() => loadFromSheet(true), 700);
             } else if (resJson && resJson.status === "unauthorized") {
-                showToast(SHOP_KEY_MSG, "err");
+                showToast(shopKeyMsg(), "err");
             } else if (resJson && resJson.status === "not_found") {
-                showToast("ℹ️ ফাইলটি ইতিমধ্যেই অনলাইন লিস্ট থেকে মুছে গেছে।", "info");
+                showToast(L("ℹ️ This file has already been deleted from Online List.", "ℹ️ ফাইলটি ইতিমধ্যেই অনলাইন লিস্ট থেকে মুছে গেছে।"), "info");
                 loadFromSheet(true);
             } else {
-                showToast("⚠️ ডিলিট চালু করতে Google Apps Script-এ নতুন কোড পেস্ট করে Deploy করুন।", "err");
+                showToast(L("⚠️ Deploy the updated Google Apps Script to enable delete.", "⚠️ ডিলিট চালু করতে Google Apps Script-এ নতুন কোড পেস্ট করে Deploy করুন।"), "err");
             }
         } catch (err) {
-            showToast("❌ অনলাইন থেকে ডিলিট করা যায়নি। ইন্টারনেট চেক করুন।", "err");
+            showToast(L("❌ Failed to delete online. Check internet connection.", "❌ অনলাইন থেকে ডিলিট করা যায়নি। ইন্টারনেট চেক করুন।"), "err");
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = origTxt; }
         }
@@ -2703,7 +2815,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     async function syncHistoryToOnline(k, i, btn) {
         const r = getRec(k, i);
         if (!r || !r.data) {
-            showToast("❌ এই পুরোনো রেকর্ডের ডাটা অনলাইন লিস্টে পাঠানো যাবে না।", "err");
+            showToast(L("❌ This older record cannot be sent to Online List.", "❌ এই পুরোনো রেকর্ডের ডাটা অনলাইন লিস্টে পাঠানো যাবে না।"), "err");
             return;
         }
         const d = r.data;
@@ -2819,7 +2931,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             btn.classList.toggle("on", _autoPollOn);
             btn.textContent = _autoPollOn ? "⏱️ Auto: ON" : "⏱️ Auto: OFF";
         }
-        showToast(_autoPollOn ? "⏱️ Auto-Refresh ON (every 30s)" : "⏸️ Auto-Refresh OFF", "info");
+        showToast(_autoPollOn ? L("⏱️ Auto-Refresh ON (every 30s)", "⏱️ Auto-Refresh চালু (প্রতি ৩০ সেকেন্ডে)") : L("⏸️ Auto-Refresh OFF", "⏸️ Auto-Refresh বন্ধ"), "info");
     }
 
     function clearSheetFilters() {
@@ -2861,7 +2973,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     btn.textContent = prev === "✅" ? "📋" : prev;
                 }, 1400);
             }
-            showToast("📋 নাম কপি হয়েছে: " + clean, "ok");
+            showToast(L("📋 Name copied: ", "📋 নাম কপি হয়েছে: ") + clean, "ok");
         };
         const fallbackCopy = () => {
             try {
@@ -2875,9 +2987,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 const ok = document.execCommand("copy");
                 document.body.removeChild(ta);
                 if (ok) onCopied();
-                else showToast("❌ নাম কপি করা যায়নি।", "err");
+                else showToast(L("❌ Failed to copy name.", "❌ নাম কপি করা যায়নি।"), "err");
             } catch (_) {
-                showToast("❌ নাম কপি করা যায়নি।", "err");
+                showToast(L("❌ Failed to copy name.", "❌ নাম কপি করা যায়নি।"), "err");
             }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2942,11 +3054,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             row.innerHTML = `
                 <div class="si-top">
                     <div class="si-title-wrap">
-                        <b class="si-name" title="ক্লিক করলে পুরো নাম কপি হবে">${esc(upperName)}</b>${nmInfo.isRev ? '<span class="si-rev">Rev</span>' : ''}
+                        <b class="si-name" title="${L('Click to copy full name', 'ক্লিক করলে পুরো নাম কপি হবে')}">${esc(upperName)}</b>${nmInfo.isRev ? '<span class="si-rev">Rev</span>' : ''}
                     </div>
                     <div class="si-actions">
-                        <button type="button" class="btn-mini-copy" title="পুরো নাম কপি করুন">📋</button>
-                        ${_sheetDeleteMode ? `<button type="button" class="btn-mini-del" title="অনলাইন লিস্ট থেকে ডিলিট করুন">🗑️</button>` : ''}
+                        <button type="button" class="btn-mini-copy" title="${L('Copy full name', 'পুরো নাম কপি করুন')}">📋</button>
+                        ${_sheetDeleteMode ? `<button type="button" class="btn-mini-del" title="${L('Delete from Online List', 'অনলাইন লিস্ট থেকে ডিলিট করুন')}">🗑️</button>` : ''}
                         <button type="button" class="btn-fill-card">✨ Fill</button>
                     </div>
                 </div>
@@ -2980,7 +3092,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                     loadFormData(data);
                     syncOnlineBtnUI();
                     renderSheetList();
-                    showToast("✨ " + upperName + " লোড হয়েছে (আগেরটি আপডেট বা নতুন ফাইল—দুটি অপশনই নিচে আছে)", "ok");
+                    showToast(L("✨ Loaded " + upperName + " (Update Existing or Save as New options are available below)", "✨ " + upperName + " লোড হয়েছে (আগেরটি আপডেট বা নতুন ফাইল—দুটি অপশনই নিচে আছে)"), "ok");
                 } catch (e) {
                     showToast("❌ Failed to load submission data.", "err");
                 }
@@ -3006,12 +3118,12 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             };
             let list = await fetchList();
             if (list && list.status === "unauthorized" && !silent) {
-                const k = (prompt("🔑 দোকানের গোপন চাবি লিখুন:") || "").trim();
+                const k = (prompt(L("🔑 Enter Shop Secret Key:", "🔑 দোকানের গোপন চাবি লিখুন:")) || "").trim();
                 if (k) { setShopKey(k); list = await fetchList(); }
             }
             if (list && list.status === "unauthorized") {
                 _sheetCache = [];
-                box.innerHTML = "<div class='sheet-err'>" + SHOP_KEY_MSG + "</div>";
+                box.innerHTML = "<div class='sheet-err'>" + shopKeyMsg() + "</div>";
                 return;
             }
             if (!Array.isArray(list)) throw new Error("Invalid list");
@@ -3070,7 +3182,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function syncThemeBtn() {
         const isDark = document.documentElement.classList.contains('dark');
         const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = isDark ? '☀️ লাইট' : '🌙 ডার্ক';
+        if (btn) btn.textContent = isDark ? L('☀️ Light', '☀️ লাইট') : L('🌙 Dark', '🌙 ডার্ক');
     }
     function toggleTheme() {
         const isDark = document.documentElement.classList.toggle('dark');
@@ -3103,13 +3215,13 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         if (btnL) {
             btnL.classList.toggle('is-hidden-state', hideL);
             btnL.textContent = hideL ? '▶ Show Form' : '◀ Form';
-            btnL.title = hideL ? 'বা দিকের ফর্ম প্যানেল দেখান' : 'বা দিকের ফর্ম প্যানেল হাইড করুন';
+            btnL.title = hideL ? L('Show Left Form Panel', 'বা দিকের ফর্ম প্যানেল দেখান') : L('Hide Left Form Panel', 'বা দিকের ফর্ম প্যানেল হাইড করুন');
         }
         if (btnR) {
             btnR.classList.toggle('is-hidden-state', hideR);
             const lbl = document.getElementById('btnRightPanelLabel');
             if (lbl) lbl.textContent = hideR ? '◀ Show Online' : 'Online List ▶';
-            btnR.title = hideR ? 'ডান দিকের Online List দেখান' : 'ডান দিকের Online List হাইড করুন';
+            btnR.title = hideR ? L('Show Right Online List', 'ডান দিকের Online List দেখান') : L('Hide Right Online List', 'ডান দিকের Online List হাইড করুন');
         }
     }
     function toggleSidePanel(side, forceHide) {
@@ -3139,7 +3251,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const customW = document.documentElement.style.getPropertyValue('--left-form-w');
         const isWide = document.body.classList.contains('wide-left-panel') || (customW && parseInt(customW, 10) >= 590);
         btn.classList.toggle('active', isWide);
-        btn.textContent = isWide ? '↔ স্বাভাবিক' : '↔ আরও চওড়া';
+        btn.textContent = isWide ? L('↔ Normal', '↔ স্বাভাবিক') : L('↔ Wider', '↔ আরও চওড়া');
     }
     function toggleLeftFormWide() {
         const customW = document.documentElement.style.getPropertyValue('--left-form-w');
@@ -3203,7 +3315,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 localStorage.removeItem('ayatLeftFormWide');
             } catch (_) {}
             syncLeftWideBtn();
-            if (typeof showToast === 'function') showToast('↺ ফর্ম প্যানেলের প্রস্থ ডিফল্টে রিসেট হয়েছে।', 'info');
+            if (typeof showToast === 'function') showToast(L('↺ Form panel width reset to default.', '↺ ফর্ম প্যানেলের প্রস্থ ডিফল্টে রিসেট হয়েছে।'), 'info');
         });
     })();
 
@@ -3257,6 +3369,9 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     if(e.key === 'ayatDarkMode'){
       document.documentElement.classList.toggle('dark', e.newValue === '1');
       if(typeof syncThemeBtn === 'function') syncThemeBtn();
+    }
+    if(e.key === 'ayatHubLang_v1'){
+      if(typeof window._setHubLang === 'function') window._setHubLang(e.newValue === 'bn' ? 'bn' : 'en');
     }
   });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAccentDots);
