@@ -1209,6 +1209,82 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 }
 </style>
 
+<style id="affComboStyle">
+/* Smart Searchable Affidavit Type Dropdown */
+.aff-combo { position:relative; width:100%; }
+.aff-combo-btn {
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 12px; border:1px solid var(--line-strong, #cbd5e1); border-radius:10px;
+  background:var(--surface, #fff); color:var(--ink, #0f172a); font-size:14px; font-weight:700;
+  text-align:left; cursor:pointer; box-shadow:none !important; transition:border-color .18s, box-shadow .18s;
+  line-height:1.35; transform:none !important; filter:none !important; overflow:visible !important;
+}
+.aff-combo-btn:hover { border-color:var(--brand, #1d4ed8); filter:none !important; transform:none !important; }
+.aff-combo.open .aff-combo-btn, .aff-combo-btn:focus {
+  outline:none; border-color:var(--brand, #1d4ed8);
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-btn-text { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aff-combo-btn-caret {
+  flex:none; display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800;
+  color:var(--brand, #1d4ed8); opacity:.9; transition:transform .18s;
+}
+.aff-combo.open .aff-combo-caret-arrow { transform:rotate(180deg); display:inline-block; }
+.aff-combo-panel {
+  display:none; position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:1200;
+  background:var(--surface, #fff); border:1.5px solid var(--brand-border, #bfdbfe);
+  border-radius:12px; box-shadow:0 16px 38px -10px rgba(15,23,42,.28); overflow:hidden;
+}
+.aff-combo.open .aff-combo-panel { display:block; }
+.aff-combo-search-wrap {
+  position:relative; padding:8px; border-bottom:1px solid var(--line, #e2e8f0);
+  background:var(--surface2, #f8fafc);
+}
+.aff-combo-search-wrap input {
+  width:100% !important; padding:8px 30px 8px 11px !important; font-size:13.5px !important;
+  border-radius:8px !important; border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:none !important;
+}
+.aff-combo-search-wrap input:focus {
+  border-color:var(--brand, #1d4ed8) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-clear {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  background:transparent !important; border:none !important; color:var(--muted, #64748b) !important;
+  font-size:13px !important; font-weight:800; padding:4px 6px !important; cursor:pointer;
+  box-shadow:none !important; line-height:1;
+}
+.aff-combo-clear:hover { color:var(--danger, #dc2626) !important; transform:translateY(-50%) !important; }
+.aff-combo-list {
+  max-height:290px; overflow-y:auto; padding:5px;
+}
+.aff-combo-opt {
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; margin-bottom:2px; border:none; border-radius:8px;
+  background:transparent; color:var(--ink, #0f172a); font-size:13px; font-weight:600;
+  text-align:left; cursor:pointer; line-height:1.35; box-shadow:none !important;
+  transform:none !important; filter:none !important; transition:background .12s, color .12s;
+}
+.aff-combo-opt:hover, .aff-combo-opt.focused {
+  background:var(--brand-soft, #eff6ff); color:var(--brand, #1d4ed8);
+}
+.aff-combo-opt.selected {
+  background:var(--brand, #1d4ed8); color:#fff; font-weight:800;
+}
+html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
+.aff-combo-opt mark {
+  background:#fde68a; color:#0f172a; border-radius:3px; padding:0 2px; font-weight:800;
+}
+.aff-combo-opt.selected mark { background:rgba(255,255,255,.28); color:inherit; }
+.aff-combo-check { font-size:12px; flex:none; }
+.aff-combo-empty {
+  padding:16px 10px; text-align:center; font-size:12.5px; font-weight:600;
+  color:var(--muted, #64748b);
+}
+@media print { .aff-combo { display:none !important; } }
+</style>
 </head>
 <body>
 
@@ -1262,67 +1338,80 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                 </select>
             </div>
             <label>Affidavit Type <span style="color:red;">*</span></label>
-            <select id="affidavitGroup" onchange="onAffGroupChange()">
-                <option value="Birth">1. New Birth Certificate (জন্ম)</option>
-                <option value="DigiBirth">2. Digital Birth Certificate (ডিজিটাল জন্ম)</option>
-                <option value="BirthCorrDigital">3. Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
-                <option value="Death">4. New Death Certificate (মৃত্যু)</option>
-                <option value="NonStudy">5. Non-Study Affidavit (নন-স্টাডি)</option>
-                <option value="OBC">6. Central OBC (সেন্ট্রাল ওবিসি)</option>
-                <option value="OBCNCL">7. OBC Non-Creamy Layer (এনসিএল)</option>
-                <option value="SamePerson">8. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
-                <option value="OwnershipTransfer">9. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">10. Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">11. Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">12. Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">13. Income Affidavit - General (সাধারণ আয়)</option>
-                <option value="DobCorrection">14. Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
-                <option value="NameChange">15. Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">16. Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">17. Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">18. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
-                <option value="Survival">19. Survival Certificate (সারভাইভাল / উত্তরাধিকারী)</option>
-                <option value="RentNOC">20. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
-                <option value="SchoolCorr">21. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
-                <option value="PanchayatROR">22. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
-                <option value="PanchayatRORNew">23. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
-                <option value="IshanUday">24. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
+            <div class="aff-combo" id="affSearchCombo">
+                <button type="button" class="aff-combo-btn" id="affComboBtn" onclick="toggleAffCombo()" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="aff-combo-btn-text" id="affComboText">New Birth Certificate</span>
+                    <span class="aff-combo-btn-caret">🔍 <span class="aff-combo-caret-arrow">▾</span></span>
+                </button>
+                <div class="aff-combo-panel" id="affComboPanel" role="listbox">
+                    <div class="aff-combo-search-wrap">
+                        <input type="search" id="affComboInput" autocomplete="off" placeholder="🔍 Search affidavit (e.g. Birth, OBC, ROR, Vehicle...)" oninput="renderAffComboList(this.value)" onkeydown="onAffComboKey(event)">
+                        <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search">✕</button>
+                    </div>
+                    <div class="aff-combo-list" id="affComboList"></div>
+                </div>
+            </div>
+            <select id="affidavitGroup" onchange="onAffGroupChange()" style="display:none;">
+                <option value="Birth">New Birth Certificate (জন্ম)</option>
+                <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
+                <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
+                <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="NonStudy">Non-Study Affidavit (নন-স্টাডি)</option>
+                <option value="OBC">Central OBC (সেন্ট্রাল ওবিসি)</option>
+                <option value="OBCNCL">OBC Non-Creamy Layer (এনসিএল)</option>
+                <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
+                <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
+                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
+                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
+                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
+                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
+                <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
+                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
+                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
+                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
+                <option value="Survival">Survival Certificate (সারভাইভাল / উত্তরাধিকারী)</option>
+                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
+                <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
+                <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
+                <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
+                <option value="IshanUday">Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
             </select>
             <div id="affVariantWrap" style="display:none;margin-top:10px;">
                 <label>ধরণ (Sub-type) <span style="color:red;">*</span></label>
                 <select id="affidavitVariant" onchange="onAffVariantChange()"></select>
             </div>
             <select id="affidavitType" onchange="toggleAffidavitType()" style="display:none;">
-                <option value="Birth">1. New Birth Certificate (জন্ম)</option>
-                <option value="DigiBirth">2. Digital Birth Certificate (ডিজিটাল জন্ম)</option>
-                <option value="BirthCorrDigital">3. Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
-                <option value="Death">4. New Death Certificate (মৃত্যু)</option>
-                <option value="NonStudyBen">5. Non-Study Affidavit (Bengali)</option>
-                <option value="NonStudyEng">6. Non-Study Affidavit (English)</option>
-                <option value="NonStudyThumb">7. Non-Study Affidavit (Thumb)</option>
-                <option value="OBCSelf">8. Central OBC (Self)</option>
-                <option value="OBCParents">9. Central OBC (Child)</option>
-                <option value="OBCNCLSelf">10. OBC Non-Creamy Layer (Self)</option>
-                <option value="OBCNCLParents">11. OBC Non-Creamy Layer (Child)</option>
-                <option value="SamePerson">12. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
-                <option value="OwnershipTransfer">13. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">14. Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">15. Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">16. Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">17. Income Affidavit - General (সাধারণ আয়)</option>
-                <option value="DobCorrection">18. Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
-                <option value="NameChange">19. Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">20. Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">21. Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">22. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
-                <option value="SurvivalFather">23. Survival Certificate - For Father (বাবার জন্য)</option>
-                <option value="SurvivalMother">24. Survival Certificate - For Mother (মায়ের জন্য)</option>
-                <option value="SurvivalWife">25. Survival Certificate - Wife Applicant (স্বামীর জন্য)</option>
-                <option value="RentNOC">26. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
-                <option value="SchoolCorr">27. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
-                <option value="PanchayatROR">28. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
-                <option value="PanchayatRORNew">29. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
-                <option value="IshanUday">30. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
+                <option value="Birth">New Birth Certificate (জন্ম)</option>
+                <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
+                <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
+                <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="NonStudyBen">Non-Study Affidavit (Bengali)</option>
+                <option value="NonStudyEng">Non-Study Affidavit (English)</option>
+                <option value="NonStudyThumb">Non-Study Affidavit (Thumb)</option>
+                <option value="OBCSelf">Central OBC (Self)</option>
+                <option value="OBCParents">Central OBC (Child)</option>
+                <option value="OBCNCLSelf">OBC Non-Creamy Layer (Self)</option>
+                <option value="OBCNCLParents">OBC Non-Creamy Layer (Child)</option>
+                <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
+                <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
+                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
+                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
+                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
+                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
+                <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
+                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
+                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
+                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
+                <option value="SurvivalFather">Survival Certificate - For Father (বাবার জন্য)</option>
+                <option value="SurvivalMother">Survival Certificate - For Mother (মায়ের জন্য)</option>
+                <option value="SurvivalWife">Survival Certificate - Wife Applicant (স্বামীর জন্য)</option>
+                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
+                <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
+                <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
+                <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
+                <option value="IshanUday">Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
             </select>
         </div>
 
@@ -2284,30 +2373,30 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             <input type="text" id="recordSearch" class="history-search" placeholder="🔍 নাম, প্রেরক বা ধরণ খুঁজুন..." oninput="renderHistory()">
             <select id="recordTypeFilter" class="history-filter" onchange="renderHistory()" title="অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার">
                 <option value="all">📂 সব ধরণ (All)</option>
-                <option value="Birth">1. New Birth (জন্ম)</option>
-                <option value="DigiBirth">2. Digital Birth (ডিজিটাল জন্ম)</option>
-                <option value="BirthCorrDigital">3. Birth Corr &amp; Digital (জন্ম সংশোধন ও ডিজিটাল)</option>
-                <option value="Death">4. New Death (মৃত্যু)</option>
-                <option value="NonStudy">5. Non-Study (নন-স্টাডি)</option>
-                <option value="OBC">6. Central OBC (ওবিসি)</option>
-                <option value="OBCNCL">7. OBC NCL (এনসিএল)</option>
-                <option value="SamePerson">8. Same Person (এক ও অভিন্ন)</option>
-                <option value="OwnershipTransfer">9. Ownership Transfer (গাড়ি)</option>
-                <option value="LostDoc">10. Lost Document (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">11. Gap Certificate (শিক্ষা বিরতি)</option>
-                <option value="AddressProof">12. Address Proof (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">13. Income General (সাধারণ আয়)</option>
-                <option value="DobCorrection">14. DOB Correction (জন্মতারিখ)</option>
-                <option value="NameChange">15. Name Change (নাম পরিবর্তন)</option>
-                <option value="Unmarried">16. Unmarried (অবিবাহিত)</option>
-                <option value="Unemployment">17. Unemployment (বেকারত্ব)</option>
-                <option value="FirstJob">18. Character / Job (চাকরি ও চরিত্র)</option>
-                <option value="Survival">19. Survival Certificate (সারভাইভাল)</option>
-                <option value="RentNOC">20. NOC Affidavit (অনাপত্তি পত্র)</option>
-                <option value="SchoolCorr">21. School Correction (স্কুল সংশোধন)</option>
-                <option value="PanchayatROR">22. Panchayat ROR (পঞ্চায়েত ROR)</option>
-                <option value="PanchayatRORNew">23. Panchayat ROR New Name (ROR-এ নতুন নাম)</option>
-                <option value="IshanUday">24. Ishan Uday Scholarship (ঈশান উদয়)</option>
+                <option value="Birth">New Birth (জন্ম)</option>
+                <option value="DigiBirth">Digital Birth (ডিজিটাল জন্ম)</option>
+                <option value="BirthCorrDigital">Birth Corr &amp; Digital (জন্ম সংশোধন ও ডিজিটাল)</option>
+                <option value="Death">New Death (মৃত্যু)</option>
+                <option value="NonStudy">Non-Study (নন-স্টাডি)</option>
+                <option value="OBC">Central OBC (ওবিসি)</option>
+                <option value="OBCNCL">OBC NCL (এনসিএল)</option>
+                <option value="SamePerson">Same Person (এক ও অভিন্ন)</option>
+                <option value="OwnershipTransfer">Ownership Transfer (গাড়ি)</option>
+                <option value="LostDoc">Lost Document (হারানো ডকুমেন্ট)</option>
+                <option value="GapCert">Gap Certificate (শিক্ষা বিরতি)</option>
+                <option value="AddressProof">Address Proof (ঠিকানার প্রমাণ)</option>
+                <option value="IncomeGen">Income General (সাধারণ আয়)</option>
+                <option value="DobCorrection">DOB Correction (জন্মতারিখ)</option>
+                <option value="NameChange">Name Change (নাম পরিবর্তন)</option>
+                <option value="Unmarried">Unmarried (অবিবাহিত)</option>
+                <option value="Unemployment">Unemployment (বেকারত্ব)</option>
+                <option value="FirstJob">Character / Job (চাকরি ও চরিত্র)</option>
+                <option value="Survival">Survival Certificate (সারভাইভাল)</option>
+                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র)</option>
+                <option value="SchoolCorr">School Correction (স্কুল সংশোধন)</option>
+                <option value="PanchayatROR">Panchayat ROR (পঞ্চায়েত ROR)</option>
+                <option value="PanchayatRORNew">Panchayat ROR New Name (ROR-এ নতুন নাম)</option>
+                <option value="IshanUday">Ishan Uday Scholarship (ঈশান উদয়)</option>
             </select>
             <button type="button" class="btn-backup" onclick="exportBackupJSON()">📥 ব্যাকআপ</button>
             <button type="button" class="btn-restore" onclick="document.getElementById('backupFileInput').click()">📤 রিস্টোর</button>
@@ -2378,7 +2467,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         el.dataset.bnPh = bn;
         el.placeholder = L(en, bn);
     }
-    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","1. New Birth Certificate (জন্ম)":"1. New Birth Certificate","2. Digital Birth Certificate (ডিজিটাল জন্ম)":"2. Digital Birth Certificate","3. Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"3. Birth Certificate Correction & Digital","4. New Death Certificate (মৃত্যু)":"4. New Death Certificate","5. Non-Study Affidavit (নন-স্টাডি)":"5. Non-Study Affidavit","6. Central OBC (সেন্ট্রাল ওবিসি)":"6. Central OBC","7. OBC Non-Creamy Layer (এনসিএল)":"7. OBC Non-Creamy Layer (NCL)","8. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"8. Same Person Affidavit","9. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"9. Vehicle Ownership Transfer","10. Lost Document Affidavit (হারানো ডকুমেন্ট)":"10. Lost Document Affidavit","11. Gap Certificate (পড়াশোনার বিরতি)":"11. Gap Certificate (Education Gap)","12. Address Proof / Residence (ঠিকানার প্রমাণ)":"12. Address Proof / Residence","13. Income Affidavit - General (সাধারণ আয়)":"13. Income Affidavit - General","14. Date of Birth Correction (জন্মতারিখ সংশোধন)":"14. Date of Birth Correction","15. Name Change Affidavit (নাম পরিবর্তন)":"15. Name Change Affidavit","16. Unmarried / Single Status (অবিবাহিত সনদ)":"16. Unmarried / Single Status","17. Unemployment Affidavit (বেকারত্ব সনদ)":"17. Unemployment Affidavit","18. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"18. Character / No Criminal Case","19. Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"19. Survival Certificate (Legal Heirs)","20. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"20. NOC Affidavit (Business / Meter / Address)","21. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"21. School Certificate / TC / Admission Register Correction","22. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"22. Panchayat ROR Correction","23. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"23. Panchayat ROR New Name Inclusion","24. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"24. Ishan Uday Scholarship (Annexure-IV)","12. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"12. Same Person Affidavit","13. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"13. Vehicle Ownership Transfer","14. Lost Document Affidavit (হারানো ডকুমেন্ট)":"14. Lost Document Affidavit","15. Gap Certificate (পড়াশোনার বিরতি)":"15. Gap Certificate","16. Address Proof / Residence (ঠিকানার প্রমাণ)":"16. Address Proof / Residence","17. Income Affidavit - General (সাধারণ আয়)":"17. Income Affidavit - General","18. Date of Birth Correction (জন্মতারিখ সংশোধন)":"18. Date of Birth Correction","19. Name Change Affidavit (নাম পরিবর্তন)":"19. Name Change Affidavit","20. Unmarried / Single Status (অবিবাহিত সনদ)":"20. Unmarried / Single Status","21. Unemployment Affidavit (বেকারত্ব সনদ)":"21. Unemployment Affidavit","22. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"22. Character / No Criminal Case","23. Survival Certificate - For Father (বাবার জন্য)":"23. Survival Certificate - For Father","24. Survival Certificate - For Mother (মায়ের জন্য)":"24. Survival Certificate - For Mother","25. Survival Certificate - Wife Applicant (স্বামীর জন্য)":"25. Survival Certificate - For Husband (Wife Applicant)","26. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"26. NOC Affidavit (Business / Meter / Address)","27. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"27. School Certificate / TC / Admission Register Correction","28. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"28. Panchayat ROR Correction","29. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"29. Panchayat ROR New Name Inclusion","30. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"30. Ishan Uday Scholarship (Annexure-IV)","1. New Birth (জন্ম)":"1. New Birth","2. Digital Birth (ডিজিটাল জন্ম)":"2. Digital Birth","3. Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"3. Birth Corr & Digital","4. New Death (মৃত্যু)":"4. New Death","5. Non-Study (নন-স্টাডি)":"5. Non-Study","6. Central OBC (ওবিসি)":"6. Central OBC","7. OBC NCL (এনসিএল)":"7. OBC NCL","8. Same Person (এক ও অভিন্ন)":"8. Same Person","9. Ownership Transfer (গাড়ি)":"9. Ownership Transfer","10. Lost Document (হারানো ডকুমেন্ট)":"10. Lost Document","11. Gap Certificate (শিক্ষা বিরতি)":"11. Gap Certificate","12. Address Proof (ঠিকানার প্রমাণ)":"12. Address Proof","13. Income General (সাধারণ আয়)":"13. Income General","14. DOB Correction (জন্মতারিখ)":"14. DOB Correction","15. Name Change (নাম পরিবর্তন)":"15. Name Change","16. Unmarried (অবিবাহিত)":"16. Unmarried","17. Unemployment (বেকারত্ব)":"17. Unemployment","18. Character / Job (চাকরি ও চরিত্র)":"18. Character / Job","19. Survival Certificate (সারভাইভাল)":"19. Survival Certificate","20. NOC Affidavit (অনাপত্তি পত্র)":"20. NOC Affidavit","21. School Correction (স্কুল সংশোধন)":"21. School Correction","22. Panchayat ROR (পঞ্চায়েত ROR)":"22. Panchayat ROR","23. Panchayat ROR New Name (ROR-এ নতুন নাম)":"23. Panchayat ROR New Name","24. Ishan Uday Scholarship (ঈশান উদয়)":"24. Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Unmarried (অবিবাহিত)":"Unmarried","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *"};
+    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","New Birth Certificate (জন্ম)":"New Birth Certificate","Digital Birth Certificate (ডিজিটাল জন্ম)":"Digital Birth Certificate","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","New Death Certificate (মৃত্যু)":"New Death Certificate","Non-Study Affidavit (নন-স্টাডি)":"Non-Study Affidavit","Central OBC (সেন্ট্রাল ওবিসি)":"Central OBC","OBC Non-Creamy Layer (এনসিএল)":"OBC Non-Creamy Layer (NCL)","Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"Same Person Affidavit","Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","Lost Document Affidavit (হারানো ডকুমেন্ট)":"Lost Document Affidavit","Gap Certificate (পড়াশোনার বিরতি)":"Gap Certificate","Address Proof / Residence (ঠিকানার প্রমাণ)":"Address Proof / Residence","Income Affidavit - General (সাধারণ আয়)":"Income Affidavit - General","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","Name Change Affidavit (নাম পরিবর্তন)":"Name Change Affidavit","Unmarried / Single Status (অবিবাহিত সনদ)":"Unmarried / Single Status","Unemployment Affidavit (বেকারত্ব সনদ)":"Unemployment Affidavit","Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"Character / No Criminal Case","Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate (Legal Heirs)","NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"NOC Affidavit (Business / Meter / Address)","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship (Annexure-IV)","Survival Certificate - For Father (বাবার জন্য)":"Survival Certificate - For Father","Survival Certificate - For Mother (মায়ের জন্য)":"Survival Certificate - For Mother","Survival Certificate - Wife Applicant (স্বামীর জন্য)":"Survival Certificate - For Husband (Wife Applicant)","New Birth (জন্ম)":"New Birth","Digital Birth (ডিজিটাল জন্ম)":"Digital Birth","Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"Birth Corr & Digital","New Death (মৃত্যু)":"New Death","Non-Study (নন-স্টাডি)":"Non-Study","Central OBC (ওবিসি)":"Central OBC","OBC NCL (এনসিএল)":"OBC NCL","Same Person (এক ও অভিন্ন)":"Same Person","Ownership Transfer (গাড়ি)":"Ownership Transfer","Lost Document (হারানো ডকুমেন্ট)":"Lost Document","Gap Certificate (শিক্ষা বিরতি)":"Gap Certificate","Address Proof (ঠিকানার প্রমাণ)":"Address Proof","Income General (সাধারণ আয়)":"Income General","DOB Correction (জন্মতারিখ)":"DOB Correction","Name Change (নাম পরিবর্তন)":"Name Change","Unmarried (অবিবাহিত)":"Unmarried","Unemployment (বেকারত্ব)":"Unemployment","Character / Job (চাকরি ও চরিত্র)":"Character / Job","Survival Certificate (সারভাইভাল)":"Survival Certificate","NOC Affidavit (অনাপত্তি পত্র)":"NOC Affidavit","School Correction (স্কুল সংশোধন)":"School Correction","Panchayat ROR (পঞ্চায়েত ROR)":"Panchayat ROR","Panchayat ROR New Name (ROR-এ নতুন নাম)":"Panchayat ROR New Name","Ishan Uday Scholarship (ঈশান উদয়)":"Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *"};
 
     function applyLangToNode(root) {
         if (!root) return;
@@ -2608,6 +2697,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         ['dobDay', 'dobMonth', 'dobYear'].forEach(id => { document.getElementById(id).addEventListener('change', calculateAge); });
 
         document.querySelectorAll('#affForm input, #affForm select').forEach(el => {
+            if (el.closest('.aff-combo')) return;
             el.addEventListener('input', refresh);
             el.addEventListener('change', refresh);
         });
@@ -3744,7 +3834,194 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             sel.innerHTML = AFF_GROUPS[g].map(v => `<option value="${v[0]}">${L(v[1], v[2])}</option>`).join("");
             sel.value = t; wrap.style.display = "block";
         } else { wrap.style.display = "none"; }
+        if (typeof syncAffComboUI === "function") syncAffComboUI();
     }
+    // === Smart Searchable Affidavit Type Dropdown ===
+    const AFF_SEARCH_KEYWORDS = {
+        Birth: "new birth certificate jonmo child self delayed জন্ম",
+        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম",
+        BirthCorrDigital: "birth certificate correction digital sansodhan name dob pin address জন্ম সার্টিফিকেট সংশোধন ডিজিটাল",
+        Death: "new death certificate mrityu dead deceased মৃত্যু",
+        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই",
+        OBC: "central obc caste community income সনদ ওবিসি",
+        OBCNCL: "obc ncl non creamy layer caste income এনসিএল",
+        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল",
+        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর",
+        LostDoc: "lost document missing gd fir pan aadhaar marksheet harano হারানো ডকুমেন্ট",
+        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা",
+        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস",
+        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয়",
+        DobCorrection: "dob date of birth correction jonmotarikh জন্মতারিখ সংশোধন",
+        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন",
+        Unmarried: "unmarried single bachelor status obibahito অবিবাহিত সনদ",
+        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ",
+        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র",
+        Survival: "survival certificate legal heir warish father mother wife husband uttoradhikari সারভাইভাল উত্তরাধিকারী ওয়ারিশ",
+        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা",
+        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন",
+        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন",
+        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা",
+        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ"
+    };
+    let _affComboFocusIdx = -1;
+    let _affComboMatches = [];
+
+    function _escComboReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function _highlightCombo(label, query) {
+        const safe = esc(label);
+        const q = String(query || '').trim();
+        if (!q) return safe;
+        const toks = q.split(/\s+/).filter(Boolean).map(_escComboReg);
+        if (!toks.length) return safe;
+        const re = new RegExp('(' + toks.join('|') + ')', 'ig');
+        return safe.replace(re, '<mark>$1</mark>');
+    }
+    function getAffGroupOptions() {
+        const sel = document.getElementById("affidavitGroup");
+        if (!sel) return [];
+        return Array.from(sel.options).map(o => ({
+            value: o.value,
+            label: o.textContent.trim(),
+            kw: (AFF_SEARCH_KEYWORDS[o.value] || "")
+        }));
+    }
+    function syncAffComboUI() {
+        const sel = document.getElementById("affidavitGroup");
+        const txt = document.getElementById("affComboText");
+        const inp = document.getElementById("affComboInput");
+        if (sel && txt) {
+            const opt = sel.options[sel.selectedIndex];
+            txt.textContent = opt ? opt.textContent.trim() : "";
+        }
+        if (inp) inp.placeholder = L("🔍 Search affidavit (e.g. Birth, OBC, ROR, Vehicle...)", "🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)");
+        const box = document.getElementById("affSearchCombo");
+        if (box && box.classList.contains("open")) {
+            renderAffComboList(inp ? inp.value : "");
+        }
+    }
+    function renderAffComboList(query) {
+        const listEl = document.getElementById("affComboList");
+        const sel = document.getElementById("affidavitGroup");
+        const clr = document.getElementById("affComboClear");
+        if (!listEl || !sel) return;
+        const q = String(query || "").trim();
+        if (clr) clr.classList.toggle("hidden", !q);
+        const tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+        const opts = getAffGroupOptions();
+        _affComboMatches = tokens.length
+            ? opts.filter(o => {
+                const hay = (o.label + " " + o.value + " " + o.kw).toLowerCase();
+                return tokens.every(t => hay.includes(t));
+              })
+            : opts;
+        _affComboFocusIdx = _affComboMatches.length ? 0 : -1;
+        listEl.innerHTML = "";
+        if (!_affComboMatches.length) {
+            listEl.innerHTML = `<div class="aff-combo-empty">${L("No matching affidavit type found.", "কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন।")}</div>`;
+            return;
+        }
+        const curVal = sel.value;
+        _affComboMatches.forEach((o, idx) => {
+            const isSel = o.value === curVal;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "aff-combo-opt" + (isSel ? " selected" : "");
+            btn.setAttribute("role", "option");
+            btn.setAttribute("aria-selected", isSel ? "true" : "false");
+            btn.innerHTML = `<span>${_highlightCombo(o.label, q)}</span>${isSel ? '<span class="aff-combo-check">✓</span>' : ''}`;
+            btn.onclick = () => selectAffComboValue(o.value);
+            btn.onmouseenter = () => { _affComboFocusIdx = idx; updateAffComboFocusClass(); };
+            listEl.appendChild(btn);
+        });
+        if (!q) {
+            const selIdx = _affComboMatches.findIndex(o => o.value === curVal);
+            if (selIdx >= 0) {
+                _affComboFocusIdx = selIdx;
+                const el = listEl.children[selIdx];
+                if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: "nearest" }), 0);
+            }
+        } else {
+            updateAffComboFocusClass();
+        }
+    }
+    function updateAffComboFocusClass() {
+        const listEl = document.getElementById("affComboList");
+        if (!listEl) return;
+        Array.from(listEl.children).forEach((el, i) => {
+            el.classList.toggle("focused", i === _affComboFocusIdx);
+        });
+        const cur = listEl.children[_affComboFocusIdx];
+        if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+    }
+    function openAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        const inp = document.getElementById("affComboInput");
+        if (!box) return;
+        box.classList.add("open");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        if (inp) inp.value = "";
+        renderAffComboList("");
+        if (inp) setTimeout(() => inp.focus(), 20);
+    }
+    function closeAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        if (!box) return;
+        box.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+    function toggleAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        if (!box) return;
+        if (box.classList.contains("open")) closeAffCombo();
+        else openAffCombo();
+    }
+    function clearAffComboSearch() {
+        const inp = document.getElementById("affComboInput");
+        if (inp) { inp.value = ""; inp.focus(); }
+        renderAffComboList("");
+    }
+    function selectAffComboValue(valStr) {
+        const sel = document.getElementById("affidavitGroup");
+        if (sel) {
+            sel.value = valStr;
+            onAffGroupChange();
+        }
+        closeAffCombo();
+        const btn = document.getElementById("affComboBtn");
+        if (btn) btn.focus();
+    }
+    function onAffComboKey(e) {
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (_affComboMatches.length) {
+                _affComboFocusIdx = (_affComboFocusIdx + 1) % _affComboMatches.length;
+                updateAffComboFocusClass();
+            }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (_affComboMatches.length) {
+                _affComboFocusIdx = (_affComboFocusIdx - 1 + _affComboMatches.length) % _affComboMatches.length;
+                updateAffComboFocusClass();
+            }
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (_affComboFocusIdx >= 0 && _affComboMatches[_affComboFocusIdx]) {
+                selectAffComboValue(_affComboMatches[_affComboFocusIdx].value);
+            }
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            closeAffCombo();
+            const btn = document.getElementById("affComboBtn");
+            if (btn) btn.focus();
+        }
+    }
+    document.addEventListener("click", function(e) {
+        const box = document.getElementById("affSearchCombo");
+        if (box && box.classList.contains("open") && !box.contains(e.target)) closeAffCombo();
+    });
+
     function onAffGroupChange() {
         const g = document.getElementById("affidavitGroup").value;
         document.getElementById("affidavitType").value = AFF_GROUPS[g] ? AFF_GROUPS[g][0][0] : g;
@@ -6006,7 +6283,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
     const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'iu_candidateName']);
     const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc']);
     const TC_ACRONYMS = new Set([
@@ -7271,7 +7548,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             box.classList.add('type-focus-ring');
             setTimeout(() => box.classList.remove('type-focus-ring'), 2200);
         }
-        if (grp) setTimeout(() => { try { grp.focus(); } catch (_) {} }, 300);
+        const _cBtn = document.getElementById('affComboBtn'); if (_cBtn) setTimeout(() => { try { _cBtn.focus(); } catch (_) {} }, 300);
 
         showToast(L("➕ Details copied for " + copiedName + "! Now select a new affidavit type.", "➕ " + copiedName + "-এর তথ্য কপি হয়েছে! এখন নতুন অ্যাফিডেভিটের ধরণ সিলেক্ট করুন।"), "ok");
     }

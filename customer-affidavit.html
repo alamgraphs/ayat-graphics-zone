@@ -1157,6 +1157,82 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
 }
 </style>
 
+<style id="affComboStyle">
+/* Smart Searchable Affidavit Type Dropdown */
+.aff-combo { position:relative; width:100%; }
+.aff-combo-btn {
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 12px; border:1px solid var(--line-strong, #cbd5e1); border-radius:10px;
+  background:var(--surface, #fff); color:var(--ink, #0f172a); font-size:14px; font-weight:700;
+  text-align:left; cursor:pointer; box-shadow:none !important; transition:border-color .18s, box-shadow .18s;
+  line-height:1.35; transform:none !important; filter:none !important; overflow:visible !important;
+}
+.aff-combo-btn:hover { border-color:var(--brand, #1d4ed8); filter:none !important; transform:none !important; }
+.aff-combo.open .aff-combo-btn, .aff-combo-btn:focus {
+  outline:none; border-color:var(--brand, #1d4ed8);
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-btn-text { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.aff-combo-btn-caret {
+  flex:none; display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800;
+  color:var(--brand, #1d4ed8); opacity:.9; transition:transform .18s;
+}
+.aff-combo.open .aff-combo-caret-arrow { transform:rotate(180deg); display:inline-block; }
+.aff-combo-panel {
+  display:none; position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:1200;
+  background:var(--surface, #fff); border:1.5px solid var(--brand-border, #bfdbfe);
+  border-radius:12px; box-shadow:0 16px 38px -10px rgba(15,23,42,.28); overflow:hidden;
+}
+.aff-combo.open .aff-combo-panel { display:block; }
+.aff-combo-search-wrap {
+  position:relative; padding:8px; border-bottom:1px solid var(--line, #e2e8f0);
+  background:var(--surface2, #f8fafc);
+}
+.aff-combo-search-wrap input {
+  width:100% !important; padding:8px 30px 8px 11px !important; font-size:13.5px !important;
+  border-radius:8px !important; border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:none !important;
+}
+.aff-combo-search-wrap input:focus {
+  border-color:var(--brand, #1d4ed8) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-clear {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  background:transparent !important; border:none !important; color:var(--muted, #64748b) !important;
+  font-size:13px !important; font-weight:800; padding:4px 6px !important; cursor:pointer;
+  box-shadow:none !important; line-height:1;
+}
+.aff-combo-clear:hover { color:var(--danger, #dc2626) !important; transform:translateY(-50%) !important; }
+.aff-combo-list {
+  max-height:290px; overflow-y:auto; padding:5px;
+}
+.aff-combo-opt {
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; margin-bottom:2px; border:none; border-radius:8px;
+  background:transparent; color:var(--ink, #0f172a); font-size:13px; font-weight:600;
+  text-align:left; cursor:pointer; line-height:1.35; box-shadow:none !important;
+  transform:none !important; filter:none !important; transition:background .12s, color .12s;
+}
+.aff-combo-opt:hover, .aff-combo-opt.focused {
+  background:var(--brand-soft, #eff6ff); color:var(--brand, #1d4ed8);
+}
+.aff-combo-opt.selected {
+  background:var(--brand, #1d4ed8); color:#fff; font-weight:800;
+}
+html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
+.aff-combo-opt mark {
+  background:#fde68a; color:#0f172a; border-radius:3px; padding:0 2px; font-weight:800;
+}
+.aff-combo-opt.selected mark { background:rgba(255,255,255,.28); color:inherit; }
+.aff-combo-check { font-size:12px; flex:none; }
+.aff-combo-empty {
+  padding:16px 10px; text-align:center; font-size:12.5px; font-weight:600;
+  color:var(--muted, #64748b);
+}
+@media print { .aff-combo { display:none !important; } }
+</style>
 </head>
 <body class="muhuri-locked">
 <div id="muhuriGate" role="dialog" aria-modal="true" aria-labelledby="muhuriGateTitle">
@@ -1246,67 +1322,80 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             </select>
         </div>
         <label>অ্যাফিডেভিটের ধরণ সিলেক্ট করুন <span style="color:red;">*</span></label>
-        <select id="affidavitGroup" onchange="onAffGroupChange()">
-                <option value="Birth">1. New Birth Certificate (জন্ম)</option>
-                <option value="DigiBirth">2. Digital Birth Certificate (ডিজিটাল জন্ম)</option>
-                <option value="BirthCorrDigital">3. Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
-                <option value="Death">4. New Death Certificate (মৃত্যু)</option>
-                <option value="NonStudy">5. Non-Study Affidavit (নন-স্টাডি)</option>
-                <option value="OBC">6. Central OBC (সেন্ট্রাল ওবিসি)</option>
-                <option value="OBCNCL">7. OBC Non-Creamy Layer (এনসিএল)</option>
-                <option value="SamePerson">8. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
-                <option value="OwnershipTransfer">9. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">10. Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">11. Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">12. Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">13. Income Affidavit - General (সাধারণ আয়)</option>
-                <option value="DobCorrection">14. Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
-                <option value="NameChange">15. Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">16. Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">17. Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">18. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
-                <option value="Survival">19. Survival Certificate (সারভাইভাল / উত্তরাধিকারী)</option>
-                <option value="RentNOC">20. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
-                <option value="SchoolCorr">21. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
-                <option value="PanchayatROR">22. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
-                <option value="PanchayatRORNew">23. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
-                <option value="IshanUday">24. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
+        <div class="aff-combo" id="affSearchCombo">
+                <button type="button" class="aff-combo-btn" id="affComboBtn" onclick="toggleAffCombo()" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="aff-combo-btn-text" id="affComboText">New Birth Certificate</span>
+                    <span class="aff-combo-btn-caret">🔍 <span class="aff-combo-caret-arrow">▾</span></span>
+                </button>
+                <div class="aff-combo-panel" id="affComboPanel" role="listbox">
+                    <div class="aff-combo-search-wrap">
+                        <input type="search" id="affComboInput" autocomplete="off" placeholder="🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)" oninput="renderAffComboList(this.value)" onkeydown="onAffComboKey(event)">
+                        <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search">✕</button>
+                    </div>
+                    <div class="aff-combo-list" id="affComboList"></div>
+                </div>
+            </div>
+        <select id="affidavitGroup" onchange="onAffGroupChange()" style="display:none;">
+                <option value="Birth">New Birth Certificate (জন্ম)</option>
+                <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
+                <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
+                <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="NonStudy">Non-Study Affidavit (নন-স্টাডি)</option>
+                <option value="OBC">Central OBC (সেন্ট্রাল ওবিসি)</option>
+                <option value="OBCNCL">OBC Non-Creamy Layer (এনসিএল)</option>
+                <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
+                <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
+                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
+                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
+                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
+                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
+                <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
+                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
+                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
+                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
+                <option value="Survival">Survival Certificate (সারভাইভাল / উত্তরাধিকারী)</option>
+                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
+                <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
+                <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
+                <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
+                <option value="IshanUday">Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
             </select>
             <div id="affVariantWrap" style="display:none;margin-top:10px;">
                 <label>ধরণ (Sub-type) <span style="color:red;">*</span></label>
                 <select id="affidavitVariant" onchange="onAffVariantChange()"></select>
             </div>
             <select id="affidavitType" onchange="toggleAffidavitType()" style="display:none;">
-                <option value="Birth">1. New Birth Certificate (জন্ম)</option>
-                <option value="DigiBirth">2. Digital Birth Certificate (ডিজিটাল জন্ম)</option>
-                <option value="BirthCorrDigital">3. Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
-                <option value="Death">4. New Death Certificate (মৃত্যু)</option>
-                <option value="NonStudyBen">5. Non-Study Affidavit (Bengali)</option>
-                <option value="NonStudyEng">6. Non-Study Affidavit (English)</option>
-                <option value="NonStudyThumb">7. Non-Study Affidavit (Thumb)</option>
-                <option value="OBCSelf">8. Central OBC (Self)</option>
-                <option value="OBCParents">9. Central OBC (Child)</option>
-                <option value="OBCNCLSelf">10. OBC Non-Creamy Layer (Self)</option>
-                <option value="OBCNCLParents">11. OBC Non-Creamy Layer (Child)</option>
-                <option value="SamePerson">12. Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
-                <option value="OwnershipTransfer">13. Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">14. Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">15. Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">16. Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">17. Income Affidavit - General (সাধারণ আয়)</option>
-                <option value="DobCorrection">18. Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
-                <option value="NameChange">19. Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">20. Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">21. Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">22. Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
-                <option value="SurvivalFather">23. Survival Certificate - For Father (বাবার জন্য)</option>
-                <option value="SurvivalMother">24. Survival Certificate - For Mother (মায়ের জন্য)</option>
-                <option value="SurvivalWife">25. Survival Certificate - Wife Applicant (স্বামীর জন্য)</option>
-                <option value="RentNOC">26. NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
-                <option value="SchoolCorr">27. School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
-                <option value="PanchayatROR">28. Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
-                <option value="PanchayatRORNew">29. Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
-                <option value="IshanUday">30. Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
+                <option value="Birth">New Birth Certificate (জন্ম)</option>
+                <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
+                <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
+                <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="NonStudyBen">Non-Study Affidavit (Bengali)</option>
+                <option value="NonStudyEng">Non-Study Affidavit (English)</option>
+                <option value="NonStudyThumb">Non-Study Affidavit (Thumb)</option>
+                <option value="OBCSelf">Central OBC (Self)</option>
+                <option value="OBCParents">Central OBC (Child)</option>
+                <option value="OBCNCLSelf">OBC Non-Creamy Layer (Self)</option>
+                <option value="OBCNCLParents">OBC Non-Creamy Layer (Child)</option>
+                <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
+                <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
+                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
+                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
+                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
+                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
+                <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
+                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
+                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
+                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
+                <option value="SurvivalFather">Survival Certificate - For Father (বাবার জন্য)</option>
+                <option value="SurvivalMother">Survival Certificate - For Mother (মায়ের জন্য)</option>
+                <option value="SurvivalWife">Survival Certificate - Wife Applicant (স্বামীর জন্য)</option>
+                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
+                <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
+                <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
+                <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
+                <option value="IshanUday">Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)</option>
             </select>
     </div>
 
@@ -3607,7 +3696,194 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             sel.innerHTML = AFF_GROUPS[g].map(v => `<option value="${v[0]}">${v[1]}</option>`).join("");
             sel.value = t; wrap.style.display = "block";
         } else { wrap.style.display = "none"; }
+        if (typeof syncAffComboUI === "function") syncAffComboUI();
     }
+    // === Smart Searchable Affidavit Type Dropdown ===
+    const AFF_SEARCH_KEYWORDS = {
+        Birth: "new birth certificate jonmo child self delayed জন্ম",
+        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম",
+        BirthCorrDigital: "birth certificate correction digital sansodhan name dob pin address জন্ম সার্টিফিকেট সংশোধন ডিজিটাল",
+        Death: "new death certificate mrityu dead deceased মৃত্যু",
+        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই",
+        OBC: "central obc caste community income সনদ ওবিসি",
+        OBCNCL: "obc ncl non creamy layer caste income এনসিএল",
+        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল",
+        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর",
+        LostDoc: "lost document missing gd fir pan aadhaar marksheet harano হারানো ডকুমেন্ট",
+        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা",
+        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস",
+        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয়",
+        DobCorrection: "dob date of birth correction jonmotarikh জন্মতারিখ সংশোধন",
+        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন",
+        Unmarried: "unmarried single bachelor status obibahito অবিবাহিত সনদ",
+        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ",
+        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র",
+        Survival: "survival certificate legal heir warish father mother wife husband uttoradhikari সারভাইভাল উত্তরাধিকারী ওয়ারিশ",
+        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা",
+        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন",
+        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন",
+        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা",
+        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ"
+    };
+    let _affComboFocusIdx = -1;
+    let _affComboMatches = [];
+
+    function _escComboReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function _highlightCombo(label, query) {
+        const safe = _escHtml(label);
+        const q = String(query || '').trim();
+        if (!q) return safe;
+        const toks = q.split(/\s+/).filter(Boolean).map(_escComboReg);
+        if (!toks.length) return safe;
+        const re = new RegExp('(' + toks.join('|') + ')', 'ig');
+        return safe.replace(re, '<mark>$1</mark>');
+    }
+    function getAffGroupOptions() {
+        const sel = document.getElementById("affidavitGroup");
+        if (!sel) return [];
+        return Array.from(sel.options).map(o => ({
+            value: o.value,
+            label: o.textContent.trim(),
+            kw: (AFF_SEARCH_KEYWORDS[o.value] || "")
+        }));
+    }
+    function syncAffComboUI() {
+        const sel = document.getElementById("affidavitGroup");
+        const txt = document.getElementById("affComboText");
+        const inp = document.getElementById("affComboInput");
+        if (sel && txt) {
+            const opt = sel.options[sel.selectedIndex];
+            txt.textContent = opt ? opt.textContent.trim() : "";
+        }
+        if (inp) inp.placeholder = "🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)";
+        const box = document.getElementById("affSearchCombo");
+        if (box && box.classList.contains("open")) {
+            renderAffComboList(inp ? inp.value : "");
+        }
+    }
+    function renderAffComboList(query) {
+        const listEl = document.getElementById("affComboList");
+        const sel = document.getElementById("affidavitGroup");
+        const clr = document.getElementById("affComboClear");
+        if (!listEl || !sel) return;
+        const q = String(query || "").trim();
+        if (clr) clr.classList.toggle("hidden", !q);
+        const tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+        const opts = getAffGroupOptions();
+        _affComboMatches = tokens.length
+            ? opts.filter(o => {
+                const hay = (o.label + " " + o.value + " " + o.kw).toLowerCase();
+                return tokens.every(t => hay.includes(t));
+              })
+            : opts;
+        _affComboFocusIdx = _affComboMatches.length ? 0 : -1;
+        listEl.innerHTML = "";
+        if (!_affComboMatches.length) {
+            listEl.innerHTML = `<div class="aff-combo-empty">${"কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন।"}</div>`;
+            return;
+        }
+        const curVal = sel.value;
+        _affComboMatches.forEach((o, idx) => {
+            const isSel = o.value === curVal;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "aff-combo-opt" + (isSel ? " selected" : "");
+            btn.setAttribute("role", "option");
+            btn.setAttribute("aria-selected", isSel ? "true" : "false");
+            btn.innerHTML = `<span>${_highlightCombo(o.label, q)}</span>${isSel ? '<span class="aff-combo-check">✓</span>' : ''}`;
+            btn.onclick = () => selectAffComboValue(o.value);
+            btn.onmouseenter = () => { _affComboFocusIdx = idx; updateAffComboFocusClass(); };
+            listEl.appendChild(btn);
+        });
+        if (!q) {
+            const selIdx = _affComboMatches.findIndex(o => o.value === curVal);
+            if (selIdx >= 0) {
+                _affComboFocusIdx = selIdx;
+                const el = listEl.children[selIdx];
+                if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ block: "nearest" }), 0);
+            }
+        } else {
+            updateAffComboFocusClass();
+        }
+    }
+    function updateAffComboFocusClass() {
+        const listEl = document.getElementById("affComboList");
+        if (!listEl) return;
+        Array.from(listEl.children).forEach((el, i) => {
+            el.classList.toggle("focused", i === _affComboFocusIdx);
+        });
+        const cur = listEl.children[_affComboFocusIdx];
+        if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+    }
+    function openAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        const inp = document.getElementById("affComboInput");
+        if (!box) return;
+        box.classList.add("open");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        if (inp) inp.value = "";
+        renderAffComboList("");
+        if (inp) setTimeout(() => inp.focus(), 20);
+    }
+    function closeAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        if (!box) return;
+        box.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+    function toggleAffCombo() {
+        const box = document.getElementById("affSearchCombo");
+        if (!box) return;
+        if (box.classList.contains("open")) closeAffCombo();
+        else openAffCombo();
+    }
+    function clearAffComboSearch() {
+        const inp = document.getElementById("affComboInput");
+        if (inp) { inp.value = ""; inp.focus(); }
+        renderAffComboList("");
+    }
+    function selectAffComboValue(valStr) {
+        const sel = document.getElementById("affidavitGroup");
+        if (sel) {
+            sel.value = valStr;
+            onAffGroupChange();
+        }
+        closeAffCombo();
+        const btn = document.getElementById("affComboBtn");
+        if (btn) btn.focus();
+    }
+    function onAffComboKey(e) {
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (_affComboMatches.length) {
+                _affComboFocusIdx = (_affComboFocusIdx + 1) % _affComboMatches.length;
+                updateAffComboFocusClass();
+            }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (_affComboMatches.length) {
+                _affComboFocusIdx = (_affComboFocusIdx - 1 + _affComboMatches.length) % _affComboMatches.length;
+                updateAffComboFocusClass();
+            }
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (_affComboFocusIdx >= 0 && _affComboMatches[_affComboFocusIdx]) {
+                selectAffComboValue(_affComboMatches[_affComboFocusIdx].value);
+            }
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            closeAffCombo();
+            const btn = document.getElementById("affComboBtn");
+            if (btn) btn.focus();
+        }
+    }
+    document.addEventListener("click", function(e) {
+        const box = document.getElementById("affSearchCombo");
+        if (box && box.classList.contains("open") && !box.contains(e.target)) closeAffCombo();
+    });
+
     function onAffGroupChange() {
         const g = document.getElementById("affidavitGroup").value;
         document.getElementById("affidavitType").value = AFF_GROUPS[g] ? AFF_GROUPS[g][0][0] : g;
@@ -4738,7 +5014,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
     const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'iu_candidateName']);
     const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc']);
     const TC_ACRONYMS = new Set([
@@ -4900,7 +5176,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             revisionCtx: isCurrentFormRevision() ? _revisionCtx : null
         };
         document.querySelectorAll('#affForm input, #affForm select, #marriageForm input, #marriageForm select').forEach(el => {
-            if (!el.id || el.closest('.easy-date')) return;
+            if (!el.id || el.closest('.easy-date') || el.closest('.aff-combo')) return;
             if (el.type === 'checkbox') state.checks[el.id] = el.checked;
             else state.fields[el.id] = el.value;
         });
@@ -5271,7 +5547,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
         toggleSentHistoryPanel(false);
         scrollToEditForm();
         const grp = document.getElementById('affidavitGroup');
-        if (grp) setTimeout(() => { try { grp.focus(); } catch (_) {} }, 350);
+        const _cBtn = document.getElementById('affComboBtn'); if (_cBtn) setTimeout(() => { try { _cBtn.focus(); } catch (_) {} }, 350);
         showToast("➕ " + copiedName + "-এর তথ্য কপি হয়েছে! এখন নতুন অ্যাফিডেভিটের ধরণ বেছে নিন।", "ok");
     }
 
@@ -5299,7 +5575,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
     }
 
     document.addEventListener('input', function(e) {
-        if (e.target && e.target.closest('#affForm, #marriageForm')) saveCustomerDraft();
+        if (e.target && e.target.closest('#affForm, #marriageForm') && !e.target.closest('.aff-combo')) saveCustomerDraft();
     });
     document.addEventListener('change', function(e) {
         if (e.target && (e.target.id === 'docMode' || e.target.closest('#affForm, #marriageForm'))) saveCustomerDraft();
