@@ -879,12 +879,14 @@ html.dark .step-sum.warn { background:#29200b; border-color:#705212; color:#fcd3
 .words-hint { font-size:11.5px; color:var(--ok); font-weight:700; margin-top:3px; min-height:14px; }
 
 #secLand { background:#f2faf6; border-color:#c6e5d5; border-top-color:#158056; }
+#secMortgage { background:#fcf6f0; border-color:#ead5be; border-top-color:#b45309; }
 #secRent { background:#f2f6fc; border-color:#c9dbf2; border-top-color:#2357a6; }
 #secVehicle { background:#f2f8f8; border-color:#c6dfdf; border-top-color:#1f7a7a; }
 #secLoan { background:#fdf9ef; border-color:#ead9b0; border-top-color:#b8860b; }
 #secCompromise { background:#f7f4fc; border-color:#ddd2f0; border-top-color:#5e3d9c; }
 #secCustom { background:#fdf5f8; border-color:#eccbe0; border-top-color:#a63474; }
 html.dark #secLand { background:#0f231b; border-color:#1e543d; }
+html.dark #secMortgage { background:#241a10; border-color:#5e3e1c; }
 html.dark #secRent { background:#101e33; border-color:#244470; }
 html.dark #secVehicle { background:#102324; border-color:#1f4f4f; }
 html.dark #secLoan { background:#231e11; border-color:#594a20; }
@@ -1401,10 +1403,11 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
           <option value="HouseRent">2. বাড়ি / বাসা ভাড়ার চুক্তিনামা (House Rent Agreement)</option>
           <option value="LandRent">3. জমি ভাড়ার চুক্তিপত্র (Land Rent Agreement)</option>
           <option value="LandSale">4. জমি / রাবার বাগান বিক্রয় ও বায়না (Land / Rubber Garden Sale)</option>
-          <option value="VehicleSale">5. গাড়ি / বাইক বিক্রয় চুক্তিনামা (Vehicle Sale Agreement)</option>
-          <option value="MoneyLoan">6. টাকা ধার / ঋণ চুক্তিনামা (Money Loan / Handnote)</option>
-          <option value="Compromise">7. আপসনামা / মীমাংসা চুক্তিনামা (Compromise / Apasnama)</option>
-          <option value="Custom">8. অন্যান্য / অংশীদারিত্ব / কাস্টম চুক্তিনামা (Custom Agreement)</option>
+          <option value="LandMortgage">5. জমি বন্ধক চুক্তিপত্র (Land Mortgage Agreement)</option>
+          <option value="VehicleSale">6. গাড়ি / বাইক বিক্রয় চুক্তিনামা (Vehicle Sale Agreement)</option>
+          <option value="MoneyLoan">7. টাকা ধার / ঋণ চুক্তিনামা (Money Loan / Handnote)</option>
+          <option value="Compromise">8. আপসনামা / মীমাংসা চুক্তিনামা (Compromise / Apasnama)</option>
+          <option value="Custom">9. অন্যান্য / অংশীদারিত্ব / কাস্টম চুক্তিনামা (Custom Agreement)</option>
         </select>
       </div>
       <div class="grid-2">
@@ -1769,7 +1772,119 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
       </div>
     </fieldset>
 
-    <!-- 4: VEHICLE SALE SECTION -->
+    <!-- 5: LAND MORTGAGE SECTION -->
+    <fieldset id="secMortgage" class="hidden">
+      <legend>জমি বন্ধক চুক্তির তথ্য (Land Mortgage Details)</legend>
+      <div class="grid-2 fg">
+        <div>
+          <label>বন্ধকের ধরণ (Mortgage Type)</label>
+          <select id="mg_type" onchange="onMgTypeChange()">
+            <option value="usufructuary">ভোগদখলী বন্ধক (দখল হস্তান্তর — সুদের পরিবর্তে জমি ভোগদখল)</option>
+            <option value="simple">সাধারণ বন্ধক (জমি মালিকের দখলে থাকবে)</option>
+          </select>
+        </div>
+        <div>
+          <label>জমির ধরণ (Land Type)</label>
+          <select id="mg_propType">
+            <option value="Cultivable / Agricultural Land">নাল / ধানি / কৃষি জমি (Agricultural Land)</option>
+            <option value="Land with Rubber Garden">জমি ও রাবার বাগান (Land with Rubber Garden)</option>
+            <option value="Tilla / Orchard Land">টিলা / বাগান জমি (Tilla / Orchard Land)</option>
+            <option value="Homestead Land with House">বসতবাড়ি ও জমি (Homestead Land with House)</option>
+            <option value="Land">ভূমি / জমি (Land / Plot)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chk-row" style="margin-bottom:10px;">
+        <input type="checkbox" id="mg_isKhas" onchange="onMgKhasChange()">
+        <label for="mg_isKhas">🏛️ খাস ভূমি (Khas Land — দখলভিত্তিক বন্ধক, রেজিস্ট্রি প্রযোজ্য নয়)</label>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>বন্ধকী টাকার পরিমাণ (Mortgage Amount ₹) <span>*</span></label>
+          <input type="number" id="mg_amount" placeholder="যেমন: 200000" oninput="updateAmountHints()">
+          <div class="words-hint" id="mg_amount_w"></div>
+        </div>
+        <div>
+          <label>টাকা প্রদানের মাধ্যম (Payment Mode)</label>
+          <select id="mg_payMode">
+            <option value="Cash">নগদ (Cash)</option>
+            <option value="Bank Transfer / UPI">ব্যাংক ট্রান্সফার / UPI</option>
+            <option value="Cash & Bank Transfer">নগদ ও ব্যাংক ট্রান্সফার</option>
+            <option value="Cheque">চেক (Cheque)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3 fg">
+        <div>
+          <label>বন্ধকের মেয়াদ (বৎসর — অটো)</label>
+          <input type="text" id="mg_duration" placeholder="তারিখ দিলে অটো হবে" oninput="calcMgEndDate()">
+          <div class="words-hint" id="mg_dur_hint"></div>
+        </div>
+        <div>
+          <label>শুরুর তারিখ</label>
+          <input type="text" id="mg_start" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); onMgDateChange('start')">
+        </div>
+        <div>
+          <label>শেষের তারিখ / খালাসের তারিখ</label>
+          <input type="text" id="mg_end" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDmyInput(this); onMgDateChange('end')">
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>সুদ / ভোগদখলের শর্ত (Interest / Usufruct)</label>
+          <select id="mg_intType" onchange="onMgIntChange()">
+            <option value="in_lieu">সুদের পরিবর্তে জমির ফসল/আয় ভোগ (Usufruct in lieu of Interest)</option>
+            <option value="free">বিনা সুদে (Interest-Free)</option>
+            <option value="rate">নির্দিষ্ট হারে সুদসহ (With Interest)</option>
+          </select>
+        </div>
+        <div id="mgRateWrap" class="hidden">
+          <label>সুদের হার (Interest Rate)</label>
+          <input type="text" id="mg_rate" placeholder="যেমন: বার্ষিক ১২% হারে / মাসিক ২% হারে">
+        </div>
+      </div>
+      <div class="grid-2 fg">
+        <div>
+          <label>ঋণ / বন্ধকের উদ্দেশ্য (Purpose)</label>
+          <input type="text" id="mg_purpose" placeholder="যেমন: জরুরি পারিবারিক / চিকিৎসা / ব্যবসায়িক প্রয়োজনে">
+        </div>
+        <div>
+          <label>জমি খালাসের পূর্ব নোটিশ (মাস)</label>
+          <input type="number" id="mg_notice" value="1" min="1" max="12">
+        </div>
+      </div>
+
+      <label style="color:#b45309;margin-top:6px;">📍 বন্ধকী জমির তফসিল (Schedule of Mortgaged Land)</label>
+      <div class="grid-2 fg">
+        <input type="text" id="mg_mouja" placeholder="মৌজা (Mouja) *">
+        <input type="text" id="mg_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+        <input type="text" id="mg_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+        <select id="mg_dist">
+          <option value="Dhalai">ধলাই (Dhalai)</option>
+          <option value="Gomati">গোমতী (Gomati)</option>
+          <option value="Khowai">খোয়াই (Khowai)</option>
+          <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+          <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+          <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+          <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+          <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+        </select>
+        <input type="text" id="mg_khatian" placeholder="খতিয়ান নং (Khatian No.) *">
+        <input type="text" id="mg_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.) *">
+        <input type="text" id="mg_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি) *">
+        <input type="text" id="mg_extra" placeholder="শ্রেণি / অতিরিক্ত বিবরণ (যেমন: নাল শ্রেণি / ২০০টি রাবার গাছসহ)">
+      </div>
+
+      <label style="color:#b45309;margin-top:4px;">🧭 চৌহদ্দি (Four Boundaries)</label>
+      <div class="grid-2 fg">
+        <input type="text" id="mg_north" placeholder="উত্তর (North) *">
+        <input type="text" id="mg_south" placeholder="দক্ষিণ (South) *">
+        <input type="text" id="mg_east" placeholder="পূর্ব (East) *">
+        <input type="text" id="mg_west" placeholder="পশ্চিম (West) *">
+      </div>
+    </fieldset>
+
+    <!-- 6: VEHICLE SALE SECTION -->
     <fieldset id="secVehicle" class="hidden">
       <legend>গাড়ি / বাইক বিক্রয় তথ্য (Vehicle Details)</legend>
       <div class="grid-2 fg">
@@ -2093,10 +2208,11 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
                 <option value="HouseRent">2. House Rent (বাড়ি ভাড়া)</option>
                 <option value="LandRent">3. Land Rent (জমি ভাড়া)</option>
                 <option value="LandSale">4. Land / Rubber Garden</option>
-                <option value="VehicleSale">5. Vehicle Sale (গাড়ি)</option>
-                <option value="MoneyLoan">6. Money Loan (টাকা ধার)</option>
-                <option value="Compromise">7. Compromise (আপসনামা)</option>
-                <option value="Custom">8. Custom Agreement</option>
+                <option value="LandMortgage">5. Land Mortgage (জমি বন্ধক)</option>
+                <option value="VehicleSale">6. Vehicle Sale (গাড়ি)</option>
+                <option value="MoneyLoan">7. Money Loan (টাকা ধার)</option>
+                <option value="Compromise">8. Compromise (আপসনামা)</option>
+                <option value="Custom">9. Custom Agreement</option>
             </select>
             <button type="button" class="btn-backup" onclick="exportBackupJSON()">📥 ব্যাকআপ</button>
             <button type="button" class="btn-restore" onclick="document.getElementById('backupFileInput').click()">📤 রিস্টোর</button>
@@ -2320,7 +2436,8 @@ const REL_BN = {
   "S/o":"পিতা-", "D/o":"পিতা-", "W/o":"স্বামী-", "S/o-Late.":"পিতা-মৃত ", "W/o-Late.":"স্বামী-মৃত "
 };
 const PROP_BN = {
-  "Land with Rubber Garden":"জমি ও রাবার বাগান", "Rubber Garden":"রাবার বাগান", "Land":"জমি / ভূমি", "Homestead Land with House":"বসতবাড়ি ও ভূমি"
+  "Land with Rubber Garden":"জমি ও রাবার বাগান", "Rubber Garden":"রাবার বাগান", "Land":"জমি / ভূমি", "Homestead Land with House":"বসতবাড়ি ও ভূমি",
+  "Cultivable / Agricultural Land":"নাল / কৃষি জমি", "Tilla / Orchard Land":"টিলা / বাগান জমি"
 };
 const PAYMODE_BN = {
   "Cash":"নগদে", "Bank Transfer / UPI":"ব্যাংক ট্রান্সফার / ইউপিআই (UPI)-এর মাধ্যমে",
@@ -2367,6 +2484,7 @@ function dmyToLegalDateBn(s) {
 const DEFAULT_SWAPS = [
   ["agPlace", "সোনামুড়া, সিপাহীজলা, ত্রিপুরা", "Sonamura, Sepahijala, Tripura"],
   ["ls_subdiv", "সোনামুড়া", "Sonamura"],
+  ["mg_subdiv", "সোনামুড়া", "Sonamura"],
   ["rn_subdiv", "সোনামুড়া", "Sonamura"],
   ["rn_payDay", "৫", "5th"],
   ["vs_rcDays", "৩০ (ত্রিশ) দিন", "30 (thirty) days"],
@@ -2393,6 +2511,9 @@ function setLang(lang, silent) {
   updateLandStepsWords();
   if (typeof calcRentDurationFromDates === "function" && parseDmyStrict(val("rn_start")) && parseDmyStrict(val("rn_end"))) {
     calcRentDurationFromDates(true);
+  }
+  if (typeof calcMgDurationFromDates === "function" && parseDmyStrict(val("mg_start")) && parseDmyStrict(val("mg_end"))) {
+    calcMgDurationFromDates(true);
   }
   generateAgreement();
 }
@@ -2428,6 +2549,7 @@ const ROLE_LABELS = {
   HouseRent:   ["প্রথম পক্ষ (First Party — বাড়ির মালিক)",     "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
   LandRent:    ["প্রথম পক্ষ (First Party — জমির মালিক)",       "দ্বিতীয় পক্ষ (Second Party — ভাড়াটিয়া)"],
   LandSale:    ["প্রথম পক্ষ (First Party — বিক্রেতা / Seller)", "দ্বিতীয় পক্ষ (Second Party — ক্রেতা / Buyer)"],
+  LandMortgage:["প্রথম পক্ষ (First Party — জমির মালিক / বন্ধকদাতা)", "দ্বিতীয় পক্ষ (Second Party — বন্ধকগ্রহীতা)"],
   VehicleSale: ["প্রথম পক্ষ (First Party — গাড়ির বিক্রেতা)",   "দ্বিতীয় পক্ষ (Second Party — গাড়ির ক্রেতা)"],
   MoneyLoan:   ["প্রথম পক্ষ (First Party — ঋণদাতা / Lender)",  "দ্বিতীয় পক্ষ (Second Party — ঋণগ্রহীতা / Borrower)"],
   Compromise:  ["প্রথম পক্ষ (First Party)",                    "দ্বিতীয় পক্ষ (Second Party)"],
@@ -2439,6 +2561,7 @@ const ADD_PARTY_LABELS = {
   HouseRent:   ["➕ আরও বাড়ির মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
   LandRent:    ["➕ আরও জমির মালিক যোগ করুন", "➕ আরও ভাড়াটিয়া যোগ করুন"],
   LandSale:    ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
+  LandMortgage:["➕ আরও জমির মালিক / বন্ধকদাতা যোগ করুন", "➕ আরও বন্ধকগ্রহীতা যোগ করুন"],
   VehicleSale: ["➕ আরও বিক্রেতা যোগ করুন (Add Seller)", "➕ আরও ক্রেতা যোগ করুন (Add Buyer)"],
   MoneyLoan:   ["➕ আরও ঋণদাতা যোগ করুন", "➕ আরও ঋণগ্রহীতা যোগ করুন"],
   Compromise:  ["➕ আরও প্রথম পক্ষ যোগ করুন", "➕ আরও দ্বিতীয় পক্ষ যোগ করুন"],
@@ -2456,6 +2579,7 @@ function onAgTypeChange() {
   const isRent = t === "ShopRent" || t === "HouseRent" || t === "LandRent";
   document.getElementById("secRent").classList.toggle("hidden", !isRent);
   document.getElementById("secLand").classList.toggle("hidden", t !== "LandSale");
+  document.getElementById("secMortgage").classList.toggle("hidden", t !== "LandMortgage");
   document.getElementById("secVehicle").classList.toggle("hidden", t !== "VehicleSale");
   document.getElementById("secLoan").classList.toggle("hidden", t !== "MoneyLoan");
   document.getElementById("secCompromise").classList.toggle("hidden", t !== "Compromise");
@@ -2508,6 +2632,27 @@ function onAgTypeChange() {
 function toggleLoanInt() {
   document.getElementById("lnRateWrap").classList.toggle("hidden", document.getElementById("ln_intType").value !== "rate");
   generateAgreement();
+}
+
+function onMgTypeChange(silent) {
+  const mType = val("mg_type") || "usufructuary";
+  const intSel = document.getElementById("mg_intType");
+  if (intSel && !silent) {
+    if (mType === "usufructuary" && intSel.value === "free") intSel.value = "in_lieu";
+    if (mType === "simple" && intSel.value === "in_lieu") intSel.value = "free";
+  }
+  onMgIntChange(silent);
+}
+function onMgIntChange(silent) {
+  const rw = document.getElementById("mgRateWrap");
+  if (rw) rw.classList.toggle("hidden", val("mg_intType") !== "rate");
+  if (!silent) generateAgreement();
+}
+function onMgKhasChange(silent) {
+  const isKhas = document.getElementById("mg_isKhas").checked;
+  const kh = document.getElementById("mg_khatian");
+  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.) *";
+  if (!silent) generateAgreement();
 }
 
 function onLandKhasChange() {
@@ -2814,7 +2959,7 @@ function buildRentScheduleHtml(isBn) {
 
 function updateAmountHints() {
   const isBn = curLang() === "bn";
-  const pairs = [["rn_rent","rn_rent_w"],["rn_deposit","rn_deposit_w"],["ls_total","ls_total_w"],["ls_paid","ls_paid_w"],["ls_balance","ls_balance_w"],["vs_total","vs_total_w"],["vs_paid","vs_paid_w"],["vs_balance","vs_balance_w"],["vs_emiAmt","vs_emiAmt_w"],["ln_amount","ln_amount_w"]];
+  const pairs = [["rn_rent","rn_rent_w"],["rn_deposit","rn_deposit_w"],["ls_total","ls_total_w"],["ls_paid","ls_paid_w"],["ls_balance","ls_balance_w"],["mg_amount","mg_amount_w"],["vs_total","vs_total_w"],["vs_paid","vs_paid_w"],["vs_balance","vs_balance_w"],["vs_emiAmt","vs_emiAmt_w"],["ln_amount","ln_amount_w"]];
   pairs.forEach(([id, wid]) => {
     const v = val(id), w = document.getElementById(wid);
     if (!w) return;
@@ -2984,6 +3129,72 @@ function calcRentEndDate() {
   const pad = n => (n < 10 ? "0" : "") + n;
   document.getElementById("rn_end").value = `${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
   updateRentDurHint(sp);
+  generateAgreement();
+}
+
+function formatMgDurationDoc(isBn) {
+  const sp = calcRentSpan(val("mg_start"), val("mg_end"));
+  if (sp && !sp.invalid) {
+    const txt = formatSpanLegal(sp, isBn);
+    if (txt) return txt;
+  }
+  const raw = val("mg_duration");
+  if (!raw) return isBn ? "[বন্ধকের মেয়াদ]" : "[MORTGAGE PERIOD]";
+  const parsed = parseDurationTextToSpan(raw);
+  if (parsed && (parsed.y || parsed.m || parsed.d)) {
+    return formatSpanLegal(parsed, isBn);
+  }
+  return isBn ? toBnDigits(esc(raw)) : esc(raw);
+}
+function updateMgDurHint(sp) {
+  const h = document.getElementById("mg_dur_hint");
+  if (!h) return;
+  const isBn = curLang() === "bn";
+  if (!sp) { h.textContent = ""; h.style.color = ""; return; }
+  if (sp.invalid) {
+    h.style.color = "var(--danger)";
+    h.textContent = "⚠️ শেষের তারিখ শুরুর তারিখের আগে হতে পারবে না";
+    return;
+  }
+  h.style.color = "";
+  h.textContent = "✅ " + formatSpanLegal(sp, isBn);
+}
+function calcMgDurationFromDates(silent) {
+  const sp = calcRentSpan(val("mg_start"), val("mg_end"));
+  updateMgDurHint(sp);
+  if (!sp || sp.invalid) {
+    if (!silent) generateAgreement();
+    return;
+  }
+  const isBn = curLang() === "bn";
+  const inp = document.getElementById("mg_duration");
+  if (inp) inp.value = formatSpanShort(sp, isBn);
+  if (!silent) generateAgreement();
+}
+function onMgDateChange(which) {
+  const hasStart = !!parseDmyStrict(val("mg_start"));
+  const hasEnd = !!parseDmyStrict(val("mg_end"));
+  if (hasStart && hasEnd) {
+    calcMgDurationFromDates();
+  } else if (which === "start" && hasStart && !val("mg_end") && val("mg_duration")) {
+    calcMgEndDate();
+  } else {
+    updateMgDurHint(null);
+    generateAgreement();
+  }
+}
+function calcMgEndDate() {
+  const sDt = parseDmyStrict(val("mg_start"));
+  const sp = parseDurationTextToSpan(val("mg_duration"));
+  if (!sDt || !sp || (!sp.y && !sp.m && !sp.d)) {
+    updateMgDurHint(sp && (sp.y || sp.m || sp.d) ? sp : null);
+    generateAgreement();
+    return;
+  }
+  const dt = new Date(sDt.getFullYear() + sp.y, sDt.getMonth() + sp.m, sDt.getDate() + sp.d - 1);
+  const pad = n => (n < 10 ? "0" : "") + n;
+  document.getElementById("mg_end").value = `${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()}`;
+  updateMgDurHint(sp);
   generateAgreement();
 }
 
@@ -3237,7 +3448,7 @@ function partyBlockEn(pre, rolePhrase) {
   if (list.length === 1) {
     return `${formatSinglePartyEn(list[0], pre, 0)} (hereinafter referred to as the <b>"${rolePhrase}"</b>, which expression shall unless repugnant to the context mean and include his/her legal heirs, successors, executors, and assigns)`;
   }
-  const pluralRole = rolePhrase.replace(/SELLER\b/g, "SELLERS").replace(/PURCHASER\b/g, "PURCHASERS").replace(/BUYER\b/g, "BUYERS").replace(/OWNER\b/g, "OWNERS").replace(/TENANT\b/g, "TENANTS").replace(/LENDER\b/g, "LENDERS").replace(/BORROWER\b/g, "BORROWERS");
+  const pluralRole = rolePhrase.replace(/SELLER\b/g, "SELLERS").replace(/PURCHASER\b/g, "PURCHASERS").replace(/BUYER\b/g, "BUYERS").replace(/OWNER\b/g, "OWNERS").replace(/TENANT\b/g, "TENANTS").replace(/LENDER\b/g, "LENDERS").replace(/BORROWER\b/g, "BORROWERS").replace(/MORTGAGOR\b/g, "MORTGAGORS").replace(/MORTGAGEE\b/g, "MORTGAGEES");
   const mainAddrK = getPartyAddrKey(list[0]);
   const addrGroups = groupByKey(list, p => p.sameFA ? mainAddrK : getPartyAddrKey(p));
 
@@ -3298,7 +3509,7 @@ function partyBlockBn(pre, rolePhrase) {
   if (list.length === 1) {
     return `${formatSinglePartyBn(list[0], pre, 0)} — (যাহাকে অত্র চুক্তিনামায় পরবর্তীতে <b>"${rolePhrase}"</b> বলিয়া অভিহিত করা হইয়াছে এবং যাহার মধ্যে তাঁহার আইনানুগ উত্তরাধিকারী ও ওয়ারিশগণও অন্তর্ভুক্ত থাকিবেন)`;
   }
-  const pluralRole = rolePhrase.replace(/বিক্রেতা$/,"বিক্রেতাগণ").replace(/ক্রেতা$/,"ক্রেতাগণ").replace(/মালিক$/,"মালিকগণ").replace(/ভাড়াটিয়া$/,"ভাড়াটিয়াগণ").replace(/ঋণদাতা$/,"ঋণদাতাগণ").replace(/ঋণগ্রহীতা$/,"ঋণগ্রহীতাগণ");
+  const pluralRole = rolePhrase.replace(/বিক্রেতা$/,"বিক্রেতাগণ").replace(/ক্রেতা$/,"ক্রেতাগণ").replace(/মালিক$/,"মালিকগণ").replace(/ভাড়াটিয়া$/,"ভাড়াটিয়াগণ").replace(/ঋণদাতা$/,"ঋণদাতাগণ").replace(/ঋণগ্রহীতা$/,"ঋণগ্রহীতাগণ").replace(/বন্ধকদাতা$/,"বন্ধকদাতাগণ").replace(/বন্ধকগ্রহীতা$/,"বন্ধকগ্রহীতাগণ");
   const mainAddrK = getPartyAddrKey(list[0]);
   const addrGroups = groupByKey(list, p => p.sameFA ? mainAddrK : getPartyAddrKey(p));
 
@@ -3375,6 +3586,11 @@ function getHeirsClause(isBn, agType, isKhas) {
       }
       return `<b>উত্তরাধিকারী / ওয়ারিশগণের উপর বাধ্যবাধকতা (মৃত্যুজনিত শর্ত):</b> অত্র চুক্তিনামার শর্তাবলি সম্পূর্ণরূপে বাস্তবায়িত বা চূড়ান্ত রেজিস্ট্রি দলিল সম্পাদিত হইবার পূর্বে যদি প্রথম পক্ষ (${sWord}) অথবা দ্বিতীয় পক্ষ (${bWord})-এর কাহারো অকাল মৃত্যু ঘটে, তবে অত্র চুক্তিনামা কোনোক্রমেই বাতিল বা অকার্যকর হইবে না; বরং মৃত ব্যক্তির আইনানুগ উত্তরাধিকারী বা ওয়ারিশগণ (যথা—স্বামী/স্ত্রী, পুত্র, কন্যা ও অন্যান্য বৈধ ওয়ারিশ) অত্র চুক্তিনামার সমস্ত শর্ত মানিয়া চলিতে এবং বাকি পাওনা গ্রহণ/পরিশোধ, পাকা রেজিস্ট্রি দলিল (সাফ-কবলা) সম্পাদন ও শান্তিপূর্ণ দখল হস্তান্তর সম্পন্ন করিতে সমভাবে বাধ্য থাকিবেন।`;
     }
+    if (agType === "LandMortgage") {
+      const m1Word = m1 ? "বন্ধকদাতাগণ" : "বন্ধকদাতা";
+      const m2Word = m2 ? "বন্ধকগ্রহীতাগণ" : "বন্ধকগ্রহীতা";
+      return `<b>উত্তরাধিকারী / ওয়ারিশগণের উপর বাধ্যবাধকতা (মৃত্যুজনিত শর্ত):</b> অত্র জমি বন্ধক চুক্তিপত্রের মেয়াদ চলাকালীন বা বন্ধকী টাকা পরিশোধপূর্বক জমি খালাস হইবার পূর্বে প্রথম পক্ষ (${m1Word}) অথবা দ্বিতীয় পক্ষ (${m2Word})-এর কাহারো মৃত্যু ঘটিলে অত্র চুক্তিপত্র কোনোক্রমেই বাতিল বা অকার্যকর হইবে না; বরং মৃত ব্যক্তির আইনানুগ উত্তরাধিকারী বা ওয়ারিশগণ (যথা—স্বামী/স্ত্রী, পুত্র, কন্যা ও অন্যান্য বৈধ ওয়ারিশ) অত্র বন্ধক চুক্তিপত্রের সমস্ত শর্ত মানিয়া চলিতে এবং বন্ধকী টাকা পরিশোধ/গ্রহণ ও তফসিলভুক্ত জমির শান্তিপূর্ণ দখল ফেরত/খালাস সম্পন্ন করিতে সমভাবে বাধ্য থাকিবেন।`;
+    }
     if (agType === "VehicleSale") {
       const sWord = m1 ? "বিক্রেতাগণ" : "বিক্রেতা";
       const bWord = m2 ? "ক্রেতাগণ" : "ক্রেতা";
@@ -3389,6 +3605,11 @@ function getHeirsClause(isBn, agType, isKhas) {
         return `<b>Binding Effect on Legal Heirs (In Case of Death):</b> That in the unfortunate event of death of any of the First Party (${sWord}) or the Second Party (${bWord}) prior to or after completion of this agreement, this agreement shall not stand cancelled or void; rather, all terms and conditions hereof shall remain fully valid and binding upon the legal heirs, successors, and representatives of the deceased party, who shall be legally bound to honour the payment/receipt of any remaining balance and the peaceful possession of the Scheduled Khas Property.`;
       }
       return `<b>Binding Effect on Legal Heirs (In Case of Death):</b> That in the unfortunate event of death of any of the First Party (${sWord}) or the Second Party (${bWord}) prior to full performance and execution of the final registered Sale Deed, this agreement shall not stand cancelled or void; rather, all terms and conditions hereof shall remain fully valid and binding upon the legal heirs, successors, executors, and representatives of the deceased party, who shall be legally bound to fulfill all remaining obligations including payment/receipt of balance consideration, execution and registration of the final Sale Deed (Kabala), and delivery of peaceful possession.`;
+    }
+    if (agType === "LandMortgage") {
+      const m1Word = m1 ? "Mortgagors" : "Mortgagor";
+      const m2Word = m2 ? "Mortgagees" : "Mortgagee";
+      return `<b>Binding Effect on Legal Heirs (In Case of Death):</b> That in the unfortunate event of death of any of the First Party (${m1Word}) or the Second Party (${m2Word}) during the subsistence of this mortgage or prior to full repayment and redemption of the Mortgaged Land, this agreement shall not stand cancelled or void; rather, all terms and obligations hereof shall remain fully valid and binding upon the legal heirs, successors, and representatives of the deceased party, who shall be legally bound to honour the repayment/receipt of the mortgage money and peaceful redemption/return of possession of the Scheduled Land.`;
     }
     if (agType === "VehicleSale") {
       const sWord = m1 ? "Sellers" : "Seller";
@@ -3549,6 +3770,73 @@ function buildEnglishAgreement() {
 
     scheduleHtml = `
       <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>SCHEDULE OF PROPERTY${isKhas ? " (KHAS LAND)" : ""}</u></div>
+      <div style="text-align:justify;margin-bottom:8px;">
+        All that piece and parcel of <b>${isKhas ? "Khas " : ""}${esc(pType)}</b> situated at Mouja: <b>${mouja}</b>${tehsil ? `, Tehsil: <b>${tehsil}</b>` : ""}, Sub-Division: <b>${subdiv}</b>, District: <b>${dist}</b>, Tripura${khatian ? `, bearing Khatian No.: <b>${khatian}</b>` : ""}, Plot / Dag No.: <b>${dag}</b>, measuring an area of <b>${area}</b>${extra ? ` (${extra})` : ""}, bounded as follows:
+      </div>
+      <table class="doc-tbl" style="margin-bottom:14px;">
+        <tr><th style="width:24%;">North</th><td style="width:26%;">${north}</td><th style="width:24%;">South</th><td style="width:26%;">${south}</td></tr>
+        <tr><th>East</th><td>${east}</td><th>West</th><td>${west}</td></tr>
+      </table>`;
+  } else if (t === "LandMortgage") {
+    const mgType = val("mg_type") || "usufructuary";
+    const isUsuf = mgType === "usufructuary";
+    const isKhas = document.getElementById("mg_isKhas").checked;
+    const pType = val("mg_propType") || "Cultivable / Agricultural Land";
+    docTitle = isKhas ? "KHAS LAND MORTGAGE AGREEMENT" : "LAND MORTGAGE AGREEMENT";
+    role1 = "FIRST PARTY / MORTGAGOR";
+    role2 = "SECOND PARTY / MORTGAGEE";
+
+    const amtStr = fmtRsEn(val("mg_amount"), "[MORTGAGE AMOUNT]");
+    const payMode = esc(val("mg_payMode") || "Cash");
+    const durEn = formatMgDurationDoc(false);
+    const st = esc(val("mg_start") || "[START DATE]");
+    const en = esc(val("mg_end") || "[END / REDEMPTION DATE]");
+    const purp = esc(val("mg_purpose") || "urgent family and financial needs");
+    const notice = esc(val("mg_notice") || "1");
+    const intType = val("mg_intType") || (isUsuf ? "in_lieu" : "free");
+    const intRate = esc(val("mg_rate") || "[INTEREST RATE]");
+
+    const mouja = esc(val("mg_mouja")) || "[MOUJA]";
+    const tehsil = esc(val("mg_tehsil"));
+    const subdiv = esc(val("mg_subdiv") || "Sonamura");
+    const dist = esc(val("mg_dist") || "Sepahijala");
+    const rawKhatian = esc(val("mg_khatian"));
+    const khatian = rawKhatian || (isKhas ? "" : "[KHATIAN NO]");
+    const dag = esc(val("mg_dag")) || "[PLOT/DAG NO]";
+    const area = esc(val("mg_area")) || "[AREA]";
+    const extra = esc(val("mg_extra"));
+    const north = esc(val("mg_north")) || "[NORTH]";
+    const south = esc(val("mg_south")) || "[SOUTH]";
+    const east = esc(val("mg_east")) || "[EAST]";
+    const west = esc(val("mg_west")) || "[WEST]";
+
+    const ownerPhrase = isKhas
+      ? `has been in long, continuous, and peaceful physical possession of the <b>Khas ${esc(pType)}</b>`
+      : `is the absolute, lawful owner and peaceful possessor of the <b>${esc(pType)}</b>`;
+
+    recital = `WHEREAS the First Party ${ownerPhrase} measuring <b>${area}</b>, situated under Mouja <b>${mouja}</b>${tehsil ? `, Tehsil <b>${tehsil}</b>` : ""}, Sub-Division <b>${subdiv}</b>, District <b>${dist}</b>, Tripura, more fully described in the Schedule below (hereinafter referred to as the <b>"Mortgaged Land"</b>). AND WHEREAS being in urgent need of money for <b>${purp}</b>, the First Party has requested the Second Party for a loan of <b>${amtStr}</b> against the security/mortgage of the said Scheduled Land, and the Second Party has agreed to advance the said sum on the following mutually agreed terms and conditions:`;
+
+    const interestClauseEn = intType === "rate"
+      ? `<b>Interest Clause:</b> That the aforesaid mortgage amount shall carry interest at the rate of <b>${intRate}</b> until full repayment and redemption of the mortgage.`
+      : (intType === "in_lieu" || isUsuf
+          ? `<b>Usufruct in Lieu of Interest (No Separate Interest):</b> That in lieu of interest on the mortgage sum of <b>${amtStr}</b>, the Second Party shall enjoy the possession, cultivation, and all crops/produce/income of the Mortgaged Land during the mortgage period, and <b>no separate interest shall be payable</b> by the First Party.`
+          : `<b>Interest-Free Mortgage:</b> That the aforesaid mortgage loan is completely <b>interest-free</b>, and the First Party shall repay only the principal sum of <b>${amtStr}</b> within the stipulated period.`);
+
+    clauses = [
+      `<b>Mortgage Amount &amp; Receipt:</b> That the First Party hereby acknowledges having received the mortgage amount of <b>${amtStr}</b> in full from the Second Party by <b>${payMode}</b> on the date of execution of this agreement in the presence of the witnesses signing below.`,
+      `<b>Mortgage Period:</b> That this mortgage shall remain valid for a period of <b>${durEn}</b> commencing from <b>${st}</b> and expiring on <b>${en}</b>.`,
+      isUsuf
+        ? `<b>Handover of Possession (Usufructuary Mortgage):</b> That on receipt of the mortgage money, the First Party has handed over physical and peaceful possession of the Mortgaged Land to the Second Party, who shall be entitled to cultivate, manage, and enjoy the crops/produce of the land peacefully throughout the mortgage period without any interference from the First Party.`
+        : `<b>Simple Mortgage (Possession with Owner):</b> That the Mortgaged Land shall remain in the physical possession of the First Party, while standing lawfully mortgaged and charged as security for due repayment of the aforesaid amount of <b>${amtStr}</b> to the Second Party.`,
+      interestClauseEn,
+      `<b>No Ownership Rights &amp; Restriction on Transfer:</b> That during the subsistence of this mortgage, the Second Party shall not sell, sub-mortgage, transfer, cut down standing valuable trees, or alter the basic character of the Mortgaged Land, nor claim any ownership title over it. Similarly, the First Party shall not sell, transfer, or re-mortgage the Scheduled Land to any third party without first repaying the entire dues of the Second Party in full.`,
+      `<b>Redemption &amp; Return of Possession:</b> That upon expiry of the mortgage period (or earlier by serving <b>${notice} (${numToEnWords(notice)}) month(s)</b> prior notice), when the First Party repays the full principal sum of <b>${amtStr}</b>${intType === "rate" ? " along with agreed interest" : ""}, the Second Party shall be bound to accept the same, issue a signed receipt / release endorsement, and immediately hand back peaceful possession of the Mortgaged Land to the First Party` + (isUsuf ? ` (provided that if any seasonal standing crop sown by the Second Party is on the land at that time, possession shall be handed over immediately after harvesting the standing crop).` : `.`),
+      `<b>Clear Title, Taxes &amp; Indemnity:</b> That the First Party declares that the Mortgaged Land is free from all prior mortgages, bank loans, court attachments, or disputes. All Government land revenue / taxes shall continue to be borne by the First Party` + (isKhas ? `, and both parties clearly acknowledge that the Scheduled Property is Government Khas Land where formal Sub-Registry registration does not apply.` : `.`),
+      `<b>Default Clause:</b> That if the First Party fails to repay the mortgage dues upon expiry of the stipulated period, the mortgage shall continue under the same terms until full repayment, or the Second Party shall be legally entitled to recover the due amount from the First Party through a competent Court of Law.`
+    ];
+
+    scheduleHtml = `
+      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>SCHEDULE OF MORTGAGED LAND${isKhas ? " (KHAS LAND)" : ""}</u></div>
       <div style="text-align:justify;margin-bottom:8px;">
         All that piece and parcel of <b>${isKhas ? "Khas " : ""}${esc(pType)}</b> situated at Mouja: <b>${mouja}</b>${tehsil ? `, Tehsil: <b>${tehsil}</b>` : ""}, Sub-Division: <b>${subdiv}</b>, District: <b>${dist}</b>, Tripura${khatian ? `, bearing Khatian No.: <b>${khatian}</b>` : ""}, Plot / Dag No.: <b>${dag}</b>, measuring an area of <b>${area}</b>${extra ? ` (${extra})` : ""}, bounded as follows:
       </div>
@@ -3865,6 +4153,74 @@ function buildBanglaAgreement() {
         <tr><th style="width:20%;">উত্তর</th><td style="width:30%;">${north}</td><th style="width:20%;">দক্ষিণ</th><td style="width:30%;">${south}</td></tr>
         <tr><th>পূর্ব</th><td>${east}</td><th>পশ্চিম</th><td>${west}</td></tr>
       </table>`;
+  } else if (t === "LandMortgage") {
+    const mgType = val("mg_type") || "usufructuary";
+    const isUsuf = mgType === "usufructuary";
+    const isKhas = document.getElementById("mg_isKhas").checked;
+    const pTypeBn = PROP_BN[val("mg_propType") || "Cultivable / Agricultural Land"] || esc(val("mg_propType"));
+    docTitle = isKhas ? "খাস জমি বন্ধক চুক্তিপত্র" : "জমি বন্ধক চুক্তিপত্র";
+    role1 = "প্রথম পক্ষ / বন্ধকদাতা";
+    role2 = "দ্বিতীয় পক্ষ / বন্ধকগ্রহীতা";
+
+    const amtStr = fmtRsBn(val("mg_amount"), "[বন্ধকী টাকার পরিমাণ]");
+    const payModeBn = PAYMODE_BN[val("mg_payMode") || "Cash"] || esc(val("mg_payMode"));
+    const durBn = formatMgDurationDoc(true);
+    const st = toBnDigits(esc(val("mg_start") || "[শুরুর তারিখ]"));
+    const en = toBnDigits(esc(val("mg_end") || "[শেষের তারিখ]"));
+    const purp = esc(val("mg_purpose") || "জরুরি পারিবারিক ও আর্থিক প্রয়োজনে");
+    const notNum = val("mg_notice") || "1";
+    const notBn = `${toBnDigits(notNum)} (${numToBnWords(notNum)}) মাস`;
+    const intType = val("mg_intType") || (isUsuf ? "in_lieu" : "free");
+    const intRate = toBnDigits(esc(val("mg_rate") || "[সুদের হার]"));
+
+    const mouja = esc(val("mg_mouja")) || "[মৌজা]";
+    const tehsil = esc(val("mg_tehsil"));
+    const subdiv = esc(val("mg_subdiv") || "সোনামুড়া");
+    const dist = DIST_BN[val("mg_dist") || "Sepahijala"] || esc(val("mg_dist"));
+    const rawKhatian = esc(val("mg_khatian"));
+    const khatian = rawKhatian ? toBnDigits(rawKhatian) : (isKhas ? "" : "[খতিয়ান নং]");
+    const dag = toBnDigits(esc(val("mg_dag")) || "[দাগ নং]");
+    const area = toBnDigits(esc(val("mg_area")) || "[জমির পরিমাণ]");
+    const extra = toBnDigits(esc(val("mg_extra")));
+    const north = esc(val("mg_north")) || "[উত্তর]";
+    const south = esc(val("mg_south")) || "[দক্ষিণ]";
+    const east = esc(val("mg_east")) || "[পূর্ব]";
+    const west = esc(val("mg_west")) || "[পশ্চিম]";
+
+    const ownerBn = isKhas
+      ? `<b>খাস ভূমি (${pTypeBn})</b>-তে দীর্ঘদিন যাবৎ নিরবচ্ছিন্ন ও শান্তিপূর্ণ ভোগদখলে আছেন`
+      : `<b>${pTypeBn}</b>-এর নিরঙ্কুশ আইনানুগ মালিক ও শান্তিপূর্ণ ভোগদখলকার বটেন`;
+
+    recital = `যেহেতু প্রথম পক্ষ নিম্ন তফসিল বর্ণিত মৌজা-<b>${mouja}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মহকুমা-<b>${subdiv}</b>, জেলা-<b>${dist}</b>, ত্রিপুরা-এর অন্তর্গত <b>${area}</b> পরিমিত ${ownerBn} এবং যেহেতু <b>${purp}</b> টাকার একান্ত প্রয়োজন হওয়ায় প্রথম পক্ষ উক্ত তফসিলভুক্ত জমিটি বন্ধক রাখিয়া দ্বিতীয় পক্ষের নিকট হইতে <b>${amtStr}</b> গ্রহণ করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উক্ত টাকা প্রদান করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
+
+    const interestClauseBn = intType === "rate"
+      ? `<b>সুদ সংক্রান্ত শর্ত:</b> উক্ত বন্ধকী <b>${amtStr}</b>-এর উপর <b>${intRate}</b> সুদ প্রযোজ্য হইবে এবং জমি খালাসের সময় আসল ও সুদ একত্রে পরিশোধ করিতে হইবে।`
+      : (intType === "in_lieu" || isUsuf
+          ? `<b>সুদের পরিবর্তে ভোগদখল (কোনো সুদ প্রযোজ্য নহে):</b> উক্ত বন্ধকী <b>${amtStr}</b>-এর কোনো প্রকার আলাদা সুদ দিতে হইবে না; সুদের পরিবর্তে বন্ধকের মেয়াদ চলাকালীন দ্বিতীয় পক্ষ উক্ত জমির শান্তিপূর্ণ ভোগদখল ও উৎপাদিত ফসল/আয় সম্পূর্ণরূপে ভোগ করিবেন।`
+          : `<b>বিনা সুদে বন্ধক:</b> ইহা সম্পূর্ণরূপে <b>বিনা সুদে</b> জমি বন্ধক চুক্তি; নির্ধারিত সময়ের মধ্যে কেবলমাত্র আসল <b>${amtStr}</b> পরিশোধ করিলেই জমিটি সম্পূর্ণ দায়মুক্ত হইবে।`);
+
+    clauses = [
+      `<b>বন্ধকী টাকা গ্রহণ স্বীকার:</b> অদ্য সাক্ষীগণের সম্মুখে দ্বিতীয় পক্ষ ${payModeBn} সর্বসাকুল্যে <b>${amtStr}</b> প্রথম পক্ষকে প্রদান করিলেন এবং প্রথম পক্ষ উক্ত সম্পূর্ণ টাকা বুঝিয়া পাইয়া প্রাপ্তি স্বীকার করিলেন।`,
+      `<b>বন্ধকের মেয়াদ:</b> অত্র জমি বন্ধক চুক্তিপত্রের মেয়াদ আগামী <b>${durBn}</b> অর্থাৎ ইং <b>${st}</b> তারিখ হইতে ইং <b>${en}</b> তারিখ পর্যন্ত বলবৎ থাকিবে।`,
+      isUsuf
+        ? `<b>জমির দখল হস্তান্তর (ভোগদখলী বন্ধক):</b> বন্ধকী টাকা বুঝিয়া পাইয়া প্রথম পক্ষ অদ্য তফসিল বর্ণিত জমির বাস্তব ও শান্তিপূর্ণ দখল দ্বিতীয় পক্ষকে বুঝাইয়া দিলেন। বন্ধকের মেয়াদ চলাকালীন দ্বিতীয় পক্ষ নির্বিঘ্নে উক্ত জমিতে চাষাবাদ ও ভোগদখল করিতে পারিবেন এবং প্রথম পক্ষ ইহাতে কোনো প্রকার বাধা বা হস্তক্ষেপ করিবেন না।`
+        : `<b>সাধারণ বন্ধক (মালিকের দখলে থাকিবে):</b> তফসিল বর্ণিত জমিটি প্রথম পক্ষের দখলেই থাকিবে, তবে উক্ত জমিটি দ্বিতীয় পক্ষের পাওনা <b>${amtStr}</b> পরিশোধ না হওয়া পর্যন্ত দ্বিতীয় পক্ষের নিকট বৈধভাবে দায়বদ্ধ ও বন্ধক থাকিবে।`,
+      interestClauseBn,
+      `<b>মালিকানা দাবি ও হস্তান্তর নিষেধ:</b> বন্ধকের মেয়াদ চলাকালীন দ্বিতীয় পক্ষ উক্ত জমি অন্য কাহাকেও বিক্রয়, উপ-বন্ধক (Sub-mortgage) বা হস্তান্তর করিতে পারিবেন না, জমির স্থায়ী গাছপালা কাটিতে বা জমির মূল প্রকৃতি নষ্ট করিতে পারিবেন না এবং জমির উপর কোনো প্রকার মালিকানা দাবি করিতে পারিবেন না। অনুরূপভাবে, দ্বিতীয় পক্ষের সমুদয় পাওনা পরিশোধ না করিয়া প্রথম পক্ষ উক্ত জমি অন্য কাহাকেও বিক্রয়, দান বা পুনরায় বন্ধক দিতে পারিবেন না।`,
+      `<b>টাকা পরিশোধ ও জমি খালাস (দখল ফেরত):</b> বন্ধকের মেয়াদ পূর্তিতে অথবা মেয়াদের পূর্বে অন্তত <b>${notBn}</b> পূর্বে জানাইয়া প্রথম পক্ষ দ্বিতীয় পক্ষকে সম্পূর্ণ <b>${amtStr}</b>${intType === "rate" ? " (সুদসহ)" : ""} এককালীন পরিশোধ করিলে দ্বিতীয় পক্ষ উহা গ্রহণ করিয়া লিখিত প্রাপ্তি স্বীকার প্রদানপূর্বক অত্র বন্ধকনামা বাতিল ও তফসিলভুক্ত জমির শান্তিপূর্ণ দখল প্রথম পক্ষকে বুঝাইয়া দিতে বাধ্য থাকিবেন` + (isUsuf ? ` (তবে ঐ সময়ে জমিতে দ্বিতীয় পক্ষের রোপিত কোনো মৌসুমি ফসল থাকিলে উক্ত ফসল কাটার পর পরই জমির দখল ফেরত দেওয়া হইবে)।` : `।`),
+      `<b>নিষ্কণ্টক স্বত্ব, খাজনা ও দায়মুক্তি:</b> প্রথম পক্ষ নিশ্চয়তা দিতেছেন যে, তফসিলভুক্ত জমিটি পূর্বের কোনো বন্ধক, ব্যাংক ঋণ বা আদালত মামলা হইতে সম্পূর্ণ মুক্ত। জমির সরকারি খাজনা ও কর প্রথম পক্ষ পূর্বের ন্যায় নিয়মিত পরিশোধ করিবেন` + (isKhas ? ` এবং উভয় পক্ষ অবগত আছেন যে, তফসিল বর্ণিত ভূমিটি সরকারি খাস ভূমি হওয়ায় ইহার সাব-রেজিস্ট্রি প্রযোজ্য নহে।` : `।`),
+      `<b>মেয়াদোত্তীর্ণে অনাদায়ের শর্ত:</b> নির্ধারিত মেয়াদ শেষে প্রথম পক্ষ বন্ধকী টাকা পরিশোধ করিতে ব্যর্থ হইলে টাকা সম্পূর্ণ পরিশোধ না হওয়া পর্যন্ত একই শর্তে বন্ধক বলবৎ থাকিবে অথবা দ্বিতীয় পক্ষ উপযুক্ত আদালতের মাধ্যমে আইনানুগভাবে তাঁহার পাওনা টাকা আদায় করিবার পূর্ণ অধিকারী হইবেন।`
+    ];
+
+    scheduleHtml = `
+      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>বন্ধকী জমির তফসিল${isKhas ? " (খাস ভূমি)" : ""} (Schedule of Mortgaged Land)</u></div>
+      <div style="text-align:justify;margin-bottom:8px;">
+        রাজ্য-ত্রিপুরা, জেলা-<b>${dist}</b>, মহকুমা-<b>${subdiv}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মৌজা-<b>${mouja}</b>${khatian ? `, খতিয়ান নং-<b>${khatian}</b>` : ""}, সি.এস./আর.এস. দাগ নং-<b>${dag}</b>, মোট জমির পরিমাণ-<b>${area}</b>${extra ? ` (${extra})` : ""} <b>${isKhas ? "খাস " : ""}${pTypeBn}</b>, যাহার চৌহদ্দি নিম্নরূপ:
+      </div>
+      <table class="doc-tbl" style="margin-bottom:14px;">
+        <tr><th style="width:20%;">উত্তর</th><td style="width:30%;">${north}</td><th style="width:20%;">দক্ষিণ</th><td style="width:30%;">${south}</td></tr>
+        <tr><th>পূর্ব</th><td>${east}</td><th>পশ্চিম</th><td>${west}</td></tr>
+      </table>`;
   } else if (t === "VehicleSale") {
     const dMode = val("vs_dealMode") || "cash";
     docTitle = dMode === "emi_only" ? "গাড়ি বিক্রয় ও কিস্তি (EMI) হস্তান্তর চুক্তিনামা" : "গাড়ি / যানবাহন বিক্রয় চুক্তিনামা";
@@ -4117,6 +4473,11 @@ function applyState(st) {
   onAgTypeChange();
   onLandKhasChange();
   onLandDealTypeChange();
+  onMgTypeChange(true);
+  onMgKhasChange(true);
+  onMgIntChange(true);
+  if (parseDmyStrict(val("mg_start")) && parseDmyStrict(val("mg_end"))) calcMgDurationFromDates(true);
+  else updateMgDurHint(null);
   toggleRentSched();
   if (parseDmyStrict(val("rn_start")) && parseDmyStrict(val("rn_end"))) calcRentDurationFromDates(true);
   else updateRentDurHint(null);
@@ -4857,7 +5218,7 @@ function clearForm(ask) {
   if (ask && !confirm("ফর্মের সব তথ্য মুছে নতুন চুক্তিনামা শুরু করতে চান?")) return;
   const isBn = curLang() === "bn";
   document.querySelectorAll("#agForm input[type='text'], #agForm input[type='number'], #agForm textarea").forEach(el => {
-    if (["agPlace","agStampVal","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
+    if (["agPlace","agStampVal","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","mg_subdiv","mg_notice","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
     el.value = "";
   });
   document.getElementById("shopMuhuriName").value = "";
@@ -4865,6 +5226,7 @@ function clearForm(ask) {
   document.getElementById("agStampVal").value = "200";
   document.getElementById("agPlace").value = isBn ? "সোনামুড়া, সিপাহীজলা, ত্রিপুরা" : "Sonamura, Sepahijala, Tripura";
   document.getElementById("ls_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
+  document.getElementById("mg_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("rn_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("rn_payDay").value = isBn ? "৫" : "5th";
   document.getElementById("vs_rcDays").value = isBn ? "৩০ (ত্রিশ) দিন" : "30 (thirty) days";
@@ -4874,6 +5236,7 @@ function clearForm(ask) {
   document.getElementById("p1_dist").value = "Sepahijala";
   document.getElementById("p2_dist").value = "Sepahijala";
   document.getElementById("ls_dist").value = "Sepahijala";
+  document.getElementById("mg_dist").value = "Sepahijala";
   document.getElementById("rn_dist").value = "Sepahijala";
   document.getElementById("rn_useSched").checked = false;
   document.getElementById("rn_elec").value = "separate";
@@ -4881,6 +5244,13 @@ function clearForm(ask) {
   updateRentDurHint(null);
   document.getElementById("ls_isKhas").checked = false;
   document.getElementById("ls_dealType").value = "bayna";
+  document.getElementById("mg_type").value = "usufructuary";
+  document.getElementById("mg_propType").value = "Cultivable / Agricultural Land";
+  document.getElementById("mg_payMode").value = "Cash";
+  document.getElementById("mg_intType").value = "in_lieu";
+  document.getElementById("mg_notice").value = "1";
+  document.getElementById("mg_isKhas").checked = false;
+  updateMgDurHint(null);
   document.getElementById("ls_balMode").value = "single";
   document.getElementById("vs_dealMode").value = "cash";
   document.getElementById("vs_emiPayer").value = "buyer";
@@ -4889,6 +5259,9 @@ function clearForm(ask) {
   setLandSteps([]);
   onLandKhasChange();
   onLandDealTypeChange();
+  onMgTypeChange(true);
+  onMgKhasChange(true);
+  onMgIntChange(true);
   toggleRentSched();
   toggleVehDealMode();
   setTermRows("cmTermsBox", [""], "মীমাংসার শর্ত লিখুন...");
@@ -4902,7 +5275,7 @@ function clearForm(ask) {
 
 // === Smart Title Case (Latin only; Bangla untouched) ===
 const UPPER_IDS = new Set(["vs_reg","vs_eng","vs_chs","agStampNo","vs_loanNo"]);
-const TC_IDS = new Set(["p1_name","p1_guard","p1_vill","p1_po","p1_ps","p1_prof","p2_name","p2_guard","p2_vill","p2_po","p2_ps","p2_prof","ls_mouja","ls_tehsil","ls_subdiv","ls_north","ls_south","ls_east","ls_west","rn_mouja","rn_tehsil","rn_subdiv","rn_north","rn_south","rn_east","rn_west","wit1","wit2","wit3"]);
+const TC_IDS = new Set(["p1_name","p1_guard","p1_vill","p1_po","p1_ps","p1_prof","p2_name","p2_guard","p2_vill","p2_po","p2_ps","p2_prof","ls_mouja","ls_tehsil","ls_subdiv","ls_north","ls_south","ls_east","ls_west","mg_mouja","mg_tehsil","mg_subdiv","mg_north","mg_south","mg_east","mg_west","rn_mouja","rn_tehsil","rn_subdiv","rn_north","rn_south","rn_east","rn_west","wit1","wit2","wit3"]);
 function toTC(s) {
   return String(s).replace(/[A-Za-z]+/g, w => {
     const u = w.toUpperCase();
@@ -5009,6 +5382,9 @@ applyLayout();
 setLang("bn", true);
 onLandKhasChange();
 onLandDealTypeChange();
+onMgTypeChange(true);
+onMgKhasChange(true);
+onMgIntChange(true);
 toggleRentSched();
 toggleVehDealMode();
 onAgTypeChange();
