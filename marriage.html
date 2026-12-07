@@ -2005,14 +2005,19 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         }
         if (_autoShopSyncOn) {
             const _marSyncInfo = { name: val('gName') + " & " + val('bName'), docType: "Marriage Declaration", muhuriName: _muhuriN || "Alam Hossain (Shop)", dataObj: dataObj };
+            const _curSig = getMarContentSig(dataObj);
             if (window._activeSheetItem) {
                 const _curCode = btoa(encodeURIComponent(JSON.stringify(Object.assign({}, dataObj, { muhuriName: _marSyncInfo.muhuriName }))));
-                if (_curCode !== window._activeSheetItem.oldCode) {
+                const _oldDec = decodeMarCode(window._activeSheetItem.oldCode);
+                const _oldSig = _oldDec ? getMarContentSig(_oldDec) : "";
+                const _loadedSig = window._activeSheetItem.loadedSig || "";
+                const _unchanged = (_curCode === window._activeSheetItem.oldCode) || (_curSig && (_curSig === _oldSig || _curSig === _loadedSig));
+                if (!_unchanged) {
                     const _doUpd = shouldAutoUpdateOnline(window._activeSheetItem, _marSyncInfo);
                     pushToOnlineList(_marSyncInfo, { silent: true, updateTarget: _doUpd ? Object.assign({}, window._activeSheetItem) : null, switchActiveToNew: !_doUpd });
                 }
             } else {
-                pushToOnlineList(_marSyncInfo, { silent: true });
+                pushToOnlineList(_marSyncInfo, { silent: true, switchActiveToNew: true });
             }
         }
         if (keepForm) { renderHistory(); return; }
@@ -2074,7 +2079,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             set('stTotal',m.length);
             set('stToday',m.filter(r=>r&&r.ts&&new Date(r.ts).toDateString()===today).length);
             set('stAff',m.length);
-            set('stPending',(_sheetCache||[]).filter(it => /^marriage/i.test(String(it.docType||''))).length);
+            set('stPending', typeof getMarriageSheetItems === 'function' ? getMarriageSheetItems().length : (_sheetCache||[]).filter(it => /^marriage/i.test(String(it.docType||''))).length);
         }catch(_){}
     }
     function recordTypeGroup(k, r) { return (r && r.data && r.data.applicant) ? r.data.applicant : 'Groom'; }
@@ -2621,6 +2626,177 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     }
     let _autoShopSyncOn = (function(){ try { return localStorage.getItem('ayatAutoShopSync') !== '0'; } catch (_) { return true; } })();
     const _selfUploadedPrefixes = new Set();
+    const _inFlightSyncSigs = new Set();
+    const _knownSheetSigs = new Set();
+    const _autoCleanedDupKeys = new Set();
+
+    function decodeMarCode(raw) {
+        if (!raw) return null;
+        let s = String(raw).trim();
+        const cm = s.match(/CODE:\[(.*?)\]/);
+        if (cm && cm[1]) s = cm[1].trim();
+        try { return JSON.parse(decodeURIComponent(atob(s))); } catch (_) {}
+        try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (_) {}
+        try { return JSON.parse(atob(s)); } catch (_) {}
+        return null;
+    }
+    function _normSigVal(v) {
+        if (v == null) return "";
+        if (typeof v === "boolean") return v ? "1" : "";
+        if (typeof v === "number") return String(v);
+        if (typeof v === "string") return v.trim().replace(/\s+/g, " ");
+        if (Array.isArray(v)) {
+            return v.map(_normSigVal).filter(x => {
+                if (x === "") return false;
+                if (typeof x === "object" && !Array.isArray(x) && Object.keys(x).length === 0) return false;
+                return true;
+            });
+        }
+        if (typeof v === "object") {
+            const out = {};
+            Object.keys(v).sort().forEach(k => {
+                const nv = _normSigVal(v[k]);
+                if (nv !== "" && !(Array.isArray(nv) && nv.length === 0) && !(typeof nv === "object" && !Array.isArray(nv) && Object.keys(nv).length === 0)) {
+                    out[k] = nv;
+                }
+            });
+            return out;
+        }
+        return String(v);
+    }
+    function getMarContentSig(dataObj) {
+        if (!dataObj || typeof dataObj !== "object") return "";
+        try {
+            const clone = Object.assign({}, dataObj);
+            delete clone.muhuriName;
+            return JSON.stringify(_normSigVal(clone));
+        } catch (_) { return ""; }
+    }
+    function isMarriageSheetItem(item) {
+        if (!item) return false;
+        const dt = String(item.docType || "");
+        if (/^marriage/i.test(dt)) return true;
+        if (item.code && String(item.code).indexOf("AG1:") !== 0) {
+            const dec = decodeMarCode(item.code);
+            if (dec && dec.docKind === "marriage") return true;
+        }
+        return false;
+    }
+    function getSheetItemSig(item) {
+        if (!item) return "";
+        if (item.code) {
+            const dec = decodeMarCode(item.code);
+            if (dec && typeof dec === "object") {
+                const s = getMarContentSig(dec);
+                if (s) return "SIG:" + s;
+            }
+            return "CODE:" + String(item.code).trim();
+        }
+        return "META:" + _normOnlineStr(item.name) + "|" + _normOnlineStr(item.docType);
+    }
+    function getSyncedShopSigs() {
+        try { const arr = JSON.parse(localStorage.getItem('ayatMarSyncedSigs') || '[]'); return Array.isArray(arr) ? arr : []; } catch (_) { return []; }
+    }
+    function rememberSyncedSig(sig) {
+        if (!sig) return;
+        try {
+            const arr = getSyncedShopSigs();
+            if (!arr.includes(sig)) {
+                arr.unshift(sig);
+                localStorage.setItem('ayatMarSyncedSigs', JSON.stringify(arr.slice(0, 200)));
+            }
+        } catch (_) {}
+    }
+    function getItemTimestampMs(item) {
+        if (!item || !item.date) return 0;
+        const s = String(item.date).trim();
+        const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?/i.exec(s);
+        if (dmy) {
+            let hh = dmy[4] ? parseInt(dmy[4], 10) : 0;
+            const mi = dmy[5] ? parseInt(dmy[5], 10) : 0;
+            const ss = dmy[6] ? parseInt(dmy[6], 10) : 0;
+            const ap = (dmy[7] || "").toLowerCase();
+            if (ap === "pm" && hh < 12) hh += 12;
+            if (ap === "am" && hh === 12) hh = 0;
+            const dt = new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10), hh, mi, ss);
+            return isNaN(dt.getTime()) ? 0 : dt.getTime();
+        }
+        const t = Date.parse(s);
+        return isNaN(t) ? 0 : t;
+    }
+    function dedupeMarriageSheetList(rawItems) {
+        const map = new Map();
+        const order = [];
+        (rawItems || []).forEach(item => {
+            const sig = getSheetItemSig(item);
+            if (!sig) { order.push(Object.assign({ _dupItems: [] }, item)); return; }
+            if (!map.has(sig)) {
+                const entry = Object.assign({ _dupItems: [] }, item);
+                map.set(sig, entry);
+                order.push(entry);
+            } else {
+                const cur = map.get(sig);
+                const curTs = getItemTimestampMs(cur);
+                const newTs = getItemTimestampMs(item);
+                if (newTs > curTs) {
+                    const oldCopy = Object.assign({}, cur);
+                    delete oldCopy._dupItems;
+                    const prevDups = cur._dupItems.slice();
+                    prevDups.push(oldCopy);
+                    Object.keys(cur).forEach(k => delete cur[k]);
+                    Object.assign(cur, item, { _dupItems: prevDups });
+                } else {
+                    cur._dupItems.push(item);
+                }
+            }
+        });
+        return order;
+    }
+    function getMarriageSheetItems() {
+        return dedupeMarriageSheetList((_sheetCache || []).filter(isMarriageSheetItem));
+    }
+    function findMatchingOnlineItem(code, sig) {
+        const items = getMarriageSheetItems();
+        const targetSig = sig ? ("SIG:" + sig) : "";
+        for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (it.code && it.code === code) return it;
+            if (targetSig && getSheetItemSig(it) === targetSig) return it;
+        }
+        return null;
+    }
+    async function cleanupDuplicateSheetRows(dedupedItems) {
+        const shopKey = getShopKey();
+        if (!shopKey) return;
+        const toDelete = [];
+        (dedupedItems || []).forEach(entry => {
+            (entry._dupItems || []).forEach(dup => {
+                const dk = sheetItemKey(dup) + "|" + (dup.rowId || "");
+                if (!_autoCleanedDupKeys.has(dk)) {
+                    _autoCleanedDupKeys.add(dk);
+                    toDelete.push(dup);
+                }
+            });
+        });
+        if (!toDelete.length) return;
+        for (let i = 0; i < toDelete.length; i++) {
+            const dup = toDelete[i];
+            try {
+                const res = await fetch(SHEET_API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "delete", key: shopKey, rowId: dup.rowId || "", code: dup.code || "", name: dup.name || "", date: dup.date || "" })
+                });
+                if (res.ok) {
+                    let j = null; try { j = await res.json(); } catch (_) {}
+                    if (j && j.status === "deleted") {
+                        const dk = sheetItemKey(dup);
+                        _sheetCache = _sheetCache.filter(x => !(sheetItemKey(x) === dk && (x.rowId || "") === (dup.rowId || "")));
+                    }
+                }
+            } catch (_) {}
+        }
+    }
 
     function syncAutoShopSyncBtn() {
         const btn = document.getElementById("btnAutoShopSync");
@@ -2658,17 +2834,49 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const cleanData = Object.assign({}, info.dataObj);
         if (!cleanData.muhuriName) cleanData.muhuriName = info.muhuriName || "Alam Hossain (Shop)";
         const code = btoa(encodeURIComponent(JSON.stringify(cleanData)));
+        const sig = getMarContentSig(cleanData);
         const target = opts.updateTarget || null;
         const isUpdate = !!(target && target.oldCode);
 
-        if (isUpdate && code === target.oldCode && (info.name || '') === (target.name || '')) {
-            if (!opts.silent) showToast(L("ℹ️ No changes detected — online file is already up to date.", "ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।"), "info");
-            return true;
+        if (isUpdate) {
+            const oldDec = decodeMarCode(target.oldCode);
+            const oldSig = oldDec ? getMarContentSig(oldDec) : "";
+            const loadedSig = target.loadedSig || "";
+            if ((code === target.oldCode || (sig && ((oldSig && sig === oldSig) || (loadedSig && sig === loadedSig)))) && (info.name || '') === (target.name || '')) {
+                if (!opts.silent) showToast(L("ℹ️ No changes detected — online file is already up to date.", "ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।"), "info");
+                return true;
+            }
+        } else {
+            const baseLockKey = sig || code;
+            if (_inFlightSyncSigs.has(baseLockKey)) {
+                if (!opts.silent) showToast(L("⏳ This file is already being uploaded online...", "⏳ এই ফাইলটি ইতিমধ্যেই অনলাইনে পাঠানো হচ্ছে..."), "info");
+                return true;
+            }
+            const existingOnline = findMatchingOnlineItem(code, sig);
+            if (existingOnline || getSyncedShopCodes().includes(code) || (sig && getSyncedShopSigs().includes(sig))) {
+                if (existingOnline && !opts.fromHistory && !window._activeSheetItem) {
+                    const exKey = sheetItemKey(existingOnline);
+                    window._activeSheetKey = exKey;
+                    window._activeSheetItem = {
+                        key: exKey,
+                        rowId: existingOnline.rowId || "",
+                        oldCode: existingOnline.code || code,
+                        loadedSig: sig,
+                        date: existingOnline.date || "",
+                        name: existingOnline.name || info.name || "",
+                        docType: existingOnline.docType || info.docType || ""
+                    };
+                    syncOnlineBtnUI();
+                }
+                if (!opts.silent) showToast(L("ℹ️ This file is already in the Online List.", "ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।"), "info");
+                return true;
+            }
         }
-        if (!isUpdate && getSyncedShopCodes().includes(code)) {
-            if (!opts.silent) showToast(L("ℹ️ This file is already in the Online List.", "ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।"), "info");
-            return true;
-        }
+
+        const lockKey = (isUpdate ? "UPD:" : "") + (sig || code);
+        if (_inFlightSyncSigs.has(lockKey)) return true;
+        _inFlightSyncSigs.add(lockKey);
+
         const btn = opts.btn;
         const origTxt = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = isUpdate ? L("⏳ Updating...", "⏳ আপডেট হচ্ছে...") : L("⏳ Sending...", "⏳ পাঠানো হচ্ছে..."); }
@@ -2696,43 +2904,54 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             let resJson = null;
             try { resJson = await res.json(); } catch (_) {}
 
-            if (resJson && resJson.status === "unauthorized") { showToast(shopKeyMsg(), "err"); return false; }
+            if (resJson && resJson.status === "unauthorized") {
+                if (!opts.silent) showToast(shopKeyMsg(), "err");
+                return false;
+            }
             if (resJson && resJson.status === "error") throw new Error(resJson.message || "Script error");
 
             rememberSyncedCode(code);
+            rememberSyncedSig(sig);
             _selfUploadedPrefixes.add(code.slice(0, 24));
 
             if (isUpdate) {
                 if (resJson && resJson.status === "updated") {
                     if (window._activeSheetItem && window._activeSheetItem.oldCode === target.oldCode) {
                         window._activeSheetItem.oldCode = code;
+                        window._activeSheetItem.loadedSig = sig;
                         window._activeSheetItem.name = payload.name;
                         window._activeSheetItem.docType = payload.docType;
                         if (resJson.rowId) window._activeSheetItem.rowId = resJson.rowId;
                         window._activeSheetKey = sheetItemKey({ date: window._activeSheetItem.date, name: payload.name, code: code });
                     }
-                    showToast(L("✅ Corrected data updated in existing online file!", "✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!"), "ok");
+                    if (!opts.silent) showToast(L("✅ Corrected data updated in existing online file!", "✅ কারেকশন করা তথ্য আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!"), "ok");
                 } else if (resJson && resJson.status === "created" && resJson.fallback) {
-                    showToast(L("☁️ Previous file was not found online, so saved as a new entry.", "☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।"), "info");
+                    if (window._activeSheetItem && window._activeSheetItem.oldCode === target.oldCode) {
+                        window._activeSheetItem.oldCode = code;
+                        window._activeSheetItem.loadedSig = sig;
+                        if (resJson.rowId) window._activeSheetItem.rowId = resJson.rowId;
+                    }
+                    if (!opts.silent) showToast(L("☁️ Previous file was not found online, so saved as a new entry.", "☁️ আগের ফাইলটি অনলাইনে ছিল না, তাই নতুন করে যুক্ত হয়েছে।"), "info");
                 } else {
-                    showToast(L("⚠️ Added as a new row because latest Apps Script is not deployed.", "⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।"), "err");
+                    if (!opts.silent) showToast(L("⚠️ Added as a new row because latest Apps Script is not deployed.", "⚠️ নতুন Apps Script কোড Deploy না থাকায় নতুন লাইন যুক্ত হয়েছে।"), "err");
                 }
             } else {
-                if (opts.switchActiveToNew) {
+                if (opts.switchActiveToNew || !opts.fromHistory) {
                     const newRowId = (resJson && resJson.rowId) ? resJson.rowId : "";
                     window._activeSheetItem = {
                         key: '',
                         rowId: newRowId,
                         oldCode: code,
+                        loadedSig: sig,
                         date: '',
                         name: payload.name,
                         docType: payload.docType
                     };
                     window._activeSheetKey = null;
                     syncOnlineBtnUI();
-                    showToast(L("➕ Saved online as a separate new file!", "➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!"), "ok");
-                } else {
-                    showToast(L("☁️ File added to Online List!", "☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!"), "ok");
+                }
+                if (!opts.silent) {
+                    showToast(opts.switchActiveToNew ? L("➕ Saved online as a separate new file!", "➕ আগের ফাইল ঠিক রেখে নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!") : L("☁️ File added to Online List!", "☁️ ফাইলটি অনলাইন লিস্টে যুক্ত হয়েছে!"), "ok");
                 }
             }
             setTimeout(() => loadFromSheet(true), 600);
@@ -2742,6 +2961,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             else showToast(L("⚠️ Saved locally, but online sync failed.", "⚠️ লোকাল রেকর্ডে সেভ হয়েছে, তবে অনলাইন সিঙ্ক ব্যর্থ হয়েছে।"), "err");
             return false;
         } finally {
+            _inFlightSyncSigs.delete(lockKey);
             if (btn) { btn.disabled = false; btn.textContent = origTxt; syncOnlineBtnUI(); }
         }
     }
@@ -2788,7 +3008,27 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             try { resJson = await res.json(); } catch (_) {}
 
             if (resJson && resJson.status === "deleted") {
-                _sheetCache = _sheetCache.filter(x => sheetItemKey(x) !== key);
+                const delItemSig = getSheetItemSig(item);
+                if (Array.isArray(item._dupItems) && item._dupItems.length) {
+                    for (let di = 0; di < item._dupItems.length; di++) {
+                        const dp = item._dupItems[di];
+                        try {
+                            await fetch(SHEET_API_URL, {
+                                method: "POST",
+                                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                body: JSON.stringify({ action: "delete", key: getShopKey(), rowId: dp.rowId || "", code: dp.code || "", name: dp.name || "", date: dp.date || "" })
+                            });
+                        } catch (_) {}
+                    }
+                }
+                _sheetCache = _sheetCache.filter(x => sheetItemKey(x) !== key && (!delItemSig || getSheetItemSig(x) !== delItemSig));
+                try {
+                    const delCode = item.code || "";
+                    const delDec = decodeMarCode(delCode);
+                    const delSig = delDec ? getMarContentSig(delDec) : "";
+                    if (delCode) localStorage.setItem('ayatShopSyncedCodes', JSON.stringify(getSyncedShopCodes().filter(c => c !== delCode)));
+                    if (delSig) localStorage.setItem('ayatMarSyncedSigs', JSON.stringify(getSyncedShopSigs().filter(s => s !== delSig)));
+                } catch (_) {}
                 if (window._activeSheetKey === key || (window._activeSheetItem && window._activeSheetItem.oldCode === item.code)) {
                     window._activeSheetKey = null;
                     window._activeSheetItem = null;
@@ -2823,7 +3063,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const nm = isMar ? ((d.gName || r.rawName || '') + (d.bName ? ' & ' + d.bName : '')) : (d.name || r.rawName || r.name);
         const dt = isMar ? 'Marriage Declaration' : (d.affidavitType || 'Affidavit');
         const mn = (r.muhuriName || d.muhuriName || "Alam Hossain (Shop)").trim();
-        await pushToOnlineList({ name: nm, docType: dt, muhuriName: mn, dataObj: d }, { silent: false, btn: btn });
+        await pushToOnlineList({ name: nm, docType: dt, muhuriName: mn, dataObj: d }, { silent: false, btn: btn, fromHistory: true });
     }
 
     function sheetItemKey(item) {
@@ -2946,13 +3186,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const dl = document.getElementById("sheetSenderList");
         if (!dl) return;
         const set = new Set();
-        _sheetCache.forEach(item => {
+        getMarriageSheetItems().forEach(item => {
             let m = (item.muhuriName || "").trim();
             if (!m && item.code) {
-                try {
-                    const dec = JSON.parse(decodeURIComponent(atob(item.code)));
-                    if (dec.muhuriName) m = String(dec.muhuriName).trim();
-                } catch (_) {}
+                const dec = decodeMarCode(item.code);
+                if (dec && dec.muhuriName) m = String(dec.muhuriName).trim();
             }
             if (m) set.add(m);
         });
@@ -3007,13 +3245,11 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         const senderQuery = (document.getElementById("sheetSenderSearch") ? document.getElementById("sheetSenderSearch").value.trim().toLowerCase() : "");
         const hasFilter = Boolean(dateFilter || senderQuery);
 
-        const marOnlyCache = _sheetCache.filter(item => /^marriage/i.test(String(item.docType || '')));
+        const marOnlyCache = getMarriageSheetItems();
         const enriched = marOnlyCache.map(item => {
             let muhuri = (item.muhuriName || "").trim();
-            try {
-                const decoded = JSON.parse(decodeURIComponent(atob(item.code)));
-                if (!muhuri && decoded.muhuriName) muhuri = String(decoded.muhuriName).trim();
-            } catch (_) {}
+            const decoded = decodeMarCode(item.code);
+            if (!muhuri && decoded && decoded.muhuriName) muhuri = String(decoded.muhuriName).trim();
             const dtInfo = parseSheetDateInfo(item.date);
             const nmInfo = parseSheetDisplayName(item.name);
             const docLabel = formatDocTypeLabel(item.docType);
@@ -3079,7 +3315,8 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             if (delBtn) delBtn.onclick = function() { deleteSheetItem(item, key, upperName, this); };
             row.querySelector(".btn-fill-card").onclick = function() {
                 try {
-                    const data = JSON.parse(decodeURIComponent(atob(item.code)));
+                    const data = decodeMarCode(item.code);
+                    if (!data) throw new Error("decode failed");
                     window._activeSheetKey = key;
                     window._activeSheetItem = {
                         key: key,
@@ -3090,6 +3327,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
                         docType: item.docType || ""
                     };
                     loadFormData(data);
+                    window._activeSheetItem.loadedSig = getMarContentSig(buildCurrentShopPayload().dataObj);
                     syncOnlineBtnUI();
                     renderSheetList();
                     showToast(L("✨ Loaded " + upperName + " (Update Existing or Save as New options are available below)", "✨ " + upperName + " লোড হয়েছে (আগেরটি আপডেট বা নতুন ফাইল—দুটি অপশনই নিচে আছে)"), "ok");
@@ -3128,25 +3366,36 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
             }
             if (!Array.isArray(list)) throw new Error("Invalid list");
 
+            const dedupedMar = dedupeMarriageSheetList(list.filter(isMarriageSheetItem));
             let newCount = 0, latestNewMuhuri = "";
-            list.forEach(item => {
+            dedupedMar.forEach(item => {
                 const k = sheetItemKey(item);
+                const sig = getSheetItemSig(item);
                 const codePref = String(item.code || '').slice(0, 24);
                 const isSelfUpload = _selfUploadedPrefixes.has(codePref);
                 if (isSelfUpload) _selfUploadedPrefixes.delete(codePref);
-                if (_sheetFirstLoaded && !_knownSheetKeys.has(k) && !isSelfUpload) {
+                const alreadyKnown = _knownSheetKeys.has(k) || (sig && _knownSheetSigs.has(sig));
+                if (_sheetFirstLoaded && !alreadyKnown && !isSelfUpload) {
                     newCount++;
                     if (!latestNewMuhuri) {
-                        try {
-                            const dec = JSON.parse(decodeURIComponent(atob(item.code)));
-                            latestNewMuhuri = (dec.muhuriName || item.muhuriName || "").trim();
-                        } catch (_) { latestNewMuhuri = (item.muhuriName || "").trim(); }
+                        const dec = decodeMarCode(item.code);
+                        latestNewMuhuri = ((dec && dec.muhuriName) || item.muhuriName || "").trim();
                     }
                 }
                 _knownSheetKeys.add(k);
+                if (sig) _knownSheetSigs.add(sig);
             });
             _sheetFirstLoaded = true;
             _sheetCache = list;
+            if (window._activeSheetItem && window._activeSheetItem.oldCode) {
+                const matched = getMarriageSheetItems().find(it => it.code === window._activeSheetItem.oldCode);
+                if (matched) {
+                    window._activeSheetItem.rowId = matched.rowId || window._activeSheetItem.rowId || "";
+                    window._activeSheetItem.date = matched.date || window._activeSheetItem.date || "";
+                    window._activeSheetKey = sheetItemKey(matched);
+                }
+            }
+            cleanupDuplicateSheetRows(dedupedMar);
             updateSheetSenderDatalist();
             renderSheetList();
 

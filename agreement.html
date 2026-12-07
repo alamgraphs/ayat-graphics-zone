@@ -1742,33 +1742,39 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
         </div>
       </div>
 
-      <label style="color:var(--ok);margin-top:6px;">📍 জমির তফসিল (Schedule of Property)</label>
-      <div class="grid-2 fg">
-        <input type="text" id="ls_mouja" placeholder="মৌজা (Mouja) *">
-        <input type="text" id="ls_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
-        <input type="text" id="ls_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
-        <select id="ls_dist">
-          <option value="Dhalai">ধলাই (Dhalai)</option>
-          <option value="Gomati">গোমতী (Gomati)</option>
-          <option value="Khowai">খোয়াই (Khowai)</option>
-          <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
-          <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
-          <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
-          <option value="Unakoti">ঊনকোটি (Unakoti)</option>
-          <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
-        </select>
-        <input type="text" id="ls_khatian" placeholder="খতিয়ান নং (Khatian No.) *">
-        <input type="text" id="ls_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.) *">
-        <input type="text" id="ls_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি) *">
-        <input type="text" id="ls_extra" placeholder="শ্রেণি / গাছের বিবরণ (যেমন: টিলা শ্রেণি, ২৫০টি রাবার গাছসহ)">
+      <div class="chk-row" style="margin-top:8px;">
+        <input type="checkbox" id="ls_useSched" onchange="toggleLandSched()">
+        <label for="ls_useSched">📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
       </div>
+      <div id="lsSchedWrap" class="hidden" style="margin-top:6px;">
+        <label style="color:var(--ok);margin-bottom:5px;">📍 জমির তফসিল (Schedule of Property — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="ls_mouja" placeholder="মৌজা (Mouja)">
+          <input type="text" id="ls_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+          <input type="text" id="ls_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+          <select id="ls_dist">
+            <option value="Dhalai">ধলাই (Dhalai)</option>
+            <option value="Gomati">গোমতী (Gomati)</option>
+            <option value="Khowai">খোয়াই (Khowai)</option>
+            <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+            <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+            <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+            <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+            <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+          </select>
+          <input type="text" id="ls_khatian" placeholder="খতিয়ান নং (Khatian No.)">
+          <input type="text" id="ls_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.)">
+          <input type="text" id="ls_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি)">
+          <input type="text" id="ls_extra" placeholder="শ্রেণি / গাছের বিবরণ (যেমন: টিলা শ্রেণি, ২৫০টি রাবার গাছসহ)">
+        </div>
 
-      <label style="color:var(--ok);margin-top:4px;">🧭 চৌহদ্দি (Four Boundaries)</label>
-      <div class="grid-2 fg">
-        <input type="text" id="ls_north" placeholder="উত্তর (North) *">
-        <input type="text" id="ls_south" placeholder="দক্ষিণ (South) *">
-        <input type="text" id="ls_east" placeholder="পূর্ব (East) *">
-        <input type="text" id="ls_west" placeholder="পশ্চিম (West) *">
+        <label style="color:var(--ok);margin-top:4px;margin-bottom:5px;">🧭 চৌহদ্দি (Four Boundaries — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="ls_north" placeholder="উত্তর (North)">
+          <input type="text" id="ls_south" placeholder="দক্ষিণ (South)">
+          <input type="text" id="ls_east" placeholder="পূর্ব (East)">
+          <input type="text" id="ls_west" placeholder="পশ্চিম (West)">
+        </div>
       </div>
     </fieldset>
 
@@ -1854,33 +1860,39 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
         </div>
       </div>
 
-      <label style="color:#b45309;margin-top:6px;">📍 বন্ধকী জমির তফসিল (Schedule of Mortgaged Land)</label>
-      <div class="grid-2 fg">
-        <input type="text" id="mg_mouja" placeholder="মৌজা (Mouja) *">
-        <input type="text" id="mg_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
-        <input type="text" id="mg_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
-        <select id="mg_dist">
-          <option value="Dhalai">ধলাই (Dhalai)</option>
-          <option value="Gomati">গোমতী (Gomati)</option>
-          <option value="Khowai">খোয়াই (Khowai)</option>
-          <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
-          <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
-          <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
-          <option value="Unakoti">ঊনকোটি (Unakoti)</option>
-          <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
-        </select>
-        <input type="text" id="mg_khatian" placeholder="খতিয়ান নং (Khatian No.) *">
-        <input type="text" id="mg_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.) *">
-        <input type="text" id="mg_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি) *">
-        <input type="text" id="mg_extra" placeholder="শ্রেণি / অতিরিক্ত বিবরণ (যেমন: নাল শ্রেণি / ২০০টি রাবার গাছসহ)">
+      <div class="chk-row" style="margin-top:8px;">
+        <input type="checkbox" id="mg_useSched" onchange="toggleMgSched()">
+        <label for="mg_useSched">📍 বন্ধকী জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
       </div>
+      <div id="mgSchedWrap" class="hidden" style="margin-top:6px;">
+        <label style="color:#b45309;margin-bottom:5px;">📍 বন্ধকী জমির তফসিল (Schedule of Mortgaged Land — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="mg_mouja" placeholder="মৌজা (Mouja)">
+          <input type="text" id="mg_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+          <input type="text" id="mg_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+          <select id="mg_dist">
+            <option value="Dhalai">ধলাই (Dhalai)</option>
+            <option value="Gomati">গোমতী (Gomati)</option>
+            <option value="Khowai">খোয়াই (Khowai)</option>
+            <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+            <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+            <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+            <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+            <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+          </select>
+          <input type="text" id="mg_khatian" placeholder="খতিয়ান নং (Khatian No.)">
+          <input type="text" id="mg_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.)">
+          <input type="text" id="mg_area" placeholder="জমির পরিমাণ (যেমন: ০.৪০ একর / ১ কানি)">
+          <input type="text" id="mg_extra" placeholder="শ্রেণি / অতিরিক্ত বিবরণ (যেমন: নাল শ্রেণি / ২০০টি রাবার গাছসহ)">
+        </div>
 
-      <label style="color:#b45309;margin-top:4px;">🧭 চৌহদ্দি (Four Boundaries)</label>
-      <div class="grid-2 fg">
-        <input type="text" id="mg_north" placeholder="উত্তর (North) *">
-        <input type="text" id="mg_south" placeholder="দক্ষিণ (South) *">
-        <input type="text" id="mg_east" placeholder="পূর্ব (East) *">
-        <input type="text" id="mg_west" placeholder="পশ্চিম (West) *">
+        <label style="color:#b45309;margin-top:4px;margin-bottom:5px;">🧭 চৌহদ্দি (Four Boundaries — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="mg_north" placeholder="উত্তর (North)">
+          <input type="text" id="mg_south" placeholder="দক্ষিণ (South)">
+          <input type="text" id="mg_east" placeholder="পূর্ব (East)">
+          <input type="text" id="mg_west" placeholder="পশ্চিম (West)">
+        </div>
       </div>
     </fieldset>
 
@@ -2093,6 +2105,43 @@ html.dark #output table.doc-tbl td { background:#fff !important; color:#000 !imp
         <button type="button" class="btn-add-mini" onclick="addTermRow('cuClausesBox')">➕ আরও শর্ত যোগ করুন</button>
       </div>
     </fieldset>
+
+    <!-- OPTIONAL SCHEDULE & BOUNDARIES FOR ALL OTHER AGREEMENT TYPES -->
+    <div id="secGenSched" class="hidden" style="margin:0 0 14px;">
+      <div class="chk-row" style="margin-bottom:6px;">
+        <input type="checkbox" id="gn_useSched" onchange="toggleGenSched()">
+        <label for="gn_useSched">📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)</label>
+      </div>
+      <fieldset id="gnSchedWrap" class="hidden" style="margin-top:6px;margin-bottom:8px;">
+        <legend>জমির তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries — ঐচ্ছিক)</legend>
+        <div class="grid-2 fg">
+          <input type="text" id="gn_mouja" placeholder="মৌজা (Mouja)">
+          <input type="text" id="gn_tehsil" placeholder="তহশিল (Tehsil / T.K.)">
+          <input type="text" id="gn_subdiv" value="সোনামুড়া" placeholder="মহকুমা (Sub-Division)">
+          <select id="gn_dist">
+            <option value="Dhalai">ধলাই (Dhalai)</option>
+            <option value="Gomati">গোমতী (Gomati)</option>
+            <option value="Khowai">খোয়াই (Khowai)</option>
+            <option value="North Tripura">উত্তর ত্রিপুরা (North Tripura)</option>
+            <option value="Sepahijala" selected>সিপাহীজলা (Sepahijala)</option>
+            <option value="South Tripura">দক্ষিণ ত্রিপুরা (South Tripura)</option>
+            <option value="Unakoti">ঊনকোটি (Unakoti)</option>
+            <option value="West Tripura">পশ্চিম ত্রিপুরা (West Tripura)</option>
+          </select>
+          <input type="text" id="gn_khatian" placeholder="খতিয়ান নং (Khatian No.)">
+          <input type="text" id="gn_dag" placeholder="সি.এস. / আর.এস. দাগ নং (Plot / Dag No.)">
+          <input type="text" id="gn_area" placeholder="জমির পরিমাণ (Area)">
+          <input type="text" id="gn_extra" placeholder="অন্যান্য বিবরণ (ঐচ্ছিক)">
+        </div>
+        <label style="color:var(--navy3);margin-top:4px;margin-bottom:5px;">🧭 চৌহদ্দি (Four Boundaries — ঐচ্ছিক)</label>
+        <div class="grid-2 fg">
+          <input type="text" id="gn_north" placeholder="উত্তর (North)">
+          <input type="text" id="gn_south" placeholder="দক্ষিণ (South)">
+          <input type="text" id="gn_east" placeholder="পূর্ব (East)">
+          <input type="text" id="gn_west" placeholder="পশ্চিম (West)">
+        </div>
+      </fieldset>
+    </div>
 
     <!-- EXTRA CLAUSES (AVAILABLE FOR ALL TYPES) -->
     <h4 class="section-title">অতিরিক্ত শর্ত ও সাক্ষী (Extra Clauses &amp; Witnesses)</h4>
@@ -2486,6 +2535,7 @@ const DEFAULT_SWAPS = [
   ["ls_subdiv", "সোনামুড়া", "Sonamura"],
   ["mg_subdiv", "সোনামুড়া", "Sonamura"],
   ["rn_subdiv", "সোনামুড়া", "Sonamura"],
+  ["gn_subdiv", "সোনামুড়া", "Sonamura"],
   ["rn_payDay", "৫", "5th"],
   ["vs_rcDays", "৩০ (ত্রিশ) দিন", "30 (thirty) days"],
   ["cu_title", "চুক্তিনামা দলিল", "DEED OF AGREEMENT"],
@@ -2584,6 +2634,8 @@ function onAgTypeChange() {
   document.getElementById("secLoan").classList.toggle("hidden", t !== "MoneyLoan");
   document.getElementById("secCompromise").classList.toggle("hidden", t !== "Compromise");
   document.getElementById("secCustom").classList.toggle("hidden", t !== "Custom");
+  const genSched = document.getElementById("secGenSched");
+  if (genSched) genSched.classList.toggle("hidden", isRent || t === "LandSale" || t === "LandMortgage");
 
   const landExtra = document.getElementById("rnLandExtraWrap");
   if (landExtra) landExtra.classList.toggle("hidden", t !== "LandRent");
@@ -2605,7 +2657,7 @@ function onAgTypeChange() {
       if (premInp) premInp.placeholder = "যেমন: সোনামুড়া মেইন রোড সংলগ্ন, মৌজা-সোনামুড়া, থানা-সোনামুড়া, সিপাহীজলা, ত্রিপুরা";
       if (sizeInp) sizeInp.placeholder = "যেমন: ১০ শতক / ৪০ ফুট × ৬০ ফুট জমি";
       if (purpInp) purpInp.placeholder = "যেমন: সিমেন্টের পালা, রিং, পিলার ইত্যাদি তৈরি ও বিক্রয় ব্যবসা";
-      if (schedLbl) schedLbl.textContent = "📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন";
+      if (schedLbl) schedLbl.textContent = "📍 জমির তফসিল (Schedule) ও চৌহদ্দি (Four Boundaries) যুক্ত করুন (ঐচ্ছিক)";
     } else if (t === "ShopRent") {
       document.getElementById("rentLegend").textContent = "দোকান ভাড়ার তথ্য (Shop Rent Details)";
       if (premLbl) premLbl.innerHTML = 'ভাড়া দেওয়া ঘর / দোকানের ঠিকানা (Premises Address) <span>*</span>';
@@ -2651,7 +2703,7 @@ function onMgIntChange(silent) {
 function onMgKhasChange(silent) {
   const isKhas = document.getElementById("mg_isKhas").checked;
   const kh = document.getElementById("mg_khatian");
-  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.) *";
+  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.)";
   if (!silent) generateAgreement();
 }
 
@@ -2660,7 +2712,7 @@ function onLandKhasChange() {
   const lbl = document.getElementById("lsDeadlineLbl");
   const kh = document.getElementById("ls_khatian");
   if (lbl) lbl.textContent = isKhas ? "বাকি পরিশোধ ও দখল হস্তান্তরের শেষ সময়" : "রেজিস্ট্রি / বাকি পরিশোধের শেষ সময়";
-  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.) *";
+  if (kh) kh.placeholder = isKhas ? "খতিয়ান নং (খাস ভূমি হলে ঐচ্ছিক)" : "খতিয়ান নং (Khatian No.)";
   generateAgreement();
 }
 
@@ -2843,10 +2895,104 @@ function buildLandStepsTableHtml(steps, isBn) {
   }
 }
 
-function toggleRentSched() {
+function toggleRentSched(silent) {
   const on = document.getElementById("rn_useSched").checked;
   document.getElementById("rnSchedWrap").classList.toggle("hidden", !on);
-  generateAgreement();
+  if (!silent) generateAgreement();
+}
+function toggleLandSched(silent) {
+  const on = document.getElementById("ls_useSched").checked;
+  document.getElementById("lsSchedWrap").classList.toggle("hidden", !on);
+  if (!silent) generateAgreement();
+}
+function toggleMgSched(silent) {
+  const on = document.getElementById("mg_useSched").checked;
+  document.getElementById("mgSchedWrap").classList.toggle("hidden", !on);
+  if (!silent) generateAgreement();
+}
+function toggleGenSched(silent) {
+  const on = document.getElementById("gn_useSched").checked;
+  document.getElementById("gnSchedWrap").classList.toggle("hidden", !on);
+  if (!silent) generateAgreement();
+}
+function hasAnySchedValues(pre, extraId) {
+  return Boolean(
+    val(pre + "_mouja") || val(pre + "_tehsil") || val(pre + "_khatian") ||
+    val(pre + "_dag") || val(pre + "_area") || val(extraId || (pre + "_extra")) ||
+    val(pre + "_north") || val(pre + "_south") || val(pre + "_east") || val(pre + "_west")
+  );
+}
+function buildOptionalScheduleHtml(opts) {
+  const pre = opts.prefix;
+  const chk = document.getElementById(pre + "_useSched");
+  if (!chk || !chk.checked) return "";
+  const isBn = !!opts.isBn;
+  const mouja = esc(val(pre + "_mouja"));
+  const tehsil = esc(val(pre + "_tehsil"));
+  const subdiv = esc(val(pre + "_subdiv"));
+  const distKey = val(pre + "_dist") || "Sepahijala";
+  const dist = isBn ? (DIST_BN[distKey] || esc(distKey)) : esc(distKey);
+  const khatian = esc(val(pre + "_khatian"));
+  const dag = esc(val(pre + "_dag"));
+  const area = esc(val(pre + "_area"));
+  const extra = esc(val(opts.extraId || (pre + "_extra")));
+  const north = esc(val(pre + "_north"));
+  const south = esc(val(pre + "_south"));
+  const east = esc(val(pre + "_east"));
+  const west = esc(val(pre + "_west"));
+
+  const hasSched = !!(mouja || tehsil || khatian || dag || area || extra);
+  const hasBound = !!(north || south || east || west);
+  if (!hasSched && !hasBound) return "";
+
+  let html = "";
+  if (isBn) {
+    const head = hasSched ? (opts.bnSchedHead || "জমির তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries)") : (opts.bnBoundHead || "জমির চৌহদ্দি (Four Boundaries)");
+    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${head}</u></div>`;
+    if (hasSched) {
+      const parts = ["রাজ্য-ত্রিপুরা", `জেলা-<b>${dist}</b>`];
+      if (subdiv) parts.push(`মহকুমা-<b>${subdiv}</b>`);
+      if (tehsil) parts.push(`তহশিল-<b>${tehsil}</b>`);
+      if (mouja) parts.push(`মৌজা-<b>${mouja}</b>`);
+      if (khatian) parts.push(`খতিয়ান নং-<b>${toBnDigits(khatian)}</b>`);
+      if (dag) parts.push(`সি.এস./আর.এস. দাগ নং-<b>${toBnDigits(dag)}</b>`);
+      if (area) parts.push(`মোট জমির পরিমাণ-<b>${toBnDigits(area)}</b>`);
+      if (extra) parts.push(`(${toBnDigits(extra)})`);
+      if (opts.bnPropTag) parts.push(`<b>${opts.bnPropTag}</b>`);
+      html += `<div style="text-align:justify;margin-bottom:8px;">${parts.join(", ")}${hasBound ? ", যাহার চৌহদ্দি নিম্নরূপ:" : "।"}</div>`;
+    }
+    if (hasBound) {
+      html += `<table class="doc-tbl" style="margin-bottom:14px;">
+        <tr><th style="width:20%;">উত্তর</th><td style="width:30%;">${north || "—"}</td><th style="width:20%;">দক্ষিণ</th><td style="width:30%;">${south || "—"}</td></tr>
+        <tr><th>পূর্ব</th><td>${east || "—"}</td><th>পশ্চিম</th><td>${west || "—"}</td></tr>
+      </table>`;
+    }
+  } else {
+    const head = hasSched ? (opts.enSchedHead || "SCHEDULE OF PROPERTY &amp; BOUNDARIES") : (opts.enBoundHead || "FOUR BOUNDARIES OF PROPERTY");
+    html += `<div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>${head}</u></div>`;
+    if (hasSched) {
+      const parts = [];
+      if (opts.enPropTag) parts.push(`All that piece and parcel of <b>${opts.enPropTag}</b> situated at`);
+      if (mouja) parts.push(`Mouja: <b>${mouja}</b>`);
+      if (tehsil) parts.push(`Tehsil: <b>${tehsil}</b>`);
+      if (subdiv) parts.push(`Sub-Division: <b>${subdiv}</b>`);
+      parts.push(`District: <b>${dist}</b>, Tripura`);
+      if (khatian) parts.push(`Khatian No.: <b>${khatian}</b>`);
+      if (dag) parts.push(`Plot / Dag No.: <b>${dag}</b>`);
+      if (area) parts.push(`Area: <b>${area}</b>`);
+      if (extra) parts.push(`(${extra})`);
+      let bodyLine = parts.join(", ");
+      if (opts.enPropTag) bodyLine = bodyLine.replace("situated at, ", "situated at ");
+      html += `<div style="text-align:justify;margin-bottom:8px;">${bodyLine}${hasBound ? ", bounded as follows:" : "."}</div>`;
+    }
+    if (hasBound) {
+      html += `<table class="doc-tbl" style="margin-bottom:14px;">
+        <tr><th style="width:20%;">North</th><td style="width:30%;">${north || "—"}</td><th style="width:20%;">South</th><td style="width:30%;">${south || "—"}</td></tr>
+        <tr><th>East</th><td>${east || "—"}</td><th>West</th><td>${west || "—"}</td></tr>
+      </table>`;
+    }
+  }
+  return html;
 }
 
 function toggleVehDealMode() {
@@ -3719,22 +3865,27 @@ function buildEnglishAgreement() {
     const payMode = esc(val("ls_payMode") || "Cash");
     const deadline = esc(val("ls_deadline") || "within 6 (six) months from the date of this agreement");
 
-    const mouja = esc(val("ls_mouja")) || "[MOUJA]";
+    const lsSchedOn = document.getElementById("ls_useSched").checked && hasAnySchedValues("ls");
+    const mouja = esc(val("ls_mouja"));
     const tehsil = esc(val("ls_tehsil"));
     const subdiv = esc(val("ls_subdiv") || "Sonamura");
     const dist = esc(val("ls_dist") || "Sepahijala");
-    const rawKhatian = esc(val("ls_khatian"));
-    const khatian = rawKhatian || (isKhas ? "" : "[KHATIAN NO]");
-    const dag = esc(val("ls_dag")) || "[PLOT/DAG NO]";
-    const area = esc(val("ls_area")) || "[AREA]";
-    const extra = esc(val("ls_extra"));
-    const north = esc(val("ls_north")) || "[NORTH]";
-    const south = esc(val("ls_south")) || "[SOUTH]";
-    const east = esc(val("ls_east")) || "[EAST]";
-    const west = esc(val("ls_west")) || "[WEST]";
+    const area = esc(val("ls_area"));
+    const lsLocPartsEn = [];
+    if (lsSchedOn) {
+      if (area) lsLocPartsEn.push(`measuring <b>${area}</b>`);
+      const placeBits = [];
+      if (mouja) placeBits.push(`Mouja <b>${mouja}</b>`);
+      if (tehsil) placeBits.push(`Tehsil <b>${tehsil}</b>`);
+      if (subdiv && (mouja || tehsil)) placeBits.push(`Sub-Division <b>${subdiv}</b>`);
+      if (dist && (mouja || tehsil)) placeBits.push(`District <b>${dist}</b>, Tripura`);
+      if (placeBits.length) lsLocPartsEn.push(`situated under ${placeBits.join(", ")}`);
+    }
+    const lsLocStrEn = lsLocPartsEn.length ? ` ${lsLocPartsEn.join(", ")}` : "";
+    const lsSchedRefEn = lsSchedOn ? `, more fully described in the Schedule below` : "";
 
     if (isKhas) {
-      recital = `WHEREAS the First Party has been in long, continuous, and peaceful physical possession of the <b>Khas Land (${esc(pType)})</b> measuring <b>${area}</b>, situated under Mouja <b>${mouja}</b>${tehsil ? `, Tehsil <b>${tehsil}</b>` : ""}, Sub-Division <b>${subdiv}</b>, District <b>${dist}</b>, Tripura, more fully described in the Schedule below (hereinafter referred to as the <b>"Scheduled Khas Property"</b>). AND WHEREAS for meeting urgent family and financial needs, the First Party has agreed to transfer the possession and occupancy rights of the said Scheduled Khas Property to the Second Party, and the Second Party has agreed to take over the same with full knowledge of its Khas nature on the following terms and conditions:`;
+      recital = `WHEREAS the First Party has been in long, continuous, and peaceful physical possession of the <b>Khas Land (${esc(pType)})</b>${lsLocStrEn}${lsSchedRefEn} (hereinafter referred to as the <b>"${lsSchedOn ? "Scheduled Khas Property" : "Said Khas Property"}"</b>). AND WHEREAS for meeting urgent family and financial needs, the First Party has agreed to transfer the possession and occupancy rights of the said ${lsSchedOn ? "Scheduled" : "Said"} Khas Property to the Second Party, and the Second Party has agreed to take over the same with full knowledge of its Khas nature on the following terms and conditions:`;
 
       clauses = [
         `<b>Total Consideration:</b> That the total consideration for transfer of possession of the Scheduled Khas Property has been mutually fixed and settled at <b>${totStr}</b>.`,
@@ -3748,7 +3899,7 @@ function buildEnglishAgreement() {
         `<b>Future Government Allotment / Settlement:</b> That if the Government subsequently frames any policy for allotment or settlement of the said Khas Land, the First Party shall have no objection whatsoever if the Second Party applies for allotment or mutation in his/her own name.`
       ];
     } else {
-      recital = `WHEREAS the First Party is the absolute, lawful owner and peaceful possessor of the <b>${esc(pType)}</b> measuring <b>${area}</b>, situated under Mouja <b>${mouja}</b>${tehsil ? `, Tehsil <b>${tehsil}</b>` : ""}, Sub-Division <b>${subdiv}</b>, District <b>${dist}</b>, Tripura, more fully described in the Schedule below (hereinafter referred to as the <b>"Scheduled Property"</b>). AND WHEREAS for meeting urgent family and financial needs, the First Party has agreed to sell and transfer the Scheduled Property to the Second Party, and the Second Party has agreed to purchase the same on the following terms and conditions:`;
+      recital = `WHEREAS the First Party is the absolute, lawful owner and peaceful possessor of the <b>${esc(pType)}</b>${lsLocStrEn}${lsSchedRefEn} (hereinafter referred to as the <b>"${lsSchedOn ? "Scheduled Property" : "Said Property"}"</b>). AND WHEREAS for meeting urgent family and financial needs, the First Party has agreed to sell and transfer the ${lsSchedOn ? "Scheduled" : "Said"} Property to the Second Party, and the Second Party has agreed to purchase the same on the following terms and conditions:`;
 
       clauses = [
         `<b>Total Consideration:</b> That the total sale consideration of the Scheduled Property has been mutually fixed and settled at <b>${totStr}</b>.`,
@@ -3768,15 +3919,12 @@ function buildEnglishAgreement() {
       ];
     }
 
-    scheduleHtml = `
-      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>SCHEDULE OF PROPERTY${isKhas ? " (KHAS LAND)" : ""}</u></div>
-      <div style="text-align:justify;margin-bottom:8px;">
-        All that piece and parcel of <b>${isKhas ? "Khas " : ""}${esc(pType)}</b> situated at Mouja: <b>${mouja}</b>${tehsil ? `, Tehsil: <b>${tehsil}</b>` : ""}, Sub-Division: <b>${subdiv}</b>, District: <b>${dist}</b>, Tripura${khatian ? `, bearing Khatian No.: <b>${khatian}</b>` : ""}, Plot / Dag No.: <b>${dag}</b>, measuring an area of <b>${area}</b>${extra ? ` (${extra})` : ""}, bounded as follows:
-      </div>
-      <table class="doc-tbl" style="margin-bottom:14px;">
-        <tr><th style="width:24%;">North</th><td style="width:26%;">${north}</td><th style="width:24%;">South</th><td style="width:26%;">${south}</td></tr>
-        <tr><th>East</th><td>${east}</td><th>West</th><td>${west}</td></tr>
-      </table>`;
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "ls", isBn: false,
+      enSchedHead: `SCHEDULE OF PROPERTY${isKhas ? " (KHAS LAND)" : ""}`,
+      enBoundHead: `FOUR BOUNDARIES OF PROPERTY${isKhas ? " (KHAS LAND)" : ""}`,
+      enPropTag: `${isKhas ? "Khas " : ""}${esc(pType)}`
+    });
   } else if (t === "LandMortgage") {
     const mgType = val("mg_type") || "usufructuary";
     const isUsuf = mgType === "usufructuary";
@@ -3796,25 +3944,30 @@ function buildEnglishAgreement() {
     const intType = val("mg_intType") || (isUsuf ? "in_lieu" : "free");
     const intRate = esc(val("mg_rate") || "[INTEREST RATE]");
 
-    const mouja = esc(val("mg_mouja")) || "[MOUJA]";
+    const mgSchedOn = document.getElementById("mg_useSched").checked && hasAnySchedValues("mg");
+    const mouja = esc(val("mg_mouja"));
     const tehsil = esc(val("mg_tehsil"));
     const subdiv = esc(val("mg_subdiv") || "Sonamura");
     const dist = esc(val("mg_dist") || "Sepahijala");
-    const rawKhatian = esc(val("mg_khatian"));
-    const khatian = rawKhatian || (isKhas ? "" : "[KHATIAN NO]");
-    const dag = esc(val("mg_dag")) || "[PLOT/DAG NO]";
-    const area = esc(val("mg_area")) || "[AREA]";
-    const extra = esc(val("mg_extra"));
-    const north = esc(val("mg_north")) || "[NORTH]";
-    const south = esc(val("mg_south")) || "[SOUTH]";
-    const east = esc(val("mg_east")) || "[EAST]";
-    const west = esc(val("mg_west")) || "[WEST]";
+    const area = esc(val("mg_area"));
+    const mgLocPartsEn = [];
+    if (mgSchedOn) {
+      if (area) mgLocPartsEn.push(`measuring <b>${area}</b>`);
+      const placeBits = [];
+      if (mouja) placeBits.push(`Mouja <b>${mouja}</b>`);
+      if (tehsil) placeBits.push(`Tehsil <b>${tehsil}</b>`);
+      if (subdiv && (mouja || tehsil)) placeBits.push(`Sub-Division <b>${subdiv}</b>`);
+      if (dist && (mouja || tehsil)) placeBits.push(`District <b>${dist}</b>, Tripura`);
+      if (placeBits.length) mgLocPartsEn.push(`situated under ${placeBits.join(", ")}`);
+    }
+    const mgLocStrEn = mgLocPartsEn.length ? ` ${mgLocPartsEn.join(", ")}` : "";
+    const mgSchedRefEn = mgSchedOn ? `, more fully described in the Schedule below` : "";
 
     const ownerPhrase = isKhas
       ? `has been in long, continuous, and peaceful physical possession of the <b>Khas ${esc(pType)}</b>`
       : `is the absolute, lawful owner and peaceful possessor of the <b>${esc(pType)}</b>`;
 
-    recital = `WHEREAS the First Party ${ownerPhrase} measuring <b>${area}</b>, situated under Mouja <b>${mouja}</b>${tehsil ? `, Tehsil <b>${tehsil}</b>` : ""}, Sub-Division <b>${subdiv}</b>, District <b>${dist}</b>, Tripura, more fully described in the Schedule below (hereinafter referred to as the <b>"Mortgaged Land"</b>). AND WHEREAS being in urgent need of money for <b>${purp}</b>, the First Party has requested the Second Party for a loan of <b>${amtStr}</b> against the security/mortgage of the said Scheduled Land, and the Second Party has agreed to advance the said sum on the following mutually agreed terms and conditions:`;
+    recital = `WHEREAS the First Party ${ownerPhrase}${mgLocStrEn}${mgSchedRefEn} (hereinafter referred to as the <b>"Mortgaged Land"</b>). AND WHEREAS being in urgent need of money for <b>${purp}</b>, the First Party has requested the Second Party for a loan of <b>${amtStr}</b> against the security/mortgage of the said Mortgaged Land, and the Second Party has agreed to advance the said sum on the following mutually agreed terms and conditions:`;
 
     const interestClauseEn = intType === "rate"
       ? `<b>Interest Clause:</b> That the aforesaid mortgage amount shall carry interest at the rate of <b>${intRate}</b> until full repayment and redemption of the mortgage.`
@@ -3835,15 +3988,12 @@ function buildEnglishAgreement() {
       `<b>Default Clause:</b> That if the First Party fails to repay the mortgage dues upon expiry of the stipulated period, the mortgage shall continue under the same terms until full repayment, or the Second Party shall be legally entitled to recover the due amount from the First Party through a competent Court of Law.`
     ];
 
-    scheduleHtml = `
-      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>SCHEDULE OF MORTGAGED LAND${isKhas ? " (KHAS LAND)" : ""}</u></div>
-      <div style="text-align:justify;margin-bottom:8px;">
-        All that piece and parcel of <b>${isKhas ? "Khas " : ""}${esc(pType)}</b> situated at Mouja: <b>${mouja}</b>${tehsil ? `, Tehsil: <b>${tehsil}</b>` : ""}, Sub-Division: <b>${subdiv}</b>, District: <b>${dist}</b>, Tripura${khatian ? `, bearing Khatian No.: <b>${khatian}</b>` : ""}, Plot / Dag No.: <b>${dag}</b>, measuring an area of <b>${area}</b>${extra ? ` (${extra})` : ""}, bounded as follows:
-      </div>
-      <table class="doc-tbl" style="margin-bottom:14px;">
-        <tr><th style="width:24%;">North</th><td style="width:26%;">${north}</td><th style="width:24%;">South</th><td style="width:26%;">${south}</td></tr>
-        <tr><th>East</th><td>${east}</td><th>West</th><td>${west}</td></tr>
-      </table>`;
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "mg", isBn: false,
+      enSchedHead: `SCHEDULE OF MORTGAGED LAND${isKhas ? " (KHAS LAND)" : ""}`,
+      enBoundHead: `FOUR BOUNDARIES OF MORTGAGED LAND${isKhas ? " (KHAS LAND)" : ""}`,
+      enPropTag: `${isKhas ? "Khas " : ""}${esc(pType)}`
+    });
   } else if (t === "VehicleSale") {
     const dMode = val("vs_dealMode") || "cash";
     docTitle = dMode === "emi_only" ? "VEHICLE SALE &amp; EMI TRANSFER AGREEMENT" : "VEHICLE SALE AGREEMENT";
@@ -3946,6 +4096,13 @@ function buildEnglishAgreement() {
     clauses = terms.length ? terms.map(x => esc(x)) : ["[Enter agreement terms & clauses in the left panel]"];
   }
 
+  if (!scheduleHtml && !["ShopRent","HouseRent","LandRent","LandSale","LandMortgage"].includes(t)) {
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "gn", isBn: false,
+      enSchedHead: "SCHEDULE OF PROPERTY &amp; BOUNDARIES",
+      enBoundHead: "FOUR BOUNDARIES OF PROPERTY"
+    });
+  }
   clauses.push(getHeirsClause(false, t, document.getElementById("ls_isKhas").checked));
   getTermRows("extraClausesBox").forEach(c => clauses.push(esc(c)));
 
@@ -4095,22 +4252,26 @@ function buildBanglaAgreement() {
     const payModeBn = PAYMODE_BN[val("ls_payMode") || "Cash"] || esc(val("ls_payMode"));
     const deadline = toBnDigits(esc(val("ls_deadline") || "আগামী ৬ (ছয়) মাসের মধ্যে"));
 
-    const mouja = esc(val("ls_mouja")) || "[মৌজা]";
+    const lsSchedOn = document.getElementById("ls_useSched").checked && hasAnySchedValues("ls");
+    const mouja = esc(val("ls_mouja"));
     const tehsil = esc(val("ls_tehsil"));
     const subdiv = esc(val("ls_subdiv") || "সোনামুড়া");
     const dist = DIST_BN[val("ls_dist") || "Sepahijala"] || esc(val("ls_dist"));
-    const rawKhatian = esc(val("ls_khatian"));
-    const khatian = rawKhatian ? toBnDigits(rawKhatian) : (isKhas ? "" : "[খতিয়ান নং]");
-    const dag = toBnDigits(esc(val("ls_dag")) || "[দাগ নং]");
-    const area = toBnDigits(esc(val("ls_area")) || "[জমির পরিমাণ]");
-    const extra = toBnDigits(esc(val("ls_extra")));
-    const north = esc(val("ls_north")) || "[উত্তর]";
-    const south = esc(val("ls_south")) || "[দক্ষিণ]";
-    const east = esc(val("ls_east")) || "[পূর্ব]";
-    const west = esc(val("ls_west")) || "[পশ্চিম]";
+    const area = toBnDigits(esc(val("ls_area")));
+    const lsPlaceBitsBn = [];
+    if (lsSchedOn) {
+      if (mouja) lsPlaceBitsBn.push(`মৌজা-<b>${mouja}</b>`);
+      if (tehsil) lsPlaceBitsBn.push(`তহশিল-<b>${tehsil}</b>`);
+      if (subdiv && (mouja || tehsil)) lsPlaceBitsBn.push(`মহকুমা-<b>${subdiv}</b>`);
+      if (dist && (mouja || tehsil)) lsPlaceBitsBn.push(`জেলা-<b>${dist}</b>, ত্রিপুরা`);
+    }
+    const lsPrefixBn = lsSchedOn
+      ? `নিম্ন তফসিল বর্ণিত ${lsPlaceBitsBn.length ? `${lsPlaceBitsBn.join(", ")}-এর অন্তর্গত ` : ""}${area ? `<b>${area}</b> পরিমিত ` : ""}`
+      : "";
+    const lsRefWordBn = lsSchedOn ? "তফসিলভুক্ত" : "উক্ত";
 
     if (isKhas) {
-      recital = `যেহেতু প্রথম পক্ষ নিম্ন তফসিল বর্ণিত মৌজা-<b>${mouja}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মহকুমা-<b>${subdiv}</b>, জেলা-<b>${dist}</b>, ত্রিপুরা-এর অন্তর্গত <b>${area}</b> পরিমিত <b>খাস ভূমি (${pTypeBn})</b>-তে দীর্ঘদিন যাবৎ নিরবচ্ছিন্ন ও শান্তিপূর্ণ ভোগদখলে আছেন এবং যেহেতু জরুরি পারিবারিক ও আর্থিক প্রয়োজনে প্রথম পক্ষ উক্ত খাস ভূমির ভোগদখল ও দখলস্বত্ব হস্তান্তর করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উহা খাস ভূমি জানিয়া-শুনিয়া গ্রহণ করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
+      recital = `যেহেতু প্রথম পক্ষ ${lsPrefixBn}<b>খাস ভূমি (${pTypeBn})</b>-তে দীর্ঘদিন যাবৎ নিরবচ্ছিন্ন ও শান্তিপূর্ণ ভোগদখলে আছেন এবং যেহেতু জরুরি পারিবারিক ও আর্থিক প্রয়োজনে প্রথম পক্ষ উক্ত খাস ভূমির ভোগদখল ও দখলস্বত্ব হস্তান্তর করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উহা খাস ভূমি জানিয়া-শুনিয়া গ্রহণ করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
 
       clauses = [
         `<b>মোট মূল্য নির্ধারণ:</b> তফসিল বর্ণিত খাস ${pTypeBn}-এর দখলস্বত্ব হস্তান্তরের মোট মূল্য উভয় পক্ষের সম্মতিক্রমে সর্বসাকুল্যে <b>${totStr}</b> ধার্য ও স্থিরীকৃত হইল।`,
@@ -4124,7 +4285,7 @@ function buildBanglaAgreement() {
         `<b>ভবিষ্যতে সরকারি বন্দোবস্ত / অ্যালটমেন্ট:</b> ভবিষ্যতে সরকার কর্তৃক উক্ত খাস ভূমি বন্দোবস্ত বা অ্যালটমেন্টের কোনো ব্যবস্থা হইলে দ্বিতীয় পক্ষ নিজ নামে আবেদন ও বন্দোবস্ত করিয়া লইতে পারিবেন এবং তাহাতে প্রথম পক্ষের কোনো প্রকার আপত্তি থাকিবে না।`
       ];
     } else {
-      recital = `যেহেতু প্রথম পক্ষ নিম্ন তফসিল বর্ণিত মৌজা-<b>${mouja}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মহকুমা-<b>${subdiv}</b>, জেলা-<b>${dist}</b>, ত্রিপুরা-এর অন্তর্গত <b>${area}</b> পরিমিত <b>${pTypeBn}</b>-এর নিরঙ্কুশ মালিক ও শান্তিপূর্ণ ভোগদখলকার বটেন এবং যেহেতু জরুরি পারিবারিক ও আর্থিক প্রয়োজনে প্রথম পক্ষ উক্ত তফসিলভুক্ত সম্পত্তি বিক্রয় করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উহা ক্রয় করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
+      recital = `যেহেতু প্রথম পক্ষ ${lsPrefixBn}<b>${pTypeBn}</b>-এর নিরঙ্কুশ মালিক ও শান্তিপূর্ণ ভোগদখলকার বটেন এবং যেহেতু জরুরি পারিবারিক ও আর্থিক প্রয়োজনে প্রথম পক্ষ ${lsRefWordBn} সম্পত্তি বিক্রয় করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উহা ক্রয় করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
 
       clauses = [
         `<b>মোট বিক্রয়মূল্য:</b> তফসিল বর্ণিত ${pTypeBn}-এর মোট বিক্রয়মূল্য উভয় পক্ষের সম্মতিক্রমে সর্বসাকুল্যে <b>${totStr}</b> ধার্য ও স্থিরীকৃত হইল।`,
@@ -4144,15 +4305,12 @@ function buildBanglaAgreement() {
       ];
     }
 
-    scheduleHtml = `
-      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>সম্পত্তির তফসিল${isKhas ? " (খাস ভূমি)" : ""} (Schedule of Property)</u></div>
-      <div style="text-align:justify;margin-bottom:8px;">
-        রাজ্য-ত্রিপুরা, জেলা-<b>${dist}</b>, মহকুমা-<b>${subdiv}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মৌজা-<b>${mouja}</b>${khatian ? `, খতিয়ান নং-<b>${khatian}</b>` : ""}, সি.এস./আর.এস. দাগ নং-<b>${dag}</b>, মোট জমির পরিমাণ-<b>${area}</b>${extra ? ` (${extra})` : ""} <b>${isKhas ? "খাস " : ""}${pTypeBn}</b>, যাহার চৌহদ্দি নিম্নরূপ:
-      </div>
-      <table class="doc-tbl" style="margin-bottom:14px;">
-        <tr><th style="width:20%;">উত্তর</th><td style="width:30%;">${north}</td><th style="width:20%;">দক্ষিণ</th><td style="width:30%;">${south}</td></tr>
-        <tr><th>পূর্ব</th><td>${east}</td><th>পশ্চিম</th><td>${west}</td></tr>
-      </table>`;
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "ls", isBn: true,
+      bnSchedHead: `সম্পত্তির তফসিল${isKhas ? " (খাস ভূমি)" : ""} (Schedule of Property)`,
+      bnBoundHead: `সম্পত্তির চৌহদ্দি${isKhas ? " (খাস ভূমি)" : ""} (Four Boundaries)`,
+      bnPropTag: `${isKhas ? "খাস " : ""}${pTypeBn}`
+    });
   } else if (t === "LandMortgage") {
     const mgType = val("mg_type") || "usufructuary";
     const isUsuf = mgType === "usufructuary";
@@ -4173,25 +4331,29 @@ function buildBanglaAgreement() {
     const intType = val("mg_intType") || (isUsuf ? "in_lieu" : "free");
     const intRate = toBnDigits(esc(val("mg_rate") || "[সুদের হার]"));
 
-    const mouja = esc(val("mg_mouja")) || "[মৌজা]";
+    const mgSchedOn = document.getElementById("mg_useSched").checked && hasAnySchedValues("mg");
+    const mouja = esc(val("mg_mouja"));
     const tehsil = esc(val("mg_tehsil"));
     const subdiv = esc(val("mg_subdiv") || "সোনামুড়া");
     const dist = DIST_BN[val("mg_dist") || "Sepahijala"] || esc(val("mg_dist"));
-    const rawKhatian = esc(val("mg_khatian"));
-    const khatian = rawKhatian ? toBnDigits(rawKhatian) : (isKhas ? "" : "[খতিয়ান নং]");
-    const dag = toBnDigits(esc(val("mg_dag")) || "[দাগ নং]");
-    const area = toBnDigits(esc(val("mg_area")) || "[জমির পরিমাণ]");
-    const extra = toBnDigits(esc(val("mg_extra")));
-    const north = esc(val("mg_north")) || "[উত্তর]";
-    const south = esc(val("mg_south")) || "[দক্ষিণ]";
-    const east = esc(val("mg_east")) || "[পূর্ব]";
-    const west = esc(val("mg_west")) || "[পশ্চিম]";
+    const area = toBnDigits(esc(val("mg_area")));
+    const mgPlaceBitsBn = [];
+    if (mgSchedOn) {
+      if (mouja) mgPlaceBitsBn.push(`মৌজা-<b>${mouja}</b>`);
+      if (tehsil) mgPlaceBitsBn.push(`তহশিল-<b>${tehsil}</b>`);
+      if (subdiv && (mouja || tehsil)) mgPlaceBitsBn.push(`মহকুমা-<b>${subdiv}</b>`);
+      if (dist && (mouja || tehsil)) mgPlaceBitsBn.push(`জেলা-<b>${dist}</b>, ত্রিপুরা`);
+    }
+    const mgPrefixBn = mgSchedOn
+      ? `নিম্ন তফসিল বর্ণিত ${mgPlaceBitsBn.length ? `${mgPlaceBitsBn.join(", ")}-এর অন্তর্গত ` : ""}${area ? `<b>${area}</b> পরিমিত ` : ""}`
+      : "";
+    const mgRefWordBn = mgSchedOn ? "তফসিলভুক্ত" : "উক্ত";
 
     const ownerBn = isKhas
       ? `<b>খাস ভূমি (${pTypeBn})</b>-তে দীর্ঘদিন যাবৎ নিরবচ্ছিন্ন ও শান্তিপূর্ণ ভোগদখলে আছেন`
       : `<b>${pTypeBn}</b>-এর নিরঙ্কুশ আইনানুগ মালিক ও শান্তিপূর্ণ ভোগদখলকার বটেন`;
 
-    recital = `যেহেতু প্রথম পক্ষ নিম্ন তফসিল বর্ণিত মৌজা-<b>${mouja}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মহকুমা-<b>${subdiv}</b>, জেলা-<b>${dist}</b>, ত্রিপুরা-এর অন্তর্গত <b>${area}</b> পরিমিত ${ownerBn} এবং যেহেতু <b>${purp}</b> টাকার একান্ত প্রয়োজন হওয়ায় প্রথম পক্ষ উক্ত তফসিলভুক্ত জমিটি বন্ধক রাখিয়া দ্বিতীয় পক্ষের নিকট হইতে <b>${amtStr}</b> গ্রহণ করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উক্ত টাকা প্রদান করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
+    recital = `যেহেতু প্রথম পক্ষ ${mgPrefixBn}${ownerBn} এবং যেহেতু <b>${purp}</b> টাকার একান্ত প্রয়োজন হওয়ায় প্রথম পক্ষ ${mgRefWordBn} জমিটি বন্ধক রাখিয়া দ্বিতীয় পক্ষের নিকট হইতে <b>${amtStr}</b> গ্রহণ করিতে ইচ্ছুক হইলে দ্বিতীয় পক্ষ উক্ত টাকা প্রদান করিতে সম্মত হওয়ায় উভয় পক্ষ নিম্নলিখিত শর্তাবলিতে আবদ্ধ হইলেন:`;
 
     const interestClauseBn = intType === "rate"
       ? `<b>সুদ সংক্রান্ত শর্ত:</b> উক্ত বন্ধকী <b>${amtStr}</b>-এর উপর <b>${intRate}</b> সুদ প্রযোজ্য হইবে এবং জমি খালাসের সময় আসল ও সুদ একত্রে পরিশোধ করিতে হইবে।`
@@ -4212,15 +4374,12 @@ function buildBanglaAgreement() {
       `<b>মেয়াদোত্তীর্ণে অনাদায়ের শর্ত:</b> নির্ধারিত মেয়াদ শেষে প্রথম পক্ষ বন্ধকী টাকা পরিশোধ করিতে ব্যর্থ হইলে টাকা সম্পূর্ণ পরিশোধ না হওয়া পর্যন্ত একই শর্তে বন্ধক বলবৎ থাকিবে অথবা দ্বিতীয় পক্ষ উপযুক্ত আদালতের মাধ্যমে আইনানুগভাবে তাঁহার পাওনা টাকা আদায় করিবার পূর্ণ অধিকারী হইবেন।`
     ];
 
-    scheduleHtml = `
-      <div style="text-align:center;font-weight:bold;margin:16px 0 8px;"><u>বন্ধকী জমির তফসিল${isKhas ? " (খাস ভূমি)" : ""} (Schedule of Mortgaged Land)</u></div>
-      <div style="text-align:justify;margin-bottom:8px;">
-        রাজ্য-ত্রিপুরা, জেলা-<b>${dist}</b>, মহকুমা-<b>${subdiv}</b>${tehsil ? `, তহশিল-<b>${tehsil}</b>` : ""}, মৌজা-<b>${mouja}</b>${khatian ? `, খতিয়ান নং-<b>${khatian}</b>` : ""}, সি.এস./আর.এস. দাগ নং-<b>${dag}</b>, মোট জমির পরিমাণ-<b>${area}</b>${extra ? ` (${extra})` : ""} <b>${isKhas ? "খাস " : ""}${pTypeBn}</b>, যাহার চৌহদ্দি নিম্নরূপ:
-      </div>
-      <table class="doc-tbl" style="margin-bottom:14px;">
-        <tr><th style="width:20%;">উত্তর</th><td style="width:30%;">${north}</td><th style="width:20%;">দক্ষিণ</th><td style="width:30%;">${south}</td></tr>
-        <tr><th>পূর্ব</th><td>${east}</td><th>পশ্চিম</th><td>${west}</td></tr>
-      </table>`;
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "mg", isBn: true,
+      bnSchedHead: `বন্ধকী জমির তফসিল${isKhas ? " (খাস ভূমি)" : ""} (Schedule of Mortgaged Land)`,
+      bnBoundHead: `বন্ধকী জমির চৌহদ্দি${isKhas ? " (খাস ভূমি)" : ""} (Four Boundaries)`,
+      bnPropTag: `${isKhas ? "খাস " : ""}${pTypeBn}`
+    });
   } else if (t === "VehicleSale") {
     const dMode = val("vs_dealMode") || "cash";
     docTitle = dMode === "emi_only" ? "গাড়ি বিক্রয় ও কিস্তি (EMI) হস্তান্তর চুক্তিনামা" : "গাড়ি / যানবাহন বিক্রয় চুক্তিনামা";
@@ -4323,6 +4482,13 @@ function buildBanglaAgreement() {
     clauses = terms.length ? terms.map(x => esc(x)) : ["[বাম দিকের ফর্মে চুক্তির শর্তসমূহ লিখুন]"];
   }
 
+  if (!scheduleHtml && !["ShopRent","HouseRent","LandRent","LandSale","LandMortgage"].includes(t)) {
+    scheduleHtml = buildOptionalScheduleHtml({
+      prefix: "gn", isBn: true,
+      bnSchedHead: "জমির তফসিল ও চৌহদ্দি (Schedule &amp; Boundaries)",
+      bnBoundHead: "জমির চৌহদ্দি (Four Boundaries)"
+    });
+  }
   clauses.push(getHeirsClause(true, t, document.getElementById("ls_isKhas").checked));
   getTermRows("extraClausesBox").forEach(c => clauses.push(esc(c)));
 
@@ -4473,12 +4639,24 @@ function applyState(st) {
   onAgTypeChange();
   onLandKhasChange();
   onLandDealTypeChange();
+  if (st.checks && typeof st.checks.ls_useSched === "undefined") {
+    document.getElementById("ls_useSched").checked = hasAnySchedValues("ls");
+  }
+  if (st.checks && typeof st.checks.mg_useSched === "undefined") {
+    document.getElementById("mg_useSched").checked = hasAnySchedValues("mg");
+  }
+  if (st.checks && typeof st.checks.gn_useSched === "undefined") {
+    document.getElementById("gn_useSched").checked = hasAnySchedValues("gn");
+  }
+  toggleLandSched(true);
+  toggleMgSched(true);
+  toggleGenSched(true);
   onMgTypeChange(true);
   onMgKhasChange(true);
   onMgIntChange(true);
   if (parseDmyStrict(val("mg_start")) && parseDmyStrict(val("mg_end"))) calcMgDurationFromDates(true);
   else updateMgDurHint(null);
-  toggleRentSched();
+  toggleRentSched(true);
   if (parseDmyStrict(val("rn_start")) && parseDmyStrict(val("rn_end"))) calcRentDurationFromDates(true);
   else updateRentDurHint(null);
   toggleVehDealMode();
@@ -4582,14 +4760,19 @@ function saveRecord(keepForm) {
   }
   if (_autoShopSyncOn) {
     const syncInfo = { name: subject, docType: "Agreement - " + t, muhuriName: muhuriN || "Alam Hossain (Shop)", stateObj: st };
+    const curSig = getAgContentSig(st);
     if (window._activeSheetItem) {
       const curCode = encodeAgState(Object.assign({}, st, { muhuriName: syncInfo.muhuriName }));
-      if (curCode !== window._activeSheetItem.oldCode) {
+      const oldDec = decodeAgCode(window._activeSheetItem.oldCode);
+      const oldSig = oldDec ? getAgContentSig(oldDec) : "";
+      const loadedSig = window._activeSheetItem.loadedSig || "";
+      const unchanged = (curCode === window._activeSheetItem.oldCode) || (curSig && (curSig === oldSig || curSig === loadedSig));
+      if (!unchanged) {
         const doUpd = shouldAutoUpdateOnline(window._activeSheetItem, syncInfo);
         pushToOnlineList(syncInfo, { silent: true, updateTarget: doUpd ? Object.assign({}, window._activeSheetItem) : null, switchActiveToNew: !doUpd });
       }
     } else {
-      pushToOnlineList(syncInfo, { silent: true });
+      pushToOnlineList(syncInfo, { silent: true, switchActiveToNew: true });
     }
   }
   renderHistory();
@@ -4805,6 +4988,84 @@ window._activeSheetItem = null;
 let _sheetDeleteMode = false;
 let _autoShopSyncOn = (function(){ try { return localStorage.getItem("ayatAutoShopSync") !== "0"; } catch (_) { return true; } })();
 const _selfUploadedPrefixes = new Set();
+const _inFlightSyncSigs = new Set();
+const _knownSheetSigs = new Set();
+const _autoCleanedDupKeys = new Set();
+
+function _normSigVal(v) {
+  if (v == null) return "";
+  if (typeof v === "boolean") return v ? "1" : "";
+  if (typeof v === "number") return String(v);
+  if (typeof v === "string") return v.trim().replace(/\s+/g, " ");
+  if (Array.isArray(v)) {
+    return v.map(_normSigVal).filter(x => {
+      if (x === "") return false;
+      if (typeof x === "object" && !Array.isArray(x) && Object.keys(x).length === 0) return false;
+      return true;
+    });
+  }
+  if (typeof v === "object") {
+    const out = {};
+    Object.keys(v).sort().forEach(k => {
+      const nv = _normSigVal(v[k]);
+      if (nv !== "" && !(Array.isArray(nv) && nv.length === 0) && !(typeof nv === "object" && !Array.isArray(nv) && Object.keys(nv).length === 0)) {
+        out[k] = nv;
+      }
+    });
+    return out;
+  }
+  return String(v);
+}
+function getAgContentSig(st) {
+  if (!st || typeof st !== "object") return "";
+  try {
+    const f = Object.assign({}, st.fields || {});
+    delete f.agLang;
+    return JSON.stringify(_normSigVal({
+      lang: st.lang || (st.fields && st.fields.agLang) || "bn",
+      fields: f,
+      checks: st.checks || {},
+      p1Extras: st.p1Extras || [],
+      p2Extras: st.p2Extras || [],
+      landSteps: st.landSteps || [],
+      cmTerms: st.cmTerms || [],
+      cuClauses: st.cuClauses || [],
+      extraClauses: st.extraClauses || []
+    }));
+  } catch (_) { return ""; }
+}
+function getSheetItemSig(item) {
+  if (!item) return "";
+  if (item.code) {
+    const dec = decodeAgCode(item.code);
+    if (dec && dec.fields) {
+      const s = getAgContentSig(dec);
+      if (s) return "SIG:" + s;
+    }
+    return "CODE:" + String(item.code).trim();
+  }
+  return "META:" + _normOnlineStr(item.name) + "|" + _normOnlineStr(item.docType);
+}
+function getSyncedShopSigs() {
+  try { const a = JSON.parse(localStorage.getItem("ayatAgSyncedSigs") || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+}
+function rememberSyncedSig(sig) {
+  if (!sig) return;
+  try {
+    const a = getSyncedShopSigs();
+    if (!a.includes(sig)) { a.unshift(sig); localStorage.setItem("ayatAgSyncedSigs", JSON.stringify(a.slice(0, 200))); }
+  } catch (_) {}
+}
+function findMatchingOnlineItem(code, sig) {
+  const items = getAgreementSheetItems();
+  const targetSig = sig ? ("SIG:" + sig) : "";
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (it.code && it.code === code) return it;
+    if (targetSig && getSheetItemSig(it) === targetSig) return it;
+  }
+  return null;
+}
 
 function isAgreementSheetItem(item) {
   if (!item) return false;
@@ -4812,8 +5073,85 @@ function isAgreementSheetItem(item) {
   const cd = String(item.code || "");
   return /^agreement/i.test(dt) || cd.indexOf("AG1:") === 0;
 }
+function getItemTimestampMs(item) {
+  if (!item || !item.date) return 0;
+  const s = String(item.date).trim();
+  const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?)?/i.exec(s);
+  if (dmy) {
+    let hh = dmy[4] ? parseInt(dmy[4], 10) : 0;
+    const mi = dmy[5] ? parseInt(dmy[5], 10) : 0;
+    const ss = dmy[6] ? parseInt(dmy[6], 10) : 0;
+    const ap = (dmy[7] || "").toLowerCase();
+    if (ap === "pm" && hh < 12) hh += 12;
+    if (ap === "am" && hh === 12) hh = 0;
+    const dt = new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10), hh, mi, ss);
+    return isNaN(dt.getTime()) ? 0 : dt.getTime();
+  }
+  const t = Date.parse(s);
+  return isNaN(t) ? 0 : t;
+}
+function dedupeAgreementSheetList(rawItems) {
+  const map = new Map();
+  const order = [];
+  (rawItems || []).forEach(item => {
+    const sig = getSheetItemSig(item);
+    if (!sig) { order.push(Object.assign({ _dupItems: [] }, item)); return; }
+    if (!map.has(sig)) {
+      const entry = Object.assign({ _dupItems: [] }, item);
+      map.set(sig, entry);
+      order.push(entry);
+    } else {
+      const cur = map.get(sig);
+      const curTs = getItemTimestampMs(cur);
+      const newTs = getItemTimestampMs(item);
+      if (newTs > curTs) {
+        const oldCopy = Object.assign({}, cur);
+        delete oldCopy._dupItems;
+        const prevDups = cur._dupItems.slice();
+        prevDups.push(oldCopy);
+        Object.keys(cur).forEach(k => delete cur[k]);
+        Object.assign(cur, item, { _dupItems: prevDups });
+      } else {
+        cur._dupItems.push(item);
+      }
+    }
+  });
+  return order;
+}
 function getAgreementSheetItems() {
-  return (_sheetCache || []).filter(isAgreementSheetItem);
+  return dedupeAgreementSheetList((_sheetCache || []).filter(isAgreementSheetItem));
+}
+async function cleanupDuplicateSheetRows(dedupedItems) {
+  const shopKey = getShopKey();
+  if (!shopKey) return;
+  const toDelete = [];
+  (dedupedItems || []).forEach(entry => {
+    (entry._dupItems || []).forEach(dup => {
+      const dk = sheetItemKey(dup) + "|" + (dup.rowId || "");
+      if (!_autoCleanedDupKeys.has(dk)) {
+        _autoCleanedDupKeys.add(dk);
+        toDelete.push(dup);
+      }
+    });
+  });
+  if (!toDelete.length) return;
+  for (let i = 0; i < toDelete.length; i++) {
+    const dup = toDelete[i];
+    try {
+      const res = await fetch(SHEET_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action:"delete", key:shopKey, rowId:dup.rowId||"", code:dup.code||"", name:dup.name||"", date:dup.date||"" })
+      });
+      if (res.ok) {
+        let j = null; try { j = await res.json(); } catch (_) {}
+        if (j && j.status === "deleted") {
+          const dk = sheetItemKey(dup);
+          _sheetCache = _sheetCache.filter(x => !(sheetItemKey(x) === dk && (x.rowId || "") === (dup.rowId || "")));
+        }
+      }
+    } catch (_) {}
+  }
 }
 function toggleSheetDeleteMode(forceVal) {
   _sheetDeleteMode = (typeof forceVal === "boolean") ? forceVal : !_sheetDeleteMode;
@@ -4902,17 +5240,41 @@ async function pushToOnlineList(info, opts) {
   const cleanState = Object.assign({}, info.stateObj);
   if (!cleanState.muhuriName) cleanState.muhuriName = info.muhuriName || "Alam Hossain (Shop)";
   const code = encodeAgState(cleanState);
+  const sig = getAgContentSig(cleanState);
   const target = opts.updateTarget || null;
   const isUpdate = !!(target && target.oldCode);
 
-  if (isUpdate && code === target.oldCode && (info.name || "") === (target.name || "")) {
-    if (!opts.silent) showToast("ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।", "info");
-    return true;
+  if (isUpdate) {
+    const oldDec = decodeAgCode(target.oldCode);
+    const oldSig = oldDec ? getAgContentSig(oldDec) : "";
+    const loadedSig = target.loadedSig || "";
+    if ((code === target.oldCode || (sig && ((oldSig && sig === oldSig) || (loadedSig && sig === loadedSig)))) && (info.name || "") === (target.name || "")) {
+      if (!opts.silent) showToast("ℹ️ কোনো পরিবর্তন হয়নি — অনলাইন ফাইলটি ইতিমধ্যেই আপডেট আছে।", "info");
+      return true;
+    }
+  } else {
+    const baseLockKey = sig || code;
+    if (_inFlightSyncSigs.has(baseLockKey)) {
+      if (!opts.silent) showToast("⏳ এই ফাইলটি ইতিমধ্যেই অনলাইনে পাঠানো হচ্ছে...", "info");
+      return true;
+    }
+    const existingOnline = findMatchingOnlineItem(code, sig);
+    if (existingOnline || getSyncedShopCodes().includes(code) || (sig && getSyncedShopSigs().includes(sig))) {
+      if (existingOnline && !opts.fromHistory && !window._activeSheetItem) {
+        const exKey = sheetItemKey(existingOnline);
+        window._activeSheetKey = exKey;
+        window._activeSheetItem = { key:exKey, rowId:existingOnline.rowId||"", oldCode:existingOnline.code||code, date:existingOnline.date||"", name:existingOnline.name||info.name||"", docType:existingOnline.docType||info.docType||"" };
+        syncOnlineBtnUI();
+      }
+      if (!opts.silent) showToast("ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।", "info");
+      return true;
+    }
   }
-  if (!isUpdate && getSyncedShopCodes().includes(code)) {
-    if (!opts.silent) showToast("ℹ️ এই ফাইলটি ইতিমধ্যেই অনলাইন লিস্টে যুক্ত আছে।", "info");
-    return true;
-  }
+
+  const lockKey = (isUpdate ? "UPD:" : "") + (sig || code);
+  if (_inFlightSyncSigs.has(lockKey)) return true;
+  _inFlightSyncSigs.add(lockKey);
+
   const btn = opts.btn, origTxt = btn ? btn.textContent : "";
   if (btn) { btn.disabled = true; btn.textContent = isUpdate ? "⏳ আপডেট হচ্ছে..." : "⏳ পাঠানো হচ্ছে..."; }
   try {
@@ -4938,28 +5300,33 @@ async function pushToOnlineList(info, opts) {
     if (!res.ok) throw new Error("HTTP " + res.status);
     let resJson = null;
     try { resJson = await res.json(); } catch (_) {}
-    if (resJson && resJson.status === "unauthorized") { showToast(SHOP_KEY_MSG, "err"); return false; }
+    if (resJson && resJson.status === "unauthorized") {
+      if (!opts.silent) showToast(SHOP_KEY_MSG, "err");
+      return false;
+    }
     if (resJson && resJson.status === "error") throw new Error(resJson.message || "Script error");
 
     rememberSyncedCode(code);
+    rememberSyncedSig(sig);
     _selfUploadedPrefixes.add(code.slice(0, 24));
     if (isUpdate) {
       if (window._activeSheetItem && window._activeSheetItem.oldCode === target.oldCode) {
         window._activeSheetItem.oldCode = code;
+        window._activeSheetItem.loadedSig = sig;
         window._activeSheetItem.name = payload.name;
         window._activeSheetItem.docType = payload.docType;
         if (resJson && resJson.rowId) window._activeSheetItem.rowId = resJson.rowId;
         window._activeSheetKey = sheetItemKey({ date: window._activeSheetItem.date, name: payload.name, code: code });
       }
-      showToast("✅ কারেকশন করা চুক্তিনামা আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!", "ok");
+      if (!opts.silent) showToast("✅ কারেকশন করা চুক্তিনামা আগের অনলাইন ফাইলটিতেই আপডেট হয়েছে!", "ok");
     } else {
-      if (opts.switchActiveToNew) {
-        window._activeSheetItem = { key:"", rowId:(resJson && resJson.rowId) || "", oldCode:code, date:"", name:payload.name, docType:payload.docType };
+      if (opts.switchActiveToNew || !opts.fromHistory) {
+        window._activeSheetItem = { key:"", rowId:(resJson && resJson.rowId) || "", oldCode:code, loadedSig:sig, date:"", name:payload.name, docType:payload.docType };
         window._activeSheetKey = null;
         syncOnlineBtnUI();
-        showToast("➕ নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!", "ok");
-      } else if (!opts.silent) {
-        showToast("☁️ চুক্তিনামাটি অনলাইন লিস্টে যুক্ত হয়েছে!", "ok");
+      }
+      if (!opts.silent) {
+        showToast(opts.switchActiveToNew ? "➕ নতুন ফাইল হিসেবে অনলাইনে সেভ হয়েছে!" : "☁️ চুক্তিনামাটি অনলাইন লিস্টে যুক্ত হয়েছে!", "ok");
       }
     }
     setTimeout(() => loadFromSheet(true), 600);
@@ -4968,6 +5335,7 @@ async function pushToOnlineList(info, opts) {
     if (!opts.silent) showToast("❌ অনলাইন লিস্টে পাঠানো যায়নি। ইন্টারনেট চেক করুন।", "err");
     return false;
   } finally {
+    _inFlightSyncSigs.delete(lockKey);
     if (btn) { btn.disabled = false; btn.textContent = origTxt; syncOnlineBtnUI(); }
   }
 }
@@ -4987,7 +5355,7 @@ async function syncCurrentAsNewOnline() {
 async function syncHistToOnline(id, btn) {
   const r = findRec(id);
   if (!r || !r.state) { showToast("❌ এই রেকর্ডের ডাটা পাওয়া যায়নি।", "err"); return; }
-  await pushToOnlineList({ name: r.subject, docType: "Agreement - " + r.type, muhuriName: r.muhuriName || "Alam Hossain (Shop)", stateObj: r.state }, { silent: false, btn });
+  await pushToOnlineList({ name: r.subject, docType: "Agreement - " + r.type, muhuriName: r.muhuriName || "Alam Hossain (Shop)", stateObj: r.state }, { silent: false, btn, fromHistory: true });
 }
 async function deleteSheetItem(item, key, cleanName, btn) {
   if (!confirm(`"${cleanName}"-এর ফাইলটি অনলাইন লিস্ট থেকে স্থায়ীভাবে মুছে ফেলতে চান?`)) return;
@@ -5002,7 +5370,27 @@ async function deleteSheetItem(item, key, cleanName, btn) {
     if (!res.ok) throw new Error("HTTP " + res.status);
     let resJson = null; try { resJson = await res.json(); } catch (_) {}
     if (resJson && resJson.status === "deleted") {
-      _sheetCache = _sheetCache.filter(x => sheetItemKey(x) !== key);
+      const delItemSig = getSheetItemSig(item);
+      if (Array.isArray(item._dupItems) && item._dupItems.length) {
+        for (let di = 0; di < item._dupItems.length; di++) {
+          const dp = item._dupItems[di];
+          try {
+            await fetch(SHEET_API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action:"delete", key:getShopKey(), rowId:dp.rowId||"", code:dp.code||"", name:dp.name||"", date:dp.date||"" })
+            });
+          } catch (_) {}
+        }
+      }
+      _sheetCache = _sheetCache.filter(x => sheetItemKey(x) !== key && (!delItemSig || getSheetItemSig(x) !== delItemSig));
+      try {
+        const delCode = item.code || "";
+        const delDec = decodeAgCode(delCode);
+        const delSig = delDec ? getAgContentSig(delDec) : "";
+        if (delCode) localStorage.setItem("ayatAgSyncedCodes", JSON.stringify(getSyncedShopCodes().filter(c => c !== delCode)));
+        if (delSig) localStorage.setItem("ayatAgSyncedSigs", JSON.stringify(getSyncedShopSigs().filter(s => s !== delSig)));
+      } catch (_) {}
       if (window._activeSheetKey === key || (window._activeSheetItem && window._activeSheetItem.oldCode === item.code)) {
         window._activeSheetKey = null; window._activeSheetItem = null; syncOnlineBtnUI();
       }
@@ -5150,6 +5538,7 @@ function renderSheetList() {
       window._activeSheetKey = key;
       window._activeSheetItem = { key, rowId:item.rowId||"", oldCode:item.code||"", date:item.date||"", name:item.name||"", docType:item.docType||"" };
       applyState(st);
+      window._activeSheetItem.loadedSig = getAgContentSig(captureState());
       syncOnlineBtnUI();
       renderSheetList();
       if (typeof toggleSidePanel === "function") toggleSidePanel("left", false);
@@ -5182,20 +5571,33 @@ async function loadFromSheet(silent) {
     }
     if (!Array.isArray(list)) throw new Error("Invalid list");
 
+    const dedupedAg = dedupeAgreementSheetList(list.filter(isAgreementSheetItem));
     let newCount = 0, latestMuhuri = "";
-    list.filter(isAgreementSheetItem).forEach(item => {
+    dedupedAg.forEach(item => {
       const k = sheetItemKey(item);
+      const sig = getSheetItemSig(item);
       const pref = String(item.code || "").slice(0, 24);
       const isSelf = _selfUploadedPrefixes.has(pref);
       if (isSelf) _selfUploadedPrefixes.delete(pref);
-      if (_sheetFirstLoaded && !_knownSheetKeys.has(k) && !isSelf) {
+      const alreadyKnown = _knownSheetKeys.has(k) || (sig && _knownSheetSigs.has(sig));
+      if (_sheetFirstLoaded && !alreadyKnown && !isSelf) {
         newCount++;
         if (!latestMuhuri) latestMuhuri = (item.muhuriName || "").trim();
       }
       _knownSheetKeys.add(k);
+      if (sig) _knownSheetSigs.add(sig);
     });
     _sheetFirstLoaded = true;
     _sheetCache = list;
+    cleanupDuplicateSheetRows(dedupedAg);
+    if (window._activeSheetItem && window._activeSheetItem.oldCode) {
+      const matched = getAgreementSheetItems().find(it => it.code === window._activeSheetItem.oldCode);
+      if (matched) {
+        window._activeSheetItem.rowId = matched.rowId || window._activeSheetItem.rowId || "";
+        window._activeSheetItem.date = matched.date || window._activeSheetItem.date || "";
+        window._activeSheetKey = sheetItemKey(matched);
+      }
+    }
     updateSheetSenderDatalist();
     renderSheetList();
     if (newCount > 0) {
@@ -5218,7 +5620,7 @@ function clearForm(ask) {
   if (ask && !confirm("ফর্মের সব তথ্য মুছে নতুন চুক্তিনামা শুরু করতে চান?")) return;
   const isBn = curLang() === "bn";
   document.querySelectorAll("#agForm input[type='text'], #agForm input[type='number'], #agForm textarea").forEach(el => {
-    if (["agPlace","agStampVal","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","mg_subdiv","mg_notice","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
+    if (["agPlace","agStampVal","rn_payDay","rn_notice","rn_subdiv","ls_subdiv","mg_subdiv","gn_subdiv","mg_notice","vs_rcDays","cu_title","cu_role1","cu_role2"].includes(el.id)) return;
     el.value = "";
   });
   document.getElementById("shopMuhuriName").value = "";
@@ -5228,6 +5630,7 @@ function clearForm(ask) {
   document.getElementById("ls_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("mg_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("rn_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
+  document.getElementById("gn_subdiv").value = isBn ? "সোনামুড়া" : "Sonamura";
   document.getElementById("rn_payDay").value = isBn ? "৫" : "5th";
   document.getElementById("vs_rcDays").value = isBn ? "৩০ (ত্রিশ) দিন" : "30 (thirty) days";
   document.getElementById("cu_title").value = isBn ? "চুক্তিনামা দলিল" : "DEED OF AGREEMENT";
@@ -5238,7 +5641,11 @@ function clearForm(ask) {
   document.getElementById("ls_dist").value = "Sepahijala";
   document.getElementById("mg_dist").value = "Sepahijala";
   document.getElementById("rn_dist").value = "Sepahijala";
+  document.getElementById("gn_dist").value = "Sepahijala";
   document.getElementById("rn_useSched").checked = false;
+  document.getElementById("ls_useSched").checked = false;
+  document.getElementById("mg_useSched").checked = false;
+  document.getElementById("gn_useSched").checked = false;
   document.getElementById("rn_elec").value = "separate";
   document.getElementById("rn_tempStruct").value = "temp_allowed";
   updateRentDurHint(null);
@@ -5262,7 +5669,10 @@ function clearForm(ask) {
   onMgTypeChange(true);
   onMgKhasChange(true);
   onMgIntChange(true);
-  toggleRentSched();
+  toggleLandSched(true);
+  toggleMgSched(true);
+  toggleGenSched(true);
+  toggleRentSched(true);
   toggleVehDealMode();
   setTermRows("cmTermsBox", [""], "মীমাংসার শর্ত লিখুন...");
   setTermRows("cuClausesBox", [""], "চুক্তির শর্ত লিখুন...");
@@ -5275,7 +5685,7 @@ function clearForm(ask) {
 
 // === Smart Title Case (Latin only; Bangla untouched) ===
 const UPPER_IDS = new Set(["vs_reg","vs_eng","vs_chs","agStampNo","vs_loanNo"]);
-const TC_IDS = new Set(["p1_name","p1_guard","p1_vill","p1_po","p1_ps","p1_prof","p2_name","p2_guard","p2_vill","p2_po","p2_ps","p2_prof","ls_mouja","ls_tehsil","ls_subdiv","ls_north","ls_south","ls_east","ls_west","mg_mouja","mg_tehsil","mg_subdiv","mg_north","mg_south","mg_east","mg_west","rn_mouja","rn_tehsil","rn_subdiv","rn_north","rn_south","rn_east","rn_west","wit1","wit2","wit3"]);
+const TC_IDS = new Set(["p1_name","p1_guard","p1_vill","p1_po","p1_ps","p1_prof","p2_name","p2_guard","p2_vill","p2_po","p2_ps","p2_prof","ls_mouja","ls_tehsil","ls_subdiv","ls_north","ls_south","ls_east","ls_west","mg_mouja","mg_tehsil","mg_subdiv","mg_north","mg_south","mg_east","mg_west","rn_mouja","rn_tehsil","rn_subdiv","rn_north","rn_south","rn_east","rn_west","gn_mouja","gn_tehsil","gn_subdiv","gn_north","gn_south","gn_east","gn_west","wit1","wit2","wit3"]);
 function toTC(s) {
   return String(s).replace(/[A-Za-z]+/g, w => {
     const u = w.toUpperCase();
@@ -5385,7 +5795,10 @@ onLandDealTypeChange();
 onMgTypeChange(true);
 onMgKhasChange(true);
 onMgIntChange(true);
-toggleRentSched();
+toggleLandSched(true);
+toggleMgSched(true);
+toggleGenSched(true);
+toggleRentSched(true);
 toggleVehDealMode();
 onAgTypeChange();
 renderHistory();
