@@ -2081,8 +2081,49 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
         }
     }
 
-    // === Pre-Submit Review Modal ===
+    // === Pre-Submit Review Modal & Duplicate Submission Protection ===
     let _pendingPayloadText = null;
+    let _isSubmittingSheet = false;
+    let _lastSubmittedSig = "";
+    const CUST_MAR_SENT_SIGS_KEY = "ayatCustMarSubmittedSigs_v1";
+
+    function _normSigVal(v) {
+        if (v == null) return "";
+        if (typeof v === "boolean") return v ? "1" : "";
+        if (typeof v === "number") return String(v);
+        if (typeof v === "string") return v.trim().replace(/\s+/g, " ");
+        if (Array.isArray(v)) {
+            return v.map(_normSigVal).filter(x => x !== "" && !(typeof x === "object" && !Array.isArray(x) && Object.keys(x).length === 0));
+        }
+        if (typeof v === "object") {
+            const out = {};
+            Object.keys(v).sort().forEach(k => {
+                const nv = _normSigVal(v[k]);
+                if (nv !== "" && !(Array.isArray(nv) && nv.length === 0) && !(typeof nv === "object" && !Array.isArray(nv) && Object.keys(nv).length === 0)) out[k] = nv;
+            });
+            return out;
+        }
+        return String(v);
+    }
+    function getMarSigFromCode(codeStr) {
+        if (!codeStr) return "";
+        try {
+            const obj = JSON.parse(decodeURIComponent(atob(codeStr)));
+            if (!obj || typeof obj !== "object") return codeStr;
+            delete obj.muhuriName;
+            return JSON.stringify(_normSigVal(obj));
+        } catch (_) { return codeStr; }
+    }
+    function getRecentMarSubmittedSigs() {
+        try { const a = JSON.parse(localStorage.getItem(CUST_MAR_SENT_SIGS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+    }
+    function rememberMarSubmittedSig(sig) {
+        if (!sig) return;
+        try {
+            const arr = getRecentMarSubmittedSigs();
+            if (!arr.includes(sig)) { arr.unshift(sig); localStorage.setItem(CUST_MAR_SENT_SIGS_KEY, JSON.stringify(arr.slice(0, 100))); }
+        } catch (_) {}
+    }
     const _escHtml = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     function buildSummaryRows(showMissing) {
@@ -2144,12 +2185,21 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
     }
 
     async function confirmSendToSheet() {
+        if (_isSubmittingSheet) return;
         const text = _pendingPayloadText || collectData();
         if (!text) return;
 
         const match = text.match(/CODE:\[(.*?)\]/);
         if (!match || !match[1]) { showToast("❌ ডাটা তৈরি করতে সমস্যা হয়েছে।", "err"); return; }
 
+        const curSig = getMarSigFromCode(match[1]);
+        if (curSig && (curSig === _lastSubmittedSig || getRecentMarSubmittedSigs().includes(curSig))) {
+            closeReviewModal();
+            showToast("ℹ️ এই একই ম্যারেজ ফর্ম ইতিমধ্যেই দোকানে পাঠানো হয়েছে! কোনো তথ্য পরিবর্তন করলে তবেই আবার পাঠান।", "info");
+            return;
+        }
+
+        _isSubmittingSheet = true;
         const btn = document.getElementById("btnConfirmSend");
         const mainBtn = document.getElementById("btnSheetSend");
         btn.disabled = true;
@@ -2174,6 +2224,8 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             });
             if (!res.ok) throw new Error("HTTP " + res.status);
             _directSubmitFailed = false;
+            _lastSubmittedSig = curSig;
+            rememberMarSubmittedSig(curSig);
             closeAltSendBox();
             saveToSentHistory({ via: 'Direct', revised: isResend });
             // Keep revision context ONLY for this active page (for immediate correction/resend),
@@ -2198,6 +2250,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             if (aw) aw.scrollIntoView({ behavior: 'smooth', block: 'center' });
             showToast("❌ Direct পাঠাতে সমস্যা হয়েছে। নিচে ব্যাকআপ WhatsApp অপশন খুলে দেওয়া হয়েছে।", "err");
         } finally {
+            _isSubmittingSheet = false;
             btn.disabled = false;
             btn.textContent = "✅ সব ঠিক আছে, পাঠান";
             if (mainBtn) mainBtn.disabled = false;
