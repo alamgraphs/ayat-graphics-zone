@@ -150,11 +150,29 @@ legend {
 .m-age-msg.ok { color:#15803d; background:#f0fdf4; border:1px solid #bbf7d0; padding:6px 10px; }
 
 .sp-presets { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
-.sp-preset-btn {
-  background:#f3efe2; color:#0b1f3a; border:1.5px solid #d6bf7c; border-radius:999px;
-  padding:6px 11px; font-size:12px; font-weight:800; cursor:pointer;
-}
-.sp-preset-btn:hover { background:var(--gold); color:#0b1f3a; border-color:var(--gold); }
+.sp-preset-btn { background:#f3efe2; color:#0b1f3a; border:1.5px solid #d6bf7c; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:none; transition:background .15s, border-color .15s, color .15s; }
+.sp-preset-btn:hover, .sp-preset-btn.active { background:var(--gold); color:#0b1f3a; border-color:var(--gold); }
+.sp-row { background:#fff; border:1px solid #e5d8b2; border-radius:10px; padding:9px 10px; margin-bottom:8px; display:flex; flex-direction:column; gap:7px; }
+.sp-row-head { display:flex; gap:6px; align-items:center; }
+.sp-quick-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.sp-quick-lbl { font-size:11px; font-weight:700; color:#6b5a2e; margin-right:2px; }
+.sp-pill { background:#f3efe2; color:#14213a; border:1px solid #d9c898; border-radius:999px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; box-shadow:none; line-height:1.25; }
+.sp-pill:hover { border-color:var(--brand,#1d4ed8); color:var(--brand,#1d4ed8); transform:none; }
+.sp-pill.active { background:var(--brand,#1d4ed8); color:#fff; border-color:var(--brand,#1d4ed8); }
+.sp-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:1px; }
+.sp-chip { background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:7px; padding:3px 7px; font-size:11px; font-weight:700; cursor:pointer; box-shadow:none; line-height:1.25; }
+.sp-chip:hover { background:#e2e8f0; border-color:#94a3b8; color:#0f172a; transform:none; }
+.sp-chip.active { background:#047857; color:#fff; border-color:#047857; }
+.sp-vd-toggle { width:100%; text-align:left; background:#f8f3e3; color:#7a5a14; border:1.5px dashed #d6bf7c; border-radius:9px; padding:7px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:none; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.sp-vd-toggle:hover { background:#f3ebd2; border-color:#b89438; transform:none; }
+.sp-vd-toggle.has-val { background:#ecfdf5; color:#065f46; border-style:solid; border-color:#86efac; }
+.sp-vd-body { margin-top:8px; padding:9px 10px; background:#fff; border:1px solid #e5d8b2; border-radius:10px; display:flex; flex-direction:column; gap:7px; }
+.sp-vd-body.collapsed { display:none; }
+.sp-live-summary { background:#f0fdf4; border:1.5px solid #86efac; border-left:4px solid #16a34a; border-radius:10px; padding:9px 12px; margin:10px 0 12px; font-size:12.5px; color:#14532d; line-height:1.55; }
+.sp-live-summary-title { font-weight:800; font-size:11.5px; color:#15803d; margin-bottom:4px; display:flex; align-items:center; gap:5px; }
+.sp-live-summary-item { margin-bottom:4px; }
+.sp-live-summary-item:last-child { margin-bottom:0; }
+.sp-live-miss { color:#b45309; font-style:italic; }
 
 .sv-card { border:1.5px dashed #a88fd8; border-radius:12px; padding:11px; margin-bottom:10px; background:#fff; }
 .sv-card.primary { border-style:solid; border-color:#5e3d9c; background:#fbf9ff; }
@@ -545,7 +563,20 @@ html.dark .m-age-msg.bad { color:#fca5a5; background:#2b141a; border-color:#7f1d
 html.dark .m-age-msg.ok { color:#86efac; background:#0f261b; border-color:#166534; }
 html.dark .sp-person { background:#172238 !important; border-color:#8a6c2b !important; }
 html.dark .sp-preset-btn { background:#1b263d; color:#faecc5; border-color:#695528; }
-html.dark .sp-preset-btn:hover { background:#d4af5a; color:#0b1f3a; }
+html.dark .sp-preset-btn:hover, html.dark .sp-preset-btn.active { background:#d4af5a; color:#0b1f3a; border-color:#d4af5a; }
+html.dark .sp-row, html.dark .sp-vd-body { background:#111c30 !important; border-color:#44391f !important; }
+html.dark .sp-quick-lbl { color:#e2ca8a; }
+html.dark .sp-pill { background:#1b263d; color:#e2e8f0; border-color:#475569; }
+html.dark .sp-pill.active { background:var(--brand,#3b82f6); color:#fff; border-color:var(--brand,#3b82f6); }
+html.dark[data-theme="slate"] .sp-pill.active { color:#0f172a; }
+html.dark .sp-chip { background:#1e293b; color:#cbd5e1; border-color:#334155; }
+html.dark .sp-chip:hover { background:#334155; color:#fff; }
+html.dark .sp-chip.active { background:#059669; color:#fff; border-color:#059669; }
+html.dark .sp-vd-toggle { background:#241e10; color:#f3d27a; border-color:#695528; }
+html.dark .sp-vd-toggle.has-val { background:#0f261b; color:#86efac; border-color:#166534; }
+html.dark .sp-live-summary { background:#0f261b; border-color:#166534; border-left-color:#22c55e; color:#dcfce7; }
+html.dark .sp-live-summary-title { color:#4ade80; }
+html.dark .sp-live-miss { color:#fcd34d; }
 html.dark .sv-card, html.dark .sv-heir-row { background:#172238 !important; border-color:#4b3878 !important; }
 html.dark .sv-card.primary { background:#1d1936 !important; border-color:#8c6ed6 !important; }
 html.dark .sv-card-title { color:#cbb6fa; }
@@ -1445,13 +1476,13 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         </select>
     </div>
 
-    <div class="grid-2 form-group">
+    <div class="grid-2 form-group" id="parentsRow">
         <div>
             <label id="fatherLabel">Father's Name <span style="color:red;">*</span></label>
             <input type="text" id="fatherName" placeholder="বাবার নাম">
         </div>
         <div>
-            <label>Mother's Name (Optional)</label>
+            <label id="motherLabel">Mother's Name (Optional)</label>
             <input type="text" id="motherName" placeholder="মায়ের নাম (ঐচ্ছিক)">
         </div>
     </div>
@@ -1677,7 +1708,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         <div class="grid-2 form-group">
             <div>
                 <label>Relation to Applicant <span style="color:red;">*</span></label>
-                <select id="decRelation">
+                <select id="decRelation" onchange="onDeathRelChange()">
                     <option value="father">Father (বাবা)</option>
                     <option value="mother">Mother (মা)</option>
                     <option value="husband">Husband (স্বামী)</option>
@@ -1697,14 +1728,17 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         </div>
         <div class="grid-2 form-group">
             <div>
-                <label>Relative of Deceased <span style="color:red;">*</span></label>
+                <label id="decGuardianLabel">Relative of Deceased (ঐচ্ছিক — জানা না থাকলে ফাঁকা রাখুন)</label>
                 <div style="display: flex; gap: 5px;">
-                    <select id="decGuardianType" style="flex: 1;">
+                    <select id="decGuardianType" style="flex: 1.25;" onchange="onDecGuardianTypeChange()">
                         <option value="S/o">S/o</option>
+                        <option value="S/o Late">S/o Late</option>
                         <option value="D/o">D/o</option>
+                        <option value="D/o Late">D/o Late</option>
                         <option value="W/o">W/o</option>
+                        <option value="W/o Late">W/o Late</option>
                     </select>
-                    <input type="text" id="decGuardianName" placeholder="নাম (e.g. Late Ravi...)" style="flex: 2;">
+                    <input type="text" id="decGuardianName" placeholder="বাবার নাম (জানা না থাকলে ফাঁকা রাখুন)" style="flex: 1.75;">
                 </div>
             </div>
             <div>
@@ -1714,6 +1748,16 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
                     <select id="dodMonth" style="flex: 1;"></select>
                     <select id="dodYear" style="flex: 1.5;"></select>
                 </div>
+            </div>
+        </div>
+        <div class="grid-2 form-group" id="decExtraRelRow">
+            <div id="decExtraFatherWrap" style="display: none;">
+                <label>Deceased's Father's Name (ঐচ্ছিক — মৃতার বাবার নাম)</label>
+                <input type="text" id="decExtraFatherName" placeholder="মৃতার বাবার নাম (জানা না থাকলে ফাঁকা রাখুন)">
+            </div>
+            <div id="decMotherWrap">
+                <label id="decMotherLabel">Deceased's Mother's Name (ঐচ্ছিক — মৃত ব্যক্তির মায়ের নাম)</label>
+                <input type="text" id="decMotherName" placeholder="মায়ের নাম (জানা না থাকলে ফাঁকা রাখুন)">
             </div>
         </div>
         <div class="form-group">
@@ -1731,7 +1775,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             </div>
             <div>
                 <label>Community (Sub-Caste) <span style="color:red;">*</span></label>
-                <input type="text" id="obcCommunity" placeholder="e.g. Yadav Community">
+                <input type="text" id="obcCommunity" placeholder="e.g. Yadav / Muslim (Julaha)">
             </div>
         </div>
         <div class="grid-2 form-group">
@@ -1773,14 +1817,18 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     <fieldset id="samePersonSection" style="display:none;">
         <legend>Same Person Details (এক ও অভিন্ন ব্যক্তি)</legend>
         <div class="form-group">
-            <label>দ্রুত ফরম্যাট বেছে নিন (Quick Presets)</label>
+            <label>১-ক্লিকে সাধারণ কেস বেছে নিন (Quick Presets)</label>
             <div class="sp-presets">
-                <button type="button" class="sp-preset-btn" onclick="applySpPreset('single')">👤 ১ জন (নিজের / অন্যের)</button>
-                <button type="button" class="sp-preset-btn" onclick="applySpPreset('self_wife')">👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)</button>
-                <button type="button" class="sp-preset-btn" onclick="applySpPreset('father_gf')">👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)</button>
+                <button type="button" class="sp-preset-btn" data-preset="self_only" onclick="applySpPreset('self_only')">👤 নিজের নাম ভুল</button>
+                <button type="button" class="sp-preset-btn" data-preset="father_selfdoc" onclick="applySpPreset('father_selfdoc')">👨 বাবার নাম (আমার কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="mother_selfdoc" onclick="applySpPreset('mother_selfdoc')">👩 মায়ের নাম (আমার কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="spouse_doc" onclick="applySpPreset('spouse_doc')">💑 স্বামী/স্ত্রীর নাম</button>
+                <button type="button" class="sp-preset-btn" data-preset="self_wife" onclick="applySpPreset('self_wife')">👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="father_gf" onclick="applySpPreset('father_gf')">👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)</button>
             </div>
             <label>যাঁদের নাম ভুল হয়েছে <span style="color:red;">*</span> <small style="font-weight:normal;">(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)</small></label>
             <div id="spPersons"></div>
+            <div id="spLiveSummary" class="sp-live-summary" style="display:none;"></div>
             <button type="button" onclick="addSpPerson(); spChanged();" style="background:var(--navy,#0b1f3a);color:#fff;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:800;">👥 আরেকজনের নাম যোগ করুন</button>
         </div>
     </fieldset>
@@ -2534,6 +2582,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         renderBcItems();
         onBcForChange(); onBcIssuerTypeChange();
         onRnForChange(); onRnBirthTypeChange(); checkRnReason();
+        onDecGuardianTypeChange();
         const _now = new Date();
         const _MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
         document.getElementById("signYear").value = _now.getFullYear();
@@ -2638,7 +2687,34 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     // === SAME PERSON helpers ===
     const SP_REL_OPTS = '<option value="self">Self (আমার নিজের নাম)</option><option value="father">Father (বাবা)</option><option value="mother">Mother (মা)</option><option value="husband">Husband (স্বামী)</option><option value="wife">Wife (স্ত্রী)</option><option value="son">Son (ছেলে)</option><option value="daughter">Daughter (মেয়ে)</option><option value="brother">Brother (ভাই)</option><option value="sister">Sister (বোন)</option><option value="grandfather">Grandfather (দাদা/ঠাকুরদা)</option><option value="grandmother">Grandmother (দাদি/ঠাকুমা)</option><option value="father-in-law">Father-in-law (শ্বশুর)</option><option value="mother-in-law">Mother-in-law (শাশুড়ি)</option>';
     const SP_OWNER_OPTS = '<option value="same">যাঁর নাম, তাঁর নিজের ডকুমেন্ট</option><option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option><option value="father">বাবা-এর ডকুমেন্ট</option><option value="mother">মা-এর ডকুমেন্ট</option><option value="husband">স্বামী-এর ডকুমেন্ট</option><option value="wife">স্ত্রী-এর ডকুমেন্ট</option><option value="son">ছেলে-এর ডকুমেন্ট</option><option value="daughter">মেয়ে-এর ডকুমেন্ট</option><option value="brother">ভাই-এর ডকুমেন্ট</option><option value="sister">বোন-এর ডকুমেন্ট</option><option value="grandfather">দাদা/ঠাকুরদা-এর ডকুমেন্ট</option><option value="grandmother">দাদি/ঠাকুমা-এর ডকুমেন্ট</option><option value="father-in-law">শ্বশুর-এর ডকুমেন্ট</option><option value="mother-in-law">শাশুড়ি-এর ডকুমেন্ট</option><option value="late_father">মৃত বাবা-এর ডকুমেন্ট</option><option value="late_mother">মৃত মা-এর ডকুমেন্ট</option><option value="late_husband">মৃত স্বামী-এর ডকুমেন্ট</option><option value="late_wife">মৃত স্ত্রী-এর ডকুমেন্ট</option><option value="late_son">মৃত ছেলে-এর ডকুমেন্ট</option><option value="late_daughter">মৃত মেয়ে-এর ডকুমেন্ট</option><option value="late_brother">মৃত ভাই-এর ডকুমেন্ট</option><option value="late_sister">মৃত বোন-এর ডকুমেন্ট</option><option value="late_grandfather">মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট</option><option value="late_grandmother">মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট</option>';
+    const SP_VALID_OWNER_OPTS = SP_OWNER_OPTS.replace('<option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option>', '<option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option><option value="our">আমাদের ডকুমেন্ট (Our Documents)</option>');
+    const SP_DOC_CHIPS = ['Aadhaar Card', 'Voter ID Card', 'PAN Card', 'Birth Certificate', 'School Certificate', 'PRTC', 'ROR', 'Ration Card', 'Bank Passbook', 'Khatian / Land Deed'];
+    const SP_REL_BN = {
+        self: 'নিজের', father: 'বাবার', mother: 'মায়ের', husband: 'স্বামীর', wife: 'স্ত্রীর',
+        son: 'ছেলের', daughter: 'মেয়ের', brother: 'ভাইয়ের', sister: 'বোনের',
+        grandfather: 'দাদার', grandmother: 'দাদির', 'father-in-law': 'শ্বশুরের', 'mother-in-law': 'শাশুড়ির'
+    };
     const SP_BTN = 'border:none;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:800;color:#fff;';
+    const _spEsc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const _spL = (en, bn) => bn;
+    function spChipsHtml(fnName) {
+        return '<div class="sp-chips">' + SP_DOC_CHIPS.map(d => '<button type="button" class="sp-chip" data-doc="' + d + '" onclick="' + fnName + '(this,this.dataset.doc)">' + d + '</button>').join('') + '</div>';
+    }
+    function spOwnerBnLabel(o, personRel, personLate, oName) {
+        let base = '';
+        if (!o || o === 'same') {
+            base = (personRel === 'self') ? 'নিজের' : ((personLate ? 'মৃত ' : '') + (SP_REL_BN[personRel] || personRel));
+        } else if (o === 'self') {
+            base = 'আমার';
+        } else if (o === 'our') {
+            base = 'আমাদের';
+        } else {
+            const isLateO = o.indexOf('late_') === 0;
+            const rk = isLateO ? o.slice(5) : o;
+            base = (isLateO ? 'মৃত ' : '') + (SP_REL_BN[rk] || rk);
+        }
+        return oName ? (base + ' (' + oName + ')') : base;
+    }
     function addSpPerson(p) {
         const box = document.getElementById('spPersons');
         if (!box) return;
@@ -2653,39 +2729,294 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             '</div>' +
             '<div class="grid-2 form-group">' +
                 '<div><label>কার নাম ভুল? <span style="color:red;">*</span></label><select class="sp-rel" onchange="spRelChanged(this)">' + SP_REL_OPTS + '</select></div>' +
-                '<div class="sp-status-wrap"><label>জীবিত / মৃত</label><select class="sp-status" onchange="spChanged()"><option value="No">জীবিত (Alive)</option><option value="Yes">মৃত (Late)</option></select></div>' +
+                '<div class="sp-status-wrap"><label>জীবিত / মৃত</label><select class="sp-status" onchange="spStatusChanged(this)"><option value="No">জীবিত (Alive)</option><option value="Yes">মৃত (Late)</option></select></div>' +
             '</div>' +
             '<div class="form-group sp-correct-wrap"><label>সঠিক নাম (Correct Name) <span style="color:red;">*</span></label><input type="text" class="sp-correct" placeholder="যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম" oninput="spChanged()"></div>' +
-            '<label>ভুল নাম ও ডকুমেন্ট <span style="color:red;">*</span> <small style="font-weight:normal;">(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)</small></label>' +
+            '<div class="form-group sp-valid-docs-wrap">' +
+                '<button type="button" class="sp-vd-toggle" onclick="toggleSpValidDocs(this)">' +
+                    '<span class="sp-vd-toggle-txt">➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)</span>' +
+                    '<span class="sp-vd-caret">▾</span>' +
+                '</button>' +
+                '<div class="sp-vd-body collapsed">' +
+                    '<div class="sp-quick-row sp-vd-pills">' +
+                        '<span class="sp-quick-lbl">সঠিক নাম কার কাগজে?</span>' +
+                        '<button type="button" class="sp-pill" data-ow="same" onclick="spPickValidOwner(this,\'same\')">তাঁর নিজের</button>' +
+                        '<button type="button" class="sp-pill" data-ow="self" onclick="spPickValidOwner(this,\'self\')">আমার কাগজে</button>' +
+                        '<button type="button" class="sp-pill" data-ow="father" onclick="spPickValidOwner(this,\'father\')">বাবার কাগজে</button>' +
+                        '<button type="button" class="sp-pill" data-ow="our" onclick="spPickValidOwner(this,\'our\')">আমাদের কাগজে</button>' +
+                        '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherValidOwner(this)">অন্যের ▾</button>' +
+                    '</div>' +
+                    '<select class="sp-valid-owner" style="display:none;" onchange="spValidOwnerChanged(this)">' + SP_VALID_OWNER_OPTS + '</select>' +
+                    '<input type="text" class="sp-valid-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)" style="display:none;" oninput="spChanged()">' +
+                    '<input type="text" class="sp-valid-docs" placeholder="যেমন: Voter ID Card No: AFV0000051, PAN Card &amp; Aadhaar Card (ঐচ্ছিক)" oninput="spValidDocsInput(this)">' +
+                    spChipsHtml('spPickValidDocChip') +
+                '</div>' +
+            '</div>' +
+            '<label>ভুল নাম ও ডকুমেন্ট <span style="color:red;">*</span> <small style="font-weight:normal;">(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)</small></label>' +
             '<div class="sp-rows"></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                '<button type="button" onclick="addSpRow(this.closest(\'.sp-person\')); spChanged();" style="' + SP_BTN + 'background:#34495e;">➕ আরেকটি ডকুমেন্ট</button>' +
+                '<button type="button" onclick="addSpRow(this.closest(\'.sp-person\')); spChanged();" style="' + SP_BTN + 'background:#34495e;">➕ আরেকটি ভুল নাম / ডকুমেন্ট</button>' +
+                '<button type="button" onclick="addSpRowSameWrong(this.closest(\'.sp-person\'))" style="' + SP_BTN + 'background:#1d4ed8;" title="একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন">➕ একই ভুল নাম (অন্যের কাগজে)</button>' +
                 '<button type="button" class="sp-copy-doc" onclick="copySpDocsFromFirst(this.closest(\'.sp-person\'))" style="' + SP_BTN + 'background:#1b8a5a;display:none;" title="১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন">📋 ১ম ব্যক্তির ডকুমেন্ট কপি</button>' +
             '</div>';
         box.appendChild(el);
         el.querySelector('.sp-rel').value = p.rel || 'self';
         el.querySelector('.sp-status').value = p.status || 'No';
         el.querySelector('.sp-correct').value = p.correct || '';
+        const vdSel = el.querySelector('.sp-valid-owner');
+        if (vdSel) {
+            vdSel.value = p.validOwner || 'same';
+            const vdName = el.querySelector('.sp-valid-owner-name');
+            if (vdName) vdName.value = p.validOwnerName || '';
+            spValidOwnerChanged(vdSel, true);
+        }
+        const vdInp = el.querySelector('.sp-valid-docs');
+        if (vdInp) {
+            vdInp.value = p.validDocs || '';
+            syncSpValidChips(el);
+        }
+        if (p.validDocs && p.validDocs.trim()) {
+            const body = el.querySelector('.sp-vd-body');
+            if (body) body.classList.remove('collapsed');
+        }
         (p.rows && p.rows.length ? p.rows : [{}]).forEach(r => addSpRow(el, r.wrong, r.doc, r.owner, r.ownerName));
         spRelChanged(el.querySelector('.sp-rel'), true);
+        syncSpPersonUI(el);
         renumberSp();
     }
     function addSpRow(person, wrong, doc, owner, ownerName) {
         const box = person.querySelector('.sp-rows');
         const row = document.createElement('div');
         row.className = 'sp-row';
-        row.style.cssText = 'display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap;';
-        row.innerHTML = '<input type="text" class="sp-wrong" placeholder="ভুল নাম (যেভাবে লেখা আছে) *" style="flex:1 1 100%;" oninput="spChanged()">' +
-            '<select class="sp-owner" style="flex:1 1 180px;" onchange="spOwnerChanged(this)">' + SP_OWNER_OPTS + '</select>' +
-            '<input type="text" class="sp-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)" style="flex:1 1 200px;display:none;" oninput="spChanged()">' +
-            '<input type="text" class="sp-doc" placeholder="ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *" style="flex:1 1 220px;" oninput="spChanged()">' +
-            '<button type="button" onclick="removeSpRow(this)" title="মুছুন" style="' + SP_BTN + 'background:#c0392b;">✕</button>';
+        row.innerHTML =
+            '<div class="sp-row-head">' +
+                '<input type="text" class="sp-wrong" placeholder="ভুল নাম (কাগজে যেভাবে লেখা আছে) *" style="flex:1;" oninput="spChanged()">' +
+                '<button type="button" onclick="removeSpRow(this)" title="মুছুন" style="' + SP_BTN + 'background:#c0392b;padding:7px 10px;flex:none;">✕</button>' +
+            '</div>' +
+            '<div class="sp-quick-row sp-row-pills">' +
+                '<span class="sp-quick-lbl">ভুল কার কাগজে?</span>' +
+                '<button type="button" class="sp-pill" data-ow="same" onclick="spPickRowOwner(this,\'same\')">তাঁর নিজের</button>' +
+                '<button type="button" class="sp-pill" data-ow="self" onclick="spPickRowOwner(this,\'self\')">আমার কাগজে</button>' +
+                '<button type="button" class="sp-pill" data-ow="father" onclick="spPickRowOwner(this,\'father\')">বাবার কাগজে</button>' +
+                '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherRowOwner(this)">অন্যের ▾</button>' +
+            '</div>' +
+            '<select class="sp-owner" style="display:none;" onchange="spOwnerChanged(this)">' + SP_OWNER_OPTS + '</select>' +
+            '<input type="text" class="sp-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)" style="display:none;" oninput="spChanged()">' +
+            '<input type="text" class="sp-doc" placeholder="নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *" oninput="spRowDocInput(this)">' +
+            spChipsHtml('spPickDocChip');
         row.querySelector('.sp-wrong').value = wrong || '';
         row.querySelector('.sp-doc').value = doc || '';
         row.querySelector('.sp-owner').value = owner || 'same';
         row.querySelector('.sp-owner-name').value = ownerName || '';
-        spOwnerChanged(row.querySelector('.sp-owner'), true);
         box.appendChild(row);
+        spOwnerChanged(row.querySelector('.sp-owner'), true);
+        syncSpRowChips(row);
+    }
+    function toggleSpValidDocs(btn) {
+        const wrap = btn.closest('.sp-valid-docs-wrap');
+        const body = wrap ? wrap.querySelector('.sp-vd-body') : null;
+        if (!body) return;
+        body.classList.toggle('collapsed');
+        syncSpValidToggleText(btn.closest('.sp-person'));
+    }
+    function syncSpValidToggleText(personEl) {
+        if (!personEl) return;
+        const btn = personEl.querySelector('.sp-vd-toggle');
+        const txt = personEl.querySelector('.sp-vd-toggle-txt');
+        const caret = personEl.querySelector('.sp-vd-caret');
+        const body = personEl.querySelector('.sp-vd-body');
+        if (!btn || !txt || !body) return;
+        const isOpen = !body.classList.contains('collapsed');
+        const rel = personEl.querySelector('.sp-rel').value;
+        const late = rel !== 'self' && personEl.querySelector('.sp-status').value === 'Yes';
+        const vOw = personEl.querySelector('.sp-valid-owner').value || 'same';
+        const vOwName = (personEl.querySelector('.sp-valid-owner-name') ? personEl.querySelector('.sp-valid-owner-name').value.trim() : '');
+        const vDocs = (personEl.querySelector('.sp-valid-docs') ? personEl.querySelector('.sp-valid-docs').value.trim() : '');
+        const hasCustom = (vOw !== 'same') || !!vDocs;
+        btn.classList.toggle('has-val', hasCustom);
+        if (caret) caret.textContent = isOpen ? '▴' : '▾';
+        if (hasCustom) {
+            const owTxt = spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে';
+            const shortDocs = vDocs ? (' · ' + (vDocs.length > 34 ? vDocs.slice(0, 34) + '…' : vDocs)) : '';
+            txt.textContent = '✅ ' + _spL('Valid Docs: ', 'সঠিক কাগজ: ') + owTxt + shortDocs;
+        } else {
+            txt.textContent = isOpen
+                ? _spL('▾ Valid Identity Documents (Optional — Hide)', '▾ সঠিক প্রমাণপত্র / নম্বর (লুকাতে ক্লিক করুন)')
+                : _spL('➕ Add Valid Identity Documents / Card No. (Optional)', '➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)');
+        }
+    }
+    function syncSpPersonUI(personEl) {
+        if (!personEl) return;
+        syncSpValidOwnerPills(personEl);
+        personEl.querySelectorAll('.sp-row').forEach(r => syncSpRowOwnerPills(r));
+        syncSpValidToggleText(personEl);
+    }
+    function syncSpRowOwnerPills(row) {
+        if (!row) return;
+        const personEl = row.closest('.sp-person');
+        const pRel = personEl ? personEl.querySelector('.sp-rel').value : 'self';
+        const sel = row.querySelector('.sp-owner');
+        if (!sel) return;
+        const v = sel.value || 'same';
+        const forceOpen = row.dataset.otherOpen === '1';
+        const pSame = row.querySelector('.sp-row-pills .sp-pill[data-ow="same"]');
+        const pSelf = row.querySelector('.sp-row-pills .sp-pill[data-ow="self"]');
+        const pFather = row.querySelector('.sp-row-pills .sp-pill[data-ow="father"]');
+        const pOther = row.querySelector('.sp-row-pills .sp-pill[data-ow="__other__"]');
+        if (pSame) pSame.textContent = pRel === 'self' ? _spL('My Own', 'আমার নিজের') : _spL('Their Own', 'তাঁর নিজের');
+        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার কাগজে'); pSelf.style.display = (pRel === 'self') ? 'none' : ''; }
+        if (pFather) { pFather.textContent = _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = (pRel === 'father') ? 'none' : ''; }
+        const quickSet = new Set(['same']);
+        if (pRel !== 'self') quickSet.add('self');
+        if (pRel !== 'father') quickSet.add('father');
+        const isQuick = quickSet.has(v);
+        row.querySelectorAll('.sp-row-pills .sp-pill').forEach(b => {
+            const ow = b.dataset.ow;
+            b.classList.toggle('active', ow === '__other__' ? (!isQuick || forceOpen) : (ow === v && !forceOpen));
+        });
+        sel.style.display = (!isQuick || forceOpen) ? '' : 'none';
+    }
+    function syncSpValidOwnerPills(personEl) {
+        if (!personEl) return;
+        const pRel = personEl.querySelector('.sp-rel').value;
+        const wrap = personEl.querySelector('.sp-valid-docs-wrap');
+        const sel = wrap ? wrap.querySelector('.sp-valid-owner') : null;
+        if (!sel) return;
+        const v = sel.value || 'same';
+        const forceOpen = wrap.dataset.otherOpen === '1';
+        const pSame = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="same"]');
+        const pSelf = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="self"]');
+        const pFather = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="father"]');
+        const pOur = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="our"]');
+        if (pSame) pSame.textContent = pRel === 'self' ? _spL('My Own', 'আমার নিজের') : _spL('Their Own', 'তাঁর নিজের');
+        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার কাগজে'); pSelf.style.display = (pRel === 'self') ? 'none' : ''; }
+        if (pFather) { pFather.textContent = _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = (pRel === 'father') ? 'none' : ''; }
+        if (pOur) pOur.textContent = _spL('Our Docs', 'আমাদের কাগজে');
+        const quickSet = new Set(['same', 'our']);
+        if (pRel !== 'self') quickSet.add('self');
+        if (pRel !== 'father') quickSet.add('father');
+        const isQuick = quickSet.has(v);
+        wrap.querySelectorAll('.sp-vd-pills .sp-pill').forEach(b => {
+            const ow = b.dataset.ow;
+            b.classList.toggle('active', ow === '__other__' ? (!isQuick || forceOpen) : (ow === v && !forceOpen));
+        });
+        sel.style.display = (!isQuick || forceOpen) ? '' : 'none';
+    }
+    function spPickRowOwner(btn, ow) {
+        const row = btn.closest('.sp-row');
+        const sel = row ? row.querySelector('.sp-owner') : null;
+        if (!sel) return;
+        row.dataset.otherOpen = '0';
+        sel.value = ow;
+        spOwnerChanged(sel);
+    }
+    function spToggleOtherRowOwner(btn) {
+        const row = btn.closest('.sp-row');
+        const sel = row ? row.querySelector('.sp-owner') : null;
+        if (!sel) return;
+        row.dataset.otherOpen = (row.dataset.otherOpen === '1') ? '0' : '1';
+        syncSpRowOwnerPills(row);
+        if (sel.style.display !== 'none') sel.focus();
+    }
+    function spPickValidOwner(btn, ow) {
+        const wrap = btn.closest('.sp-valid-docs-wrap');
+        const sel = wrap ? wrap.querySelector('.sp-valid-owner') : null;
+        if (!sel) return;
+        wrap.dataset.otherOpen = '0';
+        sel.value = ow;
+        spValidOwnerChanged(sel);
+    }
+    function spToggleOtherValidOwner(btn) {
+        const wrap = btn.closest('.sp-valid-docs-wrap');
+        const sel = wrap ? wrap.querySelector('.sp-valid-owner') : null;
+        if (!sel) return;
+        wrap.dataset.otherOpen = (wrap.dataset.otherOpen === '1') ? '0' : '1';
+        syncSpValidOwnerPills(btn.closest('.sp-person'));
+        if (sel.style.display !== 'none') sel.focus();
+    }
+    function spSplitDocList(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return [];
+        return s.split(/\s*&\s*|\s+and\s+|,(?!\s*(?:no\.?|reg\.?|dated?|dt\.?|plot|khatian|page|sl\.?)\b)\s*/i).map(x => x.trim()).filter(Boolean);
+    }
+    function spJoinDocList(parts) {
+        if (!parts.length) return '';
+        if (parts.length === 1) return parts[0];
+        if (parts.length === 2) return parts[0] + ' & ' + parts[1];
+        return parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1];
+    }
+    function spToggleDocValue(inp, docName) {
+        const parts = spSplitDocList(inp.value);
+        const low = docName.toLowerCase();
+        const exactIdx = parts.findIndex(p => p.toLowerCase() === low);
+        if (exactIdx !== -1) {
+            parts.splice(exactIdx, 1);
+        } else if (!parts.some(p => p.toLowerCase().indexOf(low) !== -1)) {
+            parts.push(docName);
+        }
+        inp.value = spJoinDocList(parts);
+    }
+    function spPickDocChip(btn, docName) {
+        const row = btn.closest('.sp-row');
+        const inp = row ? row.querySelector('.sp-doc') : null;
+        if (!inp) return;
+        spToggleDocValue(inp, docName);
+        syncSpRowChips(row);
+        inp.focus();
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+        spChanged();
+    }
+    function spRowDocInput(inp) {
+        syncSpRowChips(inp.closest('.sp-row'));
+        spChanged();
+    }
+    function syncSpRowChips(row) {
+        if (!row) return;
+        const cur = (row.querySelector('.sp-doc') ? row.querySelector('.sp-doc').value.trim().toLowerCase() : '');
+        row.querySelectorAll('.sp-chip').forEach(c => {
+            const d = (c.dataset.doc || '').toLowerCase();
+            c.classList.toggle('active', cur !== '' && cur.indexOf(d) !== -1);
+        });
+    }
+    function spPickValidDocChip(btn, docName) {
+        const personEl = btn.closest('.sp-person');
+        const inp = personEl ? personEl.querySelector('.sp-valid-docs') : null;
+        if (!inp) return;
+        spToggleDocValue(inp, docName);
+        syncSpValidChips(personEl);
+        syncSpValidToggleText(personEl);
+        inp.focus();
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+        spChanged();
+    }
+    function addSpRowSameWrong(person) {
+        if (!person) return;
+        const rows = person.querySelectorAll('.sp-row');
+        const lastWrong = rows.length ? rows[rows.length - 1].querySelector('.sp-wrong').value.trim() : '';
+        addSpRow(person, lastWrong, '', 'same', '');
+        const newRows = person.querySelectorAll('.sp-row');
+        const nr = newRows[newRows.length - 1];
+        if (nr) {
+            const docInp = nr.querySelector('.sp-doc');
+            if (docInp) docInp.focus();
+        }
+        spChanged();
+    }
+    function spValidDocsInput(inp) {
+        const personEl = inp.closest('.sp-person');
+        syncSpValidChips(personEl);
+        syncSpValidToggleText(personEl);
+        spChanged();
+    }
+    function syncSpValidChips(personEl) {
+        if (!personEl) return;
+        const wrap = personEl.querySelector('.sp-valid-docs-wrap');
+        if (!wrap) return;
+        const cur = (wrap.querySelector('.sp-valid-docs') ? wrap.querySelector('.sp-valid-docs').value.toLowerCase() : '');
+        wrap.querySelectorAll('.sp-chip').forEach(c => {
+            const d = (c.dataset.doc || '').toLowerCase();
+            c.classList.toggle('active', cur !== '' && cur.indexOf(d) !== -1);
+        });
     }
     function spOwnerChanged(sel, silent) {
         const row = sel.closest('.sp-row');
@@ -2695,6 +3026,20 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             nameInp.style.display = showName ? '' : 'none';
             if (!showName) nameInp.value = '';
         }
+        syncSpRowOwnerPills(row);
+        if (!silent) spChanged();
+    }
+    function spValidOwnerChanged(sel, silent) {
+        const wrap = sel.closest('.sp-valid-docs-wrap');
+        const nameInp = wrap ? wrap.querySelector('.sp-valid-owner-name') : null;
+        if (nameInp) {
+            const showName = sel.value !== 'same' && sel.value !== 'self' && sel.value !== 'our';
+            nameInp.style.display = showName ? '' : 'none';
+            if (!showName) nameInp.value = '';
+        }
+        const personEl = sel.closest('.sp-person');
+        syncSpValidOwnerPills(personEl);
+        syncSpValidToggleText(personEl);
         if (!silent) spChanged();
     }
     function copySpDocsFromFirst(targetPerson) {
@@ -2718,26 +3063,41 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         spChanged();
     }
     function applySpPreset(preset) {
-        if (preset === 'self_wife') {
+        const g = document.getElementById('gender') ? document.getElementById('gender').value : 'Male';
+        const spouseRel = (g === 'Female') ? 'husband' : 'wife';
+        const fVal = val('fatherName'), mVal = val('motherName'), sVal = val('spouseName');
+        const fLate = hasLatePrefix(fVal) ? 'Yes' : 'No';
+        const mLate = hasLatePrefix(mVal) ? 'Yes' : 'No';
+        const sLate = hasLatePrefix(sVal) ? 'Yes' : 'No';
+        if (preset === 'father_selfdoc') {
+            renderSpPersons([{ rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'self', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', doc: '' }] }]);
+        } else if (preset === 'mother_selfdoc') {
+            renderSpPersons([{ rel: 'mother', status: mLate, correct: cleanLatePrefix(mVal), validOwner: 'self', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', doc: '' }] }]);
+        } else if (preset === 'spouse_doc') {
+            renderSpPersons([{ rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', doc: '' }] }]);
+        } else if (preset === 'self_wife') {
             renderSpPersons([
-                { rel: 'self', status: 'No', correct: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] },
-                { rel: 'wife', status: 'No', correct: val('spouseName') || '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] }
+                { rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] },
+                { rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] }
             ]);
         } else if (preset === 'father_gf') {
             renderSpPersons([
-                { rel: 'father', status: 'No', correct: val('fatherName') || '', rows: [
-                    { wrong: '', owner: 'father', ownerName: '', doc: 'Aadhaar Card' },
-                    { wrong: '', owner: 'father', ownerName: '', doc: 'Voter ID Card' }
+                { rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'same', validDocs: '', rows: [
+                    { wrong: '', owner: 'father', ownerName: '', doc: 'Aadhaar Card & Voter ID Card' }
                 ] },
-                { rel: 'grandfather', status: 'No', correct: '', rows: [
-                    { wrong: '', owner: 'father', ownerName: '', doc: 'Aadhaar Card' },
-                    { wrong: '', owner: 'father', ownerName: '', doc: 'Voter ID Card' }
+                { rel: 'grandfather', status: 'No', correct: '', validOwner: 'father', validDocs: '', rows: [
+                    { wrong: '', owner: 'father', ownerName: '', doc: 'Aadhaar Card & Voter ID Card' }
                 ] }
             ]);
         } else {
-            renderSpPersons([{ rel: 'self', status: 'No', correct: '', rows: [{ wrong: '', owner: 'same', ownerName: '', doc: '' }] }]);
+            renderSpPersons([{ rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', doc: '' }] }]);
         }
+        document.querySelectorAll('#samePersonSection .sp-preset-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.preset === preset || (preset === 'single' && b.dataset.preset === 'self_only'));
+        });
         spChanged();
+        const firstEmpty = Array.from(document.querySelectorAll('#spPersons .sp-correct, #spPersons .sp-wrong')).find(i => i.offsetParent !== null && !i.value.trim());
+        if (firstEmpty) firstEmpty.focus();
     }
     function renderSpPersons(arr) {
         const box = document.getElementById('spPersons');
@@ -2745,11 +3105,12 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         box.innerHTML = '';
         (arr && arr.length ? arr : [{}]).forEach(p => addSpPerson(p));
         renumberSp();
+        updateSpLiveSummary();
     }
     function removeSpRow(btn) {
         const row = btn.closest('.sp-row'), box = row.parentElement;
         if (box.children.length > 1) row.remove();
-        else { row.querySelector('.sp-wrong').value = ''; row.querySelector('.sp-doc').value = ''; row.querySelector('.sp-owner-name').value = ''; }
+        else { row.querySelector('.sp-wrong').value = ''; row.querySelector('.sp-doc').value = ''; row.querySelector('.sp-owner-name').value = ''; syncSpRowChips(row); }
         spChanged();
     }
     function removeSpPerson(btn) {
@@ -2764,6 +3125,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             el.querySelector('.sp-del').style.display = all.length > 1 ? '' : 'none';
             const cpBtn = el.querySelector('.sp-copy-doc');
             if (cpBtn) cpBtn.style.display = i > 0 ? '' : 'none';
+            syncSpPersonUI(el);
         });
     }
     function spRelChanged(sel, silent) {
@@ -2771,13 +3133,17 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         el.querySelector('.sp-status-wrap').style.display = self ? 'none' : '';
         el.querySelector('.sp-correct-wrap').style.display = self ? 'none' : '';
         if (self) el.querySelector('.sp-status').value = 'No';
-        if (!silent) spChanged();
+        syncSpPersonUI(el);
+        if (!silent) { if (typeof syncRelatedFields === 'function') syncRelatedFields(null); spChanged(); }
     }
     function getSpPersons() {
         return Array.from(document.querySelectorAll('#spPersons .sp-person')).map(el => ({
             rel: el.querySelector('.sp-rel').value,
             status: el.querySelector('.sp-status').value,
             correct: el.querySelector('.sp-correct').value.trim(),
+            validOwner: (el.querySelector('.sp-valid-owner') ? el.querySelector('.sp-valid-owner').value : 'same'),
+            validOwnerName: (el.querySelector('.sp-valid-owner-name') ? el.querySelector('.sp-valid-owner-name').value.trim() : ''),
+            validDocs: (el.querySelector('.sp-valid-docs') ? el.querySelector('.sp-valid-docs').value.trim() : ''),
             rows: Array.from(el.querySelectorAll('.sp-row')).map(r => ({
                 wrong: r.querySelector('.sp-wrong').value.trim(),
                 owner: r.querySelector('.sp-owner').value,
@@ -2790,8 +3156,54 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const ps = getSpPersons();
         return ps.length > 0 && ps.every(p => (p.rel === 'self' || p.correct) && p.rows.length > 0 && p.rows.every(r => r.wrong && r.doc));
     }
-    function spChanged() { saveCustomerDraft(); updateProgress(); }
-    function svChanged() { saveCustomerDraft(); updateProgress(); }
+    function updateSpLiveSummary() {
+        const box = document.getElementById('spLiveSummary');
+        if (!box) return;
+        const affEl = document.getElementById('affidavitType');
+        if (!affEl || affEl.value !== 'SamePerson') { box.style.display = 'none'; return; }
+        const cards = Array.from(document.querySelectorAll('#spPersons .sp-person'));
+        if (!cards.length) { box.style.display = 'none'; return; }
+        const bnDigits = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        const appName = val('name');
+        const lines = cards.map((el, idx) => {
+            const rel = el.querySelector('.sp-rel').value;
+            const isSelf = rel === 'self';
+            const late = !isSelf && (el.querySelector('.sp-status').value === 'Yes' || hasLatePrefix(el.querySelector('.sp-correct').value));
+            const relBn = isSelf ? 'নিজের' : ((late ? 'মৃত ' : '') + (SP_REL_BN[rel] || rel));
+            const corrRaw = isSelf ? appName : cleanLatePrefix(el.querySelector('.sp-correct').value.trim());
+            const corrHtml = corrRaw ? '<b>' + _spEsc(corrRaw) + '</b>' : '<span class="sp-live-miss">[সঠিক নাম লিখুন]</span>';
+            const vOw = el.querySelector('.sp-valid-owner') ? el.querySelector('.sp-valid-owner').value : 'same';
+            const vOwName = el.querySelector('.sp-valid-owner-name') ? el.querySelector('.sp-valid-owner-name').value.trim() : '';
+            const vDocs = el.querySelector('.sp-valid-docs') ? el.querySelector('.sp-valid-docs').value.trim() : '';
+            let validNote = '';
+            if (vOw !== 'same' || vDocs) {
+                const vOwBn = spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে';
+                validNote = ' <small>(' + _spEsc(vOwBn) + (vDocs ? ': ' + _spEsc(vDocs) : '') + ')</small>';
+            }
+            const rowStrs = Array.from(el.querySelectorAll('.sp-row')).map(r => {
+                const w = r.querySelector('.sp-wrong').value.trim();
+                const d = r.querySelector('.sp-doc').value.trim();
+                const ow = r.querySelector('.sp-owner').value;
+                const owName = r.querySelector('.sp-owner-name') ? r.querySelector('.sp-owner-name').value.trim() : '';
+                const owBn = spOwnerBnLabel(ow, rel, late, owName);
+                const wHtml = w ? '<b>' + _spEsc(w) + '</b>' : '<span class="sp-live-miss">[ভুল নাম]</span>';
+                const dHtml = d ? _spEsc(owBn + ' ' + d + '-এ') : '<span class="sp-live-miss">[ডকুমেন্ট বাছুন]</span>';
+                return wHtml + ' (' + dHtml + ')';
+            });
+            const prefix = cards.length > 1 ? (bnDigits(idx + 1) + ') ') : '';
+            return '<div class="sp-live-summary-item">' + prefix + _spEsc(relBn) + ' সঠিক নাম: ' + corrHtml + validNote + ' | ভুল নাম: ' + rowStrs.join(', ') + '</div>';
+        });
+        box.innerHTML = '<div class="sp-live-summary-title">📋 বাংলা সারাংশ (মিলিয়ে নিন):</div>' + lines.join('');
+        box.style.display = 'block';
+    }
+    function spStatusChanged(el) {
+        if (el) el.dataset.manualStatus = '1';
+        syncSpPersonUI(el ? el.closest('.sp-person') : null);
+        spChanged();
+    }
+    function spChanged() { updateSpLiveSummary(); saveCustomerDraft(); updateProgress(); }
+    function svChanged(el) { if (typeof syncRelatedFields === 'function') syncRelatedFields(el && el.tagName === 'INPUT' ? el : null); saveCustomerDraft(); updateProgress(); }
+    function onSvGtypeChange(sel) { if (sel) sel.dataset.manualGtype = '1'; svChanged(null); }
     function scChanged() { saveCustomerDraft(); updateProgress(); }
     function rorChanged() { saveCustomerDraft(); updateProgress(); }
     function rnChanged() { saveCustomerDraft(); updateProgress(); }
@@ -2841,6 +3253,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             else if (f === 'father' && val('fatherName')) hn.value = val('fatherName');
             else if (f === 'mother' && val('motherName')) hn.value = val('motherName');
         }
+        if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
         bcChanged();
     }
     function onBcIssuerTypeChange() {
@@ -3029,6 +3442,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const f = document.getElementById('rn_for').value;
         const w = document.getElementById('rnChildWrap');
         if (w) w.style.display = (f === 'self') ? 'none' : '';
+        if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
         rnChanged();
     }
     function onRnBirthTypeChange() {
@@ -3119,15 +3533,23 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         inp.value = out;
     }
 
-    function onScForChange() {
-        const f = document.getElementById('sc_for').value;
+    function hasScStudentNameRow() {
+        return Array.from(document.querySelectorAll('#scItems .sc-field')).some(s => s.value === 'student_name');
+    }
+    function syncScStudentNameVisibility() {
+        const f = document.getElementById('sc_for') ? document.getElementById('sc_for').value : 'self';
         const w = document.getElementById('scStudentNameWrap');
-        if (w) w.style.display = (f === 'self') ? 'none' : '';
-        const gEl = document.getElementById('gender');
-        const mEl = document.getElementById('maritalStatus');
-        if (f !== 'self' && gEl && gEl.value === 'Female' && mEl) {
-            mEl.value = 'Married';
-        }
+        if (w) w.style.display = (f !== 'self' && !hasScStudentNameRow()) ? '' : 'none';
+    }
+    function getEffectiveScStudentName() {
+        const f = val('sc_for') || 'self';
+        if (f === 'self') return val('name');
+        const row = Array.from(document.querySelectorAll('#scItems .sc-row')).find(r => r.querySelector('.sc-field').value === 'student_name');
+        const rowCorr = row ? row.querySelector('.sc-correct').value.trim() : '';
+        return rowCorr || val('sc_studentName');
+    }
+    function onScForChange() {
+        syncScStudentNameVisibility();
         if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
         scChanged();
     }
@@ -3158,6 +3580,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         row.querySelector('.sc-correct').value = it.correct || '';
         updateCorrRowPlaceholders(row, 'sc');
         box.appendChild(row);
+        syncScStudentNameVisibility();
     }
     function updateCorrRowPlaceholders(row, pre) {
         const fv = row.querySelector('.' + pre + '-field').value;
@@ -3205,6 +3628,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const def = scDefaultCorrect(sel.value);
             if (def) c.value = def;
         }
+        syncScStudentNameVisibility();
         scChanged();
     }
     function onScValInput(inp) {
@@ -3217,11 +3641,13 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!box) return;
         box.innerHTML = '';
         (arr && arr.length ? arr : [{}]).forEach(it => addScItem(it));
+        syncScStudentNameVisibility();
     }
     function removeScItem(btn) {
         const row = btn.closest('.sc-row'), box = row.parentElement;
         if (box.children.length > 1) row.remove();
         else { row.querySelector('.sc-wrong').value = ''; row.querySelector('.sc-correct').value = ''; }
+        syncScStudentNameVisibility();
         scChanged();
     }
     function getScItems() {
@@ -3240,16 +3666,31 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         });
     }
 
+    function hasRorMemberNameRow() {
+        return Array.from(document.querySelectorAll('#rorItems .ror-field')).some(s => s.value === 'member_name');
+    }
+    function syncRorMemberNameVisibility() {
+        const f = document.getElementById('ror_for') ? document.getElementById('ror_for').value : 'self';
+        const w = document.getElementById('rorMemberNameWrap');
+        if (w) w.style.display = (f !== 'self' && !hasRorMemberNameRow()) ? '' : 'none';
+    }
+    function getEffectiveRorMemberName() {
+        const f = val('ror_for') || 'self';
+        if (f === 'self') return val('name');
+        const row = Array.from(document.querySelectorAll('#rorItems .ror-row')).find(r => r.querySelector('.ror-field').value === 'member_name');
+        const rowCorr = row ? row.querySelector('.ror-correct').value.trim() : '';
+        return rowCorr || val('ror_memberName');
+    }
     function onRorForChange() {
         const f = document.getElementById('ror_for').value;
-        const w = document.getElementById('rorMemberNameWrap');
-        if (w) w.style.display = (f === 'self') ? 'none' : '';
+        syncRorMemberNameVisibility();
         const mn = document.getElementById('ror_memberName');
         if (mn && !mn.value.trim()) {
             if ((f === 'wife' || f === 'husband') && val('spouseName')) mn.value = val('spouseName');
             else if (f === 'father' && val('fatherName')) mn.value = val('fatherName');
             else if (f === 'mother' && val('motherName')) mn.value = val('motherName');
         }
+        if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
         rorChanged();
     }
     function updateRorBlockType() {
@@ -3308,6 +3749,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         row.querySelector('.ror-correct-bn').value = it.correctBn || '';
         updateRorRowUI(row);
         box.appendChild(row);
+        syncRorMemberNameVisibility();
     }
     function updateRorRowUI(row) {
         updateCorrRowPlaceholders(row, 'ror');
@@ -3336,6 +3778,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const def = rorDefaultCorrect(sel.value);
             if (def) c.value = def;
         }
+        syncRorMemberNameVisibility();
         rorChanged();
     }
     function formatRorWrongDob(inp) {
@@ -3384,6 +3827,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!box) return;
         box.innerHTML = '';
         (arr && arr.length ? arr : [{}]).forEach(it => addRorItem(it));
+        syncRorMemberNameVisibility();
     }
     function removeRorItem(btn) {
         const row = btn.closest('.ror-row'), box = row.parentElement;
@@ -3394,6 +3838,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const bn = row.querySelector('.ror-correct-bn');
             if (bn) bn.value = '';
         }
+        syncRorMemberNameVisibility();
         rorChanged();
     }
     function getRorItems() {
@@ -3485,10 +3930,10 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             '</div>' +
             '<div class="grid-2 form-group" style="margin-bottom:8px;">' +
                 '<div><label>আবেদনকারীর সাথে সম্পর্ক <span style="color:red;">*</span></label><select class="sv-rel" onchange="onSvRelChange(this)">' + SV_REL_OPTS + '</select></div>' +
-                '<div><label>মৃত ব্যক্তির নাম <span style="color:red;">*</span></label><input type="text" class="sv-name" placeholder="মৃত ব্যক্তির নাম" oninput="svChanged()"></div>' +
+                '<div><label>মৃত ব্যক্তির নাম <span style="color:red;">*</span></label><input type="text" class="sv-name" placeholder="মৃত ব্যক্তির নাম" oninput="svChanged(this)"></div>' +
             '</div>' +
             '<div class="grid-2 form-group" style="margin-bottom:6px;">' +
-                '<div><label>বাবা / স্বামীর নাম <span style="color:red;">*</span></label><div style="display:flex;gap:5px;"><select class="sv-gtype" style="flex:1.1;" onchange="svChanged()">' + SV_GTYPE_OPTS + '</select><input type="text" class="sv-gname" placeholder="নাম লিখুন" style="flex:1.9;" oninput="svChanged()"></div></div>' +
+                '<div><label>বাবা / স্বামীর নাম <span style="color:red;">*</span></label><div style="display:flex;gap:5px;"><select class="sv-gtype" style="flex:1.1;" onchange="onSvGtypeChange(this)">' + SV_GTYPE_OPTS + '</select><input type="text" class="sv-gname" placeholder="নাম লিখুন" style="flex:1.9;" oninput="svChanged(this)"></div></div>' +
                 '<div><label>মৃত্যুর তারিখ (DD/MM/YYYY) <span style="color:red;">*</span></label><input type="text" class="sv-dod" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatSvDod(this)"></div>' +
             '</div>' +
             '<label class="sv-nocert-lbl"><input type="checkbox" class="sv-nocert" onchange="svChanged()"> Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)</label>';
@@ -3515,6 +3960,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             box.appendChild(card);
         }
         renumberSvDeceased();
+        if (!d && typeof syncRelatedFields === 'function') syncRelatedFields(null);
     }
 
     function renderSvDeceased(arr) {
@@ -3559,11 +4005,12 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const card = sel.closest('.sv-card');
         const rel = sel.value;
         const gSel = card.querySelector('.sv-gtype');
+        delete gSel.dataset.manualGtype;
         if (SV_FEMALE_RELS.has(rel)) gSel.value = 'W/o-Late.';
         else if (SV_DAUGHTER_RELS.has(rel)) gSel.value = 'D/o-Late.';
         else gSel.value = 'S/o-Late.';
         renumberSvDeceased();
-        svChanged();
+        svChanged(null);
     }
 
     function formatSvDod(el) {
@@ -3602,9 +4049,9 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const row = document.createElement('div');
         row.className = 'sv-heir-row';
         row.innerHTML =
-            '<input type="text" class="sv-h-name" placeholder="ওয়ারিশের নাম *" style="flex:2 1 160px;" oninput="svChanged()">' +
-            '<input type="text" class="sv-h-rel" list="svHeirRelList" placeholder="মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *" style="flex:1.4 1 135px;" oninput="svChanged()">' +
-            '<input type="number" class="sv-h-age" placeholder="বয়স *" min="0" max="120" style="flex:0.7 1 70px;" oninput="svChanged()">' +
+            '<input type="text" class="sv-h-name" placeholder="ওয়ারিশের নাম *" style="flex:2 1 160px;" oninput="svChanged(this)">' +
+            '<input type="text" class="sv-h-rel" list="svHeirRelList" placeholder="মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *" style="flex:1.4 1 135px;" oninput="svChanged(null)">' +
+            '<input type="number" class="sv-h-age" placeholder="বয়স *" min="0" max="120" style="flex:0.7 1 70px;" oninput="svChanged(this)">' +
             '<button type="button" onclick="removeSvHeir(this)" title="মুছুন" style="border:none;border-radius:8px;padding:8px 11px;cursor:pointer;font-weight:800;color:#fff;background:#c0392b;">✕</button>';
         row.querySelector('.sv-h-name').value = h.name || '';
         row.querySelector('.sv-h-rel').value = h.rel || '';
@@ -3645,17 +4092,42 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const aRel = (t === 'SurvivalWife') ? 'Wife' : (aGen === 'Female' ? 'Daughter' : 'Son');
         let row = document.querySelector('#svHeirsList .sv-heir-row');
         if (!row) { addSvHeir(); row = document.querySelector('#svHeirsList .sv-heir-row'); }
-        if (aName) row.querySelector('.sv-h-name').value = aName;
+        const hn = row.querySelector('.sv-h-name');
+        const ha = row.querySelector('.sv-h-age');
+        if (aName && hn) { hn.value = aName; hn.dataset.autoRole = 'applicant'; hn.dataset.autoVal = aName; }
         row.querySelector('.sv-h-rel').value = aRel;
-        if (aAge) row.querySelector('.sv-h-age').value = aAge;
+        if (aAge && ha) { ha.value = aAge; ha.dataset.autoRole = 'applicant_age'; ha.dataset.autoVal = aAge; }
         svChanged();
+    }
+
+    function svHasManualInput() {
+        return Array.from(document.querySelectorAll('#svDeceasedList .sv-card')).some(c => {
+            if (c.querySelector('.sv-dod').value.trim()) return true;
+            return ['.sv-name', '.sv-gname'].some(sel => {
+                const el = c.querySelector(sel);
+                return el && el.value.trim() !== '' && el.dataset.userTyped === '1';
+            });
+        });
     }
 
     function syncSurvivalPreset(type) {
         if (!isSurvivalType(type)) return;
-        const filled = getSvDeceasedFilled();
-        if (_svLastPreset !== type && filled.length === 0) {
-            renderSvDeceased(svDefaultDeceased(type));
+        if (_svLastPreset !== type) {
+            const pairFM = (_svLastPreset === 'SurvivalFather' && type === 'SurvivalMother') || (_svLastPreset === 'SurvivalMother' && type === 'SurvivalFather');
+            if (pairFM) {
+                const existing = getSvDeceased();
+                const byRel = {};
+                existing.forEach(d => { if (!byRel[d.rel]) byRel[d.rel] = d; });
+                const base = svDefaultDeceased(type).map(def => {
+                    const prev = byRel[def.rel];
+                    return prev ? Object.assign({}, def, { name: prev.name, gType: prev.gType, gName: prev.gName, dod: prev.dod, noCert: prev.noCert }) : def;
+                });
+                const defRels = new Set(base.map(d => d.rel));
+                existing.forEach(d => { if (!defRels.has(d.rel) && (d.name || d.gName || d.dod)) base.push(d); });
+                renderSvDeceased(base);
+            } else if (!svHasManualInput()) {
+                renderSvDeceased(svDefaultDeceased(type));
+            }
         }
         _svLastPreset = type;
         if (type === 'SurvivalWife') {
@@ -3664,6 +4136,470 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         }
     }
 
+    const LATE_PREFIX_RE = /^(?:(?:late|l\.\s*t|lt)(?:\.\s*-\s*|\.\s*|\s*-\s*|\s+))+/i;
+    function hasLatePrefix(s) {
+        return /^(?:late|l\.\s*t|lt)(?:\.\s*-\s*|\.\s*|\s*-\s*|\s+)(?=\S)/i.test(String(s || '').trim());
+    }
+    function cleanLatePrefix(s) {
+        return String(s || '').replace(/^\s+/, '').replace(LATE_PREFIX_RE, '').trim();
+    }
+    // === Smart Cross-Field Auto-Sync Engine (No Double Typing Across All Affidavits) ===
+    let _inAutoSync = false;
+    let _suspendAutoSync = false;
+
+    function clearAutoSyncMeta(root) {
+        (root || document).querySelectorAll('input, select').forEach(el => {
+            delete el.dataset.autoRole;
+            delete el.dataset.autoVal;
+            delete el.dataset.lastSyncVal;
+            delete el.dataset.userTyped;
+            delete el.dataset.manualGtype;
+            delete el.dataset.manualStatus;
+        });
+    }
+
+    function snapshotSyncFields(root) {
+        (root || document).querySelectorAll('input[type="text"], input[type="number"]').forEach(el => {
+            el.dataset.lastSyncVal = el.value.trim();
+            delete el.dataset.autoRole;
+            delete el.dataset.autoVal;
+            if (el.value.trim()) el.dataset.userTyped = '1';
+            else delete el.dataset.userTyped;
+        });
+        (root || document).querySelectorAll('select.sv-gtype').forEach(el => {
+            el.dataset.manualGtype = '1';
+        });
+    }
+
+    function getApplicantDobStr() {
+        const d = val("dobDay"), m = val("dobMonth"), y = val("dobYear");
+        return (d && m && y) ? `${d}/${m}/${y}` : "";
+    }
+
+    function _syncComputeVal(srcRaw, tgtCur, stripLate) {
+        const srcClean = cleanLatePrefix(srcRaw);
+        if (!srcClean) return "";
+        if (stripLate) return srcClean;
+        if (hasLatePrefix(srcRaw) || hasLatePrefix(tgtCur)) return "Late " + srcClean;
+        return srcClean;
+    }
+
+    function _syncCanOverwrite(tgt, role, prevSrcClean, isStructural) {
+        const cur = tgt.value.trim();
+        if (cur === "") return true;
+        if (isStructural) return false;
+        if (!prevSrcClean) return false;
+        const curClean = cleanLatePrefix(cur);
+        if (curClean === prevSrcClean) return true;
+        const autoClean = cleanLatePrefix(tgt.dataset.autoVal || "");
+        if (tgt.dataset.autoRole === role && autoClean !== "" && autoClean === prevSrcClean && curClean === autoClean) return true;
+        return false;
+    }
+
+    function _syncApply(tgt, role, nextVal) {
+        const cur = tgt.value.trim();
+        if (cur !== nextVal) tgt.value = nextVal;
+        if (nextVal) {
+            tgt.dataset.autoRole = role;
+            tgt.dataset.autoVal = nextVal;
+        } else {
+            delete tgt.dataset.autoRole;
+            delete tgt.dataset.autoVal;
+        }
+        delete tgt.dataset.userTyped;
+        tgt.dataset.lastSyncVal = nextVal;
+    }
+
+    function _setSvGtypeAuto(gSel, base, isDead) {
+        if (!gSel || gSel.dataset.manualGtype === '1') return;
+        const want = base + (isDead ? '-Late.' : '');
+        if (gSel.value !== want) gSel.value = want;
+    }
+
+    function syncSurvivalGtypes(t, gender) {
+        const cards = Array.from(document.querySelectorAll('#svDeceasedList .sv-card'));
+        if (!cards.length) return;
+        const relSet = new Set(cards.map(c => c.querySelector('.sv-rel').value));
+        const fatherDead = (t === "SurvivalFather") || relSet.has("father") || hasLatePrefix(val("fatherName"));
+        const gfDead = relSet.has("grandfather");
+        const filDead = relSet.has("father-in-law");
+        const husbandDead = (t === "SurvivalWife") || relSet.has("husband") || hasLatePrefix(val("spouseName"));
+
+        cards.forEach(c => {
+            const rel = c.querySelector('.sv-rel').value;
+            const gSel = c.querySelector('.sv-gtype');
+            if (!gSel || gSel.dataset.manualGtype === '1') return;
+            const cur = gSel.value || '';
+            const isWo = /^W\/o/i.test(cur);
+            if (rel === 'mother' && isWo) _setSvGtypeAuto(gSel, 'W/o', fatherDead);
+            else if (rel === 'father' && /^S\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'S/o', gfDead);
+            else if (rel === 'grandmother' && isWo) _setSvGtypeAuto(gSel, 'W/o', gfDead);
+            else if (rel === 'husband' && /^S\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'S/o', filDead);
+            else if (rel === 'mother-in-law' && isWo) _setSvGtypeAuto(gSel, 'W/o', filDead);
+            else if (rel === 'wife' && isWo && gender === 'Male') _setSvGtypeAuto(gSel, 'W/o', false);
+            else if (rel === 'brother' && /^S\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'S/o', fatherDead);
+            else if (rel === 'sister' && /^D\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'D/o', fatherDead);
+            else if (rel === 'son' && /^S\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'S/o', gender === 'Female' ? husbandDead : false);
+            else if (rel === 'daughter' && /^D\/o/i.test(cur)) _setSvGtypeAuto(gSel, 'D/o', gender === 'Female' ? husbandDead : false);
+        });
+    }
+
+    function syncRelatedFields(sourceEl) {
+        if (_inAutoSync || _suspendAutoSync) return;
+        const affEl = document.getElementById("affidavitType");
+        if (!affEl) return;
+        _inAutoSync = true;
+        try {
+            const t = affEl.value;
+            const gender = val("gender") || "Male";
+            const groups = {};
+            const expectedRoleMap = new Map();
+            const addMember = (role, el, opts) => {
+                if (!role || !el) return;
+                opts = opts || {};
+                if (!groups[role]) groups[role] = [];
+                if (!groups[role].some(m => m.el === el)) {
+                    const entry = {
+                        el: el,
+                        stripLate: !!opts.stripLate,
+                        oneWay: !!opts.oneWay,
+                        noClearPrimary: !!opts.noClearPrimary
+                    };
+                    groups[role].push(entry);
+                    if (!expectedRoleMap.has(el)) expectedRoleMap.set(el, { role: role, entry: entry });
+                }
+            };
+
+            const nameEl = document.getElementById("name");
+            const fatherEl = document.getElementById("fatherName");
+            const motherEl = document.getElementById("motherName");
+            const spouseEl = document.getElementById("spouseName");
+            const isSurvWife = (t === "SurvivalWife");
+
+            addMember("applicant", nameEl, { stripLate: true });
+            if (!isSurvWife) {
+                addMember("father", fatherEl, { stripLate: false });
+                addMember("mother", motherEl, { stripLate: false });
+            }
+            addMember("spouse", spouseEl, { stripLate: false });
+
+            // Collect dynamic targets whose expected role can change when dropdowns change
+            const managedTargets = [];
+            const regTarget = el => { if (el) managedTargets.push(el); };
+
+            if (isSurvivalType(t)) {
+                syncSurvivalGtypes(t, gender);
+                const cards = Array.from(document.querySelectorAll('#svDeceasedList .sv-card'));
+                cards.forEach(card => {
+                    const rel = card.querySelector('.sv-rel').value;
+                    const gType = card.querySelector('.sv-gtype').value || '';
+                    const isWo = /^W\/o/i.test(gType);
+                    const isSoDo = /^[SD]\/o/i.test(gType);
+                    const nEl = card.querySelector('.sv-name');
+                    const gEl = card.querySelector('.sv-gname');
+                    regTarget(nEl); regTarget(gEl);
+
+                    // 1) Deceased's Name role mapping
+                    if (rel === "father") addMember("father", nEl, { stripLate: true });
+                    else if (rel === "mother") addMember("mother", nEl, { stripLate: true });
+                    else if (rel === "husband") addMember(gender === "Female" ? "spouse" : "husband_dec", nEl, { stripLate: true });
+                    else if (rel === "wife") addMember(gender === "Male" ? "spouse" : "wife_dec", nEl, { stripLate: true });
+                    else if (rel === "grandfather") addMember("grandfather", nEl, { stripLate: true });
+                    else if (rel === "grandmother") addMember("grandmother", nEl, { stripLate: true });
+                    else if (rel === "father-in-law") addMember("father_in_law", nEl, { stripLate: true });
+                    else if (rel === "mother-in-law") addMember("mother_in_law", nEl, { stripLate: true });
+
+                    // 2) Father's / Husband's Name role mapping
+                    if (rel === "father" && isSoDo) addMember("grandfather", gEl, { stripLate: true });
+                    else if (rel === "mother" && isWo) addMember("father", gEl, { stripLate: true, noClearPrimary: true });
+                    else if (rel === "grandmother" && isWo) addMember("grandfather", gEl, { stripLate: true, noClearPrimary: true });
+                    else if (rel === "husband" && isSoDo) addMember("father_in_law", gEl, { stripLate: true });
+                    else if (rel === "father-in-law" && isSoDo && isSurvWife) addMember("grandfather", gEl, { stripLate: true });
+                    else if (rel === "mother-in-law" && isWo) addMember("father_in_law", gEl, { stripLate: true, noClearPrimary: true });
+                    else if (rel === "wife" && isWo && gender === "Male") addMember("applicant", gEl, { stripLate: true, noClearPrimary: true });
+                    else if ((rel === "brother" || rel === "sister") && isSoDo) addMember("father", gEl, { stripLate: true, noClearPrimary: true });
+                    else if ((rel === "son" || rel === "daughter") && isSoDo) addMember(gender === "Male" ? "applicant" : "spouse", gEl, { stripLate: true, noClearPrimary: true });
+                });
+
+                // 3) Surviving Legal Heirs smart sync based on Primary Deceased #1 & Heir Relationship
+                const primaryRel = cards[0] ? cards[0].querySelector('.sv-rel').value : (t === 'SurvivalMother' ? 'mother' : t === 'SurvivalWife' ? 'husband' : 'father');
+                const appAge = val("age");
+                document.querySelectorAll('#svHeirsList .sv-heir-row').forEach(row => {
+                    const hn = row.querySelector('.sv-h-name');
+                    const hr = row.querySelector('.sv-h-rel');
+                    const ha = row.querySelector('.sv-h-age');
+                    if (!hn || !hr) return;
+                    const hRel = hr.value.trim().toLowerCase();
+                    regTarget(hn);
+                    let hRole = "";
+                    let syncAppAge = false;
+                    if (primaryRel === "father") {
+                        if (hRel === "wife") hRole = "mother";
+                        else if (hRel === "father") hRole = "grandfather";
+                        else if (hRel === "mother") hRole = "grandmother";
+                    } else if (primaryRel === "mother") {
+                        if (hRel === "husband") hRole = "father";
+                    } else if (primaryRel === "husband") {
+                        if (hRel === "wife") { hRole = "applicant"; syncAppAge = true; }
+                        else if (hRel === "father") hRole = "father_in_law";
+                        else if (hRel === "mother") hRole = "mother_in_law";
+                    } else if (primaryRel === "wife") {
+                        if (hRel === "husband") { hRole = "applicant"; syncAppAge = true; }
+                    }
+                    if (!hRole && hn.dataset.autoRole === "applicant") {
+                        hRole = "applicant";
+                        syncAppAge = true;
+                    }
+                    if (hRole) {
+                        addMember(hRole, hn, { stripLate: true, noClearPrimary: true });
+                    }
+                    if (ha) {
+                        if (syncAppAge) {
+                            expectedRoleMap.set(ha, { role: "applicant_age" });
+                            if (appAge && (ha.value.trim() === "" || (ha.dataset.autoRole === "applicant_age" && ha.value.trim() === (ha.dataset.autoVal || "")))) {
+                                ha.value = appAge;
+                                ha.dataset.autoRole = "applicant_age";
+                                ha.dataset.autoVal = appAge;
+                            }
+                        } else if (ha.dataset.autoRole === "applicant_age") {
+                            if (ha.value.trim() === (ha.dataset.autoVal || "")) ha.value = "";
+                            delete ha.dataset.autoRole;
+                            delete ha.dataset.autoVal;
+                        }
+                    }
+                });
+            } else if (t === "Death") {
+                const rel = val("decRelation");
+                const gType = val("decGuardianType") || "S/o";
+                const isWo = /^W\/o/i.test(gType);
+                const isSoDo = /^[SD]\/o/i.test(gType);
+                const gHasLate = /\blate\b/i.test(gType);
+                const dNameEl = document.getElementById("decName");
+                const dGuardEl = document.getElementById("decGuardianName");
+                const dMomEl = document.getElementById("decMotherName");
+                regTarget(dNameEl); regTarget(dGuardEl); regTarget(dMomEl);
+
+                if (rel === "father") addMember("father", dNameEl, { stripLate: true });
+                else if (rel === "mother") addMember("mother", dNameEl, { stripLate: true });
+                else if (rel === "husband" && gender === "Female") addMember("spouse", dNameEl, { stripLate: true });
+                else if (rel === "wife" && gender === "Male") addMember("spouse", dNameEl, { stripLate: true });
+
+                if (rel === "mother" && isWo) addMember("father", dGuardEl, { stripLate: gHasLate, noClearPrimary: true });
+                else if (rel === "wife" && isWo && gender === "Male") addMember("applicant", dGuardEl, { stripLate: true, noClearPrimary: true });
+                else if ((rel === "son" || rel === "daughter") && isSoDo) {
+                    addMember(gender === "Male" ? "applicant" : "spouse", dGuardEl, { stripLate: gHasLate || gender === "Male", noClearPrimary: true });
+                    addMember(gender === "Female" ? "applicant" : "spouse", dMomEl, { stripLate: gender === "Female", noClearPrimary: true });
+                } else if ((rel === "brother" || rel === "sister") && isSoDo) {
+                    addMember("father", dGuardEl, { stripLate: gHasLate, noClearPrimary: true });
+                    addMember("mother", dMomEl, { stripLate: false, noClearPrimary: true });
+                }
+            } else if (t === "SamePerson") {
+                document.querySelectorAll('#spPersons .sp-person').forEach(pEl => {
+                    const rel = pEl.querySelector('.sp-rel').value;
+                    const cEl = pEl.querySelector('.sp-correct');
+                    const sEl = pEl.querySelector('.sp-status');
+                    regTarget(cEl);
+                    if (rel === "father") {
+                        addMember("father", cEl, { stripLate: true });
+                        if (sEl && hasLatePrefix(val("fatherName")) && sEl.dataset.manualStatus !== "1") sEl.value = "Yes";
+                    } else if (rel === "mother") {
+                        addMember("mother", cEl, { stripLate: true });
+                        if (sEl && hasLatePrefix(val("motherName")) && sEl.dataset.manualStatus !== "1") sEl.value = "Yes";
+                    } else if (rel === "husband" && gender === "Female") {
+                        addMember("spouse", cEl, { stripLate: true });
+                        if (sEl && hasLatePrefix(val("spouseName")) && sEl.dataset.manualStatus !== "1") sEl.value = "Yes";
+                    } else if (rel === "wife" && gender === "Male") {
+                        addMember("spouse", cEl, { stripLate: true });
+                        if (sEl && hasLatePrefix(val("spouseName")) && sEl.dataset.manualStatus !== "1") sEl.value = "Yes";
+                    }
+                });
+            } else if (t === "BirthCorrDigital") {
+                const bcFor = val("bc_for") || "self";
+                const hEl = document.getElementById("bc_holderName");
+                regTarget(hEl);
+                if (bcFor === "father") addMember("father", hEl, { stripLate: true });
+                else if (bcFor === "mother") addMember("mother", hEl, { stripLate: true });
+                else if (bcFor === "wife" && gender === "Male") addMember("spouse", hEl, { stripLate: true });
+                else if (bcFor === "husband" && gender === "Female") addMember("spouse", hEl, { stripLate: true });
+                else if (bcFor !== "self") addMember("bc_holder", hEl, { stripLate: true });
+
+                const dobStr = bcFor === "self" ? getApplicantDobStr() : val("bc_holderDob");
+                const pinStr = val("p_pin");
+                const addrStr = typeof bcPresentAddrCompact === "function" ? bcPresentAddrCompact() : "";
+                document.querySelectorAll('#bcItems .bc-row').forEach(r => {
+                    const fv = r.querySelector('.bc-field').value;
+                    const cEl = r.querySelector('.bc-correct');
+                    regTarget(cEl);
+                    if (fv === "holder_name" || ((bcFor === "son" || bcFor === "daughter") && fv === "child_name")) {
+                        const rKey = bcFor === "self" ? "applicant" : (bcFor === "father" ? "father" : bcFor === "mother" ? "mother" : (bcFor === "wife" || bcFor === "husband") ? "spouse" : "bc_holder");
+                        addMember(rKey, cEl, { stripLate: true, noClearPrimary: true });
+                    } else if (fv === "child_name" && (bcFor === "father" || bcFor === "mother")) {
+                        addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "father_name") {
+                        if (bcFor === "self" || bcFor === "brother" || bcFor === "sister") addMember("father", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "son" || bcFor === "daughter") addMember(gender === "Male" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "mother_name") {
+                        if (bcFor === "self" || bcFor === "brother" || bcFor === "sister") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "son" || bcFor === "daughter") addMember(gender === "Female" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "husband_name") {
+                        if (bcFor === "self" && gender === "Female") addMember("spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "wife") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "mother") addMember("father", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "wife_name") {
+                        if (bcFor === "self" && gender === "Male") addMember("spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "husband") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (bcFor === "father") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "dob") {
+                        expectedRoleMap.set(cEl, { role: "bc_dob" });
+                        if (dobStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "bc_dob" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "bc_dob", dobStr);
+                    } else if (fv === "pin_code") {
+                        expectedRoleMap.set(cEl, { role: "bc_pin" });
+                        if (pinStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "bc_pin" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "bc_pin", pinStr);
+                    } else if (fv === "address") {
+                        expectedRoleMap.set(cEl, { role: "bc_addr" });
+                        if (addrStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "bc_addr" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "bc_addr", addrStr);
+                    }
+                });
+            } else if (t === "SchoolCorr") {
+                const scFor = val("sc_for") || "self";
+                const stuEl = document.getElementById("sc_studentName");
+                if (scFor !== "self") addMember("sc_student", stuEl, { stripLate: true });
+                const dobStr = scFor === "self" ? getApplicantDobStr() : "";
+                document.querySelectorAll('#scItems .sc-row').forEach(r => {
+                    const fv = r.querySelector('.sc-field').value;
+                    const cEl = r.querySelector('.sc-correct');
+                    regTarget(cEl);
+                    if (fv === "student_name") addMember(scFor === "self" ? "applicant" : "sc_student", cEl, { stripLate: true, noClearPrimary: true });
+                    else if (fv === "father_name") addMember(scFor === "self" ? "father" : (gender === "Male" ? "applicant" : "spouse"), cEl, { stripLate: true, oneWay: true });
+                    else if (fv === "mother_name") addMember(scFor === "self" ? "mother" : (gender === "Female" ? "applicant" : "spouse"), cEl, { stripLate: true, oneWay: true });
+                    else if (fv === "dob" && scFor === "self") {
+                        expectedRoleMap.set(cEl, { role: "sc_dob" });
+                        if (dobStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "sc_dob" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "sc_dob", dobStr);
+                    }
+                });
+            } else if (t === "PanchayatROR") {
+                const rorFor = val("ror_for") || "self";
+                const mEl = document.getElementById("ror_memberName");
+                regTarget(mEl);
+                if (rorFor === "father") addMember("father", mEl, { stripLate: true });
+                else if (rorFor === "mother") addMember("mother", mEl, { stripLate: true });
+                else if (rorFor === "wife" && gender === "Male") addMember("spouse", mEl, { stripLate: true });
+                else if (rorFor === "husband" && gender === "Female") addMember("spouse", mEl, { stripLate: true });
+                else if (rorFor !== "self") addMember("ror_member", mEl, { stripLate: true });
+
+                const dobStr = rorFor === "self" ? getApplicantDobStr() : "";
+                document.querySelectorAll('#rorItems .ror-row').forEach(r => {
+                    const fv = r.querySelector('.ror-field').value;
+                    const cEl = r.querySelector('.ror-correct');
+                    regTarget(cEl);
+                    if (fv === "member_name") {
+                        const rKey = rorFor === "self" ? "applicant" : (rorFor === "father" ? "father" : rorFor === "mother" ? "mother" : (rorFor === "wife" || rorFor === "husband") ? "spouse" : "ror_member");
+                        addMember(rKey, cEl, { stripLate: true, noClearPrimary: true });
+                    } else if (fv === "father_name") {
+                        if (rorFor === "self" || rorFor === "brother" || rorFor === "sister") addMember("father", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "son" || rorFor === "daughter") addMember(gender === "Male" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "mother_name") {
+                        if (rorFor === "self" || rorFor === "brother" || rorFor === "sister") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "son" || rorFor === "daughter") addMember(gender === "Female" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "husband_name") {
+                        if (rorFor === "self" && gender === "Female") addMember("spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "wife") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "mother") addMember("father", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "wife_name") {
+                        if (rorFor === "self" && gender === "Male") addMember("spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "husband") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (rorFor === "father") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "dob" && rorFor === "self") {
+                        expectedRoleMap.set(cEl, { role: "ror_dob" });
+                        if (dobStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "ror_dob" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "ror_dob", dobStr);
+                    }
+                });
+            } else if (t === "RentNOC") {
+                const relLow = val("noc_benRel").toLowerCase();
+                const benEl = document.getElementById("noc_benName");
+                regTarget(benEl);
+                if (relLow === "father") addMember("father", benEl, { stripLate: true, oneWay: true });
+                else if (relLow === "mother") addMember("mother", benEl, { stripLate: true, oneWay: true });
+                else if ((relLow === "wife" && gender === "Male") || (relLow === "husband" && gender === "Female") || relLow === "spouse") addMember("spouse", benEl, { stripLate: true, oneWay: true });
+            } else if (t === "GapCert") {
+                const pyEl = document.getElementById("gc_passYear");
+                const fyEl = document.getElementById("gc_fromYear");
+                if (pyEl && fyEl && /^\d{4}$/.test(pyEl.value.trim())) {
+                    if (sourceEl === pyEl || fyEl.value.trim() === "") {
+                        const prevPy = (pyEl.dataset.lastSyncVal || "").trim();
+                        if (fyEl.value.trim() === "" || fyEl.value.trim() === prevPy || (fyEl.dataset.autoRole === "gc_from" && fyEl.value.trim() === (fyEl.dataset.autoVal || ""))) {
+                            _syncApply(fyEl, "gc_from", pyEl.value.trim());
+                        }
+                    }
+                    pyEl.dataset.lastSyncVal = pyEl.value.trim();
+                }
+            }
+
+            // Step A: Clear stale auto-filled values whose role changed after a dropdown switch
+            managedTargets.forEach(el => {
+                const prevRole = el.dataset.autoRole || "";
+                const prevAuto = el.dataset.autoVal || "";
+                const exp = expectedRoleMap.get(el);
+                if (prevRole && (!exp || exp.role !== prevRole)) {
+                    if (prevAuto && cleanLatePrefix(el.value) === cleanLatePrefix(prevAuto)) {
+                        el.value = "";
+                        el.dataset.lastSyncVal = "";
+                    }
+                    delete el.dataset.autoRole;
+                    delete el.dataset.autoVal;
+                }
+            });
+
+            // Step B: Propagate values within each role group
+            Object.keys(groups).forEach(role => {
+                const members = groups[role];
+                if (members.length < 2) return;
+                const srcEntry = sourceEl ? members.find(m => m.el === sourceEl && !m.oneWay) : null;
+                if (srcEntry) {
+                    const srcRawVal = sourceEl.value;
+                    const srcRaw = srcRawVal.trim();
+                    const srcClean = cleanLatePrefix(srcRawVal);
+                    const prevSrcClean = cleanLatePrefix(sourceEl.dataset.lastSyncVal || "");
+                    members.forEach(m => {
+                        if (m.el === sourceEl) return;
+                        if (srcClean === "" && srcEntry.noClearPrimary && !m.noClearPrimary) return;
+                        if (!_syncCanOverwrite(m.el, role, prevSrcClean, false)) return;
+                        const nextVal = _syncComputeVal(srcRawVal, m.el.value.trim(), m.stripLate);
+                        if (srcClean === "" && m.el.value.trim() === "") return;
+                        _syncApply(m.el, role, nextVal);
+                    });
+                    sourceEl.dataset.lastSyncVal = srcRawVal;
+                    if (srcClean) {
+                        sourceEl.dataset.userTyped = '1';
+                        sourceEl.dataset.autoRole = role;
+                        sourceEl.dataset.autoVal = srcRaw;
+                    } else {
+                        delete sourceEl.dataset.userTyped;
+                        delete sourceEl.dataset.autoRole;
+                        delete sourceEl.dataset.autoVal;
+                    }
+                } else {
+                    // Structural change (new card / dropdown switch): pull from first non-empty writable member
+                    const srcM = members.find(m => !m.oneWay && cleanLatePrefix(m.el.value) !== "");
+                    if (!srcM) return;
+                    const srcRaw = srcM.el.value.trim();
+                    members.forEach(m => {
+                        if (m.el === srcM.el) return;
+                        if (!_syncCanOverwrite(m.el, role, "", true)) return;
+                        const nextVal = _syncComputeVal(srcRaw, m.el.value.trim(), m.stripLate);
+                        _syncApply(m.el, role, nextVal);
+                    });
+                    srcM.el.dataset.lastSyncVal = srcRaw;
+                    if (!srcM.el.dataset.autoRole) {
+                        srcM.el.dataset.autoRole = role;
+                        srcM.el.dataset.autoVal = srcRaw;
+                    }
+                }
+            });
+        } finally {
+            _inAutoSync = false;
+        }
+    }
 
 
     function checkNocPurpose() {
@@ -3919,6 +4855,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         'rn_for','rn_birthPlaceType','rn_childName','rn_childDob','rn_panchayat','rn_panchayatType','rn_block','rn_blockType','rn_issuerName','rn_issuerType','rn_regNo','rn_regDate','rn_reasonSel','rn_reasonCustom','rn_familyId',
         'bc_for','bc_purpose','bc_holderName','bc_holderDob','bc_panchayat','bc_panchayatType','bc_block','bc_blockType','bc_issuerPlaceType','bc_issuerName','bc_birthAddr','bc_regNo','bc_regDate','bc_proofDoc',
         'iu_parentRole','iu_candidateName',
+        'decMotherName','decExtraFatherName',
         'affHeading'
     ];
     function otFields() {
@@ -4025,6 +4962,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             dobWrapper.style.display = "block";
             ageInput.readOnly = true; ageInput.style.backgroundColor = "#e9ecef";
         }
+        if (typeof updateSpLiveSummary === "function") updateSpLiveSummary();
     }
 
     function togglePobType() {
@@ -4057,17 +4995,47 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         ["p","ot"].forEach(q => { const a = document.getElementById(q+"_po"), b = document.getElementById(q+"_pin"); if(a) a.placeholder = "P.O." + m; if(b) b.placeholder = "PIN Code" + m; });
     }
     function isUnmarriedAff(){ return document.getElementById("affidavitType").value === "Unmarried"; }
+    function isParentApplyingForChild() {
+        const t = document.getElementById("affidavitType").value;
+        if (isBirthChild()) return true;
+        if (t === "OBCParents" || t === "OBCNCLParents") return true;
+        if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
+        if (t === "PanchayatROR" && (val("ror_for") === "son" || val("ror_for") === "daughter")) return true;
+        if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
+        if (t === "SchoolCorr" && (val("sc_for") === "son" || val("sc_for") === "daughter")) return true;
+        if (t === "IshanUday") return true;
+        return false;
+    }
+    function isWifeApplyingForHusband() {
+        const t = document.getElementById("affidavitType").value;
+        if (t === "SurvivalWife") return true;
+        if (t === "Death" && val("decRelation") === "husband") return true;
+        if (t === "PanchayatROR" && val("ror_for") === "husband") return true;
+        if (t === "BirthCorrDigital" && val("bc_for") === "husband") return true;
+        return false;
+    }
+    function isFemaleForcedMarried() {
+        return isParentApplyingForChild() || isWifeApplyingForHusband();
+    }
     function isFemaleUnmarried(){
         return document.getElementById("gender").value === "Female"
-            && !isBirthChild()
+            && !isFemaleForcedMarried()
             && (isUnmarriedAff() || document.getElementById("maritalStatus").value === "Unmarried");
+    }
+    function childNeedsBothParents() {
+        const t = document.getElementById("affidavitType").value;
+        if (isBirthChild()) return true;
+        if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
+        if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
+        if (t === "OBCParents" || t === "OBCNCLParents") return true;
+        return false;
     }
     function spouseRequired(){
         const t = document.getElementById("affidavitType").value;
         if (t === "SurvivalWife") return true;
         if (t === "SurvivalFather" || t === "SurvivalMother") return false;
         if (isUnmarriedAff()) return false;
-        if (isBirthChild()) return true;
+        if (childNeedsBothParents()) return true;
         if (isFemaleUnmarried()) return false;
         if (isNonStudy()) return document.getElementById("gender").value === "Female";
         if (isBirthSelf()) return false;
@@ -4081,11 +5049,48 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (isBirthSelf() || isNonStudy()) return true;
         return document.getElementById("gender").value === "Male";
     }
+    function motherRequired(){
+        return document.getElementById("affidavitType").value === "SurvivalMother";
+    }
+    function onDecGuardianTypeChange() {
+        const gt = val("decGuardianType") || "S/o";
+        const isWo = /^W\/o/i.test(gt);
+        const efWrap = document.getElementById("decExtraFatherWrap");
+        const gInp = document.getElementById("decGuardianName");
+        const mLbl = document.getElementById("decMotherLabel");
+        if (efWrap) efWrap.style.display = isWo ? "" : "none";
+        if (gInp) {
+            gInp.placeholder = isWo ? "স্বামীর নাম (জানা না থাকলে ফাঁকা রাখুন)" : "বাবার নাম (জানা না থাকলে ফাঁকা রাখুন)";
+        }
+        if (mLbl) {
+            mLbl.textContent = isWo
+                ? "Deceased's Mother's Name (ঐচ্ছিক — মৃতার মায়ের নাম)"
+                : "Deceased's Mother's Name (ঐচ্ছিক — মৃত ব্যক্তির মায়ের নাম)";
+        }
+        if (typeof syncRelatedFields === "function") syncRelatedFields(null);
+        saveCustomerDraft();
+        updateProgress();
+    }
+    function onDeathRelChange() {
+        const rel = val("decRelation");
+        const gTypeEl = document.getElementById("decGuardianType");
+        if (gTypeEl) {
+            const hadLate = /\blate\b/i.test(gTypeEl.value);
+            const base = (rel === "mother" || rel === "wife" || rel === "grandmother") ? "W/o"
+                : (rel === "daughter" || rel === "sister") ? "D/o" : "S/o";
+            gTypeEl.value = base + (hadLate ? " Late" : "");
+        }
+        if (rel === "husband" && document.getElementById("gender").value === "Female") {
+            const mSel = document.getElementById("maritalStatus");
+            if (mSel) mSel.value = "Married";
+        }
+        onDecGuardianTypeChange();
+        updateSpouseRequirement();
+    }
     function onGenderSelectChange() {
         const g = document.getElementById("gender").value;
-        const t = document.getElementById("affidavitType").value;
         const mSel = document.getElementById("maritalStatus");
-        if (g === "Female" && t === "SchoolCorr" && val("sc_for") !== "self" && mSel) {
+        if (g === "Female" && isFemaleForcedMarried() && mSel) {
             mSel.value = "Married";
         }
         updateSpouseRequirement();
@@ -4097,21 +5102,24 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const iuSel = document.getElementById("iu_parentRole");
             if (iuSel) iuSel.value = (gender === "Female") ? "mother" : "father";
         }
+        const forcedMarried = isFemaleForcedMarried();
         const mWrap = document.getElementById("maritalStatusWrapper");
         const mSel = document.getElementById("maritalStatus");
         if (mWrap && mSel) {
-            if (gender === "Female" && !isBirthChild()) {
+            if (gender === "Female" && !forcedMarried && !isUnmarriedAff()) {
                 mWrap.style.display = "block";
             } else {
                 mWrap.style.display = "none";
-                if (gender === "Female" && isBirthChild()) mSel.value = "Married";
+                if (isUnmarriedAff()) mSel.value = "Unmarried";
+                else if (gender === "Female" && forcedMarried) mSel.value = "Married";
             }
         }
         const star = ' <span style="color:red;">*</span>';
-        const sp = spouseRequired(), fa = fatherRequired();
-        // Hide spouse field for Non-Study Male OR Unmarried Female
-        if (isUnmarriedAff() && mWrap && mSel) { mWrap.style.display = "none"; mSel.value = "Unmarried"; }
-        if (document.getElementById("affidavitType").value === "SurvivalWife" && mWrap && mSel) { mWrap.style.display = "none"; mSel.value = "Married"; }
+        const t = document.getElementById("affidavitType").value;
+        const sp = spouseRequired(), fa = fatherRequired(), mo = motherRequired();
+        const hideParents = (t === "SurvivalWife");
+        const pRow = document.getElementById("parentsRow");
+        if (pRow) pRow.style.display = hideParents ? "none" : "";
         const hideSpouse = isUnmarriedAff() || (isNonStudy() && gender === "Male") || isFemaleUnmarried();
         document.getElementById("spouseName").parentElement.style.display = hideSpouse ? "none" : "";
         if (hideSpouse) document.getElementById("spouseName").value = "";
@@ -4119,6 +5127,10 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         document.getElementById("spouseName").placeholder = sp ? (gender === "Female" ? "অবশ্যই স্বামীর নাম লিখুন" : "অবশ্যই স্ত্রীর নাম লিখুন") : "স্বামী/স্ত্রীর নাম (ঐচ্ছিক)";
         document.getElementById("fatherLabel").innerHTML = "Father's Name" + (fa ? star : ' (Optional)');
         document.getElementById("fatherName").placeholder = fa ? "বাবার নাম (বাধ্যতামূলক)" : "বাবার নাম (ঐচ্ছিক)";
+        const mLbl = document.getElementById("motherLabel");
+        if (mLbl) mLbl.innerHTML = "Mother's Name" + (mo ? star : ' (Optional)');
+        document.getElementById("motherName").placeholder = mo ? "মায়ের নাম (বাধ্যতামূলক)" : "মায়ের নাম (ঐচ্ছিক)";
+        if (typeof syncRelatedFields === "function") syncRelatedFields(null);
     }
 
     const numToWordsMap = { 0: 'Zero', 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty', 30: 'Thirty', 40: 'Forty', 50: 'Fifty', 60: 'Sixty', 70: 'Seventy', 80: 'Eighty', 90: 'Ninety' };
@@ -4165,6 +5177,17 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         type2.value = (type1 === "Gram Panchayat" || type1 === "ADC Village") ? "R.D. Block" : "Sub-Division";
     }
 
+    function syncSameAddresses() {
+        ['b', 'd'].forEach(prefix => {
+            const chk = document.getElementById(prefix === 'b' ? 'sameAddress' : 'sameAddressDeath');
+            if (!chk || !chk.checked) return;
+            ['vill', 'po', 'ps', 'dist', 'pin'].forEach(field => {
+                const src = document.getElementById('p_' + field);
+                const tgt = document.getElementById(prefix + '_' + field);
+                if (src && tgt) tgt.value = src.value;
+            });
+        });
+    }
     function toggleAddress(prefix) {
         const isSame = document.getElementById(prefix === 'b' ? "sameAddress" : "sameAddressDeath").checked;
         ['vill', 'po', 'ps', 'dist', 'pin'].forEach(field => {
@@ -4179,6 +5202,8 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     }
 
     function collectAffidavit() {
+        document.querySelectorAll('#affForm input[type="text"]').forEach(el => { if (typeof applyCaseFormat === "function") applyCaseFormat(el); });
+        if (typeof syncSameAddresses === "function") syncSameAddresses();
         const affidavitType = document.getElementById("affidavitType").value;
         const appType = document.getElementById("appType").value;
         const pobType = document.getElementById("pobType").value;
@@ -4206,6 +5231,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (affidavitType !== "IshanUday" && (!age || parseInt(age) < 18)) addBad(affidavitType.includes("OBC") ? "age" : "dobDay", "বয়স ১৮+ হতে হবে");
         if (!profession) addBad(document.getElementById("professionSelect").value === "Other" ? "customProfession" : "professionSelect", "পেশা");
         if (fatherRequired() && !father) addBad("fatherName", "বাবার নাম");
+        if (motherRequired() && !mother) addBad("motherName", "মায়ের নাম");
         if (spouseRequired() && !spouse) addBad("spouseName", "স্বামী/স্ত্রীর নাম");
 
         const p_vill = document.getElementById("p_vill").value.trim(); const p_po = document.getElementById("p_po").value.trim();
@@ -4266,7 +5292,6 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             podPrefix = document.getElementById("podPrefix").value.trim();
 
             if (!decName) addBad("decName", "মৃত ব্যক্তির নাম");
-            if (!decGuardianName) addBad("decGuardianName", "মৃত ব্যক্তির অভিভাবকের নাম");
             if (!dodDay || !dodMonth || !dodYear) addBad("dodDay", "মৃত্যুর তারিখ");
             if (!podPrefix) addBad("podPrefix", "মৃত্যুর স্থান");
 
@@ -4300,7 +5325,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         let spPersonsData = "";
         if (affidavitType === "SamePerson") {
             if (!spPersonsValid()) {
-                const spBad = Array.from(document.querySelectorAll('#spPersons input[type="text"]')).find(i => !i.value.trim() && i.offsetParent !== null) || document.querySelector('#spPersons .sp-wrong');
+                const spBad = Array.from(document.querySelectorAll('#spPersons .sp-correct, #spPersons .sp-wrong, #spPersons .sp-doc')).find(i => !i.value.trim() && i.offsetParent !== null) || document.querySelector('#spPersons .sp-wrong');
                 if (spBad) badEls.push({ el: spBad, msg: "Same Person-এর সঠিক ও ভুল নাম/ডকুমেন্ট" });
                 else badEls.push({ el: document.getElementById("samePersonSection"), msg: "Same Person তথ্য" });
             }
@@ -4349,14 +5374,14 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             if (!val('noc_benRel')) addBad('noc_benRel', 'সম্পর্ক');
             if (!nocPurposeVal()) addBad('noc_purposeCustom', 'NOC-এর উদ্দেশ্য');
         } else if (affidavitType === "SchoolCorr") {
-            if (val('sc_for') !== 'self' && !val('sc_studentName')) addBad('sc_studentName', 'শিক্ষার্থীর নাম');
+            if (val('sc_for') !== 'self' && !hasScStudentNameRow() && !val('sc_studentName')) addBad('sc_studentName', 'শিক্ষার্থীর নাম');
             if (!scDocTypeVal()) addBad('sc_docTypeCustom', 'স্কুল ডকুমেন্টের নাম');
             if (!scItemsValid()) {
                 const sb = Array.from(document.querySelectorAll('#scItems input')).find(i => !i.value.trim()) || document.getElementById('schoolCorrSection');
                 badEls.push({ el: sb, msg: 'স্কুল সংশোধনের ভুল ও সঠিক তথ্য (তারিখ DD/MM/YYYY)' });
             }
         } else if (affidavitType === "PanchayatROR") {
-            if (val('ror_for') !== 'self' && !val('ror_memberName')) addBad('ror_memberName', 'সদস্যের সঠিক নাম');
+            if (val('ror_for') !== 'self' && !hasRorMemberNameRow() && !val('ror_memberName')) addBad('ror_memberName', 'সদস্যের সঠিক নাম');
             if (!val('ror_panchayat')) addBad('ror_panchayat', 'পঞ্চায়েতের নাম');
             if (!val('ror_block')) addBad('ror_block', 'ব্লকের নাম');
             if (!rorItemsValid()) {
@@ -4415,14 +5440,18 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
         formattedText += `\n*Name:* ${name}\n*Gender:* ${gender}${gender === "Female" ? " (" + document.getElementById("maritalStatus").value + ")" : ""}\n*Age:* ${age}\n`;
         if(!affidavitType.includes("OBC") && affidavitType !== "IshanUday") formattedText += `*DOB:* ${dobDay}/${dobMonth}/${dobYear}\n`;
-        if (father) formattedText += `*Father:* ${father}\n`;
-        if (mother) formattedText += `*Mother:* ${mother}\n`;
+        if (affidavitType !== "SurvivalWife" && father) formattedText += `*Father:* ${father}\n`;
+        if (affidavitType !== "SurvivalWife" && mother) formattedText += `*Mother:* ${mother}\n`;
         formattedText += `*Religion:* ${religion}\n`;
         if (spouse) formattedText += `*Spouse:* ${spouse}\n`;
         formattedText += `*Profession:* ${profession}\n\n`;
 
         if (affidavitType === "Death") {
-            formattedText += `*-- Death Details --*\n*Relation:* ${decRelation}\n*Deceased Name:* ${decName}\n*Guardian:* ${decGuardianType} ${decGuardianName}\n*DOD:* ${dodDay}/${dodMonth}/${dodYear}\n*Place:* ${podPrefix}\n\n`;
+            const _dRelLines = [];
+            if (decGuardianName) _dRelLines.push(`*Guardian:* ${decGuardianType} ${decGuardianName}`);
+            if (/^W\/o/i.test(decGuardianType) && val('decExtraFatherName')) _dRelLines.push(`*Deceased Father:* ${val('decExtraFatherName')}`);
+            if (val('decMotherName')) _dRelLines.push(`*Deceased Mother:* ${val('decMotherName')}`);
+            formattedText += `*-- Death Details --*\n*Relation:* ${decRelation}\n*Deceased Name:* ${decName}\n${_dRelLines.length ? _dRelLines.join('\n') + '\n' : ''}*DOD:* ${dodDay}/${dodMonth}/${dodYear}\n*Place:* ${podPrefix}\n\n`;
             formattedText += `*Death Address:* Vill: ${d_vill}, ${d_po ? 'PO: ' + d_po + ', ' : ''}PS: ${d_ps}, Dist: ${d_dist}${d_pin ? ", PIN: " + d_pin : ""}\n\n`;
         }
 
@@ -4447,6 +5476,10 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
                 const relLabel = (document.querySelector('#spPersons .sp-rel option[value="' + pr.rel + '"]') || {}).textContent || pr.rel;
                 formattedText += `*Person ${i + 1}:* ${relLabel}\n`;
                 if (pr.rel !== "self") formattedText += `*Status:* ${pr.status === "Yes" ? "Late (মৃত)" : "Alive (জীবিত)"}\n*Correct Name:* ${pr.correct}\n`;
+                if (pr.validDocs || (pr.validOwner && pr.validOwner !== 'same')) {
+                    const vow = (document.querySelector('#spPersons .sp-valid-owner option[value="' + (pr.validOwner || 'same') + '"]') || {}).textContent || pr.validOwner;
+                    formattedText += `*Valid ID Docs:* ${pr.validDocs || 'Valid Identity Documents'} (${vow}${pr.validOwnerName ? ' - ' + pr.validOwnerName : ''})\n`;
+                }
                 pr.rows.forEach((r, j) => {
                     const ow = (document.querySelector('#spPersons .sp-owner option[value="' + (r.owner || 'same') + '"]') || {}).textContent || r.owner;
                     formattedText += `*Wrong Name ${j + 1}:* ${r.wrong}  →  *Document:* ${r.doc} (${ow}${r.ownerName ? " - " + r.ownerName : ""})\n`;
@@ -4491,11 +5524,11 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         } else if (affidavitType === "RentNOC") {
             formattedText += `*-- NOC Details --*\n*Beneficiary:* ${val('noc_benName')} (${val('noc_benRel')})\n*Purpose:* ${nocPurposeVal()}${val('noc_addr') ? '\n*Premises:* ' + val('noc_addr') : ''}\n\n`;
         } else if (affidavitType === "SchoolCorr") {
-            formattedText += `*-- School Correction Details --*\n*For:* ${val('sc_for')}${val('sc_for') !== 'self' ? ' (' + val('sc_studentName') + ')' : ''}\n*Document:* ${scDocTypeVal()}${val('sc_schoolName') ? '\n*School:* ' + val('sc_schoolName') : ''}${val('sc_regNo') ? '\n*Reg No:* ' + val('sc_regNo') : ''}${val('sc_pageNo') ? ', Page: ' + val('sc_pageNo') : ''}${val('sc_slNo') ? ', Sl: ' + val('sc_slNo') : ''}\n`;
+            formattedText += `*-- School Correction Details --*\n*For:* ${val('sc_for')}${val('sc_for') !== 'self' ? ' (' + getEffectiveScStudentName() + ')' : ''}\n*Document:* ${scDocTypeVal()}${val('sc_schoolName') ? '\n*School:* ' + val('sc_schoolName') : ''}${val('sc_regNo') ? '\n*Reg No:* ' + val('sc_regNo') : ''}${val('sc_pageNo') ? ', Page: ' + val('sc_pageNo') : ''}${val('sc_slNo') ? ', Sl: ' + val('sc_slNo') : ''}\n`;
             getScItems().forEach((it, idx) => { formattedText += `*Error ${idx+1} (${it.field}):* ${it.wrong} → ${it.correct}\n`; });
             formattedText += `\n`;
         } else if (affidavitType === "PanchayatROR") {
-            formattedText += `*-- Panchayat ROR Correction --*\n*For:* ${val('ror_for')}${val('ror_for') !== 'self' ? ' (' + val('ror_memberName') + ')' : ''}${val('ror_panchayat') ? '\n*Panchayat:* ' + val('ror_panchayat') + ' ' + val('ror_panchayatType') : ''}${val('ror_block') ? '\n*Block:* ' + val('ror_block') + ' ' + val('ror_blockType') : ''}${val('ror_familyId') ? '\n*Family ID:* ' + val('ror_familyId') : ''}\n`;
+            formattedText += `*-- Panchayat ROR Correction --*\n*For:* ${val('ror_for')}${val('ror_for') !== 'self' ? ' (' + getEffectiveRorMemberName() + ')' : ''}${val('ror_panchayat') ? '\n*Panchayat:* ' + val('ror_panchayat') + ' ' + val('ror_panchayatType') : ''}${val('ror_block') ? '\n*Block:* ' + val('ror_block') + ' ' + val('ror_blockType') : ''}${val('ror_familyId') ? '\n*Family ID:* ' + val('ror_familyId') : ''}\n`;
             getRorItems().forEach((it, idx) => { formattedText += `*Error ${idx+1} (${it.field}):* ${it.wrong} → ${it.correct}${it.correctBn ? ' (' + it.correctBn + ')' : ''}\n`; });
             formattedText += `\n`;
         } else if (affidavitType === "PanchayatRORNew") {
@@ -4525,7 +5558,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const dataObj = {
             muhuriName: _muhuri,
             affidavitType: affidavitType, appType: appType, pobType: pobType, hospitalName: hospitalName,
-            name: name, gender: gender, maritalStatus: document.getElementById("maritalStatus").value, age: age, fatherName: father, motherName: mother, religion: religion, spouseName: spouse,
+            name: name, gender: gender, maritalStatus: document.getElementById("maritalStatus").value, age: age, fatherName: affidavitType === "SurvivalWife" ? "" : father, motherName: affidavitType === "SurvivalWife" ? "" : mother, religion: religion, spouseName: spouse,
             professionSelect: document.getElementById("professionSelect").value, customProfession: profession,
             dobDay: dobDay, dobMonth: dobMonth, dobYear: dobYear,
             childName: childName, childGender: childGender, c_dobDay: c_dobDay, c_dobMonth: c_dobMonth, c_dobYear: c_dobYear,
@@ -4701,12 +5734,23 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     }
 
     document.addEventListener('input', function(e) {
+        if (e.target && e.target.id && e.target.id.indexOf('p_') === 0) syncSameAddresses();
+        if (e.target && e.target.closest('#affForm') && !e.target.closest('.aff-combo') && e.target.tagName === 'INPUT' && (e.target.type === 'text' || e.target.type === 'number')) {
+            if (typeof syncRelatedFields === 'function') syncRelatedFields(e.target);
+        }
         if (e.target && e.target.classList && e.target.classList.contains('field-error')) {
             e.target.classList.remove('field-error');
         }
         updateProgress();
     });
-    document.addEventListener('change', function() { updateProgress(); });
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id && e.target.id.indexOf('p_') === 0) syncSameAddresses();
+        if (e.target && e.target.closest('#affForm') && !e.target.closest('.aff-combo')) {
+            if (e.target.tagName === 'SELECT') { if (typeof syncRelatedFields === 'function') syncRelatedFields(null); }
+            else if (e.target.tagName === 'INPUT') { if (typeof syncRelatedFields === 'function') syncRelatedFields(e.target); }
+        }
+        updateProgress();
+    });
 
     // === Form Progress Bar ===
     function updateProgress() {
@@ -4722,6 +5766,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             if (!t.includes('OBC') && t !== 'IshanUday') chk(val('dobDay') && val('dobMonth') && val('dobYear'));
             if (t !== 'IshanUday') chk(parseInt(val('age')) >= 18);
             if (fatherRequired()) chk(val('fatherName'));
+            if (motherRequired()) chk(val('motherName'));
             if (spouseRequired()) chk(val('spouseName'));
             const prof = document.getElementById('professionSelect').value === 'Other' ? val('customProfession') : document.getElementById('professionSelect').value;
             chk(prof);
@@ -4733,12 +5778,13 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
                 if (app === 'Child') { chk(val('childName')); chk(val('c_dobDay') && val('c_dobMonth') && val('c_dobYear')); }
                 if (t.includes('DigiBirth')) { chk(val('oldRegNo')); chk(val('regDay') && val('regMonth') && val('regYear')); }
             } else if (t === 'Death') {
-                ['decName','decGuardianName','podPrefix','d_vill','d_po','d_ps','d_pin','auth1_name','auth2_name'].forEach(id => chk(val(id)));
+                ['decName','podPrefix','d_vill','d_po','d_ps','d_pin','auth1_name','auth2_name'].forEach(id => chk(val(id)));
                 chk(val('dodDay') && val('dodMonth') && val('dodYear'));
             } else if (t.includes('OBC')) {
                 ['obcCommunity','obcIncomeNum','obcIncomeWords'].forEach(id => chk(val(id)));
                 if (t.includes('Parents')) chk(val('childName'));
             } else if (t === 'SamePerson') {
+                updateSpLiveSummary();
                 chk(spPersonsValid());
             } else if (t === 'OwnershipTransfer') {
                 ['ot_vehicleNo','ot_engineNo','ot_chassisNo','ot_buyerName','ot_buyerRelName','ot_vill','ot_ps','ot_date'].forEach(id => chk(val(id)));
@@ -4765,10 +5811,10 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             } else if (t === 'RentNOC') {
                 chk(val('noc_benName')); chk(val('noc_benRel')); chk(nocPurposeVal());
             } else if (t === 'SchoolCorr') {
-                if (val('sc_for') !== 'self') chk(val('sc_studentName'));
+                if (val('sc_for') !== 'self' && !hasScStudentNameRow()) chk(val('sc_studentName'));
                 chk(scDocTypeVal()); chk(scItemsValid());
             } else if (t === 'PanchayatROR') {
-                if (val('ror_for') !== 'self') chk(val('ror_memberName'));
+                if (val('ror_for') !== 'self' && !hasRorMemberNameRow()) chk(val('ror_memberName'));
                 chk(val('ror_panchayat')); chk(val('ror_block'));
                 chk(rorItemsValid());
             } else if (t === 'PanchayatRORNew') {
@@ -4873,8 +5919,10 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const gStr = val('gender') + (val('gender') === 'Female' && !isBirthChild() ? ' (' + val('maritalStatus') + ')' : '');
             const ageDisp = val('age') ? (val('age') + " বছর · " + gStr) : (t === "IshanUday" ? gStr : "");
             addR("বয়স ও লিঙ্গ", ageDisp, t !== "IshanUday");
-            addR("বাবার নাম", val('fatherName'), fatherRequired());
-            addR("মায়ের নাম", val('motherName'));
+            if (t !== "SurvivalWife") {
+                addR("বাবার নাম", val('fatherName'), fatherRequired());
+                addR("মায়ের নাম", val('motherName'), motherRequired());
+            }
             addR("স্বামী/স্ত্রীর নাম", val('spouseName'), spouseRequired());
             const profDisp = val('professionSelect') === 'Other' ? val('customProfession') : val('professionSelect');
             addR("ধর্ম ও পেশা", profDisp ? (val('religion') + " · " + profDisp) : "", true);
@@ -5031,7 +6079,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     function isDocFieldEl(el) {
         if (!el) return false;
         if (TC_DOC_IDS.has(el.id)) return true;
-        if (el.classList && el.classList.contains('sp-doc')) return true;
+        if (el.classList && (el.classList.contains('sp-doc') || el.classList.contains('sp-valid-docs'))) return true;
         return false;
     }
 
@@ -5039,7 +6087,14 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const s = String(str);
         return s.replace(/[A-Za-z]+/g, function(word, offset) {
             const up = word.toUpperCase();
+            const prevCh = offset > 0 ? s.charAt(offset - 1) : '';
             const nextCh = s.charAt(offset + word.length);
+            // Keep ordinals like 1st, 2nd, 3rd, 12th lowercase
+            if (/\d/.test(prevCh) && (up === 'ST' || up === 'ND' || up === 'RD' || up === 'TH') && !/[A-Za-z0-9]/.test(nextCh)) {
+                return word.toLowerCase();
+            }
+            // Keep alphanumeric ID codes (e.g. AFV0000051, ABCDE1234F) uppercase in document fields
+            if (preserveShortCaps && (/\d/.test(prevCh) || /\d/.test(nextCh))) return up;
             // Keep "St." (e.g. St. Paul School) as St., not ST.
             if (up === 'ST' && nextCh === '.') return 'St';
             if (TC_ACRONYMS.has(up)) return up;
@@ -5069,15 +6124,30 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         return false;
     }
 
+    function normalizeLateInput(s) {
+        const raw = String(s || '');
+        const m = raw.match(/^(\s*)(?:(?:late|l\.\s*t|lt)(?:\.\s*-\s*|\.\s*|\s*-\s*|\s+))+([\s\S]*)$/i);
+        if (!m) return raw;
+        return m[1] + 'Late ' + m[2];
+    }
+    const LATE_NORM_IDS = new Set(['fatherName','motherName','spouseName','decGuardianName','decMotherName','decExtraFatherName','decName','ot_buyerRelName','bc_holderName','ror_memberName']);
+    function isLateNormalizableEl(el) {
+        if (!el) return false;
+        if (LATE_NORM_IDS.has(el.id)) return true;
+        if (el.classList && (el.classList.contains('sv-gname') || el.classList.contains('sv-name') || el.classList.contains('sp-correct') || el.classList.contains('sp-owner-name') || el.classList.contains('sp-valid-owner-name') || el.classList.contains('bc-correct') || el.classList.contains('sc-correct') || el.classList.contains('ror-correct'))) return true;
+        return false;
+    }
     function applyCaseFormat(el) {
         if (shouldSkipTitleCase(el)) return;
         const oldVal = el.value;
         if (!oldVal) return;
-        const newVal = TC_UPPER_IDS.has(el.id) ? oldVal.toUpperCase() : toTitleCase(oldVal, isDocFieldEl(el));
+        let v = isLateNormalizableEl(el) ? normalizeLateInput(oldVal) : oldVal;
+        const newVal = TC_UPPER_IDS.has(el.id) ? v.toUpperCase() : toTitleCase(v, isDocFieldEl(el));
         if (newVal !== oldVal) {
             const start = el.selectionStart, end = el.selectionEnd;
+            const delta = newVal.length - oldVal.length;
             el.value = newVal;
-            try { if (start !== null && end !== null) el.setSelectionRange(start, end); } catch (_) {}
+            try { if (start !== null && end !== null) el.setSelectionRange(Math.max(0, start + delta), Math.max(0, end + delta)); } catch (_) {}
         }
     }
 
@@ -5187,6 +6257,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!state || !state.fields) return false;
         const prevInit = _isInitializing;
         _isInitializing = true;
+        _suspendAutoSync = true;
         const _ahSt = document.getElementById('affHeading'); if (_ahSt) _ahSt.value = (state.fields && state.fields.affHeading === 'JM1st') ? 'JM1st' : 'Notary';
         for (const id in state.fields) {
             const el = document.getElementById(id);
@@ -5204,6 +6275,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (Array.isArray(state.bcItems) && state.bcItems.length) renderBcItems(state.bcItems);
         onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange();
         checkNocPurpose();
+        onDecGuardianTypeChange();
 
         toggleAffidavitType();
         checkProfession();
@@ -5213,6 +6285,9 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
         setMode();
         syncEasyDates();
+        _suspendAutoSync = false;
+        snapshotSyncFields(document.getElementById('affForm'));
+        if (typeof syncRelatedFields === 'function') syncRelatedFields(null);
         _isInitializing = prevInit;
         return true;
     }
@@ -5471,6 +6546,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const _MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
         // Reset #affForm cleanly
+        clearAutoSyncMeta(document.getElementById('affForm'));
         document.querySelectorAll('#affForm input').forEach(inp => {
             if (inp.type === 'checkbox') inp.checked = false;
             else if (inp.id === 'obcCategory') inp.value = 'OBC';
@@ -5503,7 +6579,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         renderScItems();
         renderRorItems();
         renderBcItems();
-        onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); checkNocPurpose();
+        onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); checkNocPurpose(); onDecGuardianTypeChange();
 
         // Copy reusable applicant profile & address
         const setV = (eid, v) => { const el = document.getElementById(eid); if (el && v !== undefined && v !== null) el.value = v; };
