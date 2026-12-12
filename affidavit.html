@@ -1317,6 +1317,305 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
   padding:16px 10px; text-align:center; font-size:12.5px; font-weight:600;
   color:var(--muted, #64748b);
 }
+
+/* Mobile-Friendly Direct Search & Card List Upgrade */
+.aff-combo-direct-wrap { position:relative; margin-top:7px; }
+.aff-combo-direct-wrap input {
+  width:100% !important; min-height:44px; padding:10px 38px 10px 13px !important;
+  font-size:14px !important; border-radius:10px !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:none !important;
+}
+.aff-combo-direct-wrap input:focus {
+  border-color:var(--brand, #1d4ed8) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-direct-wrap .aff-combo-clear {
+  right:8px; min-width:30px; min-height:30px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.aff-combo-meta {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:7px 11px; font-size:11.5px; font-weight:800; color:var(--muted, #64748b);
+  background:var(--surface2, #f8fafc); border-bottom:1px solid var(--line, #e2e8f0);
+}
+.aff-combo-close-mini {
+  background:transparent !important; color:var(--danger, #dc2626) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important; border-radius:7px !important;
+  padding:3px 9px !important; font-size:11px !important; font-weight:800; cursor:pointer;
+  box-shadow:none !important; line-height:1.25;
+}
+.aff-combo-close-mini:hover { background:#fef2f2 !important; border-color:#fca5a5 !important; }
+.aff-combo-list {
+  max-height:320px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:7px; display:flex; flex-direction:column; gap:5px;
+}
+.aff-combo-opt {
+  min-height:46px; padding:9px 11px; margin-bottom:0;
+  border:1px solid var(--line, #e2e8f0); border-radius:10px;
+  background:var(--surface, #fff); align-items:center; gap:10px;
+}
+.aff-combo-opt-icon {
+  width:32px; height:32px; border-radius:8px; flex:none;
+  background:var(--brand-soft, #eff6ff); display:inline-flex;
+  align-items:center; justify-content:center; font-size:16px;
+}
+.aff-combo-opt.selected .aff-combo-opt-icon { background:rgba(255,255,255,.22); }
+.aff-combo-opt-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.aff-combo-opt-en { font-size:13px; font-weight:800; line-height:1.3; }
+.aff-combo-opt-bn { font-size:11.5px; font-weight:600; opacity:.8; line-height:1.3; }
+@media screen and (max-width:700px) {
+  .aff-combo-btn { min-height:46px; padding:10px 12px; font-size:14.5px; }
+  .aff-combo-direct-wrap input { min-height:46px; font-size:16px !important; }
+  .aff-combo-list { max-height:52vh; gap:7px; padding:8px; }
+  .aff-combo-opt { min-height:52px; padding:11px 12px; box-shadow:0 2px 6px rgba(15,23,42,.06) !important; }
+  .aff-combo-opt-en { font-size:13.5px; }
+  .aff-combo-opt-bn { font-size:12px; }
+}
+
+/* Time Input Consistency & Lost Document GD Section */
+input[type="time"] {
+  width:100%; padding:7px 11px; border:1px solid var(--line-strong, #cbd5e1) !important;
+  border-radius:9px !important; font-size:14px; font-family:inherit; font-weight:500;
+  color:var(--ink, #0f172a) !important; background-color:var(--surface2, #f8fafc) !important;
+  outline:none; transition:border-color .18s, box-shadow .18s;
+}
+input[type="time"]:focus {
+  border-color:var(--brand, #1d4ed8) !important; background-color:var(--surface, #fff) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+html.dark input[type="time"] { color-scheme:dark; }
+@media screen and (max-width:700px) { input[type="time"] { font-size:16px; padding:8px 11px; } }
+
+.ld-gd-box {
+  margin-top:12px; padding:12px; border-radius:11px;
+  background:rgba(201,58,69,.05); border:1.5px dashed #e2a5ab;
+}
+.ld-gd-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.ld-gd-head label { margin:0; font-size:12.5px; font-weight:800; color:#991b1b; }
+.ld-yn-pills { display:inline-flex; gap:6px; flex:none; }
+.ld-yn-btn {
+  padding:6px 14px !important; border-radius:999px !important; font-size:12.5px !important;
+  font-weight:800; border:1.5px solid var(--line-strong, #cbd5e1) !important;
+  background:var(--surface, #fff) !important; color:var(--ink2, #334155) !important;
+  cursor:pointer; box-shadow:none !important; line-height:1.25; transform:none !important;
+}
+.ld-yn-btn:hover { border-color:var(--brand, #1d4ed8) !important; color:var(--brand, #1d4ed8) !important; }
+.ld-yn-btn.active {
+  background:var(--brand, #1d4ed8) !important; color:#fff !important;
+  border-color:var(--brand, #1d4ed8) !important;
+}
+html.dark[data-theme="slate"] .ld-yn-btn.active { color:#0f172a !important; }
+.ld-gd-fields { margin-top:12px; padding-top:10px; border-top:1px dashed #e2a5ab; }
+html.dark .ld-gd-box { background:rgba(224,82,94,.08); border-color:#6b2c35; }
+html.dark .ld-gd-head label { color:#fca5a5; }
+html.dark .ld-gd-fields { border-top-color:#6b2c35; }
+
+/* Shop Form Reset Button, Empty Preview State & Confirmation Modal */
+.btn-reset-form-mini {
+  background:#fef2f2 !important; color:#dc2626 !important; border:1.5px solid #fca5a5 !important;
+  border-radius:8px !important; padding:4px 10px !important; font-size:11.5px !important;
+  font-weight:800; cursor:pointer; box-shadow:none !important; white-space:nowrap;
+}
+.btn-reset-form-mini:hover { background:#dc2626 !important; color:#fff !important; border-color:#dc2626 !important; transform:none !important; }
+.form-reset-footer { margin-top:16px; padding-top:12px; border-top:1.5px dashed var(--line, #e2e8f0); }
+.btn-reset-form-full {
+  width:100%; background:#fef2f2 !important; color:#dc2626 !important;
+  border:1.5px solid #f87171 !important; border-radius:10px !important;
+  padding:11px 16px !important; font-size:13.5px !important; font-weight:800;
+  cursor:pointer; box-shadow:none !important; display:inline-flex;
+  align-items:center; justify-content:center; gap:7px;
+}
+.btn-reset-form-full:hover { background:#dc2626 !important; color:#fff !important; border-color:#dc2626 !important; }
+html.dark .btn-reset-form-mini, html.dark .btn-reset-form-full {
+  background:#2b141a !important; color:#fca5a5 !important; border-color:#7f1d1d !important;
+}
+html.dark .btn-reset-form-mini:hover, html.dark .btn-reset-form-full:hover {
+  background:#dc2626 !important; color:#fff !important; border-color:#dc2626 !important;
+}
+#output.is-cleared:empty::after {
+  content:"📄 Form reset. Enter details in the left form to generate a new affidavit.";
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-height:18cm; color:#64748b; font-family:'Inter','Hind Siliguri',sans-serif;
+  font-size:14px; font-weight:600; padding:24px;
+}
+html[lang="bn"] #output.is-cleared:empty::after {
+  content:"📄 ফর্মটি রিসেট করা হয়েছে। নতুন অ্যাফিডেভিট তৈরি করতে বাঁ দিকের ফর্মে তথ্য লিখুন।";
+}
+#resetConfirmModal {
+  display:none; position:fixed; inset:0; z-index:9900;
+  background:rgba(11,23,42,.68); backdrop-filter:blur(4px);
+  align-items:center; justify-content:center; padding:16px;
+}
+#resetConfirmModal.open { display:flex; }
+.rcm-card {
+  width:100%; max-width:410px; background:var(--surface, #fff); color:var(--ink, #0f172a);
+  border-radius:18px; border-top:5px solid #dc2626;
+  box-shadow:0 28px 60px -15px rgba(0,0,0,.55); padding:24px 22px 20px; text-align:center;
+}
+.rcm-icon { font-size:38px; margin-bottom:8px; line-height:1; }
+.rcm-card h3 { margin:0 0 8px; font-size:18px; font-weight:800; color:var(--ink, #0f172a); }
+.rcm-card p { margin:0 0 18px; font-size:13.5px; color:var(--ink2, #475569); line-height:1.55; }
+.rcm-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.rcm-cancel {
+  background:var(--surface2, #f1f5f9) !important; color:var(--ink, #0f172a) !important;
+  border:1.5px solid var(--line-strong, #cbd5e1) !important; padding:10px 14px !important;
+  border-radius:10px !important; font-size:13.5px !important; font-weight:800; cursor:pointer;
+}
+.rcm-confirm {
+  background:#dc2626 !important; color:#fff !important; border:none !important;
+  padding:10px 14px !important; border-radius:10px !important; font-size:13.5px !important;
+  font-weight:800; cursor:pointer;
+}
+.rcm-confirm:hover { background:#b91c1c !important; }
+@media print { #resetConfirmModal, .form-reset-footer { display:none !important; } }
+
+/* === Upgraded Mobile-First Touch-Friendly Affidavit Type Search === */
+body.aff-sheet-open { overflow:hidden !important; touch-action:none; }
+.aff-combo-sheet-hdr { display:none; }
+.aff-combo-btn {
+  min-height:46px; padding:10px 12px; gap:10px;
+}
+.aff-combo-btn-badge {
+  flex:none; display:inline-flex; align-items:center; gap:4px;
+  padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:800;
+  background:var(--brand-soft, #eff6ff); color:var(--brand, #1d4ed8);
+  border:1px solid var(--brand-border, #bfdbfe); white-space:nowrap;
+}
+.aff-combo-direct-wrap { position:relative; margin-top:8px; }
+.aff-combo-direct-wrap .aff-search-ico {
+  position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  font-size:15px; pointer-events:none; opacity:.75;
+}
+.aff-combo-direct-wrap input {
+  width:100% !important; min-height:46px; padding:10px 44px 10px 38px !important;
+  font-size:14.5px !important; border-radius:11px !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:0 2px 6px rgba(15,23,42,.04) !important;
+}
+.aff-combo-direct-wrap input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+.aff-combo-direct-wrap .aff-combo-clear {
+  position:absolute; right:7px; top:50%; transform:translateY(-50%);
+  min-width:34px; min-height:34px; padding:0 !important; border-radius:50% !important;
+  background:var(--surface2, #f1f5f9) !important; color:var(--ink2, #475569) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important;
+  font-size:13px !important; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.aff-combo-direct-wrap .aff-combo-clear:hover {
+  background:#fee2e2 !important; color:#dc2626 !important; border-color:#fca5a5 !important;
+}
+.aff-combo-cats {
+  display:flex; gap:6px; overflow-x:auto; padding:8px 9px;
+  border-bottom:1px solid var(--line, #e2e8f0); background:var(--surface2, #f8fafc);
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.aff-combo-cats::-webkit-scrollbar { display:none; }
+.aff-cat-pill {
+  flex:none; padding:6px 11px !important; border-radius:999px !important;
+  font-size:11.5px !important; font-weight:800; line-height:1.25;
+  background:var(--surface, #fff) !important; color:var(--ink2, #334155) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important; cursor:pointer;
+  box-shadow:none !important; white-space:nowrap; transform:none !important;
+}
+.aff-cat-pill:hover { border-color:var(--brand, #1d4ed8) !important; color:var(--brand, #1d4ed8) !important; }
+.aff-cat-pill.active {
+  background:var(--brand, #1d4ed8) !important; color:#fff !important;
+  border-color:var(--brand, #1d4ed8) !important;
+}
+html.dark[data-theme="slate"] .aff-cat-pill.active { color:#0f172a !important; }
+.aff-combo-opt {
+  min-height:54px; padding:10px 12px; border:1px solid var(--line, #e2e8f0);
+  border-radius:12px; background:var(--surface, #fff); align-items:center; gap:11px;
+  transition:background .12s, border-color .12s, transform .1s;
+}
+.aff-combo-opt:active { transform:scale(.985) !important; }
+.aff-combo-opt-icon {
+  width:36px; height:36px; border-radius:10px; flex:none;
+  background:var(--brand-soft, #eff6ff); display:inline-flex;
+  align-items:center; justify-content:center; font-size:18px;
+}
+.aff-combo-opt.selected {
+  border-color:var(--brand, #1d4ed8); box-shadow:0 4px 12px -6px var(--brand-glow, rgba(29,78,216,.35)) !important;
+}
+.aff-combo-opt.selected .aff-combo-opt-icon { background:rgba(255,255,255,.22); }
+.aff-combo-opt-en { font-size:13.5px; font-weight:800; line-height:1.3; }
+.aff-combo-opt-bn { font-size:12px; font-weight:600; opacity:.84; line-height:1.3; }
+.aff-combo-sel-tag {
+  flex:none; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px;
+  background:rgba(255,255,255,.22); color:inherit; white-space:nowrap;
+}
+.aff-combo-empty {
+  padding:24px 14px; text-align:center; display:flex; flex-direction:column;
+  align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--muted, #64748b);
+}
+.aff-empty-clear-btn {
+  background:var(--brand-soft, #eff6ff) !important; color:var(--brand, #1d4ed8) !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important; border-radius:999px !important;
+  padding:7px 16px !important; font-size:12.5px !important; font-weight:800; cursor:pointer;
+}
+
+/* Full-Screen Touch-Friendly Search Sheet on Mobile & Small Tablets */
+@media screen and (max-width:768px) {
+  .aff-combo.open {
+    position:fixed !important; inset:0 !important; z-index:9950 !important;
+    width:100vw !important; height:100vh !important; height:100dvh !important;
+    background:var(--surface, #fff) !important;
+    display:flex !important; flex-direction:column !important;
+    padding:0 !important; margin:0 !important; overflow:hidden !important;
+  }
+  .aff-combo.open .aff-combo-btn { display:none !important; }
+  .aff-combo.open .aff-combo-sheet-hdr {
+    display:flex !important; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; background:var(--hero-grad, linear-gradient(125deg,#0b132b,#1d4ed8));
+    color:#fff; flex:none;
+  }
+  .aff-combo-sheet-title { font-size:15px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:7px; }
+  .aff-combo-sheet-close {
+    background:rgba(255,255,255,.18) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.32) !important; border-radius:999px !important;
+    padding:6px 13px !important; font-size:12.5px !important; font-weight:800;
+    min-height:34px; cursor:pointer; box-shadow:none !important;
+  }
+  .aff-combo.open .aff-combo-direct-wrap {
+    margin:0 !important; padding:10px 12px !important; flex:none;
+    background:var(--surface2, #f8fafc); border-bottom:1px solid var(--line, #e2e8f0);
+  }
+  .aff-combo.open .aff-combo-direct-wrap .aff-search-ico { left:24px; }
+  .aff-combo.open .aff-combo-direct-wrap .aff-combo-clear { right:19px; min-width:36px; min-height:36px; }
+  .aff-combo.open .aff-combo-direct-wrap input {
+    min-height:48px !important; font-size:16px !important;
+    padding:11px 46px 11px 40px !important; border-radius:12px !important;
+  }
+  .aff-combo.open .aff-combo-panel {
+    position:static !important; display:flex !important; flex-direction:column !important;
+    flex:1 1 auto !important; min-height:0 !important; border:none !important;
+    border-radius:0 !important; box-shadow:none !important; background:var(--bg, #f4f6fa) !important;
+  }
+  .aff-combo.open .aff-combo-cats { padding:9px 12px; gap:7px; flex:none; }
+  .aff-combo.open .aff-cat-pill { padding:8px 13px !important; font-size:12.5px !important; min-height:36px; }
+  .aff-combo.open .aff-combo-meta { padding:8px 14px; font-size:12px; flex:none; }
+  .aff-combo.open .aff-combo-meta .aff-combo-close-mini { display:none !important; }
+  .aff-combo.open .aff-combo-list {
+    flex:1 1 auto !important; max-height:none !important; min-height:0 !important;
+    padding:10px 12px 28px !important; gap:9px !important;
+    overscroll-behavior:contain;
+  }
+  .aff-combo.open .aff-combo-opt {
+    min-height:60px !important; padding:12px 13px !important; border-radius:14px !important;
+    box-shadow:0 2px 8px rgba(15,23,42,.06) !important;
+  }
+  .aff-combo.open .aff-combo-opt-icon { width:40px; height:40px; font-size:20px; border-radius:11px; }
+  .aff-combo.open .aff-combo-opt-en { font-size:14.5px; }
+  .aff-combo.open .aff-combo-opt-bn { font-size:12.5px; }
+}
+html.dark .aff-combo-direct-wrap .aff-combo-clear { background:#1e293b !important; color:#cbd5e1 !important; border-color:#334155 !important; }
+html.dark .aff-combo-opt { background:var(--surface, #101726); border-color:var(--line, #1f2c42); }
+html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !important; }
 @media print { .aff-combo { display:none !important; } }
 </style>
 </head>
@@ -1349,6 +1648,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         <div class="panel-top-bar">
             <span class="panel-top-title">📝 Form &amp; Details</span>
             <div class="panel-top-actions">
+                <button type="button" class="btn-reset-form-mini" id="btnResetFormTop" onclick="openResetConfirmModal()" title="ফর্মের সব তথ্য ও প্রিভিউ মুছে নতুন করে শুরু করুন">↺ Reset Form</button>
                 <button type="button" class="btn-panel-wide-mini" id="btnToggleFormWide" onclick="toggleLeftFormWide()" title="ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন">↔ চওড়া</button>
                 <button type="button" class="btn-panel-hide-mini" onclick="toggleSidePanel('left')" title="বা দিকের ফর্ম হাইড করুন">◀ Hide</button>
             </div>
@@ -1373,14 +1673,24 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             </div>
             <label>Affidavit Type <span style="color:red;">*</span></label>
             <div class="aff-combo" id="affSearchCombo">
+                <div class="aff-combo-sheet-hdr">
+                    <span class="aff-combo-sheet-title" id="affSheetTitle">🔍 Select Affidavit Type</span>
+                    <button type="button" class="aff-combo-sheet-close" id="affSheetCloseBtn" onclick="closeAffCombo()">✕ Close</button>
+                </div>
                 <button type="button" class="aff-combo-btn" id="affComboBtn" onclick="toggleAffCombo()" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="aff-combo-btn-text" id="affComboText">New Birth Certificate</span>
-                    <span class="aff-combo-btn-caret">🔍 <span class="aff-combo-caret-arrow">▾</span></span>
+                    <span class="aff-combo-btn-text" id="affComboText">👶 New Birth Certificate</span>
+                    <span class="aff-combo-btn-badge" id="affComboChangeLbl">Change <span class="aff-combo-caret-arrow">▾</span></span>
                 </button>
+                <div class="aff-combo-direct-wrap">
+                    <span class="aff-search-ico" aria-hidden="true">🔍</span>
+                    <input type="search" id="affComboInput" autocomplete="off" enterkeyhint="search" placeholder="Search affidavit (e.g. Birth, Lost, Same Person, OBC, ROR...)" onfocus="openAffCombo(true)" oninput="onAffComboSearchInput(this.value)" onkeydown="onAffComboKey(event)">
+                    <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search" title="Clear Search">✕</button>
+                </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
-                    <div class="aff-combo-search-wrap">
-                        <input type="search" id="affComboInput" autocomplete="off" placeholder="🔍 Search affidavit (e.g. Birth, OBC, ROR, Vehicle...)" oninput="renderAffComboList(this.value)" onkeydown="onAffComboKey(event)">
-                        <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search">✕</button>
+                    <div class="aff-combo-cats" id="affComboCats" role="tablist" aria-label="Affidavit Categories"></div>
+                    <div class="aff-combo-meta">
+                        <span id="affComboCount">All 24 affidavit types</span>
+                        <button type="button" class="aff-combo-close-mini" id="affComboCloseMini" onclick="closeAffCombo()">✕ Close</button>
                     </div>
                     <div class="aff-combo-list" id="affComboList"></div>
                 </div>
@@ -1847,18 +2157,51 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         </div>
     </fieldset>
     <fieldset id="lostDocSection" style="display:none;">
-        <legend>Lost Document Details (হারানো ডকুমেন্টের তথ্য)</legend>
+        <legend>Lost Document &amp; Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)</legend>
         <div class="grid-2 form-group">
-            <div><label>Document Name (হারানো ডকুমেন্টের নাম) <span style="color:red;">*</span></label><input type="text" id="ld_docName" placeholder="e.g. PAN Card / Aadhaar / Marksheet"></div>
-            <div><label>Document / Roll / Reg No. (ঐচ্ছিক)</label><input type="text" id="ld_docNo" placeholder="e.g. ABCDE1234F"></div>
+            <div><label>Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ) <span style="color:red;">*</span></label><input type="text" id="ld_docName" placeholder="e.g. PAN Card / Aadhaar / Voter ID / Marksheet"></div>
+            <div><label>Document Number (If Available — ঐচ্ছিক)</label><input type="text" id="ld_docNo" placeholder="e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)"></div>
         </div>
         <div class="grid-2 form-group">
-            <div><label>Approx. Date of Loss (হারানোর তারিখ) <span style="color:red;">*</span></label><input type="date" id="ld_date" min="1900-01-01" max="2099-12-31"></div>
-            <div><label>Place of Loss (কোথায় হারিয়েছে) <span style="color:red;">*</span></label><input type="text" id="ld_place" placeholder="e.g. Sonamura Market"></div>
+            <div><label>Date of Loss (হারানোর তারিখ) <span style="color:red;">*</span></label><input type="date" id="ld_date" min="1900-01-01" max="2099-12-31"></div>
+            <div><label>Place of Loss (কোথায় হারিয়েছে) <span style="color:red;">*</span></label><input type="text" id="ld_place" placeholder="e.g. Sonamura Market / en route from Melaghar to Sonamura"></div>
         </div>
-        <div class="grid-2 form-group">
-            <div><label>GD / Missing Diary No. (ঐচ্ছিক)</label><input type="text" id="ld_gdNo" placeholder="e.g. GDE No. 124/2026"></div>
-            <div><label>Police Station for GD (ঐচ্ছিক)</label><input type="text" id="ld_gdPs" placeholder="e.g. Sonamura"></div>
+        <div class="form-group">
+            <label>Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)</label>
+            <textarea id="ld_circumstances" rows="2" placeholder="e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)"></textarea>
+        </div>
+        <div class="ld-gd-box">
+            <div class="ld-gd-head">
+                <label>🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)</label>
+                <div class="ld-yn-pills" role="group" aria-label="GD Entry Lodged">
+                    <button type="button" class="ld-yn-btn active" id="btnLdGdNo" onclick="setLdGdDone('No')">No (না)</button>
+                    <button type="button" class="ld-yn-btn" id="btnLdGdYes" onclick="setLdGdDone('Yes')">Yes (হ্যাঁ)</button>
+                </div>
+                <select id="ld_gdDone" onchange="onLdGdDoneChange()" style="display:none;">
+                    <option value="No" selected>No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+            <div id="ldGdFieldsWrap" class="ld-gd-fields" style="display:none;">
+                <div class="grid-2 form-group">
+                    <div><label>Name of Police Station (থানার নাম)</label><input type="text" id="ld_gdPs" placeholder="e.g. Sonamura Police Station"></div>
+                    <div><label>Police Station Address / District (থানার ঠিকানা / জেলা)</label><input type="text" id="ld_gdPsAddr" placeholder="e.g. Sonamura, Dist. Sepahijala, Tripura"></div>
+                </div>
+                <div class="grid-2 form-group">
+                    <div><label>GD Entry No. (জিডি এন্ট্রি নম্বর)</label><input type="text" id="ld_gdNo" placeholder="e.g. GDE No. 124/2026"></div>
+                    <div><label>GD Entry Date (জিডি করার তারিখ)</label><input type="date" id="ld_gdDate" min="1900-01-01" max="2099-12-31"></div>
+                </div>
+                <div class="grid-2 form-group">
+                    <div><label>GD Entry Time (Optional — জিডি করার সময়)</label><input type="time" id="ld_gdTime"></div>
+                    <div>
+                        <label>GD Entry Copy Available? (GD কপি আছে কি?)</label>
+                        <select id="ld_gdCopy" onchange="onLdGdCopyChange()">
+                            <option value="No" selected>No (না)</option>
+                            <option value="Yes">Yes (হ্যাঁ)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
         </div>
     </fieldset>
 
@@ -2339,6 +2682,9 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
                 <input type="number" id="signYear" placeholder="Year" style="flex: 1;">
             </div>
         </div>
+        <div class="form-reset-footer">
+            <button type="button" class="btn-reset-form-full" id="btnResetFormBottom" onclick="openResetConfirmModal()">↺ Reset Form</button>
+        </div>
         </div><!-- /affForm -->
 
         </div>
@@ -2518,7 +2864,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         el.dataset.bnPh = bn;
         el.placeholder = L(en, bn);
     }
-    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","New Birth Certificate (জন্ম)":"New Birth Certificate","Digital Birth Certificate (ডিজিটাল জন্ম)":"Digital Birth Certificate","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","New Death Certificate (মৃত্যু)":"New Death Certificate","Non-Study Affidavit (নন-স্টাডি)":"Non-Study Affidavit","Central OBC (সেন্ট্রাল ওবিসি)":"Central OBC","OBC Non-Creamy Layer (এনসিএল)":"OBC Non-Creamy Layer (NCL)","Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"Same Person Affidavit","Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","Lost Document Affidavit (হারানো ডকুমেন্ট)":"Lost Document Affidavit","Gap Certificate (পড়াশোনার বিরতি)":"Gap Certificate","Address Proof / Residence (ঠিকানার প্রমাণ)":"Address Proof / Residence","Income Affidavit - General (সাধারণ আয়)":"Income Affidavit - General","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","Name Change Affidavit (নাম পরিবর্তন)":"Name Change Affidavit","Unmarried / Single Status (অবিবাহিত সনদ)":"Unmarried / Single Status","Unemployment Affidavit (বেকারত্ব সনদ)":"Unemployment Affidavit","Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"Character / No Criminal Case","Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate (Legal Heirs)","NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"NOC Affidavit (Business / Meter / Address)","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship (Annexure-IV)","Survival Certificate - For Father (বাবার জন্য)":"Survival Certificate - For Father","Survival Certificate - For Mother (মায়ের জন্য)":"Survival Certificate - For Mother","Survival Certificate - Wife Applicant (স্বামীর জন্য)":"Survival Certificate - For Husband (Wife Applicant)","New Birth (জন্ম)":"New Birth","Digital Birth (ডিজিটাল জন্ম)":"Digital Birth","Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"Birth Corr & Digital","New Death (মৃত্যু)":"New Death","Non-Study (নন-স্টাডি)":"Non-Study","Central OBC (ওবিসি)":"Central OBC","OBC NCL (এনসিএল)":"OBC NCL","Same Person (এক ও অভিন্ন)":"Same Person","Ownership Transfer (গাড়ি)":"Ownership Transfer","Lost Document (হারানো ডকুমেন্ট)":"Lost Document","Gap Certificate (শিক্ষা বিরতি)":"Gap Certificate","Address Proof (ঠিকানার প্রমাণ)":"Address Proof","Income General (সাধারণ আয়)":"Income General","DOB Correction (জন্মতারিখ)":"DOB Correction","Name Change (নাম পরিবর্তন)":"Name Change","Unmarried (অবিবাহিত)":"Unmarried","Unemployment (বেকারত্ব)":"Unemployment","Character / Job (চাকরি ও চরিত্র)":"Character / Job","Survival Certificate (সারভাইভাল)":"Survival Certificate","NOC Affidavit (অনাপত্তি পত্র)":"NOC Affidavit","School Correction (স্কুল সংশোধন)":"School Correction","Panchayat ROR (পঞ্চায়েত ROR)":"Panchayat ROR","Panchayat ROR New Name (ROR-এ নতুন নাম)":"Panchayat ROR New Name","Ishan Uday Scholarship (ঈশান উদয়)":"Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *","Relative of Deceased (Optional — জানা না থাকলে ফাঁকা রাখুন)":"Relative of Deceased (Optional)","Deceased's Father's Name (Optional — মৃতার বাবার নাম)":"Deceased's Father's Name (Optional)","Deceased's Mother's Name (Optional — মৃত ব্যক্তির মায়ের নাম)":"Deceased's Mother's Name (Optional)","সঠিক নাম কোন ডকুমেন্টে আছে? / Valid Identity Documents (ঐচ্ছিক)":"Correct Name in Which Document? / Valid Identity Documents (Optional)","আমাদের ডকুমেন্ট (Our Documents)":"Our Documents","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)":"Document Holder's Name (Optional)","যেমন: Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (ঐচ্ছিক)":"e.g. Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (Optional)","১-ক্লিকে সাধারণ কেস বেছে নিন (Quick Presets)":"1-Click Common Cases (Quick Presets)","👤 নিজের নাম ভুল":"👤 My Name Wrong","👨 বাবার নাম (আমার কাগজে)":"👨 Father's Name (in My Docs)","👩 মায়ের নাম (আমার কাগজে)":"👩 Mother's Name (in My Docs)","💑 স্বামী/স্ত্রীর নাম":"💑 Spouse's Name","👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)":"👫 2 Persons: Self & Spouse (Child's Docs)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)":"👨‍🦳 2 Persons: Father & Grandfather (Father's Docs)","সঠিক নাম কার কাগজে?":"Correct in whose docs?","ভুল কার কাগজে?":"Wrong in whose docs?","তাঁর নিজের":"Their Own","আমার নিজের":"My Own","আমার কাগজে":"My Docs","বাবার কাগজে":"Father's Docs","আমাদের কাগজে":"Our Docs","অন্যের ▾":"Other ▾","➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)":"➕ Add Valid Identity Documents / Card No. (Optional)","ভুল নাম (কাগজে যেভাবে লেখা আছে) *":"Wrong Name (as written in document) *","ডকুমেন্টের নাম লিখুন বা নিচ থেকে ক্লিক করুন *":"Type document name or click a chip below *","(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)":"(Click multiple chips to select several docs — click again to unselect)","নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *":"Click 1 or more document chips below (or type) *","➕ আরেকটি ভুল নাম / ডকুমেন্ট":"➕ Add Wrong Name / Doc","➕ একই ভুল নাম (অন্যের কাগজে)":"➕ Same Wrong Name (Other's Doc)","একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন":"Click if the same wrong name is in another person's document"};
+    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","New Birth Certificate (জন্ম)":"New Birth Certificate","Digital Birth Certificate (ডিজিটাল জন্ম)":"Digital Birth Certificate","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","New Death Certificate (মৃত্যু)":"New Death Certificate","Non-Study Affidavit (নন-স্টাডি)":"Non-Study Affidavit","Central OBC (সেন্ট্রাল ওবিসি)":"Central OBC","OBC Non-Creamy Layer (এনসিএল)":"OBC Non-Creamy Layer (NCL)","Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"Same Person Affidavit","Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","Lost Document Affidavit (হারানো ডকুমেন্ট)":"Lost Document Affidavit","Gap Certificate (পড়াশোনার বিরতি)":"Gap Certificate","Address Proof / Residence (ঠিকানার প্রমাণ)":"Address Proof / Residence","Income Affidavit - General (সাধারণ আয়)":"Income Affidavit - General","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","Name Change Affidavit (নাম পরিবর্তন)":"Name Change Affidavit","Unmarried / Single Status (অবিবাহিত সনদ)":"Unmarried / Single Status","Unemployment Affidavit (বেকারত্ব সনদ)":"Unemployment Affidavit","Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"Character / No Criminal Case","Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate (Legal Heirs)","NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"NOC Affidavit (Business / Meter / Address)","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship (Annexure-IV)","Survival Certificate - For Father (বাবার জন্য)":"Survival Certificate - For Father","Survival Certificate - For Mother (মায়ের জন্য)":"Survival Certificate - For Mother","Survival Certificate - Wife Applicant (স্বামীর জন্য)":"Survival Certificate - For Husband (Wife Applicant)","New Birth (জন্ম)":"New Birth","Digital Birth (ডিজিটাল জন্ম)":"Digital Birth","Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"Birth Corr & Digital","New Death (মৃত্যু)":"New Death","Non-Study (নন-স্টাডি)":"Non-Study","Central OBC (ওবিসি)":"Central OBC","OBC NCL (এনসিএল)":"OBC NCL","Same Person (এক ও অভিন্ন)":"Same Person","Ownership Transfer (গাড়ি)":"Ownership Transfer","Lost Document (হারানো ডকুমেন্ট)":"Lost Document","Gap Certificate (শিক্ষা বিরতি)":"Gap Certificate","Address Proof (ঠিকানার প্রমাণ)":"Address Proof","Income General (সাধারণ আয়)":"Income General","DOB Correction (জন্মতারিখ)":"DOB Correction","Name Change (নাম পরিবর্তন)":"Name Change","Unmarried (অবিবাহিত)":"Unmarried","Unemployment (বেকারত্ব)":"Unemployment","Character / Job (চাকরি ও চরিত্র)":"Character / Job","Survival Certificate (সারভাইভাল)":"Survival Certificate","NOC Affidavit (অনাপত্তি পত্র)":"NOC Affidavit","School Correction (স্কুল সংশোধন)":"School Correction","Panchayat ROR (পঞ্চায়েত ROR)":"Panchayat ROR","Panchayat ROR New Name (ROR-এ নতুন নাম)":"Panchayat ROR New Name","Ishan Uday Scholarship (ঈশান উদয়)":"Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *","Relative of Deceased (Optional — জানা না থাকলে ফাঁকা রাখুন)":"Relative of Deceased (Optional)","Deceased's Father's Name (Optional — মৃতার বাবার নাম)":"Deceased's Father's Name (Optional)","Deceased's Mother's Name (Optional — মৃত ব্যক্তির মায়ের নাম)":"Deceased's Mother's Name (Optional)","সঠিক নাম কোন ডকুমেন্টে আছে? / Valid Identity Documents (ঐচ্ছিক)":"Correct Name in Which Document? / Valid Identity Documents (Optional)","আমাদের ডকুমেন্ট (Our Documents)":"Our Documents","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)":"Document Holder's Name (Optional)","যেমন: Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (ঐচ্ছিক)":"e.g. Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (Optional)","১-ক্লিকে সাধারণ কেস বেছে নিন (Quick Presets)":"1-Click Common Cases (Quick Presets)","👤 নিজের নাম ভুল":"👤 My Name Wrong","👨 বাবার নাম (আমার কাগজে)":"👨 Father's Name (in My Docs)","👩 মায়ের নাম (আমার কাগজে)":"👩 Mother's Name (in My Docs)","💑 স্বামী/স্ত্রীর নাম":"💑 Spouse's Name","👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)":"👫 2 Persons: Self & Spouse (Child's Docs)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)":"👨‍🦳 2 Persons: Father & Grandfather (Father's Docs)","সঠিক নাম কার কাগজে?":"Correct in whose docs?","ভুল কার কাগজে?":"Wrong in whose docs?","তাঁর নিজের":"Their Own","আমার নিজের":"My Own","আমার কাগজে":"My Docs","বাবার কাগজে":"Father's Docs","আমাদের কাগজে":"Our Docs","অন্যের ▾":"Other ▾","➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)":"➕ Add Valid Identity Documents / Card No. (Optional)","ভুল নাম (কাগজে যেভাবে লেখা আছে) *":"Wrong Name (as written in document) *","ডকুমেন্টের নাম লিখুন বা নিচ থেকে ক্লিক করুন *":"Type document name or click a chip below *","(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)":"(Click multiple chips to select several docs — click again to unselect)","নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *":"Click 1 or more document chips below (or type) *","➕ আরেকটি ভুল নাম / ডকুমেন্ট":"➕ Add Wrong Name / Doc","➕ একই ভুল নাম (অন্যের কাগজে)":"➕ Same Wrong Name (Other's Doc)","একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন":"Click if the same wrong name is in another person's document","ফর্মের সব তথ্য ও প্রিভিউ মুছে নতুন করে শুরু করুন":"Clear all form data & preview to start fresh","ফর্ম রিসেট করবেন? (Reset Form)":"Reset Form?","ফর্মের সমস্ত ইনপুট, নির্বাচিত Affidavit Type এবং তৈরি হওয়া প্রিভিউ সম্পূর্ণ মুছে নতুন অবস্থায় ফিরে যাবে। আপনি কি নিশ্চিত?":"All form inputs, selected Affidavit Type, and the generated preview will be cleared. Are you sure?","বাতিল করুন (Cancel)":"Cancel","Lost Document & Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)":"Lost Document & Police GD Details","Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ)":"Lost Document Name / Type","Document Number (If Available — ঐচ্ছিক)":"Document Number (If Available)","e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)":"e.g. ABCDE1234F (Leave blank if unavailable)","Date of Loss (হারানোর তারিখ)":"Date of Loss","Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)":"Circumstances of Loss (Optional)","e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)":"e.g. accidentally slipped from my bag while travelling (Leave blank to omit)","🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)":"🚓 Police GD (General Diary) Lodged? (Optional)","No (না)":"No","Yes (হ্যাঁ)":"Yes","Name of Police Station (থানার নাম)":"Name of Police Station","Police Station Address / District (থানার ঠিকানা / জেলা)":"Police Station Address / District","GD Entry No. (জিডি এন্ট্রি নম্বর)":"GD Entry No.","GD Entry Date (জিডি করার তারিখ)":"GD Entry Date","GD Entry Time (Optional — জিডি করার সময়)":"GD Entry Time (Optional)","GD Entry Copy Available? (GD কপি আছে কি?)":"GD Entry Copy Available?"};
 
     function applyLangToNode(root) {
         if (!root) return;
@@ -2663,6 +3009,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         onRnBirthTypeChange();
         checkRnReason();
         checkNocPurpose();
+        onLdGdDoneChange();
         onDecGuardianTypeChange();
         // Affidavit selects
         const _now = new Date();
@@ -4867,6 +5214,175 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!sel) return '';
         return sel.value === 'Other' ? val('noc_purposeCustom') : sel.value;
     }
+    function setLdGdDone(v) {
+        const sel = document.getElementById('ld_gdDone');
+        if (sel) sel.value = (v === 'Yes') ? 'Yes' : 'No';
+        onLdGdDoneChange();
+    }
+    function onLdGdDoneChange() {
+        const sel = document.getElementById('ld_gdDone');
+        const isYes = sel && sel.value === 'Yes';
+        const wrap = document.getElementById('ldGdFieldsWrap');
+        if (wrap) wrap.style.display = isYes ? 'block' : 'none';
+        const bY = document.getElementById('btnLdGdYes');
+        const bN = document.getElementById('btnLdGdNo');
+        if (bY) bY.classList.toggle('active', isYes);
+        if (bN) bN.classList.toggle('active', !isYes);
+        if (typeof refresh === 'function') refresh();
+        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
+        if (typeof updateProgress === 'function') updateProgress();
+    }
+    function onLdGdCopyChange() {
+        if (typeof refresh === 'function') refresh();
+        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
+        if (typeof updateProgress === 'function') updateProgress();
+    }
+    function fmtTime12(t) {
+        const m = /^(\d{2}):(\d{2})$/.exec(String(t || '').trim());
+        if (!m) return '';
+        let h = parseInt(m[1], 10);
+        const min = m[2];
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h < 10 ? '0' + h : h}:${min} ${ap}`;
+    }
+
+    function openResetConfirmModal() {
+        const m = document.getElementById('resetConfirmModal');
+        if (m) m.classList.add('open');
+        else if (confirm(L('Are you sure you want to reset the entire form and preview?', 'আপনি কি সম্পূর্ণ ফর্ম ও প্রিভিউ রিসেট করতে চান?'))) executeResetAffidavitForm();
+    }
+    function closeResetConfirmModal() {
+        const m = document.getElementById('resetConfirmModal');
+        if (m) m.classList.remove('open');
+    }
+    function executeResetAffidavitForm() {
+        closeResetConfirmModal();
+        const _now = new Date();
+        const _MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        _suspendAutoSync = true;
+        try {
+            unlockAddressCopyFields();
+            clearAutoSyncMeta(document.getElementById('affForm'));
+            document.querySelectorAll('#affForm input, #affForm textarea').forEach(el => {
+                if (el.type === 'checkbox') {
+                    el.checked = (el.id === 'bc_sameAddr');
+                } else if (el.id === 'obcCategory') {
+                    el.value = 'OBC';
+                } else if (el.id === 'podPrefix') {
+                    el.value = 'my own residence';
+                } else if (el.id === 'signYear') {
+                    el.value = _now.getFullYear();
+                } else {
+                    el.value = '';
+                }
+            });
+            const defaults = {
+                affHeading: 'Notary',
+                affidavitType: 'Birth',
+                appType: 'Self',
+                gender: 'Male',
+                maritalStatus: 'Unmarried',
+                religion: 'Muslim',
+                professionSelect: 'Student',
+                p_dist: 'Sepahijala', b_dist: 'Sepahijala', d_dist: 'Sepahijala', ot_dist: 'Sepahijala',
+                dobDay: '', dobMonth: '', dobYear: '',
+                c_dobDay: '', c_dobMonth: '', c_dobYear: '',
+                dodDay: '', dodMonth: '', dodYear: '',
+                regDay: '', regMonth: '', regYear: '',
+                pobType: 'Home',
+                childGender: 'Son',
+                decRelation: 'father',
+                decGuardianType: 'S/o',
+                ot_buyerRelType: 'S/o',
+                ld_gdDone: 'No',
+                ld_gdCopy: 'No',
+                ap_resType: 'Permanent Resident',
+                fj_type: 'both',
+                sv_authority: 'Pradhan',
+                noc_purposeSel: 'Trade License & Business Registration',
+                sc_for: 'self',
+                sc_docType: 'School Certificate',
+                ror_for: 'self',
+                ror_panchayatType: 'Gram Panchayat',
+                ror_blockType: 'R.D. Block',
+                rn_for: 'self',
+                rn_birthPlaceType: 'Hospital',
+                rn_panchayatType: 'Gram Panchayat',
+                rn_blockType: 'R.D. Block',
+                rn_issuerType: 'Gram Panchayat',
+                rn_reasonSel: 'inadvertence and oversight',
+                bc_for: 'self',
+                bc_purpose: 'both',
+                bc_issuerPlaceType: 'Home',
+                bc_panchayatType: 'G.P.',
+                bc_blockType: 'R.D. Block',
+                iu_parentRole: 'father',
+                auth1_type: 'Gram Panchayat',
+                auth2_type: 'R.D. Block',
+                signMonth: _MONTHS[_now.getMonth()]
+            };
+            Object.keys(defaults).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = defaults[id];
+            });
+            const rnIss = document.getElementById('rn_issuerName');
+            if (rnIss) { rnIss.readOnly = false; rnIss.style.backgroundColor = ''; }
+            const rnIssT = document.getElementById('rn_issuerType');
+            if (rnIssT) rnIssT.disabled = false;
+            const sm = document.getElementById('shopMuhuriName');
+            if (sm) sm.value = '';
+            const imp = document.getElementById('importBox');
+            if (imp) imp.value = '';
+            const clrBtn = document.getElementById('affComboClear');
+            if (clrBtn) clrBtn.classList.add('hidden');
+            closeAffCombo();
+
+            renderSpPersons();
+            document.querySelectorAll('#samePersonSection .sp-preset-btn.active').forEach(b => b.classList.remove('active'));
+            renderSvDeceased(svDefaultDeceased('SurvivalFather'));
+            renderSvHeirs();
+            _svLastPreset = '';
+            renderScItems();
+            renderRorItems();
+            renderBcItems();
+            if (typeof clearActiveSheetSelection === 'function') clearActiveSheetSelection();
+
+            onLdGdDoneChange();
+            onScForChange(); checkScDocType();
+            onRorForChange();
+            onRnForChange(); onRnBirthTypeChange(); checkRnReason();
+            onBcForChange(); onBcIssuerTypeChange();
+            checkNocPurpose();
+            onDecGuardianTypeChange();
+            toggleAffidavitType();
+            checkProfession();
+            updateAuthLevel2();
+            updateSpouseRequirement();
+            syncEasyDates();
+        } finally {
+            _suspendAutoSync = false;
+        }
+        const outEl = document.getElementById('output');
+        if (outEl) {
+            outEl.classList.remove('multipage');
+            outEl.classList.add('is-cleared');
+            outEl.innerHTML = '';
+        }
+        const ab = document.getElementById('actionButtons');
+        if (ab) ab.style.display = 'none';
+        const wm = document.getElementById('warningMsg');
+        if (wm) {
+            wm.style.display = 'block';
+            wm.textContent = L(
+                'Please fill in all fields marked with a red asterisk (*) to print or save.',
+                'প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।'
+            );
+        }
+        const fp = document.getElementById('leftFormPanel');
+        if (fp) fp.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(L('↺ Form and preview have been completely reset!', '↺ ফর্ম ও প্রিভিউ সম্পূর্ণ রিসেট করা হয়েছে!'), 'ok');
+    }
 
 
 
@@ -4889,37 +5405,101 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         } else { wrap.style.display = "none"; }
         if (typeof syncAffComboUI === "function") syncAffComboUI();
     }
-    // === Smart Searchable Affidavit Type Dropdown ===
+    // === Smart Searchable Affidavit Type Dropdown (Mobile Full-Sheet + Bilingual Fuzzy Search + Category Chips) ===
+    const AFF_COMBO_ICONS = {
+        Birth: "👶", DigiBirth: "💻", BirthCorrDigital: "🛠️", Death: "🕊️",
+        NonStudy: "✍️", OBC: "📜", OBCNCL: "📑", SamePerson: "🪪",
+        OwnershipTransfer: "🚗", LostDoc: "🚨", GapCert: "🎓", AddressProof: "🏠",
+        IncomeGen: "💰", DobCorrection: "📅", NameChange: "✏️", Unmarried: "💍",
+        Unemployment: "💼", FirstJob: "🛡️", Survival: "👨‍👩‍👧", RentNOC: "🏪",
+        SchoolCorr: "🏫", PanchayatROR: "🗂️", PanchayatRORNew: "➕", IshanUday: "🏅"
+    };
+    const AFF_COMBO_BN_SUB = {
+        Birth: "জন্ম সার্টিফিকেট (নতুন)",
+        DigiBirth: "ডিজিটাল জন্ম সার্টিফিকেট",
+        BirthCorrDigital: "জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল",
+        Death: "মৃত্যু সার্টিফিকেট (নতুন)",
+        NonStudy: "নন-স্টাডি / নিরক্ষর সনদ",
+        OBC: "সেন্ট্রাল ওবিসি (OBC)",
+        OBCNCL: "ওবিসি এনসিএল (Non-Creamy Layer)",
+        SamePerson: "এক ও অভিন্ন ব্যক্তি (নাম ভুল)",
+        OwnershipTransfer: "গাড়ি বিক্রি / মালিকানা হস্তান্তর",
+        LostDoc: "হারানো ডকুমেন্ট ও পুলিশ জিডি",
+        GapCert: "পড়াশোনার বিরতি সনদ",
+        AddressProof: "ঠিকানার প্রমাণ / বসবাস সনদ",
+        IncomeGen: "সাধারণ আয় সনদ",
+        DobCorrection: "জন্মতারিখ সংশোধন",
+        NameChange: "নাম পরিবর্তন",
+        Unmarried: "অবিবাহিত সনদ",
+        Unemployment: "বেকারত্ব সনদ",
+        FirstJob: "নতুন চাকরি ও চরিত্র সনদ",
+        Survival: "সারভাইভাল / উত্তরাধিকারী / ওয়ারিশ",
+        RentNOC: "অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা",
+        SchoolCorr: "স্কুল সার্টিফিকেট / TC / রেজিস্টার সংশোধন",
+        PanchayatROR: "পঞ্চায়েত ROR সংশোধন",
+        PanchayatRORNew: "পঞ্চায়েত ROR-এ নতুন নাম তোলা",
+        IshanUday: "ঈশান উদয় স্কলারশিপ — Annexure-IV"
+    };
+    const AFF_COMBO_CAT_MAP = {
+        Birth: "birth_death", DigiBirth: "birth_death", BirthCorrDigital: "correction", Death: "birth_death",
+        SamePerson: "name_corr", DobCorrection: "correction", NameChange: "name_corr",
+        SchoolCorr: "correction", PanchayatROR: "correction", PanchayatRORNew: "birth_death",
+        OBC: "caste_inc", OBCNCL: "caste_inc", IncomeGen: "caste_inc", IshanUday: "caste_inc",
+        LostDoc: "other", OwnershipTransfer: "other", Survival: "other", RentNOC: "other",
+        AddressProof: "other", GapCert: "other", NonStudy: "other", Unmarried: "other",
+        Unemployment: "other", FirstJob: "other"
+    };
+    const AFF_COMBO_CATS = [
+        { id: "all",         en: "All",            bn: "সব" },
+        { id: "birth_death", en: "Birth & Death",  bn: "জন্ম/মৃত্যু" },
+        { id: "correction",  en: "Corrections",    bn: "সংশোধন" },
+        { id: "name_corr",   en: "Name / Same",    bn: "এক ও অভিন্ন/নাম" },
+        { id: "caste_inc",   en: "OBC & Income",   bn: "কাস্ট ও আয়" },
+        { id: "other",       en: "GD / Vehicle / NOC", bn: "জিডি/গাড়ি/অন্যান্য" }
+    ];
     const AFF_SEARCH_KEYWORDS = {
-        Birth: "new birth certificate jonmo child self delayed জন্ম",
-        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম",
+        Birth: "new birth certificate jonmo child self delayed জন্ম সার্টিফিকেট নতুন",
+        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম পুরনো",
         BirthCorrDigital: "birth certificate correction digital sansodhan name dob pin address জন্ম সার্টিফিকেট সংশোধন ডিজিটাল",
-        Death: "new death certificate mrityu dead deceased মৃত্যু",
-        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই",
-        OBC: "central obc caste community income সনদ ওবিসি",
-        OBCNCL: "obc ncl non creamy layer caste income এনসিএল",
-        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল",
-        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর",
-        LostDoc: "lost document missing gd fir pan aadhaar marksheet harano হারানো ডকুমেন্ট",
-        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা",
-        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস",
-        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয়",
+        Death: "new death certificate mrityu dead deceased মৃত্যু সার্টিফিকেট মৃত",
+        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই পড়াশোনা",
+        OBC: "central obc caste community income সনদ ওবিসি কাস্ট",
+        OBCNCL: "obc ncl non creamy layer caste income এনসিএল ওবিসি",
+        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল বানান",
+        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর বাইক",
+        LostDoc: "lost document missing gd general diary police station fir pan aadhaar marksheet harano হারানো ডকুমেন্ট থানা জিডি পুলিশ",
+        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা গ্যাপ",
+        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস স্থায়ী",
+        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয় বার্ষিক",
         DobCorrection: "dob date of birth correction jonmotarikh জন্মতারিখ সংশোধন",
-        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন",
+        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন নতুন নাম",
         Unmarried: "unmarried single bachelor status obibahito অবিবাহিত সনদ",
-        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ",
-        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র",
+        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ বেকার লোন",
+        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র মামলা",
         Survival: "survival certificate legal heir warish father mother wife husband uttoradhikari সারভাইভাল উত্তরাধিকারী ওয়ারিশ",
-        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা",
-        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন",
-        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন",
-        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা",
-        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ"
+        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা ভাড়া",
+        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন সার্টিফিকেট",
+        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন পরিবার",
+        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা অন্তর্ভুক্তি",
+        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ বৃত্তি"
     };
     let _affComboFocusIdx = -1;
     let _affComboMatches = [];
+    let _affComboCat = "all";
 
     function _escComboReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function _normSearchTxt(s) {
+        return String(s || "")
+            .toLowerCase()
+            .replace(/য়|য/g, "য")
+            .replace(/ড়|ঢ়/g, "র")
+            .replace(/ী/g, "ি")
+            .replace(/ূ/g, "ু")
+            .replace(/ণ/g, "ন")
+            .replace(/[-_/.,()]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
     function _highlightCombo(label, query) {
         const safe = esc(label);
         const q = String(query || '').trim();
@@ -4929,59 +5509,158 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const re = new RegExp('(' + toks.join('|') + ')', 'ig');
         return safe.replace(re, '<mark>$1</mark>');
     }
+    function _splitEnBnLabel(raw, valKey) {
+        const s = String(raw || '').trim();
+        const m = s.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+        if (m && /[\u0980-\u09FF]/.test(m[2])) return { en: m[1].trim(), bn: AFF_COMBO_BN_SUB[valKey] || m[2].trim() };
+        return { en: s, bn: AFF_COMBO_BN_SUB[valKey] || '' };
+    }
     function getAffGroupOptions() {
         const sel = document.getElementById("affidavitGroup");
         if (!sel) return [];
         return Array.from(sel.options).map(o => ({
             value: o.value,
             label: o.textContent.trim(),
+            bnSub: AFF_COMBO_BN_SUB[o.value] || "",
+            cat: AFF_COMBO_CAT_MAP[o.value] || "other",
             kw: (AFF_SEARCH_KEYWORDS[o.value] || "")
         }));
+    }
+    function renderAffComboCats() {
+        const bar = document.getElementById("affComboCats");
+        if (!bar) return;
+        bar.innerHTML = "";
+        AFF_COMBO_CATS.forEach(c => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "aff-cat-pill" + (_affComboCat === c.id ? " active" : "");
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", _affComboCat === c.id ? "true" : "false");
+            b.textContent = L(c.en, c.bn);
+            b.onclick = () => {
+                _affComboCat = c.id;
+                renderAffComboCats();
+                const inp = document.getElementById("affComboInput");
+                renderAffComboList(inp ? inp.value : "");
+            };
+            bar.appendChild(b);
+        });
     }
     function syncAffComboUI() {
         const sel = document.getElementById("affidavitGroup");
         const txt = document.getElementById("affComboText");
         const inp = document.getElementById("affComboInput");
+        const shT = document.getElementById("affSheetTitle");
+        const shC = document.getElementById("affSheetCloseBtn");
+        const clM = document.getElementById("affComboCloseMini");
+        const chL = document.getElementById("affComboChangeLbl");
         if (sel && txt) {
             const opt = sel.options[sel.selectedIndex];
-            txt.textContent = opt ? opt.textContent.trim() : "";
+            const icon = AFF_COMBO_ICONS[sel.value] || "📄";
+            const rawLbl = opt ? opt.textContent.trim() : "";
+            const dispLbl = (_lang === "en") ? _splitEnBnLabel(rawLbl, sel.value).en : rawLbl;
+            txt.textContent = dispLbl ? (icon + " " + dispLbl) : "";
         }
-        if (inp) inp.placeholder = L("🔍 Search affidavit (e.g. Birth, OBC, ROR, Vehicle...)", "🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)");
+        if (inp) setPh(inp, "Search affidavit (e.g. Birth, Lost, Same Person, OBC, ROR...)", "অ্যাফিডেভিট খুঁজুন (বাংলা বা ইংরেজি: জন্ম, Birth, হারানো, Lost, ROR...)");
+        if (shT) shT.textContent = L("🔍 Select Affidavit Type", "🔍 অ্যাফিডেভিট খুঁজুন ও বাছুন");
+        if (shC) shC.textContent = L("✕ Close", "✕ বন্ধ");
+        if (clM) clM.textContent = L("✕ Close", "✕ বন্ধ");
+        if (chL) chL.innerHTML = L("Change", "বদলান") + ' <span class="aff-combo-caret-arrow">▾</span>';
+        renderAffComboCats();
         const box = document.getElementById("affSearchCombo");
         if (box && box.classList.contains("open")) {
             renderAffComboList(inp ? inp.value : "");
         }
     }
+    function onAffComboSearchInput(valStr) {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        if (String(valStr || "").trim() && _affComboCat !== "all") {
+            _affComboCat = "all";
+            renderAffComboCats();
+        }
+        if (box && !box.classList.contains("open")) {
+            box.classList.add("open");
+            if (btn) btn.setAttribute("aria-expanded", "true");
+            if (window.innerWidth <= 768) document.body.classList.add("aff-sheet-open");
+        }
+        renderAffComboList(valStr);
+    }
+    function _scoreAffOption(o, tokens) {
+        const enN = _normSearchTxt(o.label);
+        const bnN = _normSearchTxt(o.bnSub);
+        const kwN = _normSearchTxt(o.value + " " + o.kw);
+        const full = enN + " " + bnN + " " + kwN;
+        const titleWords = (enN + " " + bnN).split(" ").filter(Boolean);
+        let score = 0;
+        for (let i = 0; i < tokens.length; i++) {
+            const t = tokens[i];
+            if (!full.includes(t)) return -1;
+            if (enN.startsWith(t) || bnN.startsWith(t)) score += 100;
+            else if (titleWords.some(w => w.startsWith(t))) score += 80;
+            else if (enN.includes(t) || bnN.includes(t)) score += 60;
+            else if (kwN.split(" ").some(w => w.startsWith(t))) score += 40;
+            else score += 20;
+        }
+        return score;
+    }
     function renderAffComboList(query) {
         const listEl = document.getElementById("affComboList");
         const sel = document.getElementById("affidavitGroup");
         const clr = document.getElementById("affComboClear");
+        const cnt = document.getElementById("affComboCount");
         if (!listEl || !sel) return;
         const q = String(query || "").trim();
         if (clr) clr.classList.toggle("hidden", !q);
-        const tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
-        const opts = getAffGroupOptions();
-        _affComboMatches = tokens.length
-            ? opts.filter(o => {
-                const hay = (o.label + " " + o.value + " " + o.kw).toLowerCase();
-                return tokens.every(t => hay.includes(t));
-              })
-            : opts;
+        const tokens = q ? _normSearchTxt(q).split(" ").filter(Boolean) : [];
+        let opts = getAffGroupOptions();
+        if (_affComboCat !== "all" && !tokens.length) {
+            opts = opts.filter(o => o.cat === _affComboCat);
+        }
+        if (tokens.length) {
+            const scored = [];
+            opts.forEach(o => {
+                const sc = _scoreAffOption(o, tokens);
+                if (sc >= 0) scored.push({ o, sc });
+            });
+            scored.sort((a, b) => b.sc - a.sc);
+            _affComboMatches = scored.map(x => x.o);
+        } else {
+            _affComboMatches = opts;
+        }
         _affComboFocusIdx = _affComboMatches.length ? 0 : -1;
+        if (cnt) {
+            cnt.textContent = q
+                ? L(`${_affComboMatches.length} matching results`, `${_affComboMatches.length}টি ফলাফল পাওয়া গেছে`)
+                : L(`Showing ${_affComboMatches.length} affidavit types`, `মোট ${_affComboMatches.length}টি অ্যাফিডেভিট`);
+        }
         listEl.innerHTML = "";
         if (!_affComboMatches.length) {
-            listEl.innerHTML = `<div class="aff-combo-empty">${L("No matching affidavit type found.", "কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন।")}</div>`;
+            listEl.innerHTML =
+                `<div class="aff-combo-empty">` +
+                    `<div>${L("No matching affidavit type found. Try English or Bengali.", "কোনো মিল পাওয়া যায়নি। বাংলা বা ইংরেজিতে অন্য শব্দ লিখুন।")}</div>` +
+                    `<button type="button" class="aff-empty-clear-btn" onclick="clearAffComboSearch()">✕ ${L("Clear Search", "সার্চ মুছুন")}</button>` +
+                `</div>`;
             return;
         }
         const curVal = sel.value;
+        const showBnSub = (_lang === "bn") || /[\u0980-\u09FF]/.test(q);
         _affComboMatches.forEach((o, idx) => {
             const isSel = o.value === curVal;
+            const parts = _splitEnBnLabel(o.label, o.value);
+            const icon = AFF_COMBO_ICONS[o.value] || "📄";
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "aff-combo-opt" + (isSel ? " selected" : "");
             btn.setAttribute("role", "option");
             btn.setAttribute("aria-selected", isSel ? "true" : "false");
-            btn.innerHTML = `<span>${_highlightCombo(o.label, q)}</span>${isSel ? '<span class="aff-combo-check">✓</span>' : ''}`;
+            btn.innerHTML =
+                `<span class="aff-combo-opt-icon">${icon}</span>` +
+                `<span class="aff-combo-opt-body">` +
+                    `<span class="aff-combo-opt-en">${_highlightCombo(parts.en, q)}</span>` +
+                    (showBnSub && parts.bn ? `<span class="aff-combo-opt-bn">${_highlightCombo(parts.bn, q)}</span>` : "") +
+                `</span>` +
+                (isSel ? `<span class="aff-combo-sel-tag">✓ ${L("Selected", "নির্বাচিত")}</span>` : '');
             btn.onclick = () => selectAffComboValue(o.value);
             btn.onmouseenter = () => { _affComboFocusIdx = idx; updateAffComboFocusClass(); };
             listEl.appendChild(btn);
@@ -5006,16 +5685,24 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const cur = listEl.children[_affComboFocusIdx];
         if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
     }
-    function openAffCombo() {
+    function openAffCombo(keepQuery) {
         const box = document.getElementById("affSearchCombo");
         const btn = document.getElementById("affComboBtn");
         const inp = document.getElementById("affComboInput");
         if (!box) return;
         box.classList.add("open");
         if (btn) btn.setAttribute("aria-expanded", "true");
-        if (inp) inp.value = "";
-        renderAffComboList("");
-        if (inp) setTimeout(() => inp.focus(), 20);
+        if (window.innerWidth <= 768) document.body.classList.add("aff-sheet-open");
+        if (!keepQuery && inp) inp.value = "";
+        const shT = document.getElementById("affSheetTitle");
+        const shC = document.getElementById("affSheetCloseBtn");
+        const clM = document.getElementById("affComboCloseMini");
+        if (shT) shT.textContent = L("🔍 Select Affidavit Type", "🔍 অ্যাফিডেভিট খুঁজুন ও বাছুন");
+        if (shC) shC.textContent = L("✕ Close", "✕ বন্ধ");
+        if (clM) clM.textContent = L("✕ Close", "✕ বন্ধ");
+        renderAffComboCats();
+        renderAffComboList(inp ? inp.value : "");
+        if (!keepQuery && inp && window.innerWidth > 768) setTimeout(() => inp.focus(), 20);
     }
     function closeAffCombo() {
         const box = document.getElementById("affSearchCombo");
@@ -5023,27 +5710,35 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!box) return;
         box.classList.remove("open");
         if (btn) btn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("aff-sheet-open");
     }
     function toggleAffCombo() {
         const box = document.getElementById("affSearchCombo");
         if (!box) return;
         if (box.classList.contains("open")) closeAffCombo();
-        else openAffCombo();
+        else openAffCombo(false);
     }
     function clearAffComboSearch() {
         const inp = document.getElementById("affComboInput");
+        const clr = document.getElementById("affComboClear");
+        _affComboCat = "all";
+        renderAffComboCats();
         if (inp) { inp.value = ""; inp.focus(); }
+        if (clr) clr.classList.add("hidden");
         renderAffComboList("");
     }
     function selectAffComboValue(valStr) {
         const sel = document.getElementById("affidavitGroup");
+        const inp = document.getElementById("affComboInput");
+        const clr = document.getElementById("affComboClear");
+        _affComboCat = "all";
         if (sel) {
             sel.value = valStr;
             onAffGroupChange();
         }
+        if (inp) { inp.value = ""; inp.blur(); }
+        if (clr) clr.classList.add("hidden");
         closeAffCombo();
-        const btn = document.getElementById("affComboBtn");
-        if (btn) btn.focus();
     }
     function onAffComboKey(e) {
         if (e.key === "ArrowDown") {
@@ -5093,7 +5788,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     }
     const OT_IDS = ['ot_vehicleNo','ot_engineNo','ot_chassisNo','ot_reason','ot_buyerName','ot_buyerRelType','ot_buyerRelName','ot_vill','ot_po','ot_ps','ot_dist','ot_pin','ot_date'];
     const V9_EXTRA_IDS = [
-        'ld_docName','ld_docNo','ld_date','ld_place','ld_gdNo','ld_gdPs',
+        'ld_docName','ld_docNo','ld_date','ld_place','ld_circumstances','ld_gdDone','ld_gdNo','ld_gdPs','ld_gdPsAddr','ld_gdDate','ld_gdTime','ld_gdCopy',
         'gc_lastExam','gc_passYear','gc_institution','gc_fromYear','gc_toYear','gc_reason','gc_nextCourse',
         'ap_years','ap_resType','ap_purpose',
         'ig_amount','ig_words','ig_source','ig_purpose',
@@ -5486,6 +6181,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     }
 
     function generateDraft() {
+        const _outClr = document.getElementById("output"); if (_outClr) _outClr.classList.remove("is-cleared");
         if (typeof syncSameAddresses === "function") syncSameAddresses();
         const affidavitType = document.getElementById("affidavitType").value;
         const appType = document.getElementById("appType").value;
@@ -6080,18 +6776,49 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             const dNo = esc(val("ld_docNo"));
             const dDate = fmtIsoDate(val("ld_date")) || "[DD/MM/YYYY]";
             const dPlace = esc(val("ld_place")) || "[PLACE OF LOSS]";
+            const dCircRaw = val("ld_circumstances").replace(/\.+\s*$/, "").trim();
+            const dCirc = esc(dCircRaw);
+
+            const gdDone = val("ld_gdDone") === "Yes";
             const gdNo = esc(val("ld_gdNo"));
-            const gdPsClean = (val("ld_gdPs") || p_ps).replace(/\s*(?:police\s+station|p\.?\s*s\.?)\s*$/i, "").trim();
-            const gdPs = esc(gdPsClean || p_ps);
-            verifyNum = "4";
-            affidavitBody = `
-                <ol style="text-align: justify;">
-                    <li>That I was the lawful holder and owner of my original <b>${dName}</b>${dNo ? `, bearing No. <b>${dNo}</b>` : ""}, issued in my name.</li>
-                    <li>That on or about <b>${dDate}</b>, the said original <b>${dName}</b> was accidentally lost/misplaced at/near <b>${dPlace}</b>, and despite thorough and diligent search, the same could not be traced or recovered till date.</li>
-                    <li>${gdNo ? `That a General Diary (G.D.) / Missing Report bearing No. <b>${gdNo}</b> has been duly lodged at <b>${gdPs}</b> Police Station regarding the loss of the said document.` : `That the loss of the said original document is completely genuine, and the same has neither been pledged, mortgaged, nor deposited with any person, bank, or authority.`}</li>
-                    <li>That I am swearing this affidavit for the explicit purpose of obtaining a duplicate copy of my lost <b>${dName}</b> from the competent authority, and I hereby undertake to surrender the original document immediately if ever traced or found in future.</li>
-                </ol>
-            `;
+            const gdPsClean = val("ld_gdPs").replace(/\s*(?:police\s+station|p\.?\s*s\.?)\s*$/i, "").trim();
+            const gdPs = esc(gdPsClean);
+            const gdPsAddr = esc(val("ld_gdPsAddr"));
+            const gdDate = fmtIsoDate(val("ld_gdDate"));
+            const gdTime = fmtTime12(val("ld_gdTime"));
+            const gdCopy = val("ld_gdCopy") === "Yes";
+
+            const ldItems = [];
+            ldItems.push(`That I was the lawful holder and owner of my original <b>${dName}</b>${dNo ? `, bearing No. <b>${dNo}</b>` : ""}, issued in my name.`);
+
+            if (dCirc) {
+                ldItems.push(`That on or about <b>${dDate}</b>, the said original <b>${dName}</b> was accidentally lost/misplaced at/near <b>${dPlace}</b>, under the following circumstances: ${dCirc}. Despite thorough and diligent search, the said document could not be traced or recovered till date.`);
+            } else {
+                ldItems.push(`That on or about <b>${dDate}</b>, the said original <b>${dName}</b> was accidentally lost/misplaced at/near <b>${dPlace}</b>, and despite thorough and diligent search, the same could not be traced or recovered till date.`);
+            }
+
+            if (gdDone) {
+                const dtPart = (gdDate && gdTime)
+                    ? `on <b>${gdDate}</b> at <b>${gdTime}</b>`
+                    : (gdDate ? `on <b>${gdDate}</b>` : (gdTime ? `at <b>${gdTime}</b>` : ""));
+                const psPart = (gdPs && gdPsAddr)
+                    ? `at <b>${gdPs}</b> Police Station, <b>${gdPsAddr}</b>`
+                    : (gdPs ? `at <b>${gdPs}</b> Police Station` : (gdPsAddr ? `at the concerned Police Station, <b>${gdPsAddr}</b>` : ""));
+                const copyNote = gdCopy
+                    ? " A copy of the said General Diary (G.D.) Entry is available with me and enclosed herewith for ready reference and official verification."
+                    : "";
+                if (gdNo || dtPart || psPart) {
+                    ldItems.push(`That I have duly lodged a General Diary (G.D.) / Missing Report${gdNo ? ` bearing G.D. Entry No. <b>${gdNo}</b>` : ""}${dtPart ? ` ${dtPart}` : ""}${psPart ? ` ${psPart}` : ""} regarding the loss of the said original <b>${dName}</b>.${copyNote}`);
+                } else {
+                    ldItems.push(`That I have duly reported the loss of the said original <b>${dName}</b> by lodging a General Diary (G.D.) Entry with the local Police Station.${copyNote}`);
+                }
+            }
+
+            ldItems.push(`That the loss of the said original <b>${dName}</b> is completely genuine and bona fide, and the same has neither been pledged, mortgaged, misused, nor deposited with any person, bank, financial institution, or authority.`);
+            ldItems.push(`That I am swearing this affidavit for the explicit purpose of obtaining a duplicate copy of my lost <b>${dName}</b> from the competent authority, and I hereby undertake to surrender the original document immediately if ever traced or found in future.`);
+
+            verifyNum = String(ldItems.length);
+            affidavitBody = `<ol style="text-align: justify;">${ldItems.map(t => `<li>${t}</li>`).join("")}</ol>`;
         } else if (affidavitType === "GapCert") {
             const ex = esc(val("gc_lastExam")) || "[LAST EXAM]";
             const py = esc(val("gc_passYear")) || "[PASS YEAR]";
@@ -7244,9 +7971,11 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
         unlockAddressCopyFields();
         clearAutoSyncMeta(document.getElementById('affForm'));
-        document.querySelectorAll('#affForm input').forEach(input => {
+        document.querySelectorAll('#affForm input, #affForm textarea').forEach(input => {
             if(input.type !== 'checkbox' && !['signYear','podPrefix','pobType','obcCategory'].includes(input.id)) { input.value = ''; }
         });
+        const _ldDoneRst = document.getElementById('ld_gdDone'); if (_ldDoneRst) _ldDoneRst.value = 'No';
+        const _ldCopyRst = document.getElementById('ld_gdCopy'); if (_ldCopyRst) _ldCopyRst.value = 'No';
         ['dobDay','dobMonth','dobYear','c_dobDay','c_dobMonth','c_dobYear','dodDay','dodMonth','dodYear','regDay','regMonth','regYear'].forEach(id => document.getElementById(id).value = "");
         document.getElementById("importBox").value = "";
         renderSpPersons();
@@ -7269,6 +7998,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         onBcForChange();
         onBcIssuerTypeChange();
         checkNocPurpose();
+        onLdGdDoneChange();
         onDecGuardianTypeChange();
         const _ahRst = document.getElementById("affHeading"); if (_ahRst) _ahRst.value = "Notary";
         const _sm = document.getElementById("shopMuhuriName"); if (_sm) _sm.value = "";
@@ -7332,6 +8062,14 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             renderBcItems(bcFromRecord(data));
             const _bcS = document.getElementById('bc_sameAddr'); if (_bcS) _bcS.checked = (data.bc_sameAddr !== '0');
             onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange();
+            const _ldDoneEl = document.getElementById('ld_gdDone');
+            if (_ldDoneEl) {
+                if (data.ld_gdDone === 'Yes' || data.ld_gdDone === 'No') _ldDoneEl.value = data.ld_gdDone;
+                else _ldDoneEl.value = (data.ld_gdNo || data.ld_gdPs || data.ld_gdDate || data.ld_gdPsAddr) ? 'Yes' : 'No';
+            }
+            const _ldCopyEl = document.getElementById('ld_gdCopy');
+            if (_ldCopyEl && data.ld_gdCopy !== 'Yes' && data.ld_gdCopy !== 'No') _ldCopyEl.value = 'No';
+            onLdGdDoneChange();
             checkNocPurpose();
             onDecGuardianTypeChange();
             toggleAffidavitType(); checkProfession(); updateAuthLevel2(); updateSpouseRequirement();
@@ -7631,7 +8369,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['affComboInput', 'lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'ld_circumstances', 'ld_gdTime', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
     const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'iu_candidateName']);
     const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc']);
     const TC_ACRONYMS = new Set([
@@ -8788,7 +9526,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
         // 1. Reset all work-specific fields cleanly inside #affForm
         clearAutoSyncMeta(document.getElementById('affForm'));
-        document.querySelectorAll('#affForm input').forEach(inp => {
+        document.querySelectorAll('#affForm input, #affForm textarea').forEach(inp => {
             if (inp.type === 'checkbox') {
                 inp.checked = false;
             } else if (inp.id === 'obcCategory') {
@@ -8801,6 +9539,8 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
                 inp.value = '';
             }
         });
+        const _ldDnNw = document.getElementById('ld_gdDone'); if (_ldDnNw) _ldDnNw.value = 'No';
+        const _ldCpNw = document.getElementById('ld_gdCopy'); if (_ldCpNw) _ldCpNw.value = 'No';
         ['b', 'd'].forEach(prefix => {
             ['vill', 'po', 'ps', 'dist', 'pin'].forEach(f => {
                 const el = document.getElementById(prefix + '_' + f);
@@ -8844,6 +9584,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         renderBcItems();
         onBcForChange();
         onBcIssuerTypeChange();
+        onLdGdDoneChange();
         checkNocPurpose();
         clearActiveSheetSelection();
 
@@ -9093,6 +9834,17 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     </div>
 </div>
 <div id="toastBox"></div>
+<div id="resetConfirmModal" onclick="if(event.target===this) closeResetConfirmModal()">
+    <div class="rcm-card" role="dialog" aria-modal="true" aria-labelledby="rcmTitle">
+        <div class="rcm-icon">⚠️</div>
+        <h3 id="rcmTitle">ফর্ম রিসেট করবেন? (Reset Form)</h3>
+        <p>ফর্মের সমস্ত ইনপুট, নির্বাচিত Affidavit Type এবং তৈরি হওয়া প্রিভিউ সম্পূর্ণ মুছে নতুন অবস্থায় ফিরে যাবে। আপনি কি নিশ্চিত?</p>
+        <div class="rcm-actions">
+            <button type="button" class="rcm-cancel" onclick="closeResetConfirmModal()">বাতিল করুন (Cancel)</button>
+            <button type="button" class="rcm-confirm" onclick="executeResetAffidavitForm()">↺ Reset Form</button>
+        </div>
+    </div>
+</div>
 
 <script id="execAccentSync">
 (function(){

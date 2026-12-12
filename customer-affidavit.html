@@ -1262,6 +1262,246 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
   padding:16px 10px; text-align:center; font-size:12.5px; font-weight:600;
   color:var(--muted, #64748b);
 }
+
+/* Mobile-Friendly Direct Search & Card List Upgrade */
+.aff-combo-direct-wrap { position:relative; margin-top:7px; }
+.aff-combo-direct-wrap input {
+  width:100% !important; min-height:44px; padding:10px 38px 10px 13px !important;
+  font-size:14px !important; border-radius:10px !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:none !important;
+}
+.aff-combo-direct-wrap input:focus {
+  border-color:var(--brand, #1d4ed8) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+.aff-combo-direct-wrap .aff-combo-clear {
+  right:8px; min-width:30px; min-height:30px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.aff-combo-meta {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:7px 11px; font-size:11.5px; font-weight:800; color:var(--muted, #64748b);
+  background:var(--surface2, #f8fafc); border-bottom:1px solid var(--line, #e2e8f0);
+}
+.aff-combo-close-mini {
+  background:transparent !important; color:var(--danger, #dc2626) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important; border-radius:7px !important;
+  padding:3px 9px !important; font-size:11px !important; font-weight:800; cursor:pointer;
+  box-shadow:none !important; line-height:1.25;
+}
+.aff-combo-close-mini:hover { background:#fef2f2 !important; border-color:#fca5a5 !important; }
+.aff-combo-list {
+  max-height:320px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:7px; display:flex; flex-direction:column; gap:5px;
+}
+.aff-combo-opt {
+  min-height:46px; padding:9px 11px; margin-bottom:0;
+  border:1px solid var(--line, #e2e8f0); border-radius:10px;
+  background:var(--surface, #fff); align-items:center; gap:10px;
+}
+.aff-combo-opt-icon {
+  width:32px; height:32px; border-radius:8px; flex:none;
+  background:var(--brand-soft, #eff6ff); display:inline-flex;
+  align-items:center; justify-content:center; font-size:16px;
+}
+.aff-combo-opt.selected .aff-combo-opt-icon { background:rgba(255,255,255,.22); }
+.aff-combo-opt-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.aff-combo-opt-en { font-size:13px; font-weight:800; line-height:1.3; }
+.aff-combo-opt-bn { font-size:11.5px; font-weight:600; opacity:.8; line-height:1.3; }
+@media screen and (max-width:700px) {
+  .aff-combo-btn { min-height:46px; padding:10px 12px; font-size:14.5px; }
+  .aff-combo-direct-wrap input { min-height:46px; font-size:16px !important; }
+  .aff-combo-list { max-height:52vh; gap:7px; padding:8px; }
+  .aff-combo-opt { min-height:52px; padding:11px 12px; box-shadow:0 2px 6px rgba(15,23,42,.06) !important; }
+  .aff-combo-opt-en { font-size:13.5px; }
+  .aff-combo-opt-bn { font-size:12px; }
+}
+
+/* Time Input Consistency & Lost Document GD Section */
+input[type="time"] {
+  width:100%; padding:7px 11px; border:1px solid var(--line-strong, #cbd5e1) !important;
+  border-radius:9px !important; font-size:14px; font-family:inherit; font-weight:500;
+  color:var(--ink, #0f172a) !important; background-color:var(--surface2, #f8fafc) !important;
+  outline:none; transition:border-color .18s, box-shadow .18s;
+}
+input[type="time"]:focus {
+  border-color:var(--brand, #1d4ed8) !important; background-color:var(--surface, #fff) !important;
+  box-shadow:0 0 0 3px var(--brand-ring, rgba(29,78,216,.16)) !important;
+}
+html.dark input[type="time"] { color-scheme:dark; }
+@media screen and (max-width:700px) { input[type="time"] { font-size:16px; padding:8px 11px; } }
+
+.ld-gd-box {
+  margin-top:12px; padding:12px; border-radius:11px;
+  background:rgba(201,58,69,.05); border:1.5px dashed #e2a5ab;
+}
+.ld-gd-head {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.ld-gd-head label { margin:0; font-size:12.5px; font-weight:800; color:#991b1b; }
+.ld-yn-pills { display:inline-flex; gap:6px; flex:none; }
+.ld-yn-btn {
+  padding:6px 14px !important; border-radius:999px !important; font-size:12.5px !important;
+  font-weight:800; border:1.5px solid var(--line-strong, #cbd5e1) !important;
+  background:var(--surface, #fff) !important; color:var(--ink2, #334155) !important;
+  cursor:pointer; box-shadow:none !important; line-height:1.25; transform:none !important;
+}
+.ld-yn-btn:hover { border-color:var(--brand, #1d4ed8) !important; color:var(--brand, #1d4ed8) !important; }
+.ld-yn-btn.active {
+  background:var(--brand, #1d4ed8) !important; color:#fff !important;
+  border-color:var(--brand, #1d4ed8) !important;
+}
+html.dark[data-theme="slate"] .ld-yn-btn.active { color:#0f172a !important; }
+.ld-gd-fields { margin-top:12px; padding-top:10px; border-top:1px dashed #e2a5ab; }
+html.dark .ld-gd-box { background:rgba(224,82,94,.08); border-color:#6b2c35; }
+html.dark .ld-gd-head label { color:#fca5a5; }
+html.dark .ld-gd-fields { border-top-color:#6b2c35; }
+
+/* === Upgraded Mobile-First Touch-Friendly Affidavit Type Search === */
+body.aff-sheet-open { overflow:hidden !important; touch-action:none; }
+.aff-combo-sheet-hdr { display:none; }
+.aff-combo-btn {
+  min-height:46px; padding:10px 12px; gap:10px;
+}
+.aff-combo-btn-badge {
+  flex:none; display:inline-flex; align-items:center; gap:4px;
+  padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:800;
+  background:var(--brand-soft, #eff6ff); color:var(--brand, #1d4ed8);
+  border:1px solid var(--brand-border, #bfdbfe); white-space:nowrap;
+}
+.aff-combo-direct-wrap { position:relative; margin-top:8px; }
+.aff-combo-direct-wrap .aff-search-ico {
+  position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  font-size:15px; pointer-events:none; opacity:.75;
+}
+.aff-combo-direct-wrap input {
+  width:100% !important; min-height:46px; padding:10px 44px 10px 38px !important;
+  font-size:14.5px !important; border-radius:11px !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important;
+  background:var(--surface, #fff) !important; color:var(--ink, #0f172a) !important;
+  box-shadow:0 2px 6px rgba(15,23,42,.04) !important;
+}
+.aff-combo-direct-wrap input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+.aff-combo-direct-wrap .aff-combo-clear {
+  position:absolute; right:7px; top:50%; transform:translateY(-50%);
+  min-width:34px; min-height:34px; padding:0 !important; border-radius:50% !important;
+  background:var(--surface2, #f1f5f9) !important; color:var(--ink2, #475569) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important;
+  font-size:13px !important; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.aff-combo-direct-wrap .aff-combo-clear:hover {
+  background:#fee2e2 !important; color:#dc2626 !important; border-color:#fca5a5 !important;
+}
+.aff-combo-cats {
+  display:flex; gap:6px; overflow-x:auto; padding:8px 9px;
+  border-bottom:1px solid var(--line, #e2e8f0); background:var(--surface2, #f8fafc);
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.aff-combo-cats::-webkit-scrollbar { display:none; }
+.aff-cat-pill {
+  flex:none; padding:6px 11px !important; border-radius:999px !important;
+  font-size:11.5px !important; font-weight:800; line-height:1.25;
+  background:var(--surface, #fff) !important; color:var(--ink2, #334155) !important;
+  border:1px solid var(--line-strong, #cbd5e1) !important; cursor:pointer;
+  box-shadow:none !important; white-space:nowrap; transform:none !important;
+}
+.aff-cat-pill:hover { border-color:var(--brand, #1d4ed8) !important; color:var(--brand, #1d4ed8) !important; }
+.aff-cat-pill.active {
+  background:var(--brand, #1d4ed8) !important; color:#fff !important;
+  border-color:var(--brand, #1d4ed8) !important;
+}
+html.dark[data-theme="slate"] .aff-cat-pill.active { color:#0f172a !important; }
+.aff-combo-opt {
+  min-height:54px; padding:10px 12px; border:1px solid var(--line, #e2e8f0);
+  border-radius:12px; background:var(--surface, #fff); align-items:center; gap:11px;
+  transition:background .12s, border-color .12s, transform .1s;
+}
+.aff-combo-opt:active { transform:scale(.985) !important; }
+.aff-combo-opt-icon {
+  width:36px; height:36px; border-radius:10px; flex:none;
+  background:var(--brand-soft, #eff6ff); display:inline-flex;
+  align-items:center; justify-content:center; font-size:18px;
+}
+.aff-combo-opt.selected {
+  border-color:var(--brand, #1d4ed8); box-shadow:0 4px 12px -6px var(--brand-glow, rgba(29,78,216,.35)) !important;
+}
+.aff-combo-opt.selected .aff-combo-opt-icon { background:rgba(255,255,255,.22); }
+.aff-combo-opt-en { font-size:13.5px; font-weight:800; line-height:1.3; }
+.aff-combo-opt-bn { font-size:12px; font-weight:600; opacity:.84; line-height:1.3; }
+.aff-combo-sel-tag {
+  flex:none; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px;
+  background:rgba(255,255,255,.22); color:inherit; white-space:nowrap;
+}
+.aff-combo-empty {
+  padding:24px 14px; text-align:center; display:flex; flex-direction:column;
+  align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--muted, #64748b);
+}
+.aff-empty-clear-btn {
+  background:var(--brand-soft, #eff6ff) !important; color:var(--brand, #1d4ed8) !important;
+  border:1.5px solid var(--brand-border, #bfdbfe) !important; border-radius:999px !important;
+  padding:7px 16px !important; font-size:12.5px !important; font-weight:800; cursor:pointer;
+}
+
+/* Full-Screen Touch-Friendly Search Sheet on Mobile & Small Tablets */
+@media screen and (max-width:768px) {
+  .aff-combo.open {
+    position:fixed !important; inset:0 !important; z-index:9950 !important;
+    width:100vw !important; height:100vh !important; height:100dvh !important;
+    background:var(--surface, #fff) !important;
+    display:flex !important; flex-direction:column !important;
+    padding:0 !important; margin:0 !important; overflow:hidden !important;
+  }
+  .aff-combo.open .aff-combo-btn { display:none !important; }
+  .aff-combo.open .aff-combo-sheet-hdr {
+    display:flex !important; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 14px; background:var(--hero-grad, linear-gradient(125deg,#0b132b,#1d4ed8));
+    color:#fff; flex:none;
+  }
+  .aff-combo-sheet-title { font-size:15px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:7px; }
+  .aff-combo-sheet-close {
+    background:rgba(255,255,255,.18) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.32) !important; border-radius:999px !important;
+    padding:6px 13px !important; font-size:12.5px !important; font-weight:800;
+    min-height:34px; cursor:pointer; box-shadow:none !important;
+  }
+  .aff-combo.open .aff-combo-direct-wrap {
+    margin:0 !important; padding:10px 12px !important; flex:none;
+    background:var(--surface2, #f8fafc); border-bottom:1px solid var(--line, #e2e8f0);
+  }
+  .aff-combo.open .aff-combo-direct-wrap .aff-search-ico { left:24px; }
+  .aff-combo.open .aff-combo-direct-wrap .aff-combo-clear { right:19px; min-width:36px; min-height:36px; }
+  .aff-combo.open .aff-combo-direct-wrap input {
+    min-height:48px !important; font-size:16px !important;
+    padding:11px 46px 11px 40px !important; border-radius:12px !important;
+  }
+  .aff-combo.open .aff-combo-panel {
+    position:static !important; display:flex !important; flex-direction:column !important;
+    flex:1 1 auto !important; min-height:0 !important; border:none !important;
+    border-radius:0 !important; box-shadow:none !important; background:var(--bg, #f4f6fa) !important;
+  }
+  .aff-combo.open .aff-combo-cats { padding:9px 12px; gap:7px; flex:none; }
+  .aff-combo.open .aff-cat-pill { padding:8px 13px !important; font-size:12.5px !important; min-height:36px; }
+  .aff-combo.open .aff-combo-meta { padding:8px 14px; font-size:12px; flex:none; }
+  .aff-combo.open .aff-combo-meta .aff-combo-close-mini { display:none !important; }
+  .aff-combo.open .aff-combo-list {
+    flex:1 1 auto !important; max-height:none !important; min-height:0 !important;
+    padding:10px 12px 28px !important; gap:9px !important;
+    overscroll-behavior:contain;
+  }
+  .aff-combo.open .aff-combo-opt {
+    min-height:60px !important; padding:12px 13px !important; border-radius:14px !important;
+    box-shadow:0 2px 8px rgba(15,23,42,.06) !important;
+  }
+  .aff-combo.open .aff-combo-opt-icon { width:40px; height:40px; font-size:20px; border-radius:11px; }
+  .aff-combo.open .aff-combo-opt-en { font-size:14.5px; }
+  .aff-combo.open .aff-combo-opt-bn { font-size:12.5px; }
+}
+html.dark .aff-combo-direct-wrap .aff-combo-clear { background:#1e293b !important; color:#cbd5e1 !important; border-color:#334155 !important; }
+html.dark .aff-combo-opt { background:var(--surface, #101726); border-color:var(--line, #1f2c42); }
+html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !important; }
 @media print { .aff-combo { display:none !important; } }
 </style>
 </head>
@@ -1354,14 +1594,24 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         </div>
         <label>অ্যাফিডেভিটের ধরণ সিলেক্ট করুন <span style="color:red;">*</span></label>
         <div class="aff-combo" id="affSearchCombo">
+                <div class="aff-combo-sheet-hdr">
+                    <span class="aff-combo-sheet-title" id="affSheetTitle">🔍 অ্যাফিডেভিট খুঁজুন ও বাছুন</span>
+                    <button type="button" class="aff-combo-sheet-close" id="affSheetCloseBtn" onclick="closeAffCombo()">✕ বন্ধ</button>
+                </div>
                 <button type="button" class="aff-combo-btn" id="affComboBtn" onclick="toggleAffCombo()" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="aff-combo-btn-text" id="affComboText">New Birth Certificate</span>
-                    <span class="aff-combo-btn-caret">🔍 <span class="aff-combo-caret-arrow">▾</span></span>
+                    <span class="aff-combo-btn-text" id="affComboText">👶 New Birth Certificate (জন্ম)</span>
+                    <span class="aff-combo-btn-badge" id="affComboChangeLbl">বদলান <span class="aff-combo-caret-arrow">▾</span></span>
                 </button>
+                <div class="aff-combo-direct-wrap">
+                    <span class="aff-search-ico" aria-hidden="true">🔍</span>
+                    <input type="search" id="affComboInput" autocomplete="off" enterkeyhint="search" placeholder="অ্যাফিডেভিট খুঁজুন (বাংলা বা ইংরেজি: জন্ম, Birth, হারানো, Lost, ROR...)" onfocus="openAffCombo(true)" oninput="onAffComboSearchInput(this.value)" onkeydown="onAffComboKey(event)">
+                    <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search" title="Clear Search">✕</button>
+                </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
-                    <div class="aff-combo-search-wrap">
-                        <input type="search" id="affComboInput" autocomplete="off" placeholder="🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)" oninput="renderAffComboList(this.value)" onkeydown="onAffComboKey(event)">
-                        <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search">✕</button>
+                    <div class="aff-combo-cats" id="affComboCats" role="tablist" aria-label="Affidavit Categories"></div>
+                    <div class="aff-combo-meta">
+                        <span id="affComboCount">মোট 24টি অ্যাফিডেভিট</span>
+                        <button type="button" class="aff-combo-close-mini" onclick="closeAffCombo()">✕ বন্ধ</button>
                     </div>
                     <div class="aff-combo-list" id="affComboList"></div>
                 </div>
@@ -1833,18 +2083,51 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         </div>
     </fieldset>
     <fieldset id="lostDocSection" style="display:none;">
-        <legend>Lost Document Details (হারানো ডকুমেন্টের তথ্য)</legend>
+        <legend>Lost Document &amp; Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)</legend>
         <div class="grid-2 form-group">
-            <div><label>Document Name (হারানো ডকুমেন্টের নাম) <span style="color:red;">*</span></label><input type="text" id="ld_docName" placeholder="e.g. PAN Card / Aadhaar / Marksheet"></div>
-            <div><label>Document / Roll / Reg No. (ঐচ্ছিক)</label><input type="text" id="ld_docNo" placeholder="e.g. ABCDE1234F"></div>
+            <div><label>Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ) <span style="color:red;">*</span></label><input type="text" id="ld_docName" placeholder="e.g. PAN Card / Aadhaar / Voter ID / Marksheet"></div>
+            <div><label>Document Number (If Available — ঐচ্ছিক)</label><input type="text" id="ld_docNo" placeholder="e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)"></div>
         </div>
         <div class="grid-2 form-group">
-            <div><label>Approx. Date of Loss (হারানোর তারিখ) <span style="color:red;">*</span></label><input type="date" id="ld_date" min="1900-01-01" max="2099-12-31"></div>
-            <div><label>Place of Loss (কোথায় হারিয়েছে) <span style="color:red;">*</span></label><input type="text" id="ld_place" placeholder="e.g. Sonamura Market"></div>
+            <div><label>Date of Loss (হারানোর তারিখ) <span style="color:red;">*</span></label><input type="date" id="ld_date" min="1900-01-01" max="2099-12-31"></div>
+            <div><label>Place of Loss (কোথায় হারিয়েছে) <span style="color:red;">*</span></label><input type="text" id="ld_place" placeholder="e.g. Sonamura Market / en route from Melaghar to Sonamura"></div>
         </div>
-        <div class="grid-2 form-group">
-            <div><label>GD / Missing Diary No. (ঐচ্ছিক)</label><input type="text" id="ld_gdNo" placeholder="e.g. GDE No. 124/2026"></div>
-            <div><label>Police Station for GD (ঐচ্ছিক)</label><input type="text" id="ld_gdPs" placeholder="e.g. Sonamura"></div>
+        <div class="form-group">
+            <label>Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)</label>
+            <textarea id="ld_circumstances" rows="2" placeholder="e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)"></textarea>
+        </div>
+        <div class="ld-gd-box">
+            <div class="ld-gd-head">
+                <label>🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)</label>
+                <div class="ld-yn-pills" role="group" aria-label="GD Entry Lodged">
+                    <button type="button" class="ld-yn-btn active" id="btnLdGdNo" onclick="setLdGdDone('No')">No (না)</button>
+                    <button type="button" class="ld-yn-btn" id="btnLdGdYes" onclick="setLdGdDone('Yes')">Yes (হ্যাঁ)</button>
+                </div>
+                <select id="ld_gdDone" onchange="onLdGdDoneChange()" style="display:none;">
+                    <option value="No" selected>No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+            <div id="ldGdFieldsWrap" class="ld-gd-fields" style="display:none;">
+                <div class="grid-2 form-group">
+                    <div><label>Name of Police Station (থানার নাম)</label><input type="text" id="ld_gdPs" placeholder="e.g. Sonamura Police Station"></div>
+                    <div><label>Police Station Address / District (থানার ঠিকানা / জেলা)</label><input type="text" id="ld_gdPsAddr" placeholder="e.g. Sonamura, Dist. Sepahijala, Tripura"></div>
+                </div>
+                <div class="grid-2 form-group">
+                    <div><label>GD Entry No. (জিডি এন্ট্রি নম্বর)</label><input type="text" id="ld_gdNo" placeholder="e.g. GDE No. 124/2026"></div>
+                    <div><label>GD Entry Date (জিডি করার তারিখ)</label><input type="date" id="ld_gdDate" min="1900-01-01" max="2099-12-31"></div>
+                </div>
+                <div class="grid-2 form-group">
+                    <div><label>GD Entry Time (Optional — জিডি করার সময়)</label><input type="time" id="ld_gdTime"></div>
+                    <div>
+                        <label>GD Entry Copy Available? (GD কপি আছে কি?)</label>
+                        <select id="ld_gdCopy" onchange="onLdGdCopyChange()">
+                            <option value="No" selected>No (না)</option>
+                            <option value="Yes">Yes (হ্যাঁ)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
         </div>
     </fieldset>
 
@@ -2582,6 +2865,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         renderBcItems();
         onBcForChange(); onBcIssuerTypeChange();
         onRnForChange(); onRnBirthTypeChange(); checkRnReason();
+        onLdGdDoneChange();
         onDecGuardianTypeChange();
         const _now = new Date();
         const _MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -4701,6 +4985,39 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!sel) return '';
         return sel.value === 'Other' ? val('noc_purposeCustom') : sel.value;
     }
+    function setLdGdDone(v) {
+        const sel = document.getElementById('ld_gdDone');
+        if (sel) sel.value = (v === 'Yes') ? 'Yes' : 'No';
+        onLdGdDoneChange();
+    }
+    function onLdGdDoneChange() {
+        const sel = document.getElementById('ld_gdDone');
+        const isYes = sel && sel.value === 'Yes';
+        const wrap = document.getElementById('ldGdFieldsWrap');
+        if (wrap) wrap.style.display = isYes ? 'block' : 'none';
+        const bY = document.getElementById('btnLdGdYes');
+        const bN = document.getElementById('btnLdGdNo');
+        if (bY) bY.classList.toggle('active', isYes);
+        if (bN) bN.classList.toggle('active', !isYes);
+        if (typeof refresh === 'function') refresh();
+        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
+        if (typeof updateProgress === 'function') updateProgress();
+    }
+    function onLdGdCopyChange() {
+        if (typeof refresh === 'function') refresh();
+        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
+        if (typeof updateProgress === 'function') updateProgress();
+    }
+    function fmtTime12(t) {
+        const m = /^(\d{2}):(\d{2})$/.exec(String(t || '').trim());
+        if (!m) return '';
+        let h = parseInt(m[1], 10);
+        const min = m[2];
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h < 10 ? '0' + h : h}:${min} ${ap}`;
+    }
+
 
 
 
@@ -4723,37 +5040,101 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         } else { wrap.style.display = "none"; }
         if (typeof syncAffComboUI === "function") syncAffComboUI();
     }
-    // === Smart Searchable Affidavit Type Dropdown ===
+    // === Smart Searchable Affidavit Type Dropdown (Mobile Full-Sheet + Bilingual Fuzzy Search + Category Chips) ===
+    const AFF_COMBO_ICONS = {
+        Birth: "👶", DigiBirth: "💻", BirthCorrDigital: "🛠️", Death: "🕊️",
+        NonStudy: "✍️", OBC: "📜", OBCNCL: "📑", SamePerson: "🪪",
+        OwnershipTransfer: "🚗", LostDoc: "🚨", GapCert: "🎓", AddressProof: "🏠",
+        IncomeGen: "💰", DobCorrection: "📅", NameChange: "✏️", Unmarried: "💍",
+        Unemployment: "💼", FirstJob: "🛡️", Survival: "👨‍👩‍👧", RentNOC: "🏪",
+        SchoolCorr: "🏫", PanchayatROR: "🗂️", PanchayatRORNew: "➕", IshanUday: "🏅"
+    };
+    const AFF_COMBO_BN_SUB = {
+        Birth: "জন্ম সার্টিফিকেট (নতুন)",
+        DigiBirth: "ডিজিটাল জন্ম সার্টিফিকেট",
+        BirthCorrDigital: "জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল",
+        Death: "মৃত্যু সার্টিফিকেট (নতুন)",
+        NonStudy: "নন-স্টাডি / নিরক্ষর সনদ",
+        OBC: "সেন্ট্রাল ওবিসি (OBC)",
+        OBCNCL: "ওবিসি এনসিএল (Non-Creamy Layer)",
+        SamePerson: "এক ও অভিন্ন ব্যক্তি (নাম ভুল)",
+        OwnershipTransfer: "গাড়ি বিক্রি / মালিকানা হস্তান্তর",
+        LostDoc: "হারানো ডকুমেন্ট ও পুলিশ জিডি",
+        GapCert: "পড়াশোনার বিরতি সনদ",
+        AddressProof: "ঠিকানার প্রমাণ / বসবাস সনদ",
+        IncomeGen: "সাধারণ আয় সনদ",
+        DobCorrection: "জন্মতারিখ সংশোধন",
+        NameChange: "নাম পরিবর্তন",
+        Unmarried: "অবিবাহিত সনদ",
+        Unemployment: "বেকারত্ব সনদ",
+        FirstJob: "নতুন চাকরি ও চরিত্র সনদ",
+        Survival: "সারভাইভাল / উত্তরাধিকারী / ওয়ারিশ",
+        RentNOC: "অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা",
+        SchoolCorr: "স্কুল সার্টিফিকেট / TC / রেজিস্টার সংশোধন",
+        PanchayatROR: "পঞ্চায়েত ROR সংশোধন",
+        PanchayatRORNew: "পঞ্চায়েত ROR-এ নতুন নাম তোলা",
+        IshanUday: "ঈশান উদয় স্কলারশিপ — Annexure-IV"
+    };
+    const AFF_COMBO_CAT_MAP = {
+        Birth: "birth_death", DigiBirth: "birth_death", BirthCorrDigital: "correction", Death: "birth_death",
+        SamePerson: "name_corr", DobCorrection: "correction", NameChange: "name_corr",
+        SchoolCorr: "correction", PanchayatROR: "correction", PanchayatRORNew: "birth_death",
+        OBC: "caste_inc", OBCNCL: "caste_inc", IncomeGen: "caste_inc", IshanUday: "caste_inc",
+        LostDoc: "other", OwnershipTransfer: "other", Survival: "other", RentNOC: "other",
+        AddressProof: "other", GapCert: "other", NonStudy: "other", Unmarried: "other",
+        Unemployment: "other", FirstJob: "other"
+    };
+    const AFF_COMBO_CATS = [
+        { id: "all",         en: "All",            bn: "সব" },
+        { id: "birth_death", en: "Birth & Death",  bn: "জন্ম/মৃত্যু" },
+        { id: "correction",  en: "Corrections",    bn: "সংশোধন" },
+        { id: "name_corr",   en: "Name / Same",    bn: "এক ও অভিন্ন/নাম" },
+        { id: "caste_inc",   en: "OBC & Income",   bn: "কাস্ট ও আয়" },
+        { id: "other",       en: "GD / Vehicle / NOC", bn: "জিডি/গাড়ি/অন্যান্য" }
+    ];
     const AFF_SEARCH_KEYWORDS = {
-        Birth: "new birth certificate jonmo child self delayed জন্ম",
-        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম",
+        Birth: "new birth certificate jonmo child self delayed জন্ম সার্টিফিকেট নতুন",
+        DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম পুরনো",
         BirthCorrDigital: "birth certificate correction digital sansodhan name dob pin address জন্ম সার্টিফিকেট সংশোধন ডিজিটাল",
-        Death: "new death certificate mrityu dead deceased মৃত্যু",
-        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই",
-        OBC: "central obc caste community income সনদ ওবিসি",
-        OBCNCL: "obc ncl non creamy layer caste income এনসিএল",
-        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল",
-        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর",
-        LostDoc: "lost document missing gd fir pan aadhaar marksheet harano হারানো ডকুমেন্ট",
-        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা",
-        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস",
-        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয়",
+        Death: "new death certificate mrityu dead deceased মৃত্যু সার্টিফিকেট মৃত",
+        NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই পড়াশোনা",
+        OBC: "central obc caste community income সনদ ওবিসি কাস্ট",
+        OBCNCL: "obc ncl non creamy layer caste income এনসিএল ওবিসি",
+        SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল বানান",
+        OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর বাইক",
+        LostDoc: "lost document missing gd general diary police station fir pan aadhaar marksheet harano হারানো ডকুমেন্ট থানা জিডি পুলিশ",
+        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা গ্যাপ",
+        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস স্থায়ী",
+        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয় বার্ষিক",
         DobCorrection: "dob date of birth correction jonmotarikh জন্মতারিখ সংশোধন",
-        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন",
+        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন নতুন নাম",
         Unmarried: "unmarried single bachelor status obibahito অবিবাহিত সনদ",
-        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ",
-        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র",
+        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ বেকার লোন",
+        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র মামলা",
         Survival: "survival certificate legal heir warish father mother wife husband uttoradhikari সারভাইভাল উত্তরাধিকারী ওয়ারিশ",
-        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা",
-        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন",
-        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন",
-        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা",
-        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ"
+        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা ভাড়া",
+        SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন সার্টিফিকেট",
+        PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন পরিবার",
+        PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা অন্তর্ভুক্তি",
+        IshanUday: "ishan uday scholarship annexure student ঈশান উদয় স্কলারশিপ বৃত্তি"
     };
     let _affComboFocusIdx = -1;
     let _affComboMatches = [];
+    let _affComboCat = "all";
 
     function _escComboReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function _normSearchTxt(s) {
+        return String(s || "")
+            .toLowerCase()
+            .replace(/য়|য/g, "য")
+            .replace(/ড়|ঢ়/g, "র")
+            .replace(/ী/g, "ি")
+            .replace(/ূ/g, "ু")
+            .replace(/ণ/g, "ন")
+            .replace(/[-_/.,()]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
     function _highlightCombo(label, query) {
         const safe = _escHtml(label);
         const q = String(query || '').trim();
@@ -4763,59 +5144,153 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const re = new RegExp('(' + toks.join('|') + ')', 'ig');
         return safe.replace(re, '<mark>$1</mark>');
     }
+    function _splitEnBnLabel(raw, valKey) {
+        const s = String(raw || '').trim();
+        const m = s.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+        if (m && /[\u0980-\u09FF]/.test(m[2])) return { en: m[1].trim(), bn: AFF_COMBO_BN_SUB[valKey] || m[2].trim() };
+        return { en: s, bn: AFF_COMBO_BN_SUB[valKey] || '' };
+    }
     function getAffGroupOptions() {
         const sel = document.getElementById("affidavitGroup");
         if (!sel) return [];
         return Array.from(sel.options).map(o => ({
             value: o.value,
             label: o.textContent.trim(),
+            bnSub: AFF_COMBO_BN_SUB[o.value] || "",
+            cat: AFF_COMBO_CAT_MAP[o.value] || "other",
             kw: (AFF_SEARCH_KEYWORDS[o.value] || "")
         }));
+    }
+    function renderAffComboCats() {
+        const bar = document.getElementById("affComboCats");
+        if (!bar) return;
+        bar.innerHTML = "";
+        AFF_COMBO_CATS.forEach(c => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "aff-cat-pill" + (_affComboCat === c.id ? " active" : "");
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", _affComboCat === c.id ? "true" : "false");
+            b.textContent = c.bn;
+            b.onclick = () => {
+                _affComboCat = c.id;
+                renderAffComboCats();
+                const inp = document.getElementById("affComboInput");
+                renderAffComboList(inp ? inp.value : "");
+            };
+            bar.appendChild(b);
+        });
     }
     function syncAffComboUI() {
         const sel = document.getElementById("affidavitGroup");
         const txt = document.getElementById("affComboText");
         const inp = document.getElementById("affComboInput");
+        const shT = document.getElementById("affSheetTitle");
+        const shC = document.getElementById("affSheetCloseBtn");
+        const chL = document.getElementById("affComboChangeLbl");
         if (sel && txt) {
             const opt = sel.options[sel.selectedIndex];
-            txt.textContent = opt ? opt.textContent.trim() : "";
+            const icon = AFF_COMBO_ICONS[sel.value] || "📄";
+            txt.textContent = opt ? (icon + " " + opt.textContent.trim()) : "";
         }
-        if (inp) inp.placeholder = "🔍 অ্যাফিডেভিট খুঁজুন (যেমন: Birth, জন্ম, OBC, ROR, গাড়ি...)";
+        if (inp) inp.placeholder = "অ্যাফিডেভিট খুঁজুন (বাংলা বা ইংরেজি: জন্ম, Birth, হারানো, Lost, ROR...)";
+        if (shT) shT.textContent = "🔍 অ্যাফিডেভিট খুঁজুন ও বাছুন";
+        if (shC) shC.textContent = "✕ বন্ধ";
+        if (chL) chL.innerHTML = "বদলান" + ' <span class="aff-combo-caret-arrow">▾</span>';
+        renderAffComboCats();
         const box = document.getElementById("affSearchCombo");
         if (box && box.classList.contains("open")) {
             renderAffComboList(inp ? inp.value : "");
         }
     }
+    function onAffComboSearchInput(valStr) {
+        const box = document.getElementById("affSearchCombo");
+        const btn = document.getElementById("affComboBtn");
+        if (String(valStr || "").trim() && _affComboCat !== "all") {
+            _affComboCat = "all";
+            renderAffComboCats();
+        }
+        if (box && !box.classList.contains("open")) {
+            box.classList.add("open");
+            if (btn) btn.setAttribute("aria-expanded", "true");
+            if (window.innerWidth <= 768) document.body.classList.add("aff-sheet-open");
+        }
+        renderAffComboList(valStr);
+    }
+    function _scoreAffOption(o, tokens) {
+        const enN = _normSearchTxt(o.label);
+        const bnN = _normSearchTxt(o.bnSub);
+        const kwN = _normSearchTxt(o.value + " " + o.kw);
+        const full = enN + " " + bnN + " " + kwN;
+        const titleWords = (enN + " " + bnN).split(" ").filter(Boolean);
+        let score = 0;
+        for (let i = 0; i < tokens.length; i++) {
+            const t = tokens[i];
+            if (!full.includes(t)) return -1;
+            if (enN.startsWith(t) || bnN.startsWith(t)) score += 100;
+            else if (titleWords.some(w => w.startsWith(t))) score += 80;
+            else if (enN.includes(t) || bnN.includes(t)) score += 60;
+            else if (kwN.split(" ").some(w => w.startsWith(t))) score += 40;
+            else score += 20;
+        }
+        return score;
+    }
     function renderAffComboList(query) {
         const listEl = document.getElementById("affComboList");
         const sel = document.getElementById("affidavitGroup");
         const clr = document.getElementById("affComboClear");
+        const cnt = document.getElementById("affComboCount");
         if (!listEl || !sel) return;
         const q = String(query || "").trim();
         if (clr) clr.classList.toggle("hidden", !q);
-        const tokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
-        const opts = getAffGroupOptions();
-        _affComboMatches = tokens.length
-            ? opts.filter(o => {
-                const hay = (o.label + " " + o.value + " " + o.kw).toLowerCase();
-                return tokens.every(t => hay.includes(t));
-              })
-            : opts;
+        const tokens = q ? _normSearchTxt(q).split(" ").filter(Boolean) : [];
+        let opts = getAffGroupOptions();
+        if (_affComboCat !== "all" && !tokens.length) {
+            opts = opts.filter(o => o.cat === _affComboCat);
+        }
+        if (tokens.length) {
+            const scored = [];
+            opts.forEach(o => {
+                const sc = _scoreAffOption(o, tokens);
+                if (sc >= 0) scored.push({ o, sc });
+            });
+            scored.sort((a, b) => b.sc - a.sc);
+            _affComboMatches = scored.map(x => x.o);
+        } else {
+            _affComboMatches = opts;
+        }
         _affComboFocusIdx = _affComboMatches.length ? 0 : -1;
+        if (cnt) {
+            cnt.textContent = q
+                ? `${_affComboMatches.length}টি ফলাফল পাওয়া গেছে`
+                : `মোট ${_affComboMatches.length}টি অ্যাফিডেভিট`;
+        }
         listEl.innerHTML = "";
         if (!_affComboMatches.length) {
-            listEl.innerHTML = `<div class="aff-combo-empty">${"কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন।"}</div>`;
+            listEl.innerHTML =
+                `<div class="aff-combo-empty">` +
+                    `<div>${"কোনো মিল পাওয়া যায়নি। বাংলা বা ইংরেজিতে অন্য শব্দ লিখুন।"}</div>` +
+                    `<button type="button" class="aff-empty-clear-btn" onclick="clearAffComboSearch()">✕ ${"সার্চ মুছুন"}</button>` +
+                `</div>`;
             return;
         }
         const curVal = sel.value;
         _affComboMatches.forEach((o, idx) => {
             const isSel = o.value === curVal;
+            const parts = _splitEnBnLabel(o.label, o.value);
+            const icon = AFF_COMBO_ICONS[o.value] || "📄";
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "aff-combo-opt" + (isSel ? " selected" : "");
             btn.setAttribute("role", "option");
             btn.setAttribute("aria-selected", isSel ? "true" : "false");
-            btn.innerHTML = `<span>${_highlightCombo(o.label, q)}</span>${isSel ? '<span class="aff-combo-check">✓</span>' : ''}`;
+            btn.innerHTML =
+                `<span class="aff-combo-opt-icon">${icon}</span>` +
+                `<span class="aff-combo-opt-body">` +
+                    `<span class="aff-combo-opt-en">${_highlightCombo(parts.en, q)}</span>` +
+                    (parts.bn ? `<span class="aff-combo-opt-bn">${_highlightCombo(parts.bn, q)}</span>` : "") +
+                `</span>` +
+                (isSel ? `<span class="aff-combo-sel-tag">✓ ${"নির্বাচিত"}</span>` : '');
             btn.onclick = () => selectAffComboValue(o.value);
             btn.onmouseenter = () => { _affComboFocusIdx = idx; updateAffComboFocusClass(); };
             listEl.appendChild(btn);
@@ -4840,16 +5315,18 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         const cur = listEl.children[_affComboFocusIdx];
         if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
     }
-    function openAffCombo() {
+    function openAffCombo(keepQuery) {
         const box = document.getElementById("affSearchCombo");
         const btn = document.getElementById("affComboBtn");
         const inp = document.getElementById("affComboInput");
         if (!box) return;
         box.classList.add("open");
         if (btn) btn.setAttribute("aria-expanded", "true");
-        if (inp) inp.value = "";
-        renderAffComboList("");
-        if (inp) setTimeout(() => inp.focus(), 20);
+        if (window.innerWidth <= 768) document.body.classList.add("aff-sheet-open");
+        if (!keepQuery && inp) inp.value = "";
+        renderAffComboCats();
+        renderAffComboList(inp ? inp.value : "");
+        if (!keepQuery && inp && window.innerWidth > 768) setTimeout(() => inp.focus(), 20);
     }
     function closeAffCombo() {
         const box = document.getElementById("affSearchCombo");
@@ -4857,27 +5334,35 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (!box) return;
         box.classList.remove("open");
         if (btn) btn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("aff-sheet-open");
     }
     function toggleAffCombo() {
         const box = document.getElementById("affSearchCombo");
         if (!box) return;
         if (box.classList.contains("open")) closeAffCombo();
-        else openAffCombo();
+        else openAffCombo(false);
     }
     function clearAffComboSearch() {
         const inp = document.getElementById("affComboInput");
+        const clr = document.getElementById("affComboClear");
+        _affComboCat = "all";
+        renderAffComboCats();
         if (inp) { inp.value = ""; inp.focus(); }
+        if (clr) clr.classList.add("hidden");
         renderAffComboList("");
     }
     function selectAffComboValue(valStr) {
         const sel = document.getElementById("affidavitGroup");
+        const inp = document.getElementById("affComboInput");
+        const clr = document.getElementById("affComboClear");
+        _affComboCat = "all";
         if (sel) {
             sel.value = valStr;
             onAffGroupChange();
         }
+        if (inp) { inp.value = ""; inp.blur(); }
+        if (clr) clr.classList.add("hidden");
         closeAffCombo();
-        const btn = document.getElementById("affComboBtn");
-        if (btn) btn.focus();
     }
     function onAffComboKey(e) {
         if (e.key === "ArrowDown") {
@@ -4928,7 +5413,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
     }
     const OT_IDS = ['ot_vehicleNo','ot_engineNo','ot_chassisNo','ot_reason','ot_buyerName','ot_buyerRelType','ot_buyerRelName','ot_vill','ot_po','ot_ps','ot_dist','ot_pin','ot_date'];
     const V9_EXTRA_IDS = [
-        'ld_docName','ld_docNo','ld_date','ld_place','ld_gdNo','ld_gdPs',
+        'ld_docName','ld_docNo','ld_date','ld_place','ld_circumstances','ld_gdDone','ld_gdNo','ld_gdPs','ld_gdPsAddr','ld_gdDate','ld_gdTime','ld_gdCopy',
         'gc_lastExam','gc_passYear','gc_institution','gc_fromYear','gc_toYear','gc_reason','gc_nextCourse',
         'ap_years','ap_resType','ap_purpose',
         'ig_amount','ig_words','ig_source','ig_purpose',
@@ -5584,7 +6069,21 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             formattedText += `*Buyer:* ${ov("ot_buyerName")}, ${document.getElementById("ot_buyerRelType").value} ${ov("ot_buyerRelName")}\n*Buyer Address:* Vill: ${ov("ot_vill")}, ${ov("ot_po") ? 'PO: ' + ov("ot_po") + ', ' : ''}PS: ${ov("ot_ps")}, Dist: ${document.getElementById("ot_dist").value}${ov("ot_pin") ? ", PIN: " + ov("ot_pin") : ""}\n*Handover Date:* ${otDateStr()}\n\n`;
         }
         if (affidavitType === "LostDoc") {
-            formattedText += `*-- Lost Document Details --*\n*Document:* ${val('ld_docName')}${val('ld_docNo') ? '\n*Doc No:* ' + val('ld_docNo') : ''}\n*Loss Date:* ${fmtIsoDate(val('ld_date'))}\n*Loss Place:* ${val('ld_place')}${val('ld_gdNo') ? '\n*GD No:* ' + val('ld_gdNo') : ''}${val('ld_gdPs') ? ' (' + val('ld_gdPs') + ' PS)' : ''}\n\n`;
+            const _gdYes = val('ld_gdDone') === 'Yes';
+            let _ldTxt = `*-- Lost Document Details --*\n*Document:* ${val('ld_docName')}`;
+            if (val('ld_docNo')) _ldTxt += `\n*Doc No:* ${val('ld_docNo')}`;
+            _ldTxt += `\n*Loss Date:* ${fmtIsoDate(val('ld_date'))}\n*Loss Place:* ${val('ld_place')}`;
+            if (val('ld_circumstances')) _ldTxt += `\n*Circumstances:* ${val('ld_circumstances')}`;
+            if (_gdYes) {
+                _ldTxt += `\n*Police GD Lodged:* Yes`;
+                if (val('ld_gdPs')) _ldTxt += `\n*Police Station:* ${val('ld_gdPs')}`;
+                if (val('ld_gdPsAddr')) _ldTxt += `\n*PS Address/Dist:* ${val('ld_gdPsAddr')}`;
+                if (val('ld_gdNo')) _ldTxt += `\n*GD Entry No:* ${val('ld_gdNo')}`;
+                if (val('ld_gdDate')) _ldTxt += `\n*GD Date:* ${fmtIsoDate(val('ld_gdDate'))}`;
+                if (val('ld_gdTime')) _ldTxt += `\n*GD Time:* ${fmtTime12(val('ld_gdTime'))}`;
+                _ldTxt += `\n*GD Copy Available:* ${val('ld_gdCopy') || 'No'}`;
+            }
+            formattedText += _ldTxt + `\n\n`;
         } else if (affidavitType === "GapCert") {
             formattedText += `*-- Gap Certificate Details --*\n*Last Exam:* ${val('gc_lastExam')} (${val('gc_passYear')})\n*Institution:* ${val('gc_institution')}\n*Gap Period:* ${val('gc_fromYear')} to ${val('gc_toYear')}\n*Reason:* ${val('gc_reason')}${val('gc_nextCourse') ? '\n*Admission:* ' + val('gc_nextCourse') : ''}\n\n`;
         } else if (affidavitType === "AddressProof") {
@@ -6021,7 +6520,13 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             if (t === 'Death') addR("মৃত ব্যক্তি ও তারিখ", `${val('decName')} (${val('dodDay')}/${val('dodMonth')}/${val('dodYear')})`);
             if (t === 'SamePerson') { const sp = getSpPersons(); addR("Same Person", sp.map(p => `${p.rel === "self" ? val("name") : p.correct} → ${p.rows.map(r => r.wrong).join("/")}`).join(" · ")); }
             if (t === 'OwnershipTransfer') addR("গাড়ি ও ক্রেতা", `${val('ot_vehicleNo').toUpperCase()} → ${val('ot_buyerName')}`);
-            if (t === 'LostDoc') addR("হারানো ডকুমেন্ট", `${val('ld_docName')}${val('ld_docNo') ? ' (' + val('ld_docNo') + ')' : ''} · ${fmtIsoDate(val('ld_date'))}`);
+            if (t === 'LostDoc') {
+                addR("হারানো ডকুমেন্ট", `${val('ld_docName')}${val('ld_docNo') ? ' (' + val('ld_docNo') + ')' : ''} · ${fmtIsoDate(val('ld_date'))}`);
+                if (val('ld_gdDone') === 'Yes') {
+                    const gdParts = [val('ld_gdNo'), val('ld_gdPs'), fmtIsoDate(val('ld_gdDate'))].filter(Boolean);
+                    addR("পুলিশ GD তথ্য", gdParts.length ? gdParts.join(' · ') : 'হ্যাঁ (GD করা হয়েছে)');
+                }
+            }
             if (t === 'GapCert') addR("শিক্ষা বিরতি", `${val('gc_lastExam')} (${val('gc_passYear')}) · Gap ${val('gc_fromYear')}–${val('gc_toYear')}`);
             if (t === 'AddressProof') addR("বসবাসের তথ্য", `${val('ap_resType')} · ${val('ap_years')} · ${val('ap_purpose')}`);
             if (t === 'IncomeGen') addR("বার্ষিক আয়", `Rs. ${val('ig_amount')} (${val('ig_source')})`);
@@ -6151,7 +6656,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['affComboInput', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'ld_docNo', 'ld_gdNo', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'ld_docNo', 'ld_gdNo', 'ld_circumstances', 'ld_gdTime', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
     const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'iu_candidateName']);
     const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc']);
     const TC_ACRONYMS = new Set([
@@ -6334,7 +6839,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
             bcItems: getBcItems(),
             revisionCtx: isCurrentFormRevision() ? _revisionCtx : null
         };
-        document.querySelectorAll('#affForm input, #affForm select, #marriageForm input, #marriageForm select').forEach(el => {
+        document.querySelectorAll('#affForm input, #affForm select, #affForm textarea, #marriageForm input, #marriageForm select').forEach(el => {
             if (!el.id || el.closest('.easy-date') || el.closest('.aff-combo')) return;
             if (el.type === 'checkbox') state.checks[el.id] = el.checked;
             else state.fields[el.id] = el.value;
@@ -6363,6 +6868,12 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         if (Array.isArray(state.rorItems) && state.rorItems.length) renderRorItems(state.rorItems);
         if (Array.isArray(state.bcItems) && state.bcItems.length) renderBcItems(state.bcItems);
         onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange();
+        const _ldDnSt = document.getElementById('ld_gdDone');
+        if (_ldDnSt && state.fields) {
+            if (state.fields.ld_gdDone === 'Yes' || state.fields.ld_gdDone === 'No') _ldDnSt.value = state.fields.ld_gdDone;
+            else _ldDnSt.value = (state.fields.ld_gdNo || state.fields.ld_gdPs || state.fields.ld_gdDate || state.fields.ld_gdPsAddr) ? 'Yes' : 'No';
+        }
+        onLdGdDoneChange();
         checkNocPurpose();
         onDecGuardianTypeChange();
 
@@ -6636,7 +7147,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
 
         // Reset #affForm cleanly
         clearAutoSyncMeta(document.getElementById('affForm'));
-        document.querySelectorAll('#affForm input').forEach(inp => {
+        document.querySelectorAll('#affForm input, #affForm textarea').forEach(inp => {
             if (inp.type === 'checkbox') inp.checked = false;
             else if (inp.id === 'obcCategory') inp.value = 'OBC';
             else if (inp.id === 'podPrefix') inp.value = 'my own residence';
@@ -6668,7 +7179,7 @@ html.dark[data-theme="slate"] .aff-combo-opt.selected { color:#0f172a; }
         renderScItems();
         renderRorItems();
         renderBcItems();
-        onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); checkNocPurpose(); onDecGuardianTypeChange();
+        onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); const _ldDnNws = document.getElementById('ld_gdDone'); if (_ldDnNws) _ldDnNws.value = 'No'; const _ldCpNws = document.getElementById('ld_gdCopy'); if (_ldCpNws) _ldCpNws.value = 'No'; onLdGdDoneChange(); checkNocPurpose(); onDecGuardianTypeChange();
 
         // Copy reusable applicant profile & address
         const setV = (eid, v) => { const el = document.getElementById(eid); if (el && v !== undefined && v !== null) el.value = v; };
