@@ -1,6 +1,6 @@
 {
   "app": "AYAT_GRAPHICS_ZONE_DASHBOARD",
-  "updatedAt": "2026-12-14T20:33:47.544Z",
+  "updatedAt": "2026-12-14T20:35:21.640Z",
   "hubPortals": [
     {
       "id": "csc",
@@ -227,6 +227,21 @@
         "Due Tracker",
         "WhatsApp Alert",
         "Cash Memo"
+      ]
+    },
+    {
+      "id": "print_bill",
+      "icon": "🖨️",
+      "grad": "g-emerald",
+      "title": "Print & Xerox Bill Pro",
+      "titleBn": "প্রিন্ট ও জেরক্স বিল ক্যালকুলেটর",
+      "desc": "Question Paper & General Print/Xerox billing with student counts, shop letterhead A4 print, blank worksheet, PDF & Google Sheet sync.",
+      "descBn": "স্কুলের প্রশ্নপত্র ও সাধারণ প্রিন্ট/জেরক্স বিলিং, ছাত্র সংখ্যা, দোকানের হেডারসহ A4 প্রিন্ট, PDF ও অনলাইন Google Sheet সেভ।",
+      "url": "print_xerox_bill_calculator.html",
+      "tags": [
+        "Exam & General",
+        "A4 / PDF",
+        "Online Sync"
       ]
     }
   ]
