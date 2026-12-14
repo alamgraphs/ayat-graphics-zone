@@ -1631,6 +1631,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         <a href="dashboard.html" class="hdr-suite-link">🏠 Dashboard</a>
         <a href="marriage.html" class="hdr-suite-link">💍 Marriage</a>
         <a href="agreement.html" class="hdr-suite-link">📜 Agreement</a>
+        <a href="print_xerox_bill_calculator.html" class="hdr-suite-link">🖨️ Print Bill</a>
     </div>
     <div class="hdr-panel-toggles">
         <button type="button" class="btn-panel-toggle" id="btnToggleLeftPanel" onclick="toggleSidePanel('left')" title="বা দিকের ফর্ম প্যানেল হাইড / শো করুন">◀ Form</button>
@@ -8747,7 +8748,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!item) return false;
         const dt = String(item.docType || "");
         const cd = String(item.code || "");
-        if (/^marriage/i.test(dt) || /^agreement/i.test(dt) || cd.indexOf("AG1:") === 0) return false;
+        if (/^marriage/i.test(dt) || /^agreement/i.test(dt) || /^printbill/i.test(dt) || cd.indexOf("AG1:") === 0 || cd.indexOf("PXB1:") === 0) return false;
         return true;
     }
     function getSheetItemSig(item) {

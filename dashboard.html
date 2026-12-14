@@ -1046,7 +1046,7 @@ try{
     <a href="#shopToolsSec" class="sb-link" data-sec="shopToolsSec" onclick="closeSidebar()">
       <span class="ico"><svg class="svg-i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
       <span class="txt" data-i18n="navTools">Shop Tools</span>
-      <span class="sb-pill" id="sbToolCnt">7</span>
+      <span class="sb-pill" id="sbToolCnt">8</span>
     </a>
     <a href="#portalsSec" class="sb-link" data-sec="portalsSec" onclick="closeSidebar()">
       <span class="ico"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
@@ -1244,7 +1244,7 @@ try{
           <h2>
             <span class="sec-ico-pill"><svg class="svg-i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
             <span data-i18n="toolsTitle">Shop Tools Suite</span>
-            <span class="sec-count" id="toolCountBadge">7 Tools</span>
+            <span class="sec-count" id="toolCountBadge">8 Tools</span>
           </h2>
           <p data-i18n="toolsSub">Standalone shop utilities — one click to launch directly</p>
         </div>
@@ -1670,6 +1670,13 @@ const DEFAULT_TOOLS = [
     desc:"Track PAN, PRTC & Birth/Death order statuses, customer pending dues, 1-click WhatsApp reminders & printable cash memos.",
     descBn:"PAN, PRTC, Birth/Death কাজের স্ট্যাটাস, বাকি টাকার হিসাব, ১-ক্লিক WhatsApp রিমাইন্ডার ও প্রিন্টেবল ক্যাশ মেমো।",
     url:"orders.html", tags:["Due Tracker","WhatsApp Alert","Cash Memo"]
+  },
+  {
+    id:"print_bill", icon:"🖨️", grad:"g-emerald",
+    title:"Print & Xerox Bill Pro", titleBn:"প্রিন্ট ও জেরক্স বিল ক্যালকুলেটর",
+    desc:"Question Paper & General Print/Xerox billing with student counts, shop letterhead A4 print, blank worksheet, PDF & Google Sheet sync.",
+    descBn:"স্কুলের প্রশ্নপত্র ও সাধারণ প্রিন্ট/জেরক্স বিলিং, ছাত্র সংখ্যা, দোকানের হেডারসহ A4 প্রিন্ট, PDF ও অনলাইন Google Sheet সেভ।",
+    url:"print_xerox_bill_calculator.html", tags:["Exam & General","A4 / PDF","Online Sync"]
   }
 ];
 
@@ -1998,7 +2005,22 @@ function updateStats() {
 function getTools() {
   try {
     const raw = localStorage.getItem(TOOLS_KEY);
-    if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length) {
+        if (!localStorage.getItem("ayatHubMigratedPrintBill_v1")) {
+          if (!arr.some(x => x && (x.id === "print_bill" || x.url === "print_xerox_bill_calculator.html"))) {
+            const pb = DEFAULT_TOOLS.find(x => x.id === "print_bill");
+            if (pb) {
+              arr.push(pb);
+              try { localStorage.setItem(TOOLS_KEY, JSON.stringify(arr)); } catch (_) {}
+            }
+          }
+          try { localStorage.setItem("ayatHubMigratedPrintBill_v1", "1"); } catch (_) {}
+        }
+        return arr;
+      }
+    }
   } catch (_) {}
   return DEFAULT_TOOLS.slice();
 }

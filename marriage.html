@@ -1223,6 +1223,7 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
         <a href="dashboard.html" class="hdr-suite-link">🏠 Dashboard</a>
         <a href="affidavit.html" class="hdr-suite-link">📑 Affidavit</a>
         <a href="agreement.html" class="hdr-suite-link">📜 Agreement</a>
+        <a href="print_xerox_bill_calculator.html" class="hdr-suite-link">🖨️ Print Bill</a>
     </div>
     <div class="hdr-panel-toggles">
         <button type="button" class="btn-panel-toggle" id="btnToggleLeftPanel" onclick="toggleSidePanel('left')" title="বা দিকের ফর্ম প্যানেল হাইড / শো করুন">◀ Form</button>
@@ -2675,8 +2676,10 @@ html:not(.dark) .app-header .hdr-suite-link:hover { background:#2f3a9e; color:#f
     function isMarriageSheetItem(item) {
         if (!item) return false;
         const dt = String(item.docType || "");
+        const cd = String(item.code || "");
+        if (/^printbill/i.test(dt) || cd.indexOf("PXB1:") === 0 || cd.indexOf("AG1:") === 0) return false;
         if (/^marriage/i.test(dt)) return true;
-        if (item.code && String(item.code).indexOf("AG1:") !== 0) {
+        if (item.code) {
             const dec = decodeMarCode(item.code);
             if (dec && dec.docKind === "marriage") return true;
         }
