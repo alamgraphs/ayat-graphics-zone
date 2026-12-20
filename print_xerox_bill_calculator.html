@@ -24,8 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- html2pdf.js for A4 PDF Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- jsPDF 2.5.1 for Crisp Single-Page Vector A4 PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
   <style>
     /* ================================================================
@@ -355,7 +356,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
 
     /* ================================================================
-       DEDICATED A4 PRINT & PDF CONTAINER (#print-area)
+       DEDICATED A4 PRINT CONTAINER (#print-area)
        100% Pure White & Crisp Black Ink — With Official Shop Letterhead
        ================================================================ */
     #print-area {
@@ -367,15 +368,8 @@
       box-sizing: border-box;
     }
 
-    #print-area.pdf-rendering {
-      display: block;
-      width: 190mm;
-      padding: 3mm 2mm;
-      background: #ffffff !important;
-      color: #000000 !important;
-    }
 
-    /* Shop Letterhead Banner (Top of every printed/PDF bill) */
+    /* Shop Letterhead Banner (Top of every printed bill) */
     #print-area .pa-shop-banner {
       text-align: center;
       padding-bottom: 6px;
@@ -547,9 +541,9 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 22px;
-      padding: 0 8px;
-      font-size: 8.8pt;
+      margin-top: 58px;
+      padding: 0 10px;
+      font-size: 9pt;
       font-weight: 700;
       color: #000000;
       page-break-inside: avoid;
@@ -557,21 +551,61 @@
     }
     #print-area .pa-sign-box {
       text-align: center;
-      min-width: 155px;
+      min-width: 170px;
       border-top: 1px solid #000000;
-      padding-top: 3px;
+      padding-top: 5px;
+    }
+
+    /* Compact 1-Page Print Helper (Used automatically when bill slightly overflows 1 A4 page) */
+    #print-area.pa-compact-1page .pa-shop-banner,
+    .preview-paper.pa-compact-1page .pa-shop-banner { padding-bottom: 4px; margin-bottom: 5px; }
+    #print-area.pa-compact-1page .pa-shop-name,
+    .preview-paper.pa-compact-1page .pa-shop-name { font-size: 15pt; }
+    #print-area.pa-compact-1page .pa-client-box,
+    .preview-paper.pa-compact-1page .pa-client-box { padding: 4px 8px; margin-bottom: 6px; }
+    #print-area.pa-compact-1page .pa-grid,
+    .preview-paper.pa-compact-1page .pa-grid { gap: 6px 10px; }
+    #print-area.pa-compact-1page table.pa-class-table,
+    .preview-paper.pa-compact-1page table.pa-class-table { font-size: 8pt; }
+    #print-area.pa-compact-1page table.pa-class-table th,
+    #print-area.pa-compact-1page table.pa-class-table td,
+    .preview-paper.pa-compact-1page table.pa-class-table th,
+    .preview-paper.pa-compact-1page table.pa-class-table td { padding: 1.5px 4px; }
+    #print-area.pa-compact-1page hr.pa-divider,
+    .preview-paper.pa-compact-1page hr.pa-divider { margin: 6px 0; }
+    #print-area.pa-compact-1page table.pa-bill-table,
+    .preview-paper.pa-compact-1page table.pa-bill-table { font-size: 8.5pt; }
+    #print-area.pa-compact-1page table.pa-bill-table th,
+    #print-area.pa-compact-1page table.pa-bill-table td,
+    .preview-paper.pa-compact-1page table.pa-bill-table th,
+    .preview-paper.pa-compact-1page table.pa-bill-table td { padding: 2.5px 6px; }
+    #print-area.pa-compact-1page .pa-sign-row,
+    .preview-paper.pa-compact-1page .pa-sign-row { margin-top: 36px; }
+
+    #print-area.pa-measuring {
+      display: block !important;
+      position: fixed !important;
+      left: -9999px !important;
+      top: 0 !important;
+      width: 190mm !important;
+      padding: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     /* ================================================================
        STRICT A4 PRINT MEDIA RULES
        ================================================================ */
-    @page { size: A4 portrait; margin: 8mm 10mm; }
+    @page { size: A4 portrait; margin: 7mm 9mm; }
 
     @media print {
-      body, html.dark body {
+      html, body, html.dark body {
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .app-header, .site-footer, #app-shell, #resetModal, #shopKeyModal, #deleteOnlineModal, #toastContainer, .no-print {
         display: none !important;
@@ -580,6 +614,15 @@
         display: block !important;
         width: 100% !important;
         padding: 0 !important;
+        margin: 0 auto !important;
+      }
+      #print-area.pa-fit-one-page {
+        width: 190mm !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
     }
 
@@ -768,7 +811,7 @@
       #addClassModal { display: none !important; }
     }
 
-    /* Print & PDF Additions (Pure White & Crisp Black Ink) */
+    /* Print Additions (Pure White & Crisp Black Ink) */
     #print-area .pa-words-box {
       width: 88%; margin: 6px auto 0; font-size: 8.6pt; font-weight: 700;
       padding: 4px 8px; border: 1px dashed #333333; background: #fafafa; color: #000000;
@@ -833,9 +876,11 @@
     .preview-paper .pa-pay-summary { width: 88%; margin: 5px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 8.6pt; font-weight: 700; padding: 4px 8px; border: 1px solid #000; background: #fff; color: #000; }
     .preview-paper .pa-pay-summary.full-w { width: 100%; }
     .preview-paper .pa-upi-note { margin-top: 8px; padding: 4px 8px; border-top: 1px dotted #444; text-align: center; font-size: 8.4pt; font-weight: 700; color: #000; }
-    .preview-paper .pa-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding: 0 8px; font-size: 8.8pt; font-weight: 700; color: #000; }
-    .preview-paper .pa-sign-box { text-align: center; min-width: 155px; border-top: 1px solid #000; padding-top: 3px; }
+    .preview-paper .pa-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 58px; padding: 0 10px; font-size: 9pt; font-weight: 700; color: #000; page-break-inside: avoid; break-inside: avoid; }
+    .preview-paper .pa-sign-box { text-align: center; min-width: 170px; border-top: 1px solid #000; padding-top: 5px; }
     .preview-paper .pa-billno { font-size: 8.6pt; font-weight: 800; color: #000; }
+    .preview-paper .pa-blank-client { border: 1px solid #000; padding: 6px 9px; margin-bottom: 10px; font-size: 9.5pt; font-weight: 700; line-height: 1.8; color: #000; }
+    .preview-paper .pa-blank-row { display: flex; justify-content: space-between; gap: 14px; }
     @media print {
       #previewModal { display: none !important; }
     }
@@ -875,7 +920,7 @@
   </div>
 
   <!-- ==============================================================
-       DEDICATED A4 PRINT & PDF CONTAINER (Hidden on Screen)
+       DEDICATED A4 PRINT CONTAINER (Hidden on Screen)
        ============================================================== -->
   <div id="print-area" aria-hidden="true"></div>
 
@@ -953,8 +998,8 @@
           <span>📄</span> <span data-i18n="btnBlankPrint">Blank Print</span>
         </button>
 
-        <button id="pdfBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm transition">
-          <span>⬇️</span> <span data-i18n="btnPdf">PDF</span>
+        <button id="pdfBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm transition" title="Download crisp single-page A4 PDF">
+          <span>⬇️</span> <span data-i18n="btnPdf">PDF (A4)</span>
         </button>
 
 
@@ -1303,8 +1348,8 @@
          ============================================================== -->
     <section class="exec-card p-4 sm:p-6 space-y-4">
 
-      <!-- KPI Stats Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- KPI Stats Strip (Value & Due cards hidden for privacy) -->
+      <div class="grid grid-cols-2 gap-3">
         <div class="exec-kpi">
           <b id="kpiOnlineCount">0</b>
           <span data-i18n="kpiOnline">🌐 Online Bills (Cloud)</span>
@@ -1313,11 +1358,11 @@
           <b id="kpiLocalCount">0</b>
           <span data-i18n="kpiLocal">💾 Local Saved Bills</span>
         </div>
-        <div class="exec-kpi">
+        <div id="kpiTotalAmountCard" class="exec-kpi hidden" aria-hidden="true">
           <b id="kpiTotalAmount">₹ 0</b>
           <span data-i18n="kpiAmount">💰 Total Value (Shown)</span>
         </div>
-        <div class="exec-kpi kpi-due">
+        <div id="kpiTotalDueCard" class="exec-kpi kpi-due hidden" aria-hidden="true">
           <b id="kpiTotalDue">₹ 0</b>
           <span data-i18n="kpiDue">⚠️ Pending Due (Shown)</span>
         </div>
@@ -1555,19 +1600,24 @@
   <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="exec-card max-w-4xl w-full p-4 sm:p-5 animate-modal space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="text-lg">👁️</span>
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900" data-i18n="previewTitle">Live A4 Bill Preview</h3>
+          <span id="previewFitBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">📄 1 Page A4</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="previewPrintNowBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">🖨️ <span data-i18n="btnPrint">Print</span></button>
-          <button id="previewPdfNowBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">⬇️ <span data-i18n="btnPdf">PDF</span></button>
+          <button id="previewPdfNowBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">⬇️ <span data-i18n="btnPdf">PDF (A4)</span></button>
           <button id="previewCloseBtn" type="button" class="exec-btn-ghost px-3 py-1.5 rounded-lg text-xs font-bold transition">✕</button>
         </div>
       </div>
 
       <!-- Print Preferences Strip -->
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 text-xs font-bold text-slate-700">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-slate-700">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800">
+          <input id="chkFitOnePage" type="checkbox" class="w-4 h-4 accent-blue-600" />
+          <span data-i18n="optFitOnePage">Fit to 1 Page (A4)</span>
+        </label>
         <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
           <input id="chkShowWords" type="checkbox" class="w-4 h-4 accent-blue-600" />
           <span data-i18n="optShowWords">Show Amount in Words</span>
@@ -1576,7 +1626,7 @@
           <input id="chkShowUpi" type="checkbox" class="w-4 h-4 accent-blue-600" />
           <span data-i18n="optShowUpi">Show UPI / Payment Note</span>
         </label>
-        <input id="upiNoteInput" type="text" placeholder="e.g., UPI / GPay / PhonePe: 9436925172" class="exec-input flex-1 px-2.5 py-1 text-xs font-semibold" />
+        <input id="upiNoteInput" type="text" placeholder="e.g., UPI / GPay / PhonePe: 9436925172" class="exec-input flex-1 min-w-[200px] px-2.5 py-1 text-xs font-semibold" />
       </div>
 
       <div class="preview-paper-wrap">
@@ -1598,7 +1648,7 @@
       'use strict';
 
       // ============================================================
-      // OFFICIAL SHOP LETTERHEAD DETAILS (Printed on every Bill & PDF)
+      // OFFICIAL SHOP LETTERHEAD DETAILS (Printed on every Bill)
       // ============================================================
       const SHOP_INFO = {
         shopName: 'AYAT GRAPHICS ZONE',
@@ -1657,7 +1707,7 @@
         btnPreview: ['Preview', 'প্রিভিউ'],
         btnPrint: ['Print', 'প্রিন্ট'],
         btnBlankPrint: ['Blank Print', 'খালি ফর্ম প্রিন্ট'],
-        btnPdf: ['PDF', 'PDF ডাউনলোড'],
+        btnPdf: ['PDF (A4)', 'PDF (১ পেজ)'],
         btnReset: ['Reset', 'রিসেট'],
         lblSchool: ['School / Institution Name', 'স্কুল / প্রতিষ্ঠানের নাম'],
         lblSchoolAddr: ['School / Institution Address (Optional)', 'স্কুল / প্রতিষ্ঠানের ঠিকানা (ঐচ্ছিক)'],
@@ -1711,6 +1761,7 @@
         filterGeneral: ['General Bill', 'সাধারণ বিল'],
         btnClear: ['✕ Clear', '✕ রিসেট'],
         previewTitle: ['Live A4 Bill Preview', 'লাইভ A4 বিল প্রিভিউ'],
+        optFitOnePage: ['Fit to 1 Page (A4)', '১ পেজে ফিট করুন (A4)'],
         optShowWords: ['Show Amount in Words', 'কথায় টাকা দেখান (In Words)'],
         optShowUpi: ['Show UPI / Payment Note', 'UPI / পেমেন্ট নোট দেখান'],
         resetTitle: ['Confirm Reset', 'রিসেট নিশ্চিত করুন'],
@@ -1757,13 +1808,14 @@
           if (raw) {
             const p = JSON.parse(raw);
             return {
+              fitOnePage: p.fitOnePage !== false,
               showWords: p.showWords !== false,
               showUpi: !!p.showUpi,
               upiNote: typeof p.upiNote === 'string' ? p.upiNote : 'UPI / GPay / PhonePe: 9436925172'
             };
           }
         } catch (_) {}
-        return { showWords: true, showUpi: false, upiNote: 'UPI / GPay / PhonePe: 9436925172' };
+        return { fitOnePage: true, showWords: true, showUpi: false, upiNote: 'UPI / GPay / PhonePe: 9436925172' };
       }
       function savePrintPrefs() {
         try { localStorage.setItem(PRINT_PREFS_KEY, JSON.stringify(printPrefs)); } catch (_) {}
@@ -2302,6 +2354,8 @@
       const previewPrintNowBtn = document.getElementById('previewPrintNowBtn');
       const previewPdfNowBtn = document.getElementById('previewPdfNowBtn');
       const previewCloseBtn = document.getElementById('previewCloseBtn');
+      const chkFitOnePage = document.getElementById('chkFitOnePage');
+      const previewFitBadge = document.getElementById('previewFitBadge');
       const chkShowWords = document.getElementById('chkShowWords');
       const chkShowUpi = document.getElementById('chkShowUpi');
       const upiNoteInput = document.getElementById('upiNoteInput');
@@ -2531,30 +2585,11 @@
         return false;
       }
 
+      // Auto-draft restore disabled so reopening always starts with a clean fresh new bill
       function saveDraftNow() {
-        if (_suppressDraftSave) return;
-        try {
-          if (!hasMeaningfulDraftData(examState, generalState, editingId, activeOnlineItem)) {
-            localStorage.removeItem(DRAFT_KEY);
-            _lastDraftTimeStr = '';
-            updateDraftPillUI();
-            return;
-          }
-          const payload = {
-            v: 1,
-            savedAt: Date.now(),
-            activeTab,
-            examState,
-            generalState,
-            editingId,
-            activeOnlineItem,
-            collapsedIds: Array.from(collapsedClassIds)
-          };
-          localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
-          const now = new Date();
-          _lastDraftTimeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          updateDraftPillUI();
-        } catch (_) {}
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+        _lastDraftTimeStr = '';
+        updateDraftPillUI();
       }
 
       function scheduleDraftSave() {
@@ -3793,7 +3828,7 @@
                 <button type="button" data-bill-action="clone" class="exec-btn-soft px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="${L('Clone as new bill for next exam / order', 'পরের পরীক্ষার জন্য নতুন কপি বানান')}">📋 ${L('Clone', 'কপি')}</button>
                 <button type="button" data-bill-action="edit" class="exec-btn-brand px-3 py-1.5 rounded-lg text-xs font-bold transition">✏️ ${L('Edit', 'এডিট')}</button>
                 <button type="button" data-bill-action="print" class="exec-btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-bold transition">🖨️</button>
-                <button type="button" data-bill-action="pdf" class="exec-btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-bold transition">PDF</button>
+                <button type="button" data-bill-action="pdf" class="exec-btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Download 1-page A4 PDF">PDF</button>
                 ${delBtnHtml}
               </div>
             </div>`;
@@ -3904,7 +3939,20 @@
         showToast(L(`Editing "${rec.name}"`, `"${rec.name}" এডিট মোডে খোলা হয়েছে`), 'info');
       }
 
-      async function handleSaveBill() {
+      function hasMeaningfulCurrentBill() {
+        if (activeTab === 'exam') {
+          const t = computeExamTotals(examState);
+          return !!((examState.schoolName || '').trim() || (examState.classes || []).length > 0 || t.grandTotal > 0 || t.printQnty > 0);
+        } else {
+          const t = computeGeneralTotals(generalState);
+          return !!((generalState.customerName || '').trim() || t.grandTotal > 0 || (generalState.items || []).some((it) => (it.desc || '').trim() !== ''));
+        }
+      }
+
+      async function handleSaveBill(opts) {
+        opts = opts || {};
+        const forceOnline = !!opts.forceOnline;
+        const quietLocal = !!opts.quietLocal;
         const rec = buildCurrentBillRecord(false);
         bumpBillCounterFrom(rec.billNo);
 
@@ -3916,7 +3964,7 @@
           savedBills[localIdx] = Object.assign({}, savedBills[localIdx], rec, { updatedAt: Date.now() });
           editingId = savedBills[localIdx].id;
           persistSavedBills();
-          if (!autoSyncOnline && !activeOnlineItem) {
+          if (!quietLocal && !forceOnline && !autoSyncOnline && !activeOnlineItem) {
             showToast(L('Local bill updated!', 'লোকাল বিল আপডেট হয়েছে!'));
           }
         } else {
@@ -3924,19 +3972,30 @@
           savedBills.unshift(newLocal);
           editingId = newLocal.id;
           persistSavedBills();
-          if (!autoSyncOnline && !activeOnlineItem) {
+          if (!quietLocal && !forceOnline && !autoSyncOnline && !activeOnlineItem) {
             showToast(L('Bill saved locally!', 'বিল লোকালে সেভ হয়েছে!'));
           }
-        }
-
-        if (activeOnlineItem || autoSyncOnline) {
-          await pushBillOnline(rec, { updateTarget: activeOnlineItem, btn: syncOnlineBtn });
         }
 
         refreshAutocompleteSuggestions();
         updateEditBannerUI();
         renderBillsHub();
         saveDraftNow();
+
+        if (forceOnline || activeOnlineItem || autoSyncOnline) {
+          await pushBillOnline(rec, { updateTarget: activeOnlineItem, btn: syncOnlineBtn, silent: !!opts.silentOnline });
+          updateEditBannerUI();
+          renderBillsHub();
+          saveDraftNow();
+        }
+      }
+
+      function autoSyncCurrentBillForExport() {
+        if (!hasMeaningfulCurrentBill()) return Promise.resolve(false);
+        return handleSaveBill({ forceOnline: true, quietLocal: true }).catch((e) => {
+          console.error('Auto-sync error:', e);
+          return false;
+        });
       }
 
       // Export Shown Bills to CSV (Excel Compatible UTF-8 BOM)
@@ -4062,7 +4121,7 @@
       }
 
       // ============================================================
-      // PRINT, BLANK PRINT, PREVIEW & PDF BUILDER
+      // PRINT, BLANK PRINT & PREVIEW BUILDER
       // Official Shop Letterhead + Bill No + Extra Charges + Words + Paid/Due + UPI
       // ============================================================
       function buildShopLetterheadHtml() {
@@ -4328,50 +4387,731 @@
         }
       }
 
+      function computeOnePagePrintFit(el) {
+        // A4 printable area at 7mm top/bottom, 9mm left/right @page margin => ~283mm height (~1069px at 96dpi)
+        // Use 1015px safe ceiling so Chrome Print Preview NEVER spills signature onto Page 2
+        const SAFE_A4_PX = 1015;
+        el.classList.remove('pa-compact-1page', 'pa-fit-one-page');
+        el.style.zoom = '';
+        el.style.transform = '';
+        el.style.transformOrigin = '';
+
+        if (!printPrefs.fitOnePage) {
+          return { compact: false, scale: 1, fitsOnePage: false };
+        }
+
+        let compact = false;
+        let h = el.scrollHeight || 0;
+        if (h > SAFE_A4_PX) {
+          el.classList.add('pa-compact-1page');
+          compact = true;
+          h = el.scrollHeight || 0;
+        }
+
+        let scale = 1;
+        if (h > SAFE_A4_PX) {
+          scale = Math.max(0.48, Math.min(1, Math.floor((SAFE_A4_PX / h) * 1000) / 1000));
+        }
+
+        el.classList.add('pa-fit-one-page');
+        if (scale < 1) {
+          el.style.zoom = String(scale);
+        }
+        return { compact, scale, fitsOnePage: true };
+      }
+
       function buildPrintSheet(mode, dataObj, isBlank) {
         const printArea = document.getElementById('print-area');
         printArea.className = isBlank ? 'blank-mode' : '';
+        printArea.style.zoom = '';
         printArea.innerHTML = generatePrintHtml(mode, dataObj, isBlank);
+
+        if (printPrefs.fitOnePage) {
+          printArea.classList.add('pa-measuring');
+          const fit = computeOnePagePrintFit(printArea);
+          printArea.classList.remove('pa-measuring');
+          // Keep pa-compact-1page, pa-fit-one-page, and inline zoom for window.print()
+          return fit;
+        }
+        return { compact: false, scale: 1, fitsOnePage: false };
       }
 
       function renderLivePreview() {
         const dataObj = activeTab === 'exam' ? examState : generalState;
+        previewPaperContent.className = 'preview-paper';
+        previewPaperContent.style.zoom = '';
         previewPaperContent.innerHTML = generatePrintHtml(activeTab, dataObj, false);
+
+        const fit = computeOnePagePrintFit(previewPaperContent);
+        if (previewFitBadge) {
+          if (printPrefs.fitOnePage) {
+            const pct = Math.round(fit.scale * 100);
+            previewFitBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200';
+            if (fit.scale < 1) {
+              previewFitBadge.textContent = L(`✅ 1 Page A4 (Auto-Fit ${pct}%)`, `✅ ১ পেজ A4 (অটো-ফিট ${pct}%)`);
+            } else if (fit.compact) {
+              previewFitBadge.textContent = L('✅ 1 Page A4 (Compact Fit)', '✅ ১ পেজ A4 (কমপ্যাক্ট ফিট)');
+            } else {
+              previewFitBadge.textContent = L('✅ 1 Page A4 (100%)', '✅ ১ পেজ A4 (১০০%)');
+            }
+          } else {
+            previewFitBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200';
+            previewFitBadge.textContent = L('📄 Multi-Page / Normal', '📄 সাধারণ সাইজ (একাধিক পেজ হতে পারে)');
+          }
+        }
       }
 
       function openPreviewModal() {
+        chkFitOnePage.checked = printPrefs.fitOnePage;
         chkShowWords.checked = printPrefs.showWords;
         chkShowUpi.checked = printPrefs.showUpi;
         upiNoteInput.value = printPrefs.upiNote || '';
-        renderLivePreview();
         previewModal.classList.remove('hidden');
+        renderLivePreview();
       }
       function closePreviewModal() { previewModal.classList.add('hidden'); }
 
-      async function downloadPdfForRecord(mode, dataObj, rawName) {
-        if (typeof html2pdf === 'undefined') {
-          showToast(L('PDF library failed to load. Use Print -> Save as PDF.', 'PDF লাইব্রেরি লোড হয়নি। Print -> Save as PDF ব্যবহার করুন।'), 'error');
+      // ============================================================
+      // PURE VECTOR SINGLE-PAGE A4 PDF ENGINE (jsPDF, Zero html2canvas)
+      // Guarantees crisp text, exact borders, Unicode support & 1-page A4 fit
+      // ============================================================
+      function loadScriptOnce(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error('Script load failed: ' + url));
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensureJsPdfConstructor() {
+        const getCtor = () => (window.jspdf && window.jspdf.jsPDF) || window.jsPDF || null;
+        if (getCtor()) return getCtor();
+        const fallbacks = [
+          'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+          'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
+        ];
+        for (let i = 0; i < fallbacks.length; i++) {
+          try {
+            await loadScriptOnce(fallbacks[i]);
+            if (getCtor()) return getCtor();
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function formatPdfINR(amount) {
+        const n = Number.isFinite(amount) ? amount : 0;
+        return 'Rs. ' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function hasNonAscii(str) {
+        return /[^\x20-\x7E]/.test(String(str ?? ''));
+      }
+
+      function normalizePdfText(str) {
+        return String(str ?? '')
+          .replace(/₹\s*/g, 'Rs. ')
+          .replace(/[·•]/g, '|')
+          .replace(/[—–]/g, '-')
+          .replace(/[‘’]/g, "'")
+          .replace(/[“”]/g, '"');
+      }
+
+      // Renders Unicode (e.g. Bengali/Hindi) text cleanly via high-DPI mini canvas
+      // while pure English/ASCII uses native crisp vector Helvetica font
+      function pdfDrawText(pdf, rawText, x, yBaseline, opts) {
+        opts = opts || {};
+        const text = normalizePdfText(rawText);
+        if (!text) return;
+        const sizePt = opts.size || 9;
+        const bold = !!opts.bold;
+        const align = opts.align || 'left';
+        const maxW = opts.maxW || 0;
+
+        if (!hasNonAscii(text)) {
+          pdf.setFont('helvetica', bold ? 'bold' : 'normal');
+          pdf.setFontSize(sizePt);
+          let out = text;
+          if (maxW > 0 && pdf.getTextWidth(out) > maxW) {
+            while (out.length > 1 && pdf.getTextWidth(out + '...') > maxW) {
+              out = out.slice(0, -1);
+            }
+            out = out.trimEnd() + '...';
+          }
+          pdf.text(out, x, yBaseline, { align: align });
           return;
         }
-        const safeFilename = (String(rawName || 'Print_Xerox').replace(/[^a-zA-Z0-9_\-\s]/g, '').replace(/\s+/g, '_') || 'Bill') + '_Bill.pdf';
-        buildPrintSheet(mode, dataObj, false);
-        const printArea = document.getElementById('print-area');
-        printArea.classList.add('pdf-rendering');
+
+        // High-DPI Unicode text fallback (4x supersampled PNG snippet)
         try {
-          showToast(L('Generating PDF...', 'PDF তৈরি হচ্ছে...'), 'info');
-          await html2pdf().set({
-            margin: [7, 8, 7, 8],
-            filename: safeFilename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(printArea).save();
-          showToast(L('PDF downloaded successfully', 'PDF ডাউনলোড সম্পন্ন হয়েছে'));
+          const dpiScale = 4;
+          const pxFont = sizePt * (96 / 72);
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const fontSpec = `${bold ? '700' : '500'} ${pxFont * dpiScale}px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif`;
+          ctx.font = fontSpec;
+          const metrics = ctx.measureText(text);
+          const padPx = 4 * dpiScale;
+          const textWpx = Math.ceil(metrics.width) + padPx * 2;
+          const textHpx = Math.ceil(pxFont * 1.45 * dpiScale);
+          canvas.width = Math.max(1, textWpx);
+          canvas.height = Math.max(1, textHpx);
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.font = fontSpec;
+          ctx.fillStyle = '#000000';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(text, padPx, Math.round(pxFont * 1.08 * dpiScale));
+
+          let drawWmm = (canvas.width / dpiScale) * (25.4 / 96);
+          let drawHmm = (canvas.height / dpiScale) * (25.4 / 96);
+          if (maxW > 0 && drawWmm > maxW) {
+            const shrink = maxW / drawWmm;
+            drawWmm = maxW;
+            drawHmm = drawHmm * shrink;
+          }
+
+          let drawX = x;
+          if (align === 'center') drawX = x - drawWmm / 2;
+          else if (align === 'right') drawX = x - drawWmm;
+          const drawY = yBaseline - drawHmm * 0.74;
+
+          pdf.addImage(canvas.toDataURL('image/png'), 'PNG', drawX, drawY, drawWmm, drawHmm, undefined, 'FAST');
+        } catch (_) {
+          pdf.setFont('helvetica', bold ? 'bold' : 'normal');
+          pdf.setFontSize(sizePt);
+          pdf.text(text.replace(/[^\x20-\x7E]/g, '?'), x, yBaseline, { align: align });
+        }
+      }
+
+      function pdfWrapLines(pdf, rawText, sizePt, bold, maxW) {
+        const text = normalizePdfText(rawText).trim();
+        if (!text) return [];
+        if (hasNonAscii(text)) {
+          // Approximate character wrapping for Unicode lines
+          const approxCharW = sizePt * 0.21;
+          const maxChars = Math.max(12, Math.floor(maxW / approxCharW));
+          const words = text.split(/\s+/);
+          const lines = [];
+          let cur = '';
+          words.forEach((w) => {
+            if (!cur) cur = w;
+            else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+            else { lines.push(cur); cur = w; }
+          });
+          if (cur) lines.push(cur);
+          return lines;
+        }
+        pdf.setFont('helvetica', bold ? 'bold' : 'normal');
+        pdf.setFontSize(sizePt);
+        return pdf.splitTextToSize(text, maxW);
+      }
+
+      // Renders (or measures when dryRun=true) the complete bill onto 1 A4 portrait page
+      function renderBillVectorA4(pdf, mode, dataObj, sc, dryRun) {
+        const pageW = 210;
+        const marginX = 10;
+        const marginTop = 8;
+        const contentW = pageW - marginX * 2; // 190 mm
+        const xLeft = marginX;
+        const xRight = pageW - marginX;
+        const xMid = pageW / 2;
+        const S = (v) => v * sc;
+
+        let y = marginTop;
+
+        const drawBox = (x, yTop, w, h, fillGray, lineW) => {
+          if (dryRun) return;
+          pdf.setDrawColor(0, 0, 0);
+          pdf.setLineWidth(lineW || 0.25);
+          if (fillGray !== null && fillGray !== undefined) {
+            pdf.setFillColor(fillGray, fillGray, fillGray);
+            pdf.rect(x, yTop, w, h, 'FD');
+          } else {
+            pdf.rect(x, yTop, w, h, 'S');
+          }
+        };
+
+        const drawLine = (x1, y1, x2, y2, lineW, dashed) => {
+          if (dryRun) return;
+          pdf.setDrawColor(0, 0, 0);
+          pdf.setLineWidth(lineW || 0.25);
+          if (dashed && typeof pdf.setLineDashPattern === 'function') {
+            pdf.setLineDashPattern([1.2, 1.2], 0);
+          }
+          pdf.line(x1, y1, x2, y2);
+          if (dashed && typeof pdf.setLineDashPattern === 'function') {
+            pdf.setLineDashPattern([], 0);
+          }
+        };
+
+        // ------------------------------------------------------------
+        // 1. OFFICIAL SHOP LETTERHEAD BANNER
+        // ------------------------------------------------------------
+        const shopNamePt = Math.max(11, S(15.5));
+        const tagPt = Math.max(6.2, S(7.6));
+        const addrPt = Math.max(6.6, S(8.4));
+        const contactPt = Math.max(6.5, S(8.2));
+
+        y += S(4.8);
+        if (!dryRun) pdfDrawText(pdf, SHOP_INFO.shopName.toUpperCase(), xMid, y, { size: shopNamePt, bold: true, align: 'center', maxW: contentW });
+        y += S(3.5);
+        if (!dryRun) pdfDrawText(pdf, SHOP_INFO.tagline.toUpperCase(), xMid, y, { size: tagPt, bold: true, align: 'center', maxW: contentW });
+        y += S(3.5);
+        if (!dryRun) pdfDrawText(pdf, SHOP_INFO.address, xMid, y, { size: addrPt, bold: false, align: 'center', maxW: contentW });
+        y += S(3.5);
+        const contactLine = `Prop.: ${SHOP_INFO.ownerName}  |  Mob.: ${SHOP_INFO.mobile}  |  Email: ${SHOP_INFO.email}`;
+        if (!dryRun) pdfDrawText(pdf, contactLine, xMid, y, { size: contactPt, bold: true, align: 'center', maxW: contentW });
+        y += S(2.0);
+        drawLine(xLeft, y, xRight, y, 0.55, false);
+        y += 0.9;
+        drawLine(xLeft, y, xRight, y, 0.25, false);
+        y += S(3.2);
+
+        // ------------------------------------------------------------
+        // 2. CLIENT / SCHOOL HEADER BOX
+        // ------------------------------------------------------------
+        const isExam = mode === 'exam';
+        const titlePrefix = isExam ? 'To: ' : 'Bill To: ';
+        const clientTitle = isExam
+          ? ((dataObj.schoolName || '').trim() || 'Question Paper Print & Xerox Bill')
+          : ((dataObj.customerName || '').trim() || 'Cash Customer');
+        const addrText = (isExam ? (dataObj.schoolAddress || '') : (dataObj.customerAddress || '')).trim();
+        const phoneText = (dataObj.phone || '').trim();
+        const billNoStr = (dataObj.billNo || '').trim() ? `Bill No.: ${dataObj.billNo.trim()}` : '';
+        const dateStr = dataObj.date ? `Date: ${dataObj.date}` : '';
+        const rightMeta = [billNoStr, dateStr].filter(Boolean).join('  |  ');
+        const addrLine = [addrText ? `Address: ${addrText}` : '', phoneText ? `Mob.: ${phoneText}` : ''].filter(Boolean).join('  |  ');
+        const subMeta = isExam
+          ? ((dataObj.examTitle || '').trim() ? `Exam: ${dataObj.examTitle.trim()}` : 'Question Paper Print & Xerox Bill')
+          : ((dataObj.note || '').trim() ? `Note: ${dataObj.note.trim()}` : 'Print & Xerox Bill / Cash Memo');
+
+        const boxPadX = 3.2;
+        const boxPadY = S(2.2);
+        const line1H = S(4.6);
+        const line2H = addrLine ? S(3.8) : 0;
+        const line3H = S(4.2);
+        const clientBoxH = boxPadY * 2 + line1H + line2H + line3H + S(1.2);
+
+        drawBox(xLeft, y, contentW, clientBoxH, 250, 0.3);
+        const cy1 = y + boxPadY + S(3.4);
+        if (!dryRun) {
+          const rightW = rightMeta ? Math.min(72, contentW * 0.42) : 0;
+          pdfDrawText(pdf, titlePrefix + clientTitle, xLeft + boxPadX, cy1, { size: Math.max(8, S(10.8)), bold: true, align: 'left', maxW: contentW - boxPadX * 2 - rightW - 2 });
+          if (rightMeta) {
+            pdfDrawText(pdf, rightMeta, xRight - boxPadX, cy1, { size: Math.max(6.8, S(8.5)), bold: true, align: 'right', maxW: rightW });
+          }
+          if (addrLine) {
+            pdfDrawText(pdf, addrLine, xLeft + boxPadX, cy1 + line2H, { size: Math.max(6.6, S(8.3)), bold: false, align: 'left', maxW: contentW - boxPadX * 2 });
+          }
+        }
+        const sepY = y + boxPadY + line1H + line2H + S(0.8);
+        drawLine(xLeft + boxPadX, sepY, xRight - boxPadX, sepY, 0.2, true);
+        if (!dryRun) {
+          pdfDrawText(pdf, subMeta, xLeft + boxPadX, sepY + S(3.4), { size: Math.max(6.6, S(8.3)), bold: true, align: 'left', maxW: contentW - boxPadX * 2 });
+        }
+        y += clientBoxH + S(3.6);
+
+        // ------------------------------------------------------------
+        // 3. BODY CONTENT (EXAM MODE vs GENERAL MODE)
+        // ------------------------------------------------------------
+        let grandTotal = 0;
+        let payPaid = 0, payDue = 0, payMode = 'Unpaid', payStatus = 'Unpaid';
+        let boxWidth = contentW;
+        let boxStartX = xLeft;
+
+        if (isExam) {
+          const t = computeExamTotals(dataObj);
+          grandTotal = t.grandTotal;
+          payPaid = t.paid; payDue = t.due; payMode = t.payMode; payStatus = t.payStatus;
+
+          // 3A. 2-Column Balanced Class Tables Grid
+          const classes = dataObj.classes || [];
+          if (classes.length > 0) {
+            const colGap = 4.6;
+            const colW = (contentW - colGap) / 2;
+            const cWidths = [colW * 0.48, colW * 0.16, colW * 0.16, colW * 0.20];
+            const hdr1H = S(5.2);
+            const hdr2H = S(4.5);
+            const rowH = S(4.3);
+            const footH = S(4.7);
+            const tblGapY = S(3.2);
+
+            let yCol0 = y;
+            let yCol1 = y;
+
+            classes.forEach((cls) => {
+              const subjects = cls.subjects || [];
+              const tblH = hdr1H + hdr2H + Math.max(1, subjects.length) * rowH + footH;
+
+              // Place in shorter column for balanced, gap-free single-page fit
+              const useCol = yCol0 <= yCol1 ? 0 : 1;
+              const tx = useCol === 0 ? xLeft : (xLeft + colW + colGap);
+              let ty = useCol === 0 ? yCol0 : yCol1;
+
+              // Header 1: Class Name + Quantity
+              const stu = safeNum(cls.students);
+              const clsTitle = (cls.name || 'Class') + (stu > 0 ? `  (Quantity: ${stu})` : '');
+              drawBox(tx, ty, colW, hdr1H, 239, 0.25);
+              if (!dryRun) {
+                pdfDrawText(pdf, clsTitle, tx + colW / 2, ty + hdr1H * 0.70, { size: Math.max(6.8, S(8.8)), bold: true, align: 'center', maxW: colW - 3 });
+              }
+              ty += hdr1H;
+
+              // Header 2: Subject | Qnty | Page | Total
+              const subHeaders = ['Subject', 'Qnty', 'Page', 'Total'];
+              let cx = tx;
+              for (let c = 0; c < 4; c++) {
+                drawBox(cx, ty, cWidths[c], hdr2H, 250, 0.22);
+                if (!dryRun) {
+                  pdfDrawText(pdf, subHeaders[c], cx + cWidths[c] / 2, ty + hdr2H * 0.70, { size: Math.max(6.0, S(7.6)), bold: true, align: 'center', maxW: cWidths[c] - 1.5 });
+                }
+                cx += cWidths[c];
+              }
+              ty += hdr2H;
+
+              // Subject Rows
+              let clsTotal = 0;
+              const rowList = subjects.length ? subjects : [{ name: '-', qnty: 0, page: 0 }];
+              rowList.forEach((sub) => {
+                const q = safeNum(sub.qnty);
+                const p = safeNum(sub.page);
+                const rt = q * p;
+                clsTotal += rt;
+                const vals = [sub.name || '', String(q), String(p), String(rt)];
+                let rx = tx;
+                for (let c = 0; c < 4; c++) {
+                  drawBox(rx, ty, cWidths[c], rowH, null, 0.22);
+                  if (!dryRun) {
+                    const pad = c === 0 ? 1.8 : 0;
+                    const ax = c === 0 ? (rx + pad) : (rx + cWidths[c] / 2);
+                    pdfDrawText(pdf, vals[c], ax, ty + rowH * 0.70, {
+                      size: Math.max(6.0, S(8.0)),
+                      bold: false,
+                      align: c === 0 ? 'left' : 'center',
+                      maxW: cWidths[c] - 2.6
+                    });
+                  }
+                  rx += cWidths[c];
+                }
+                ty += rowH;
+              });
+
+              // Footer Row: Total
+              const left3W = cWidths[0] + cWidths[1] + cWidths[2];
+              drawBox(tx, ty, left3W, footH, 245, 0.25);
+              drawBox(tx + left3W, ty, cWidths[3], footH, 245, 0.25);
+              if (!dryRun) {
+                pdfDrawText(pdf, 'Total', tx + left3W - 2.0, ty + footH * 0.70, { size: Math.max(6.4, S(8.3)), bold: true, align: 'right' });
+                pdfDrawText(pdf, String(clsTotal), tx + left3W + cWidths[3] / 2, ty + footH * 0.70, { size: Math.max(6.4, S(8.3)), bold: true, align: 'center' });
+              }
+              ty += footH;
+
+              if (useCol === 0) yCol0 = ty + tblGapY;
+              else yCol1 = ty + tblGapY;
+            });
+
+            y = Math.max(yCol0, yCol1);
+          }
+
+          // 3B. Divider + Centered Billing Summary Table (88% width)
+          y += S(0.8);
+          drawLine(xLeft, y, xRight, y, 0.45, false);
+          y += S(3.2);
+
+          boxWidth = contentW * 0.88;
+          boxStartX = xLeft + (contentW - boxWidth) / 2;
+          const bCols = [boxWidth * 0.18, boxWidth * 0.26, boxWidth * 0.14, boxWidth * 0.16, boxWidth * 0.26];
+          const bHdrH = S(5.2);
+          const bRowH = S(4.8);
+          const bFootH = S(5.6);
+
+          // Billing Header
+          const bHeaders = ['Category', 'Type', 'Qnty', 'Rate (Rs.)', 'Amount (Rs.)'];
+          const bAligns = ['left', 'left', 'center', 'center', 'right'];
+          let bx = boxStartX;
+          for (let c = 0; c < 5; c++) {
+            drawBox(bx, y, bCols[c], bHdrH, 239, 0.25);
+            if (!dryRun) {
+              const txPos = bAligns[c] === 'left' ? bx + 2.2 : (bAligns[c] === 'right' ? bx + bCols[c] - 2.2 : bx + bCols[c] / 2);
+              pdfDrawText(pdf, bHeaders[c], txPos, y + bHdrH * 0.70, { size: Math.max(6.6, S(8.5)), bold: true, align: bAligns[c], maxW: bCols[c] - 3 });
+            }
+            bx += bCols[c];
+          }
+          y += bHdrH;
+
+          const drawBillRow = (cells, boldFlags, fillGray, rH) => {
+            let rx = boxStartX;
+            for (let c = 0; c < 5; c++) {
+              drawBox(rx, y, bCols[c], rH, fillGray, 0.25);
+              if (!dryRun && cells[c] !== '') {
+                const txPos = bAligns[c] === 'left' ? rx + 2.2 : (bAligns[c] === 'right' ? rx + bCols[c] - 2.2 : rx + bCols[c] / 2);
+                pdfDrawText(pdf, String(cells[c]), txPos, y + rH * 0.70, { size: Math.max(6.5, S(8.4)), bold: !!boldFlags[c], align: bAligns[c], maxW: bCols[c] - 3.2 });
+              }
+              rx += bCols[c];
+            }
+            y += rH;
+          };
+
+          // Print Row
+          const printRateStr = (dataObj.billing && dataObj.billing.printRate !== '' && dataObj.billing.printRate !== undefined) ? String(t.printRate) : '';
+          drawBillRow(['Print', 'Master Print', String(t.printQnty), printRateStr, formatPdfINR(t.printAmount)], [true, false, false, false, false], null, bRowH);
+
+          // Xerox Merged 2-Row Block (Single Side + Both Side)
+          const singleRateStr = (dataObj.billing && dataObj.billing.singleRate !== '' && dataObj.billing.singleRate !== undefined) ? String(t.singleRate) : '';
+          const bothRateStr = (dataObj.billing && dataObj.billing.bothRate !== '' && dataObj.billing.bothRate !== undefined) ? String(t.bothRate) : '';
+
+          drawBox(boxStartX, y, bCols[0], bRowH * 2, null, 0.25);
+          if (!dryRun) {
+            pdfDrawText(pdf, 'Xerox', boxStartX + 2.2, y + bRowH + S(1.2), { size: Math.max(6.5, S(8.4)), bold: true, align: 'left' });
+          }
+
+          const xeroxSubRows = [
+            ['Single Side', String(t.singleQnty), singleRateStr, formatPdfINR(t.singleAmount)],
+            ['Both Side', String(t.bothQnty), bothRateStr, formatPdfINR(t.bothAmount)]
+          ];
+          xeroxSubRows.forEach((xr) => {
+            let rx = boxStartX + bCols[0];
+            for (let c = 1; c < 5; c++) {
+              drawBox(rx, y, bCols[c], bRowH, null, 0.25);
+              if (!dryRun && xr[c - 1] !== '') {
+                const txPos = bAligns[c] === 'left' ? rx + 2.2 : (bAligns[c] === 'right' ? rx + bCols[c] - 2.2 : rx + bCols[c] / 2);
+                pdfDrawText(pdf, xr[c - 1], txPos, y + bRowH * 0.70, { size: Math.max(6.5, S(8.4)), bold: false, align: bAligns[c], maxW: bCols[c] - 3.2 });
+              }
+              rx += bCols[c];
+            }
+            y += bRowH;
+          });
+
+          // Extra Charges Rows
+          (dataObj.extraCharges || []).filter((ex) => (ex.desc || '').trim() || safeNum(ex.qnty) * safeNum(ex.rate) > 0).forEach((ex) => {
+            const amt = safeNum(ex.qnty) * safeNum(ex.rate);
+            const rStr = (ex.rate === '' || ex.rate === undefined) ? '' : String(safeNum(ex.rate));
+            drawBillRow(['Extra', ex.desc || 'Other Charge', String(safeNum(ex.qnty)), rStr, formatPdfINR(amt)], [true, false, false, false, false], null, bRowH);
+          });
+
+          // Discount Row (if > 0)
+          const first4W = bCols[0] + bCols[1] + bCols[2] + bCols[3];
+          if (t.discount > 0) {
+            drawBox(boxStartX, y, first4W, bRowH, null, 0.25);
+            drawBox(boxStartX + first4W, y, bCols[4], bRowH, null, 0.25);
+            if (!dryRun) {
+              pdfDrawText(pdf, 'Discount', boxStartX + first4W - 2.2, y + bRowH * 0.70, { size: Math.max(6.5, S(8.4)), bold: true, align: 'right' });
+              pdfDrawText(pdf, '- ' + formatPdfINR(t.discount), boxStartX + boxWidth - 2.2, y + bRowH * 0.70, { size: Math.max(6.5, S(8.4)), bold: true, align: 'right' });
+            }
+            y += bRowH;
+          }
+
+          // Grand Total Footer Row
+          drawBox(boxStartX, y, first4W, bFootH, 239, 0.3);
+          drawBox(boxStartX + first4W, y, bCols[4], bFootH, 239, 0.3);
+          if (!dryRun) {
+            pdfDrawText(pdf, 'Grand Total', boxStartX + first4W - 2.2, y + bFootH * 0.70, { size: Math.max(7.2, S(9.5)), bold: true, align: 'right' });
+            pdfDrawText(pdf, formatPdfINR(t.grandTotal), boxStartX + boxWidth - 2.2, y + bFootH * 0.70, { size: Math.max(7.2, S(9.5)), bold: true, align: 'right' });
+          }
+          y += bFootH;
+
+        } else {
+          // ------------------------------------------------------------
+          // GENERAL BILL TABLE (100% Width)
+          // ------------------------------------------------------------
+          const t = computeGeneralTotals(dataObj);
+          grandTotal = t.grandTotal;
+          payPaid = t.paid; payDue = t.due; payMode = t.payMode; payStatus = t.payStatus;
+          boxWidth = contentW;
+          boxStartX = xLeft;
+
+          const gCols = [contentW * 0.08, contentW * 0.46, contentW * 0.12, contentW * 0.14, contentW * 0.20];
+          const gHeaders = ['SL', 'Item Description', 'Qty', 'Rate (Rs.)', 'Amount (Rs.)'];
+          const gAligns = ['center', 'left', 'center', 'center', 'right'];
+          const gHdrH = S(6.0);
+          const gBaseRowH = S(5.5);
+          const gFootH = S(6.0);
+
+          let gx = xLeft;
+          for (let c = 0; c < 5; c++) {
+            drawBox(gx, y, gCols[c], gHdrH, 239, 0.25);
+            if (!dryRun) {
+              const txPos = gAligns[c] === 'left' ? gx + 2.4 : (gAligns[c] === 'right' ? gx + gCols[c] - 2.4 : gx + gCols[c] / 2);
+              pdfDrawText(pdf, gHeaders[c], txPos, y + gHdrH * 0.68, { size: Math.max(6.8, S(9.0)), bold: true, align: gAligns[c], maxW: gCols[c] - 3 });
+            }
+            gx += gCols[c];
+          }
+          y += gHdrH;
+
+          const validItems = (dataObj.items || []).filter((it) => (it.desc || '').trim() !== '' || safeNum(it.qty) > 0 || safeNum(it.rate) > 0);
+          const itemList = validItems.length ? validItems : (dataObj.items || []);
+
+          itemList.forEach((it, idx) => {
+            const descSize = Math.max(6.6, S(8.8));
+            const descLines = pdfWrapLines(pdf, it.desc || '', descSize, false, gCols[1] - 4.4);
+            const lineCount = Math.max(1, descLines.length);
+            const lineStep = S(3.7);
+            const rH = Math.max(gBaseRowH, lineCount * lineStep + S(2.0));
+            const amt = safeNum(it.qty) * safeNum(it.rate);
+
+            let rx = xLeft;
+            for (let c = 0; c < 5; c++) {
+              drawBox(rx, y, gCols[c], rH, null, 0.25);
+              rx += gCols[c];
+            }
+
+            if (!dryRun) {
+              const midBaseline = y + rH / 2 + S(1.2);
+              pdfDrawText(pdf, String(idx + 1), xLeft + gCols[0] / 2, midBaseline, { size: descSize, bold: false, align: 'center' });
+              if (descLines.length) {
+                const startY = y + (rH - (descLines.length - 1) * lineStep) / 2 + S(1.1);
+                descLines.forEach((ln, li) => {
+                  pdfDrawText(pdf, ln, xLeft + gCols[0] + 2.2, startY + li * lineStep, { size: descSize, bold: false, align: 'left', maxW: gCols[1] - 4.0 });
+                });
+              }
+              pdfDrawText(pdf, String(safeNum(it.qty)), xLeft + gCols[0] + gCols[1] + gCols[2] / 2, midBaseline, { size: descSize, bold: false, align: 'center' });
+              pdfDrawText(pdf, String(safeNum(it.rate)), xLeft + gCols[0] + gCols[1] + gCols[2] + gCols[3] / 2, midBaseline, { size: descSize, bold: false, align: 'center' });
+              pdfDrawText(pdf, formatPdfINR(amt), xRight - 2.4, midBaseline, { size: descSize, bold: false, align: 'right' });
+            }
+            y += rH;
+          });
+
+          const first4W = gCols[0] + gCols[1] + gCols[2] + gCols[3];
+          if (t.discount > 0) {
+            [['Subtotal', formatPdfINR(t.subtotal)], ['Discount', '- ' + formatPdfINR(t.discount)]].forEach(([lbl, val]) => {
+              drawBox(xLeft, y, first4W, gBaseRowH, null, 0.25);
+              drawBox(xLeft + first4W, y, gCols[4], gBaseRowH, null, 0.25);
+              if (!dryRun) {
+                pdfDrawText(pdf, lbl, xLeft + first4W - 2.4, y + gBaseRowH * 0.68, { size: Math.max(6.8, S(8.8)), bold: true, align: 'right' });
+                pdfDrawText(pdf, val, xRight - 2.4, y + gBaseRowH * 0.68, { size: Math.max(6.8, S(8.8)), bold: true, align: 'right' });
+              }
+              y += gBaseRowH;
+            });
+          }
+
+          drawBox(xLeft, y, first4W, gFootH, 239, 0.3);
+          drawBox(xLeft + first4W, y, gCols[4], gFootH, 239, 0.3);
+          if (!dryRun) {
+            pdfDrawText(pdf, 'Grand Total', xLeft + first4W - 2.4, y + gFootH * 0.68, { size: Math.max(7.4, S(9.8)), bold: true, align: 'right' });
+            pdfDrawText(pdf, formatPdfINR(t.grandTotal), xRight - 2.4, y + gFootH * 0.68, { size: Math.max(7.4, S(9.8)), bold: true, align: 'right' });
+          }
+          y += gFootH;
+        }
+
+        // ------------------------------------------------------------
+        // 4. AMOUNT IN WORDS BOX
+        // ------------------------------------------------------------
+        if (printPrefs.showWords) {
+          y += S(2.4);
+          const wFont = Math.max(6.4, S(8.2));
+          const wordsFull = 'Amount in Words: ' + numberToWordsINR(grandTotal);
+          const wLines = pdfWrapLines(pdf, wordsFull, wFont, true, boxWidth - 5.0);
+          const wLineStep = S(3.4);
+          const wBoxH = Math.max(S(5.2), wLines.length * wLineStep + S(2.0));
+          if (!dryRun) {
+            pdf.setFillColor(250, 250, 250);
+            pdf.setDrawColor(60, 60, 60);
+            pdf.setLineWidth(0.22);
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([1.2, 1.0], 0);
+            pdf.rect(boxStartX, y, boxWidth, wBoxH, 'FD');
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([], 0);
+            const startWY = y + S(3.4);
+            wLines.forEach((ln, li) => {
+              pdfDrawText(pdf, ln, boxStartX + 2.5, startWY + li * wLineStep, { size: wFont, bold: true, align: 'left' });
+            });
+          }
+          y += wBoxH;
+        }
+
+        // ------------------------------------------------------------
+        // 5. PAYMENT SUMMARY BOX (If Paid > 0)
+        // ------------------------------------------------------------
+        if (payPaid > 0) {
+          y += S(2.0);
+          const pBoxH = S(5.4);
+          drawBox(boxStartX, y, boxWidth, pBoxH, 255, 0.25);
+          if (!dryRun) {
+            const pFont = Math.max(6.4, S(8.2));
+            pdfDrawText(pdf, `Payment Mode: ${payMode} (${payStatus})`, boxStartX + 2.5, y + pBoxH * 0.68, { size: pFont, bold: true, align: 'left' });
+            pdfDrawText(pdf, `Paid: ${formatPdfINR(payPaid)}  |  Balance Due: ${formatPdfINR(payDue)}`, boxStartX + boxWidth - 2.5, y + pBoxH * 0.68, { size: pFont, bold: true, align: 'right' });
+          }
+          y += pBoxH;
+        }
+
+        // ------------------------------------------------------------
+        // 6. OPTIONAL UPI / PAYMENT NOTE
+        // ------------------------------------------------------------
+        if (printPrefs.showUpi && (printPrefs.upiNote || '').trim()) {
+          y += S(3.0);
+          drawLine(xLeft, y, xRight, y, 0.2, true);
+          y += S(3.6);
+          if (!dryRun) {
+            pdfDrawText(pdf, printPrefs.upiNote.trim(), xMid, y, { size: Math.max(6.4, S(8.2)), bold: true, align: 'center', maxW: contentW - 4 });
+          }
+        }
+
+        // ------------------------------------------------------------
+        // 7. SIGNATURE FOOTER ROW (With Generous Space for Stamp & Sign)
+        // ------------------------------------------------------------
+        const signGap = Math.max(12, S(18));
+        y += signGap;
+        const signLineW = 46;
+        drawLine(xLeft + 3, y, xLeft + 3 + signLineW, y, 0.3, false);
+        drawLine(xRight - 3 - signLineW, y, xRight - 3, y, 0.3, false);
+        y += S(3.8);
+        if (!dryRun) {
+          const sFont = Math.max(6.8, S(8.6));
+          pdfDrawText(pdf, "Receiver's Signature", xLeft + 3 + signLineW / 2, y, { size: sFont, bold: true, align: 'center' });
+          pdfDrawText(pdf, 'For ' + SHOP_INFO.shopName, xRight - 3 - signLineW / 2, y, { size: sFont, bold: true, align: 'center' });
+        }
+        y += S(2.0);
+
+        return y; // Total bottom Y coordinate in mm
+      }
+
+      async function downloadPdfForRecord(mode, dataObj, rawName) {
+        const JsPdfCtor = await ensureJsPdfConstructor();
+        if (!JsPdfCtor) {
+          showToast(
+            L('PDF library unavailable offline. Opening Print -> Save as PDF...', 'অফলাইনে PDF লাইব্রেরি লোড হয়নি। Print -> Save as PDF খুলছে...'),
+            'info'
+          );
+          buildPrintSheet(mode, dataObj, false);
+          setTimeout(() => window.print(), 250);
+          return;
+        }
+
+        const safeFilename = (String(rawName || 'Print_Xerox').replace(/[^a-zA-Z0-9_\-\s]/g, '').replace(/\s+/g, '_') || 'Bill') + '_Bill.pdf';
+
+        try {
+          const pdf = new JsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+          const maxBottomY = 289; // 297mm A4 height minus 8mm bottom margin
+
+          // Pass 1: Measure exact height at 100% scale
+          let sc = 1.0;
+          let endY = renderBillVectorA4(pdf, mode, dataObj, sc, true);
+
+          // If taller than 1 A4 page, auto-shrink smoothly until it fits cleanly on 1 A4 page
+          if (endY > maxBottomY) {
+            let lo = 0.45, hi = 1.0;
+            for (let iter = 0; iter < 8; iter++) {
+              const mid = (lo + hi) / 2;
+              if (renderBillVectorA4(pdf, mode, dataObj, mid, true) <= maxBottomY) {
+                lo = mid;
+              } else {
+                hi = mid;
+              }
+            }
+            sc = lo;
+          }
+
+          // Pass 2: Draw final crisp vector PDF on single A4 page
+          renderBillVectorA4(pdf, mode, dataObj, sc, false);
+          pdf.save(safeFilename);
+
+          showToast(L('⬇️ Crisp 1-page A4 PDF downloaded!', '⬇️ ঝকঝকে ১ পেজ A4 PDF ডাউনলোড হয়েছে!'));
         } catch (err) {
-          console.error('PDF export error:', err);
-          showToast(L('PDF export failed. Try Print -> Save as PDF.', 'PDF তৈরি হয়নি। Print -> Save as PDF ব্যবহার করুন।'), 'error');
-        } finally {
-          printArea.classList.remove('pdf-rendering');
+          console.error('Vector PDF export error:', err);
+          showToast(L('PDF failed. Try Print -> Save as PDF.', 'PDF তৈরি হয়নি। Print -> Save as PDF ব্যবহার করুন।'), 'error');
         }
       }
 
@@ -4516,20 +5256,24 @@
       previewModal.addEventListener('click', (e) => { if (e.target === previewModal) closePreviewModal(); });
       previewPrintNowBtn.addEventListener('click', () => {
         closePreviewModal();
+        autoSyncCurrentBillForExport();
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, false);
         window.print();
       });
-      previewPdfNowBtn.addEventListener('click', () => {
+      previewPdfNowBtn.addEventListener('click', async () => {
         closePreviewModal();
         const dataObj = activeTab === 'exam' ? examState : generalState;
         const nm = activeTab === 'exam' ? (examState.schoolName.trim() || 'Question_Paper') : (generalState.customerName.trim() || 'General');
-        downloadPdfForRecord(activeTab, dataObj, nm);
+        autoSyncCurrentBillForExport();
+        await downloadPdfForRecord(activeTab, dataObj, nm);
       });
+      chkFitOnePage.addEventListener('change', () => { printPrefs.fitOnePage = chkFitOnePage.checked; savePrintPrefs(); renderLivePreview(); });
       chkShowWords.addEventListener('change', () => { printPrefs.showWords = chkShowWords.checked; savePrintPrefs(); renderLivePreview(); });
       chkShowUpi.addEventListener('change', () => { printPrefs.showUpi = chkShowUpi.checked; savePrintPrefs(); renderLivePreview(); });
       upiNoteInput.addEventListener('input', () => { printPrefs.upiNote = upiNoteInput.value; savePrintPrefs(); if (printPrefs.showUpi) renderLivePreview(); });
 
       printBtn.addEventListener('click', () => {
+        autoSyncCurrentBillForExport();
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, false);
         window.print();
       });
@@ -4537,10 +5281,11 @@
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, true);
         window.print();
       });
-      pdfBtn.addEventListener('click', () => {
+      pdfBtn.addEventListener('click', async () => {
         const dataObj = activeTab === 'exam' ? examState : generalState;
         const nm = activeTab === 'exam' ? (examState.schoolName.trim() || 'Question_Paper') : (generalState.customerName.trim() || 'General');
-        downloadPdfForRecord(activeTab, dataObj, nm);
+        autoSyncCurrentBillForExport();
+        await downloadPdfForRecord(activeTab, dataObj, nm);
       });
 
       resetBtn.addEventListener('click', openResetModal);
@@ -4997,6 +5742,15 @@
         renderBillsHub();
       });
 
+      // Prevent Mouse Wheel from accidentally changing Qnty, Page, Rate, or any number input
+      document.addEventListener('wheel', (e) => {
+        const active = document.activeElement;
+        if (active && active.tagName === 'INPUT' && active.type === 'number') {
+          if (e.target === active) e.preventDefault();
+          active.blur();
+        }
+      }, { passive: false, capture: true });
+
       // Keyboard Shortcuts: Ctrl+S = Save, Ctrl+Z = Undo deleted item (outside inputs), Escape = Close Modals
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey && !e.shiftKey && (e.key === 's' || e.key === 'S')) {
@@ -5018,9 +5772,9 @@
       });
 
       // ============================================================
-      // INITIALIZE APPLICATION
+      // INITIALIZE APPLICATION (Always opens with a fresh new bill)
       // ============================================================
-      const _didRestoreDraft = restoreDraftIfAvailable();
+      clearSavedDraft();
       collapseAllClasses();
       syncAccentDots();
       refreshAutocompleteSuggestions();
@@ -5030,9 +5784,6 @@
       syncGeneralInputsFromState();
       updateTabUI();
       applyLang();
-      if (_didRestoreDraft) {
-        showToast(L('♻️ Previous unsaved draft recovered!', '♻️ আগের অসম্পূর্ণ ড্রাফট ফিরে এসেছে!'), 'info');
-      }
 
       // Load online bills immediately (silently) + poll every 30s
       loadOnlineBills(true);

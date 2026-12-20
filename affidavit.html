@@ -1688,7 +1688,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                     <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search" title="Clear Search">✕</button>
                 </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
-                    <div class="aff-combo-cats" id="affComboCats" role="tablist" aria-label="Affidavit Categories"></div>
                     <div class="aff-combo-meta">
                         <span id="affComboCount">All 24 affidavit types</span>
                         <button type="button" class="aff-combo-close-mini" id="affComboCloseMini" onclick="closeAffCombo()">✕ Close</button>
@@ -5528,24 +5527,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         }));
     }
     function renderAffComboCats() {
-        const bar = document.getElementById("affComboCats");
-        if (!bar) return;
-        bar.innerHTML = "";
-        AFF_COMBO_CATS.forEach(c => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "aff-cat-pill" + (_affComboCat === c.id ? " active" : "");
-            b.setAttribute("role", "tab");
-            b.setAttribute("aria-selected", _affComboCat === c.id ? "true" : "false");
-            b.textContent = L(c.en, c.bn);
-            b.onclick = () => {
-                _affComboCat = c.id;
-                renderAffComboCats();
-                const inp = document.getElementById("affComboInput");
-                renderAffComboList(inp ? inp.value : "");
-            };
-            bar.appendChild(b);
-        });
+        _affComboCat = "all";
     }
     function syncAffComboUI() {
         const sel = document.getElementById("affidavitGroup");
@@ -5986,7 +5968,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (isBirthChild()) return true;
         if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
-        if (t === "OBCParents" || t === "OBCNCLParents") return true;
         return false;
     }
     function spouseRequired(){
@@ -6507,7 +6488,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 const isSon = childGender === "Son";
                 const childTerm = isSon ? "son" : "daughter";
                 const relStr = isSon ? "S/o" : "D/o";
-                const cParents = `(${relStr} ${gender === "Female" ? `${spFmtObc} & ${appFmtObc}` : `${appFmtObc} & ${spFmtObc}`})`;
+                const cParents = (gender === "Female") ? `(${relStr} ${spFmtObc} & ${appFmtObc})` : (spouseVal ? `(${relStr} ${appFmtObc} & ${spFmtObc})` : `(${relStr} ${appFmtObc})`);
                 affidavitBody = `
                     <ol style="text-align: justify;">
                         <li>That my ${childTerm}, namely <b>${esc(childName)}</b> ${cParents}, belongs to the <b>OBC</b> category under the <b>${obcCommunity}</b> Community (Sub-Caste) as per Government rules.</li>
@@ -6527,7 +6508,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 const isSon = childGender === "Son";
                 const childTerm = isSon ? "son" : "daughter";
                 const relStr = isSon ? "S/o" : "D/o";
-                const cParents = `(${relStr} ${gender === "Female" ? `${spFmtObc} & ${appFmtObc}` : `${appFmtObc} & ${spFmtObc}`})`;
+                const cParents = (gender === "Female") ? `(${relStr} ${spFmtObc} & ${appFmtObc})` : (spouseVal ? `(${relStr} ${appFmtObc} & ${spFmtObc})` : `(${relStr} ${appFmtObc})`);
                 affidavitBody = `
                     <ol style="text-align: justify;">
                         <li>That I, along with my ${childTerm}, namely <b>${esc(childName)}</b> ${cParents}, belong to the <b>OBC</b> category under the <b>${obcCommunity}</b> Community (Sub-Caste) as per Government rules.</li>

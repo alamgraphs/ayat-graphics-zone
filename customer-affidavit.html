@@ -1608,7 +1608,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                     <button type="button" class="aff-combo-clear hidden" id="affComboClear" onclick="clearAffComboSearch()" aria-label="Clear search" title="Clear Search">✕</button>
                 </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
-                    <div class="aff-combo-cats" id="affComboCats" role="tablist" aria-label="Affidavit Categories"></div>
                     <div class="aff-combo-meta">
                         <span id="affComboCount">মোট 24টি অ্যাফিডেভিট</span>
                         <button type="button" class="aff-combo-close-mini" onclick="closeAffCombo()">✕ বন্ধ</button>
@@ -5162,24 +5161,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         }));
     }
     function renderAffComboCats() {
-        const bar = document.getElementById("affComboCats");
-        if (!bar) return;
-        bar.innerHTML = "";
-        AFF_COMBO_CATS.forEach(c => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "aff-cat-pill" + (_affComboCat === c.id ? " active" : "");
-            b.setAttribute("role", "tab");
-            b.setAttribute("aria-selected", _affComboCat === c.id ? "true" : "false");
-            b.textContent = c.bn;
-            b.onclick = () => {
-                _affComboCat = c.id;
-                renderAffComboCats();
-                const inp = document.getElementById("affComboInput");
-                renderAffComboList(inp ? inp.value : "");
-            };
-            bar.appendChild(b);
-        });
+        _affComboCat = "all";
     }
     function syncAffComboUI() {
         const sel = document.getElementById("affidavitGroup");
@@ -5601,7 +5583,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (isBirthChild()) return true;
         if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
-        if (t === "OBCParents" || t === "OBCNCLParents") return true;
         return false;
     }
     function spouseRequired(){
