@@ -1157,6 +1157,75 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
 }
 </style>
 
+<style id="smartEasyDateCss">
+/* Option 3: Smart Hybrid Date Input (Bengali Digits + Calendar Picker + Quick Age->Year) */
+@media screen {
+  .easy-date-row { display:flex; align-items:stretch; gap:6px; width:100%; }
+  .easy-date-row .ed-text-inp { flex:1 1 auto; min-width:0; width:auto !important; }
+  .ed-cal-wrap {
+    position:relative; flex:none; width:42px; min-height:38px; border-radius:9px;
+    background:var(--brand-soft, #eff6ff); border:1px solid var(--brand-border, #bfdbfe);
+    color:var(--brand, #1d4ed8); display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; overflow:hidden; transition:background .15s, border-color .15s, transform .12s;
+  }
+  .ed-cal-wrap:hover { background:var(--brand, #1d4ed8); color:#fff; border-color:var(--brand, #1d4ed8); }
+  .ed-cal-ico { font-size:17px; line-height:1; pointer-events:none; user-select:none; }
+  .ed-native-date {
+    position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+    opacity:0 !important; cursor:pointer !important; border:0 !important; margin:0 !important; padding:0 !important;
+    min-width:0 !important; z-index:2;
+  }
+  .ed-age-btn {
+    flex:none; padding:0 10px !important; min-height:38px; border-radius:9px !important;
+    background:var(--gold-soft, #fffbeb) !important; color:var(--gold-d, #b45309) !important;
+    border:1px solid var(--gold-border, #fde68a) !important; font-size:12px !important;
+    font-weight:800 !important; cursor:pointer; white-space:nowrap; box-shadow:none !important;
+    display:inline-flex; align-items:center; gap:4px; line-height:1.1; transform:none !important;
+  }
+  .ed-age-btn:hover, .ed-age-btn.active {
+    background:var(--gold, #d97706) !important; color:#fff !important; border-color:var(--gold, #d97706) !important;
+  }
+  .ed-age-pop {
+    display:none; align-items:center; gap:6px; flex-wrap:wrap; margin-top:6px; padding:7px 9px;
+    border-radius:10px; background:var(--gold-soft, #fffbeb); border:1.5px dashed var(--gold-border, #fde68a);
+  }
+  .ed-age-pop.open { display:flex; }
+  .ed-age-pop-lbl { font-size:11.5px; font-weight:800; color:var(--gold-d, #b45309); white-space:nowrap; }
+  .ed-age-inp {
+    width:86px !important; flex:0 0 86px !important; text-align:center !important;
+    padding:5px 7px !important; font-size:13.5px !important; font-weight:800 !important;
+    border-radius:8px !important;
+  }
+  .ed-age-apply {
+    padding:6px 12px !important; border-radius:8px !important; font-size:12px !important;
+    font-weight:800 !important; background:var(--brand, #1d4ed8) !important; color:#fff !important;
+    border:none !important; cursor:pointer; box-shadow:none !important; line-height:1.2;
+  }
+  html.dark[data-theme="slate"] .ed-age-apply { color:#0f172a !important; }
+  .ed-age-close {
+    margin-left:auto; padding:4px 8px !important; border-radius:7px !important;
+    background:transparent !important; color:var(--muted, #64748b) !important;
+    border:1px solid var(--line-strong, #cbd5e1) !important; font-size:11.5px !important;
+    font-weight:800; cursor:pointer; box-shadow:none !important; line-height:1.2;
+  }
+  .ag-date-wrap { display:flex; align-items:stretch; gap:5px; width:100%; }
+  .ag-date-wrap > input[type="text"] { flex:1 1 auto; min-width:0; }
+  .ag-date-wrap .ed-cal-wrap { width:38px; min-height:34px; }
+  html.dark .ed-cal-wrap { background:var(--brand-soft); border-color:var(--brand-border); color:var(--brand); }
+  html.dark .ed-age-btn { background:var(--gold-soft) !important; color:var(--gold) !important; border-color:var(--gold-border) !important; }
+  html.dark .ed-age-pop { background:var(--gold-soft); border-color:var(--gold-border); }
+  html.dark .ed-age-pop-lbl { color:var(--gold); }
+  @media screen and (max-width:700px) {
+    .ed-cal-wrap { width:46px; min-height:44px; }
+    .ed-age-btn { min-height:44px; padding:0 11px !important; font-size:12.5px !important; }
+    .ed-age-inp { width:92px !important; flex:0 0 92px !important; font-size:16px !important; padding:7px !important; }
+    .ed-age-apply { padding:8px 13px !important; font-size:13px !important; }
+  }
+}
+@media print {
+  .ed-cal-wrap, .ed-age-btn, .ed-age-pop { display:none !important; }
+}
+</style>
 </head>
 <body class="muhuri-locked">
 <div id="muhuriGate" role="dialog" aria-modal="true" aria-labelledby="muhuriGateTitle">
@@ -1603,62 +1672,225 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
         document.getElementById('mDay').innerHTML = dayOptions; document.getElementById('mMonth').innerHTML = monthOptions; document.getElementById('mYear').innerHTML = dodYearOptions;
 
         const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const _bnToEnDig = (s) => String(s == null ? '' : s)
+            .replace(/[০-৯]/g, c => String('০১২৩৪৫৬৭৮৯'.indexOf(c)))
+            .replace(/[०-९]/g, c => String('०१२३४५६७८९'.indexOf(c)));
+        window._bnToEnDig = _bnToEnDig;
+        const _edL = (en, bn) => bn;
         const trios = [
             ['gDobDay','gDobMonth','gDobYear'],
             ['bDobDay','bDobMonth','bDobYear'],
             ['mDay','mMonth','mYear']
         ];
+        const DOB_IDS = new Set(['gDobDay','bDobDay']);
+        const NO_FUTURE_IDS = new Set(['gDobDay','bDobDay','mDay']);
         trios.forEach(([d, m, y]) => {
             const sd = document.getElementById(d), sm = document.getElementById(m), sy = document.getElementById(y);
             if (!sd || !sm || !sy) return;
+            const isDob = DOB_IDS.has(d);
+            const noFuture = NO_FUTURE_IDS.has(d);
+            const yrs = Array.from(sy.options).map(o => +o.value).filter(Boolean);
+            const minY = Math.min.apply(null, yrs), maxY = Math.max.apply(null, yrs);
+
             const wrap = document.createElement('div'); wrap.className = 'easy-date';
+            const inpRow = document.createElement('div'); inpRow.className = 'easy-date-row';
+
             const inp = document.createElement('input');
-            inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 10;
+            inp.type = 'text'; inp.className = 'ed-text-inp'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 10;
+            inp.dataset.dateFor = d;
             inp.placeholder = 'DD / MM / YYYY  (যেমন 15/08/1995)';
+
+            const calWrap = document.createElement('div'); calWrap.className = 'ed-cal-wrap';
+            calWrap.title = _edL('Pick date from Calendar', 'ক্যালেন্ডার থেকে তারিখ বাছুন');
+            const calIco = document.createElement('span'); calIco.className = 'ed-cal-ico'; calIco.textContent = '📅'; calIco.setAttribute('aria-hidden', 'true');
+            const nat = document.createElement('input');
+            nat.type = 'date'; nat.className = 'ed-native-date'; nat.tabIndex = -1;
+            const todayNow = new Date();
+            const pad2 = n => (n < 10 ? '0' : '') + n;
+            const todayIso = `${todayNow.getFullYear()}-${pad2(todayNow.getMonth() + 1)}-${pad2(todayNow.getDate())}`;
+            nat.min = minY + '-01-01';
+            nat.max = noFuture ? todayIso : (maxY + '-12-31');
+            nat.setAttribute('aria-label', _edL('Pick date from calendar', 'ক্যালেন্ডার থেকে তারিখ বাছুন'));
+            calWrap.appendChild(calIco);
+            calWrap.appendChild(nat);
+            calWrap.addEventListener('click', () => {
+                if (typeof nat.showPicker === 'function') {
+                    try { nat.showPicker(); } catch (_) {}
+                }
+            });
+
+            inpRow.appendChild(inp);
+            inpRow.appendChild(calWrap);
+
+            let ageBtn = null, agePop = null, ageInp = null;
+            if (isDob) {
+                const minLegal = d === 'gDobDay' ? 21 : 18;
+                ageBtn = document.createElement('button');
+                ageBtn.type = 'button'; ageBtn.className = 'ed-age-btn';
+                ageBtn.textContent = '🎂 বয়স';
+                ageBtn.title = _edL('Know age only? Auto-fill birth year (01/01/YYYY)', 'শুধু বয়স জানা থাকলে জন্মসাল (01/01/YYYY) অটো বসান');
+                inpRow.appendChild(ageBtn);
+
+                agePop = document.createElement('div'); agePop.className = 'ed-age-pop';
+                const ageLbl = document.createElement('span'); ageLbl.className = 'ed-age-pop-lbl'; ageLbl.textContent = 'বয়স → জন্মসাল:';
+                ageInp = document.createElement('input');
+                ageInp.type = 'text'; ageInp.inputMode = 'numeric'; ageInp.maxLength = 3; ageInp.className = 'ed-age-inp';
+                ageInp.placeholder = d === 'gDobDay' ? 'যেমন: 25' : 'যেমন: 21';
+                const ageApply = document.createElement('button');
+                ageApply.type = 'button'; ageApply.className = 'ed-age-apply'; ageApply.textContent = '✓ বসান';
+                const ageClose = document.createElement('button');
+                ageClose.type = 'button'; ageClose.className = 'ed-age-close'; ageClose.textContent = '✕';
+                agePop.appendChild(ageLbl); agePop.appendChild(ageInp); agePop.appendChild(ageApply); agePop.appendChild(ageClose);
+
+                const applyQuickAge = () => {
+                    const raw = _bnToEnDig(ageInp.value).replace(/\D/g, '');
+                    const aNum = parseInt(raw, 10);
+                    if (!raw || isNaN(aNum) || aNum < 0 || aNum > 120) {
+                        show(_edL('❌ Enter a valid age (0–120)', '❌ সঠিক বয়স লিখুন (০–১২০)'), 'bad');
+                        ageInp.focus();
+                        return;
+                    }
+                    const curYr = new Date().getFullYear();
+                    const bYr = Math.max(minY, Math.min(maxY, curYr - aNum));
+                    inp.value = '01/01/' + bYr;
+                    agePop.classList.remove('open');
+                    ageBtn.classList.remove('active');
+                    fromInput(true);
+                    if (aNum < minLegal && typeof showToast === 'function') {
+                        showToast(`⚠️ ন্যূনতম বৈধ বয়স ${minLegal}+ বছর হতে হবে`, 'err');
+                    }
+                };
+                ageBtn.addEventListener('click', () => {
+                    const open = agePop.classList.toggle('open');
+                    ageBtn.classList.toggle('active', open);
+                    if (open) { ageInp.value = ''; setTimeout(() => ageInp.focus(), 20); }
+                });
+                ageClose.addEventListener('click', () => {
+                    agePop.classList.remove('open'); ageBtn.classList.remove('active');
+                });
+                ageApply.addEventListener('click', applyQuickAge);
+                ageInp.addEventListener('keydown', (ev) => {
+                    if (ev.key === 'Enter') { ev.preventDefault(); applyQuickAge(); }
+                    else if (ev.key === 'Escape') { agePop.classList.remove('open'); ageBtn.classList.remove('active'); }
+                });
+            }
+
             const hint = document.createElement('div'); hint.className = 'easy-date-hint';
-            wrap.appendChild(inp); wrap.appendChild(hint);
+            wrap.appendChild(inpRow);
+            if (agePop) wrap.appendChild(agePop);
+            wrap.appendChild(hint);
+
             const row = sd.parentElement;
             if (row.children.length === 3) { row.style.display = 'none'; row.parentElement.insertBefore(wrap, row); }
             else { [sd, sm, sy].forEach(e => e.style.display = 'none'); sd.parentElement.insertBefore(wrap, sd); }
 
-            const yrs = Array.from(sy.options).map(o => +o.value).filter(Boolean);
-            const minY = Math.min.apply(null, yrs), maxY = Math.max.apply(null, yrs);
             const setSel = (el, v) => { if (el.value !== v) { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); } };
             const show = (msg, cls) => { hint.textContent = msg; hint.className = 'easy-date-hint' + (cls ? ' ' + cls : ''); };
+            const calcYrs = (dd, mm, yy) => {
+                const now = new Date();
+                let a = now.getFullYear() - yy;
+                const md = (now.getMonth() + 1) - mm;
+                if (md < 0 || (md === 0 && now.getDate() < dd)) a--;
+                return a;
+            };
+            const okText = (dd, mm, yy, isApprox) => {
+                const base = '✅ ' + dd + ' ' + MN[mm - 1] + ' ' + yy;
+                if (!isDob) return base;
+                const yrsOld = calcYrs(dd, mm, yy);
+                if (yrsOld < 0) return base;
+                const ageTag = '  •  বয়স: ' + yrsOld + ' বছর';
+                const apxTag = isApprox ? ' (আনুমানিক)' : '';
+                return base + ageTag + apxTag;
+            };
 
-            function fromInput() {
-                const digits = inp.value.replace(/\D/g, '').slice(0, 8);
+            function fromInput(isApprox) {
+                let rawVal = _bnToEnDig(inp.value).trim();
+                // Support pasting ISO dates like YYYY-MM-DD
+                const isoM = rawVal.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})$/);
+                if (isoM) rawVal = pad2(+isoM[3]) + pad2(+isoM[2]) + isoM[1];
+                const digits = rawVal.replace(/\D/g, '').slice(0, 8);
                 let out = digits.slice(0, 2);
                 if (digits.length > 2) out += '/' + digits.slice(2, 4);
                 if (digits.length > 4) out += '/' + digits.slice(4);
                 inp.value = out;
+
+                // Instant early validation while typing day / month
+                if (digits.length >= 2) {
+                    const ddPart = +digits.slice(0, 2);
+                    if (ddPart < 1 || ddPart > 31) {
+                        setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
+                        show('❌ দিন ০১ থেকে ৩১-এর মধ্যে হতে হবে', 'bad');
+                        return;
+                    }
+                }
+                if (digits.length >= 4) {
+                    const mmPart = +digits.slice(2, 4);
+                    if (mmPart < 1 || mmPart > 12) {
+                        setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
+                        show('❌ মাস ০১ থেকে ১২-এর মধ্যে হতে হবে', 'bad');
+                        return;
+                    }
+                }
+
                 if (digits.length < 8) {
-                    setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
+                    setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
                     show(digits.length ? 'সংখ্যা লিখতে থাকুন…  (দিন / মাস / সাল)' : '', '');
                     return;
                 }
+
                 const dd = +digits.slice(0, 2), mm = +digits.slice(2, 4), yy = +digits.slice(4);
-                const dim = new Date(yy, mm, 0).getDate();
-                if (mm < 1 || mm > 12 || dd < 1 || dd > dim) {
-                    setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
-                    show('❌ তারিখ ঠিক নয়, আবার দেখুন', 'bad');
-                    return;
-                }
                 if (yy < minY || yy > maxY) {
-                    setSel(sd, ''); setSel(sm, ''); setSel(sy, '');
+                    setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
                     show('❌ সাল ' + minY + ' থেকে ' + maxY + ' এর মধ্যে হতে হবে', 'bad');
                     return;
                 }
-                const p = n => (n < 10 ? '0' : '') + n;
-                setSel(sd, p(dd)); setSel(sm, p(mm)); setSel(sy, '' + yy);
-                show('✅ ' + dd + ' ' + MN[mm - 1] + ' ' + yy, 'ok');
+                const dim = new Date(yy, mm, 0).getDate();
+                if (mm < 1 || mm > 12 || dd < 1 || dd > dim) {
+                    setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
+                    if (mm === 2 && dd === 29) {
+                        show('❌ ' + yy + ' লিপ-ইয়ার নয় — ফেব্রুয়ারি ২৮ দিনের', 'bad');
+                    } else {
+                        show('❌ ' + MN[mm - 1] + ' মাসে ' + dd + ' তারিখ নেই (সর্বোচ্চ ' + dim + ')', 'bad');
+                    }
+                    return;
+                }
+                if (noFuture) {
+                    const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
+                    if (new Date(yy, mm - 1, dd) > todayEnd) {
+                        setSel(sd, ''); setSel(sm, ''); setSel(sy, ''); nat.value = '';
+                        show(isDob ? '❌ জন্মতারিখ ভবিষ্যতের হতে পারে না' : '❌ বিয়ের তারিখ ভবিষ্যতের হতে পারে না', 'bad');
+                        return;
+                    }
+                }
+
+                setSel(sd, pad2(dd)); setSel(sm, pad2(mm)); setSel(sy, '' + yy);
+                nat.value = yy + '-' + pad2(mm) + '-' + pad2(dd);
+                show(okText(dd, mm, yy, isApprox === true), 'ok');
             }
-            inp.addEventListener('input', fromInput);
+
+            inp.addEventListener('input', () => fromInput(false));
+            nat.addEventListener('change', () => {
+                if (!nat.value) return;
+                const parts = nat.value.split('-');
+                if (parts.length !== 3) return;
+                inp.value = parts[2] + '/' + parts[1] + '/' + parts[0];
+                fromInput(false);
+            });
+
             _easyDateSyncers.push(() => {
+                if (ageBtn) ageBtn.textContent = '🎂 বয়স';
+                if (agePop) {
+                    const lbl = agePop.querySelector('.ed-age-pop-lbl');
+                    if (lbl) lbl.textContent = 'বয়স → জন্মসাল:';
+                    const ap = agePop.querySelector('.ed-age-apply');
+                    if (ap) ap.textContent = '✓ বসান';
+                    if (ageInp) ageInp.placeholder = d === 'gDobDay' ? 'যেমন: 25' : 'যেমন: 21';
+                }
                 if (document.activeElement === inp) return;
                 const want = (sd.value && sm.value && sy.value) ? `${sd.value}/${sm.value}/${sy.value}` : '';
                 inp.value = want;
-                show(want ? '✅ ' + (+sd.value) + ' ' + MN[+sm.value - 1] + ' ' + sy.value : '', want ? 'ok' : '');
+                nat.value = want ? `${sy.value}-${sm.value}-${sd.value}` : '';
+                show(want ? okText(+sd.value, +sm.value, +sy.value, false) : '', want ? 'ok' : '');
             });
         });
 
@@ -2008,9 +2240,12 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
     function findErrorTarget(id) {
         const el = document.getElementById(id);
         if (!el) return null;
+        const directDateInp = document.querySelector(`.easy-date input.ed-text-inp[data-date-for="${id}"]`);
+        if (directDateInp) return directDateInp;
         if (el.style.display === 'none' || (el.parentElement && el.parentElement.style.display === 'none')) {
-            const ed = el.closest('.form-group, #childDobWrapper, div');
-            const easyInp = ed ? ed.querySelector('.easy-date input') : null;
+            const parentBox = (el.parentElement && el.parentElement.style.display === 'none') ? el.parentElement.parentElement : el.parentElement;
+            const easyInp = (parentBox && parentBox.querySelector('.easy-date input.ed-text-inp, .easy-date input'))
+                || (el.closest('.form-group, #gDobWrapper, #bDobWrapper') && el.closest('.form-group, #gDobWrapper, #bDobWrapper').querySelector('.easy-date input.ed-text-inp, .easy-date input'));
             if (easyInp) return easyInp;
         }
         return el;
@@ -2315,7 +2550,13 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
         return false;
     }
 
+    const PIN_IDS = new Set(['mg_pin', 'mb_pin', 'mm_pin']);
     function applyCaseFormat(el) {
+        if (el && el.tagName === 'INPUT' && PIN_IDS.has(el.id)) {
+            const cleaned = (window._bnToEnDig ? window._bnToEnDig(el.value) : el.value).replace(/\D/g, '').slice(0, 6);
+            if (cleaned !== el.value) el.value = cleaned;
+            return;
+        }
         if (shouldSkipTitleCase(el)) return;
         const oldVal = el.value;
         if (!oldVal) return;
@@ -2473,7 +2714,7 @@ html.dark .sh-empty { background:#121d32; border-color:#253552; color:#94a8c9; }
             if (!raw) { syncSubmitBtnState(); return; }
             const state = JSON.parse(raw);
             if (!state || !state.fields) { syncSubmitBtnState(); return; }
-            const hasAnyData = (state.fields.name && state.fields.name.trim()) || (state.fields.gName && state.fields.gName.trim());
+            const hasAnyData = (state.fields.gName && state.fields.gName.trim()) || (state.fields.bName && state.fields.bName.trim()) || (state.fields.name && state.fields.name.trim());
             if (!hasAnyData) { syncSubmitBtnState(); return; }
 
             applyCustomerFormState(state);
@@ -2793,6 +3034,15 @@ function copyData() {
       if(typeof syncThemeBtn === 'function') syncThemeBtn();
     }
   });
+
+  // Global Mouse Wheel Lock on number inputs (prevents accidental value changes while scrolling)
+  document.addEventListener('wheel', function (e) {
+    var active = document.activeElement;
+    if (active && active.tagName === 'INPUT' && active.type === 'number') {
+      if (e.target === active) e.preventDefault();
+      active.blur();
+    }
+  }, { passive: false, capture: true });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAccentDots);
   else syncAccentDots();
 })();

@@ -1517,7 +1517,7 @@ const I18N = {
     heroSub:"CSC services, Xerox, Notary Affidavits, Agreements, Passport Photo Print & Order Ledger — crafted for speed, clarity, and daily excellence.",
     heroOpenPortal:"Customer Portal", heroShareWA:"Share on WhatsApp",
     greetM:"Good Morning", greetA:"Good Afternoon", greetE:"Good Evening",
-    kpiAffLbl:"Affidavit & Marriage", kpiAgLbl:"Saved Agreements", kpiOrdLbl:"Active CSC Orders", kpiDueLbl:"Total Pending Due",
+    kpiAffLbl:"Affidavit & Marriage", kpiAgLbl:"Agreements & Print Bills", kpiOrdLbl:"Active CSC Orders", kpiDueLbl:"Total Pending Due",
     todayPrefix:"Today: ", totalOrdersPrefix:"Total Orders: ", duePending:"Pending dues to collect", dueClear:"All dues settled",
     quickPinLbl:"Pinned Quick Access",
     portalsTitle:"CSC & Government Portals", portalsSub:"Daily CSC, e-District, Land, PAN & Citizen portals — click ★ to pin your favorites to the top Quick Bar",
@@ -1573,7 +1573,7 @@ const I18N = {
     heroSub:"জেরক্স, CSC, নোটারি অ্যাফিডেভিট, চুক্তিনামা, ফটো প্রিন্ট ও অর্ডার হিসাব—দ্রুত ও পরিচ্ছন্নভাবে প্রতিদিনের কাজের জন্য তৈরি।",
     heroOpenPortal:"কাস্টমার পোর্টাল", heroShareWA:"WhatsApp-এ পাঠান",
     greetM:"সুপ্রভাত", greetA:"শুভ অপরাহ্ন", greetE:"শুভ সন্ধ্যা",
-    kpiAffLbl:"অ্যাফিডেভিট ও ম্যারেজ", kpiAgLbl:"সেভ করা চুক্তিনামা", kpiOrdLbl:"চলমান CSC অর্ডার", kpiDueLbl:"মোট বাকি টাকা (Due)",
+    kpiAffLbl:"অ্যাফিডেভিট ও ম্যারেজ", kpiAgLbl:"চুক্তিনামা ও প্রিন্ট বিল", kpiOrdLbl:"চলমান CSC অর্ডার", kpiDueLbl:"মোট বাকি টাকা (Due)",
     todayPrefix:"আজ: ", totalOrdersPrefix:"মোট অর্ডার: ", duePending:"বাকি আদায় আছে", dueClear:"কোনো বাকি নেই",
     quickPinLbl:"পিন করা কুইক অ্যাক্সেস",
     portalsTitle:"CSC ও সরকারি পোর্টাল", portalsSub:"প্রতিদিনের CSC, e-District, জমির পর্চা ও PAN পোর্টাল—জরুরি সাইট ওপরে রাখতে ★ ক্লিক করুন",
@@ -1969,23 +1969,25 @@ function updateClock() {
 
 // Live KPI Stats
 function updateStats() {
-  let aff = [], mar = [], ags = [], ords = [];
+  let aff = [], mar = [], ags = [], pbs = [], ords = [];
   try { aff = JSON.parse(localStorage.getItem("affidavitHistory")) || []; } catch (_) {}
   try { mar = JSON.parse(localStorage.getItem("marriageHistory")) || []; } catch (_) {}
   try { ags = JSON.parse(localStorage.getItem("ayatAgreementHistory_v1")) || []; } catch (_) {}
+  try { pbs = JSON.parse(localStorage.getItem("print_xerox_bill_calculator_saved_v1")) || []; } catch (_) {}
   try { ords = JSON.parse(localStorage.getItem("ayatOrders_v1")) || []; } catch (_) {}
 
   const today = new Date().toDateString();
   const affAll = aff.concat(mar);
   const affToday = affAll.filter(r => r && r.ts && new Date(r.ts).toDateString() === today).length;
-  const agToday = ags.filter(r => r && r.ts && new Date(r.ts).toDateString() === today).length;
   const activeOrds = ords.filter(o => o && o.status !== "Delivered").length;
   const totalDue = ords.reduce((s, o) => s + Math.max(0, (Number(o.total) || 0) - (Number(o.paid) || 0)), 0);
 
   document.getElementById("kpiAff").textContent = affAll.length;
   document.getElementById("kpiAffToday").textContent = t("todayPrefix") + affToday;
-  document.getElementById("kpiAg").textContent = ags.length;
-  document.getElementById("kpiAgToday").textContent = t("todayPrefix") + agToday;
+  document.getElementById("kpiAg").textContent = ags.length + pbs.length;
+  document.getElementById("kpiAgToday").textContent = (_lang === "bn"
+    ? `চুক্তি: ${ags.length} · বিল: ${pbs.length}`
+    : `Ag: ${ags.length} · Print Bills: ${pbs.length}`);
   document.getElementById("kpiOrd").textContent = activeOrds;
   document.getElementById("kpiOrdSub").textContent = t("totalOrdersPrefix") + ords.length;
   document.getElementById("kpiDue").textContent = "₹" + totalDue.toLocaleString("en-IN");
@@ -2749,6 +2751,14 @@ setupScrollSpy();
 pullFromGitHub(true);
 setInterval(updateClock, 1000);
 window.addEventListener("storage", updateStats);
+  // Global Mouse Wheel Lock on number inputs (prevents accidental value changes while scrolling)
+  document.addEventListener('wheel', function (e) {
+    var active = document.activeElement;
+    if (active && active.tagName === 'INPUT' && active.type === 'number') {
+      if (e.target === active) e.preventDefault();
+      active.blur();
+    }
+  }, { passive: false, capture: true });
 </script>
 </body>
 </html>

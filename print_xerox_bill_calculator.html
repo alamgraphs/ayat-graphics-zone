@@ -16,8 +16,285 @@
     } catch (_) {}
   </script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 100% Offline Inline Utility Stylesheet (Replaces Tailwind CDN for Instant Offline Loading) -->
+  <style id="offline-tw-utils">
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+    button, select { text-transform: none; }
+    button, [type="button"] { -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+    hr { height: 0; color: inherit; border-top-width: 1px; }
+    svg { display: block; vertical-align: middle; }
+
+    /* Display & Position */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .right-4 { right: 1rem; }
+    .right-2 { right: 0.5rem; }
+    .left-2\.5 { left: 0.625rem; }
+    .top-1\/2 { top: 50%; }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .select-none { user-select: none; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    /* Flex & Grid */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Gap & Space */
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-2 { row-gap: 0.5rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    /* Sizing */
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .min-w-\[240px\] { min-width: 240px; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-8 { width: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-24 { width: 6rem; }
+    .w-28 { width: 7rem; }
+    .w-32 { width: 8rem; }
+    .w-36 { width: 9rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-10 { height: 2.5rem; }
+
+    /* Margin & Padding */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-auto { margin-left: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-7 { padding: 1.75rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pl-1 { padding-left: 0.25rem; }
+    .pl-8 { padding-left: 2rem; }
+    .pr-8 { padding-right: 2rem; }
+
+    /* Typography */
+    .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+    .text-\[10\.5px\] { font-size: 10.5px; line-height: 1.3; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-\[11\.5px\] { font-size: 11.5px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+
+    /* Borders & Radii */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-800 { color: #1e40af; }
+    .text-emerald-700 { color: #047857; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-800 { color: #92400e; }
+    .text-rose-600 { color: #e11d48; }
+
+    .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+    .bg-black\/10 { background-color: rgba(0, 0, 0, 0.1); }
+    .bg-slate-200\/70 { background-color: rgba(226, 232, 240, 0.7); }
+    .bg-slate-400 { background-color: #94a3b8; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+    .bg-slate-900\/55 { background-color: rgba(15, 23, 42, 0.55); }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-600 { background-color: #e11d48; }
+
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-200\/70 { border-color: rgba(226, 232, 240, 0.7); }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .accent-blue-600 { accent-color: #2563eb; }
+
+    /* Effects, States & Animations */
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .transition { transition-property: color, background-color, border-color, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    @keyframes twPulse { 50% { opacity: .5; } }
+    .animate-pulse { animation: twPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    .hover\:bg-slate-50\/70:hover { background-color: rgba(248, 250, 252, 0.7); }
+    .hover\:bg-slate-500:hover { background-color: #64748b; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+    .hover\:bg-rose-700:hover { background-color: #be123c; }
+    .hover\:text-rose-600:hover { color: #e11d48; }
+    .active\:scale-\[0\.97\]:active { transform: scale(0.97); }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+    .disabled\:opacity-65:disabled { opacity: 0.65; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    /* Responsive Breakpoints (sm: 640px, md: 768px, lg: 1024px) */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-end { justify-content: flex-end; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-8 { grid-column: span 8 / span 8; }
+      .sm\:w-36 { width: 9rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:flex-none { flex: none; }
+      .lg\:items-center { align-items: center; }
+      .lg\:w-auto { width: auto; }
+      .lg\:max-w-lg { max-width: 32rem; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-9 { grid-column: span 9 / span 9; }
+    }
+  </style>
 
   <!-- Google Fonts: Inter, Plus Jakarta Sans & Hind Siliguri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1040,11 +1317,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
-          <div class="lg:col-span-9">
+          <div class="lg:col-span-6">
             <label for="examTitleInput" class="block text-xs font-bold mb-1" style="color:var(--ink2)" data-i18n="lblExamTitle">
               Exam / Title (Optional)
             </label>
             <input id="examTitleInput" type="text" placeholder="e.g., Periodic Test: II (2026-27) / Annual Exam" class="exec-input w-full px-3.5 py-2 text-sm font-semibold" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="examPhoneInput" class="block text-xs font-bold mb-1" style="color:var(--ink2)" data-i18n="lblPhone">
+              Mobile No. (Optional)
+            </label>
+            <input id="examPhoneInput" type="tel" inputmode="numeric" maxlength="15" placeholder="e.g., 94369XXXXX" class="exec-input w-full px-3 py-2 text-sm font-semibold" />
           </div>
 
           <div class="lg:col-span-3">
@@ -1250,11 +1534,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-          <div class="lg:col-span-9">
+          <div class="lg:col-span-6">
             <label for="generalNoteInput" class="block text-xs font-bold mb-1" style="color:var(--ink2)" data-i18n="lblNote">
               Note / Reference (Optional)
             </label>
             <input id="generalNoteInput" type="text" placeholder="e.g., Office documents, project binding..." class="exec-input w-full px-3.5 py-2 text-sm font-semibold" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="generalPhoneInput" class="block text-xs font-bold mb-1" style="color:var(--ink2)" data-i18n="lblPhone">
+              Mobile No. (Optional)
+            </label>
+            <input id="generalPhoneInput" type="tel" inputmode="numeric" maxlength="15" placeholder="e.g., 94369XXXXX" class="exec-input w-full px-3 py-2 text-sm font-semibold" />
           </div>
 
           <div class="lg:col-span-3">
@@ -1713,6 +2004,7 @@
         lblSchoolAddr: ['School / Institution Address (Optional)', 'স্কুল / প্রতিষ্ঠানের ঠিকানা (ঐচ্ছিক)'],
         lblExamTitle: ['Exam / Title (Optional)', 'পরীক্ষা / শিরোনাম (ঐচ্ছিক)'],
         lblBillNo: ['Bill / Memo No.', 'বিল / মেমো নং'],
+        lblPhone: ['Mobile No. (Optional)', 'মোবাইল নং (ঐচ্ছিক)'],
         lblTotalStudents: ['Total Quantity', 'মোট Quantity'],
         lblEstSheets: ['Est. A4 Sheets', 'আনুমানিক A4 পাতা'],
         lblReam: ['Ream', 'রিম'],
@@ -2261,6 +2553,7 @@
       const schoolNameInput = document.getElementById('schoolNameInput');
       const schoolAddressInput = document.getElementById('schoolAddressInput');
       const examTitleInput = document.getElementById('examTitleInput');
+      const examPhoneInput = document.getElementById('examPhoneInput');
       const examBillNoInput = document.getElementById('examBillNoInput');
       const examDateInput = document.getElementById('examDateInput');
       const totalStudentsDisplay = document.getElementById('totalStudentsDisplay');
@@ -2298,6 +2591,7 @@
       const customerAddressInput = document.getElementById('customerAddressInput');
       const generalDateInput = document.getElementById('generalDateInput');
       const generalNoteInput = document.getElementById('generalNoteInput');
+      const generalPhoneInput = document.getElementById('generalPhoneInput');
       const generalBillNoInput = document.getElementById('generalBillNoInput');
       const generalPresetsContainer = document.getElementById('generalPresetsContainer');
       const generalItemsBody = document.getElementById('generalItemsBody');
@@ -2423,6 +2717,8 @@
         customerNameInput.placeholder = L('Enter customer or organization name...', 'কাস্টমার বা প্রতিষ্ঠানের নাম লিখুন...');
         customerAddressInput.placeholder = L('e.g., Sonamura, Sepahijala, Tripura', 'যেমন: সোনামুড়া, সিপাহীজলা, ত্রিপুরা');
         generalNoteInput.placeholder = L('e.g., Office documents, project binding...', 'যেমন: অফিস ডকুমেন্ট, প্রজেক্ট বাইন্ডিং...');
+        examPhoneInput.placeholder = L('e.g., 94369XXXXX', 'যেমন: 94369XXXXX');
+        generalPhoneInput.placeholder = L('e.g., 94369XXXXX', 'যেমন: 94369XXXXX');
         savedSearchInput.placeholder = L('Search by bill no, name, address, date...', 'বিল নং, নাম, ঠিকানা বা তারিখ খুঁজুন...');
         addClsCustomSubInput.placeholder = L('Add extra subject (e.g., Kokborok, Computer)...', 'অতিরিক্ত সাবজেক্ট যোগ করুন (যেমন: Kokborok, Computer)...');
 
@@ -2547,9 +2843,6 @@
       // ============================================================
       // SECTION 1 ENGINE: AUTO-DRAFT RECOVERY, AUTOCOMPLETE, UNDO & FAST KEYBOARD
       // ============================================================
-      let _draftSaveTimer = null;
-      let _lastDraftTimeStr = '';
-      let _suppressDraftSave = false;
       const undoStack = [];
       let schoolAddressMap = new Map();
       let customerAddressMap = new Map();
@@ -2557,94 +2850,14 @@
       let lastAutoCustomerAddr = '';
 
       function updateDraftPillUI() {
-        if (!draftStatusPill) return;
-        if (_lastDraftTimeStr) {
-          draftStatusPill.textContent = L(`💾 Auto-saved ${_lastDraftTimeStr}`, `💾 ড্রাফট সেভ ${_lastDraftTimeStr}`);
-          draftStatusPill.classList.remove('hidden');
-        } else {
-          draftStatusPill.classList.add('hidden');
-        }
+        if (draftStatusPill) draftStatusPill.classList.add('hidden');
       }
-
-      function hasMeaningfulDraftData(ex, gen, editId, onlineItem) {
-        if (editId || onlineItem) return true;
-        if (ex) {
-          if ((ex.schoolName || '').trim() || (ex.schoolAddress || '').trim() || (ex.examTitle || '').trim()) return true;
-          if ((ex.classes || []).length > 0) return true;
-          const b = ex.billing || {};
-          if (safeNum(b.printQnty) > 0 || b.printRate !== '' || b.singleRate !== '' || b.bothRate !== '' || safeNum(b.discount) > 0) return true;
-          if ((ex.extraCharges || []).length > 0) return true;
-          if (ex.payment && safeNum(ex.payment.paid) > 0) return true;
-        }
-        if (gen) {
-          if ((gen.customerName || '').trim() || (gen.customerAddress || '').trim() || (gen.note || '').trim()) return true;
-          if ((gen.items || []).some((it) => (it.desc || '').trim() !== '' || safeNum(it.qty) > 0 || safeNum(it.rate) > 0)) return true;
-          if (safeNum(gen.discount) > 0) return true;
-          if (gen.payment && safeNum(gen.payment.paid) > 0) return true;
-        }
-        return false;
-      }
-
-      // Auto-draft restore disabled so reopening always starts with a clean fresh new bill
-      function saveDraftNow() {
-        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-        _lastDraftTimeStr = '';
-        updateDraftPillUI();
-      }
-
-      function scheduleDraftSave() {
-        if (_suppressDraftSave) return;
-        clearTimeout(_draftSaveTimer);
-        _draftSaveTimer = setTimeout(saveDraftNow, 350);
-      }
-
+      function saveDraftNow() {}
+      function scheduleDraftSave() {}
       function clearSavedDraft() {
-        clearTimeout(_draftSaveTimer);
         try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-        _lastDraftTimeStr = '';
         updateDraftPillUI();
       }
-
-      function restoreDraftIfAvailable() {
-        try {
-          const raw = localStorage.getItem(DRAFT_KEY);
-          if (!raw) return false;
-          const d = JSON.parse(raw);
-          if (!d || typeof d !== 'object') return false;
-          if (!hasMeaningfulDraftData(d.examState, d.generalState, d.editingId, d.activeOnlineItem)) {
-            localStorage.removeItem(DRAFT_KEY);
-            return false;
-          }
-          _suppressDraftSave = true;
-          if (d.activeTab === 'general' || d.activeTab === 'exam') activeTab = d.activeTab;
-          if (d.examState && Array.isArray(d.examState.classes)) {
-            examState = Object.assign(createInitialExamState(), d.examState);
-            if (!examState.payment) examState.payment = { paid: 0, mode: 'Unpaid' };
-            if (!Array.isArray(examState.extraCharges)) examState.extraCharges = [];
-            if (typeof examState.autoMaster !== 'boolean') examState.autoMaster = true;
-            examState.classes.forEach((c) => { if (c.students === undefined) c.students = 0; });
-          }
-          if (d.generalState && Array.isArray(d.generalState.items)) {
-            generalState = Object.assign(createInitialGeneralState(), d.generalState);
-            if (!generalState.payment) generalState.payment = { paid: 0, mode: 'Unpaid' };
-          }
-          editingId = (d.editingId && savedBills.some((b) => b.id === d.editingId)) ? d.editingId : null;
-          activeOnlineItem = d.activeOnlineItem && (d.activeOnlineItem.oldCode || d.activeOnlineItem.rowId) ? d.activeOnlineItem : null;
-          collapsedClassIds.clear();
-          if (Array.isArray(d.collapsedIds)) d.collapsedIds.forEach((id) => collapsedClassIds.add(id));
-          if (d.savedAt) {
-            _lastDraftTimeStr = new Date(d.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          }
-          _suppressDraftSave = false;
-          return true;
-        } catch (_) {
-          _suppressDraftSave = false;
-          return false;
-        }
-      }
-
-      window.addEventListener('beforeunload', saveDraftNow);
-      document.addEventListener('visibilitychange', () => { if (document.hidden) saveDraftNow(); });
 
       // --- Autocomplete Suggestions (Local + Online Combined) ---
       function refreshAutocompleteSuggestions() {
@@ -2871,7 +3084,16 @@
               payload: dec.payload
             });
           });
-          onlineBills = parsed;
+          // Deduplicate online bills by billUid or code (keep latest entry)
+          const seenOnline = new Set();
+          const dedupedOnline = [];
+          parsed.forEach((b) => {
+            const dk = b.billUid ? ('uid:' + b.billUid) : ('code:' + b.code);
+            if (seenOnline.has(dk)) return;
+            seenOnline.add(dk);
+            dedupedOnline.push(b);
+          });
+          onlineBills = dedupedOnline;
           onlineStatusMsg = '';
 
           // Sync next bill no if current bill is untouched
@@ -2983,11 +3205,16 @@
             payload.oldDate = target.sheetDate || '';
           }
 
-          const res = await fetch(SHEET_API_URL, {
+          const bodyStr = JSON.stringify(payload);
+          const fetchOpts = {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
+            body: bodyStr
+          };
+          if (opts.keepalive && bodyStr.length < 60000) {
+            fetchOpts.keepalive = true;
+          }
+          const res = await fetch(SHEET_API_URL, fetchOpts);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           let resJson = null;
           try { resJson = await res.json(); } catch (_) {}
@@ -3116,6 +3343,7 @@
         schoolNameInput.value = examState.schoolName || '';
         schoolAddressInput.value = examState.schoolAddress || '';
         examTitleInput.value = examState.examTitle || '';
+        examPhoneInput.value = examState.phone || '';
         examBillNoInput.value = examState.billNo || '';
         examDateInput.value = examState.date || getTodayISO();
         printQntyInput.value = examState.billing.printQnty;
@@ -3540,6 +3768,7 @@
         customerAddressInput.value = generalState.customerAddress || '';
         generalDateInput.value = generalState.date || getTodayISO();
         generalNoteInput.value = generalState.note || '';
+        generalPhoneInput.value = generalState.phone || '';
         generalBillNoInput.value = generalState.billNo || '';
         generalDiscountInput.value = generalState.discount;
         if (!generalState.payment) generalState.payment = { paid: 0, mode: 'Unpaid' };
@@ -3983,16 +4212,33 @@
         saveDraftNow();
 
         if (forceOnline || activeOnlineItem || autoSyncOnline) {
-          await pushBillOnline(rec, { updateTarget: activeOnlineItem, btn: syncOnlineBtn, silent: !!opts.silentOnline });
+          await pushBillOnline(rec, {
+            updateTarget: activeOnlineItem,
+            btn: syncOnlineBtn,
+            silent: !!opts.silentOnline,
+            keepalive: !!opts.keepalive
+          });
           updateEditBannerUI();
           renderBillsHub();
-          saveDraftNow();
         }
       }
 
-      function autoSyncCurrentBillForExport() {
+      let _pendingAfterPrintRefresh = false;
+      window.addEventListener('afterprint', () => {
+        if (_pendingAfterPrintRefresh) {
+          _pendingAfterPrintRefresh = false;
+          setTimeout(() => loadOnlineBills(true), 800);
+        }
+      });
+
+      function autoSyncCurrentBillForExport(forPrint) {
         if (!hasMeaningfulCurrentBill()) return Promise.resolve(false);
-        return handleSaveBill({ forceOnline: true, quietLocal: true }).catch((e) => {
+        if (forPrint) _pendingAfterPrintRefresh = true;
+        return handleSaveBill({
+          forceOnline: true,
+          quietLocal: true,
+          keepalive: !!forPrint
+        }).catch((e) => {
           console.error('Auto-sync error:', e);
           return false;
         });
@@ -4415,7 +4661,12 @@
 
         el.classList.add('pa-fit-one-page');
         if (scale < 1) {
-          el.style.zoom = String(scale);
+          if ('zoom' in document.documentElement.style && !/Firefox/i.test(navigator.userAgent)) {
+            el.style.zoom = String(scale);
+          } else {
+            el.style.transform = `scale(${scale})`;
+            el.style.transformOrigin = 'top center';
+          }
         }
         return { compact, scale, fitsOnePage: true };
       }
@@ -4424,9 +4675,11 @@
         const printArea = document.getElementById('print-area');
         printArea.className = isBlank ? 'blank-mode' : '';
         printArea.style.zoom = '';
+        printArea.style.transform = '';
+        printArea.style.transformOrigin = '';
         printArea.innerHTML = generatePrintHtml(mode, dataObj, isBlank);
 
-        if (printPrefs.fitOnePage) {
+        if (printPrefs.fitOnePage && !isBlank) {
           printArea.classList.add('pa-measuring');
           const fit = computeOnePagePrintFit(printArea);
           printArea.classList.remove('pa-measuring');
@@ -5256,9 +5509,9 @@
       previewModal.addEventListener('click', (e) => { if (e.target === previewModal) closePreviewModal(); });
       previewPrintNowBtn.addEventListener('click', () => {
         closePreviewModal();
-        autoSyncCurrentBillForExport();
+        autoSyncCurrentBillForExport(true);
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, false);
-        window.print();
+        setTimeout(() => window.print(), 60);
       });
       previewPdfNowBtn.addEventListener('click', async () => {
         closePreviewModal();
@@ -5273,9 +5526,9 @@
       upiNoteInput.addEventListener('input', () => { printPrefs.upiNote = upiNoteInput.value; savePrintPrefs(); if (printPrefs.showUpi) renderLivePreview(); });
 
       printBtn.addEventListener('click', () => {
-        autoSyncCurrentBillForExport();
+        autoSyncCurrentBillForExport(true);
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, false);
-        window.print();
+        setTimeout(() => window.print(), 60);
       });
       blankPrintBtn.addEventListener('click', () => {
         buildPrintSheet(activeTab, activeTab === 'exam' ? examState : generalState, true);
@@ -5326,19 +5579,22 @@
         lastAutoSchoolAddr = '';
       });
       examTitleInput.addEventListener('input', (e) => { examState.examTitle = e.target.value; });
+      examPhoneInput.addEventListener('input', (e) => { examState.phone = e.target.value; });
 
       // Enter key flow on top info & billing inputs
       [
         [schoolNameInput, () => focusAndSelect(schoolAddressInput)],
         [schoolAddressInput, () => focusAndSelect(examTitleInput)],
-        [examTitleInput, () => focusAndSelect(classesGrid.querySelector('[data-field="classStudents"]'))],
+        [examTitleInput, () => focusAndSelect(examPhoneInput)],
+        [examPhoneInput, () => focusAndSelect(classesGrid.querySelector('[data-field="classStudents"]'))],
         [printRateInput, () => focusAndSelect(singleRateInput)],
         [singleRateInput, () => focusAndSelect(bothRateInput)],
         [bothRateInput, () => focusAndSelect(examDiscountInput)],
         [examDiscountInput, () => focusAndSelect(examPaidInput)],
         [customerNameInput, () => focusAndSelect(customerAddressInput)],
         [customerAddressInput, () => focusAndSelect(generalNoteInput)],
-        [generalNoteInput, () => focusAndSelect(generalItemsBody.querySelector('[data-field="desc"]'))],
+        [generalNoteInput, () => focusAndSelect(generalPhoneInput)],
+        [generalPhoneInput, () => focusAndSelect(generalItemsBody.querySelector('[data-field="desc"]'))],
         [generalDiscountInput, () => focusAndSelect(generalPaidInput)]
       ].forEach(([inp, nextFn]) => {
         inp.addEventListener('keydown', (e) => {
@@ -5349,11 +5605,6 @@
         });
       });
 
-      // Delegated Auto-Draft Save on any input or change in either bill tab
-      [examTabPanel, generalTabPanel].forEach((panel) => {
-        panel.addEventListener('input', scheduleDraftSave);
-        panel.addEventListener('change', scheduleDraftSave);
-      });
       examBillNoInput.addEventListener('input', (e) => { examState.billNo = e.target.value; });
       examDateInput.addEventListener('input', (e) => { examState.date = e.target.value; });
 
@@ -5676,6 +5927,7 @@
       });
       generalDateInput.addEventListener('input', (e) => { generalState.date = e.target.value; });
       generalNoteInput.addEventListener('input', (e) => { generalState.note = e.target.value; });
+      generalPhoneInput.addEventListener('input', (e) => { generalState.phone = e.target.value; });
       generalBillNoInput.addEventListener('input', (e) => { generalState.billNo = e.target.value; });
       generalDiscountInput.addEventListener('focus', () => generalDiscountInput.select());
       generalDiscountInput.addEventListener('input', (e) => { generalState.discount = safeNum(e.target.value); updateGeneralSummaryUI(); });
