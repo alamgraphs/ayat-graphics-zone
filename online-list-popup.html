@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনলাইন লিস্ট (Stamp Side Popup) — AYAT GRAPHICS ZONE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap');
+:root {
+  --bg: #f1f5f9; --surface: #ffffff; --surface2: #f8fafc; --ink: #0f172a; --ink2: #475569; --muted: #64748b;
+  --line: #e2e8f0; --brand: #1d4ed8; --brand-soft: #eff6ff; --brand-border: #bfdbfe;
+  --ok: #047857; --ok-soft: #ecfdf5; --gold: #d97706; --gold-soft: #fffbeb; --danger: #dc2626;
+  --hero: linear-gradient(135deg, #0b1f3a 0%, #172554 55%, #1d4ed8 100%);
+}
+html.dark {
+  --bg: #080c14; --surface: #101726; --surface2: #162033; --ink: #f8fafc; --ink2: #cbd5e1; --muted: #94a3b8;
+  --line: #24324a; --brand: #3b82f6; --brand-soft: rgba(59,130,246,.16); --brand-border: rgba(59,130,246,.35);
+  --ok: #34d399; --ok-soft: rgba(16,185,129,.15); --gold: #fbbf24; --gold-soft: rgba(245,158,11,.15); --danger: #f87171;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--ink);
+  font-family: 'Inter', 'Hind Siliguri', 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.app-wrap {
+  max-width: 440px; height: 100vh; margin: 0 auto; display: flex; flex-direction: column;
+  background: var(--surface); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  box-shadow: 0 12px 34px rgba(15,23,42,.12); overflow: hidden;
+}
+.head {
+  background: var(--hero); color: #fff; padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none;
+  border-bottom: 3px solid #f59e0b;
+}
+.head-title { display: flex; flex-direction: column; min-width: 0; }
+.head-title b { font-size: 14px; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head-title small { font-size: 10.5px; color: #fde68a; font-weight: 600; }
+.hbtns { display: flex; gap: 5px; flex: none; }
+.ibtn {
+  background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.26);
+  border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.ibtn:hover { background: rgba(255,255,255,.28); }
+.ibtn-pip {
+  background: #f59e0b; color: #0b1f3a; border-color: #fbbf24; font-weight: 800;
+}
+.ibtn-pip:hover { background: #fbbf24; }
+
+.pip-banner {
+  background: var(--gold-soft); border-bottom: 1px solid var(--line); padding: 7px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  font-size: 11.5px; color: var(--ink2); flex: none;
+}
+.pip-banner button {
+  border: none; border-radius: 7px; padding: 5px 9px; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; background: var(--brand); color: #fff;
+}
+.pip-banner button.sec {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+}
+
+.tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 7px 9px 5px;
+  background: var(--surface2); border-bottom: 1px solid var(--line); flex: none;
+}
+.tab {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink2);
+  border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+}
+.tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.controls {
+  padding: 7px 9px; background: var(--surface2); border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px; flex: none;
+}
+.crow { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.cinp {
+  flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12.5px; background: var(--surface); color: var(--ink); outline: none; font-family: inherit;
+}
+.cinp:focus { border-color: var(--brand); }
+.pill {
+  padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink2); cursor: pointer;
+}
+.pill.on { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-border); }
+
+.meta {
+  padding: 5px 10px; font-size: 11px; color: var(--muted); background: var(--bg);
+  border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex: none;
+}
+
+.list {
+  flex: 1; overflow-y: auto; padding: 8px 9px 22px; display: flex; flex-direction: column; gap: 7px;
+}
+.list::-webkit-scrollbar { width: 6px; }
+.list::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 6px; }
+
+.item {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand);
+  border-radius: 10px; padding: 9px 10px; transition: opacity .15s, background .15s;
+}
+.item.done { opacity: .55; border-left-color: var(--ok); background: var(--ok-soft); }
+.itop { display: flex; align-items: flex-start; gap: 7px; }
+.ichk { margin-top: 2px; width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; flex: none; }
+.iname {
+  flex: 1; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3;
+  cursor: pointer; word-break: break-word;
+}
+.iname:hover { color: var(--brand); text-decoration: underline; }
+.rev {
+  display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+  background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 800;
+}
+.isub {
+  margin-top: 4px; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.tag {
+  background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border);
+  padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800;
+}
+.iacts {
+  margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line);
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.abtn {
+  border: 1px solid var(--line); background: var(--surface2); color: var(--ink);
+  border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.abtn:hover { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); }
+.abtn-main { background: var(--brand); color: #fff; border-color: var(--brand); }
+.abtn-main:hover { filter: brightness(1.08); color: #fff; background: var(--brand); }
+
+.empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.keybox { padding: 16px 12px; display: flex; flex-direction: column; gap: 9px; }
+
+.toast {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 9999;
+  padding: 8px 14px; border-radius: 10px; color: #fff; font-size: 12.5px; font-weight: 800;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .22s;
+  max-width: 92vw; text-align: center;
+}
+.toast.show { opacity: 1; }
+.toast.ok { background: #047857; }
+.toast.info { background: #1e3a8a; }
+.toast.err { background: #dc2626; }
+.hidden { display: none !important; }
+</style>
+<script>try{if(localStorage.getItem('ayatDarkMode')==='1')document.documentElement.classList.add('dark');}catch(_){}</script>
+</head>
+<body>
+<div class="app-wrap" id="appRoot">
+  <div class="head">
+    <div class="head-title">
+      <b>📋 AYAT অনলাইন লিস্ট</b>
+      <small>স্ট্যাম্প লেখার জন্য ১-ক্লিক নাম কপি</small>
+    </div>
+    <div class="hbtns">
+      <button type="button" class="ibtn ibtn-pip" id="btnFloatPip" title="সবার উপরে ভাসমান পপআপ উইন্ডো খুলুন">📌 পপআপ</button>
+      <button type="button" class="ibtn" id="btnRefresh" title="রিফ্রেশ করুন">🔄</button>
+      <button type="button" class="ibtn" id="btnKey" title="Secret Key বদলান">🔑</button>
+      <button type="button" class="ibtn" id="btnDark" title="ডার্ক/লাইট মোড">🌙</button>
+    </div>
+  </div>
+
+  <div class="pip-banner" id="pipBanner">
+    <span>🪟 স্ট্যাম্প পেজের পাশে ভাসাতে:</span>
+    <div style="display:flex;gap:5px;">
+      <button type="button" id="btnBannerPip">📌 Always-on-Top পপআপ</button>
+      <button type="button" class="sec" id="btnSideWin">🪟 সাইড উইন্ডো</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabsBar">
+    <button type="button" class="tab active" data-tab="affidavit">✒️ Affidavit</button>
+    <button type="button" class="tab" data-tab="marriage">💍 Marriage</button>
+    <button type="button" class="tab" data-tab="agreement">📜 Agree</button>
+    <button type="button" class="tab" data-tab="all">সব</button>
+  </div>
+
+  <div class="controls">
+    <div class="crow">
+      <input type="search" id="searchInp" class="cinp" placeholder="🔍 নাম, প্রেরক বা ধরন খুঁজুন..." autocomplete="off">
+      <input type="date" id="dateInp" class="cinp" style="flex:0 0 124px;" title="তারিখ ফিল্টার">
+    </div>
+    <div class="crow">
+      <button type="button" class="pill" id="btnToday">📅 আজকের</button>
+      <button type="button" class="pill on" id="btnCase">🔠 CAPS</button>
+      <button type="button" class="pill" id="btnHideDone">✅ Done লুকান</button>
+      <button type="button" class="pill on" id="btnAuto">⏱️ Auto 30s</button>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span id="metaCount">মোট: 0টি · নামে ক্লিক করলেই কপি হবে</span>
+    <span id="metaTime"></span>
+  </div>
+
+  <div class="keybox hidden" id="keyBox">
+    <div id="keyMsg" style="font-size:12.5px;font-weight:700;color:var(--danger);">🔑 দোকানের গোপন চাবি (Shop Secret Key) দিন:</div>
+    <input type="password" id="keyInput" class="cinp" placeholder="Shop Secret Key লিখুন...">
+    <button type="button" class="abtn abtn-main" id="btnSaveKey" style="padding:9px;font-size:13px;">✅ চাবি সেভ করে লিস্ট লোড করুন</button>
+  </div>
+
+  <div class="list" id="listBox">
+    <div class="empty">⏳ অনলাইন লিস্ট লোড হচ্ছে...</div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+(function () {
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwsXh37QDHtNg27DaTTWRYTB_5pCI3_Ya8zuDI0csOKneKEUDFiTBYUkQA6UkapKYCI/exec";
+  const SHOP_KEY_STORAGE = "ayatShopKey";
+  const DONE_KEY_STORAGE = "ayatStampPopupDone_v1";
+
+  const DOC_TYPE_LABELS = {
+    Birth: "New Birth", DigiBirth: "Digital Birth", DigiBirthSelf: "Digital Birth", DigiBirthParents: "Digital Birth",
+    BirthCorrDigital: "Birth Corr & Digital", Death: "New Death", NonStudyBen: "Non-Study (Bn)",
+    NonStudyEng: "Non-Study (En)", NonStudyThumb: "Non-Study (Thumb)", OBCSelf: "Central OBC",
+    OBCParents: "Central OBC (Child)", OBCNCLSelf: "OBC NCL", OBCNCLParents: "OBC NCL (Child)",
+    SamePerson: "Same Person", OwnershipTransfer: "Ownership Transfer", LostDoc: "Lost Document",
+    GapCert: "Gap Certificate", AddressProof: "Address Proof", IncomeGen: "Income Affidavit",
+    DobCorrection: "DOB Correction", NameChange: "Name Change", Unmarried: "Unmarried",
+    Unemployment: "Unemployment", FirstJob: "Character / Job", SurvivalFather: "Survival (Father)",
+    SurvivalMother: "Survival (Mother)", SurvivalWife: "Survival (Husband)", RentNOC: "NOC Affidavit",
+    SchoolCorr: "School Correction", PanchayatROR: "Panchayat ROR", RORNew: "New ROR",
+    IshanUday: "Ishan Uday", "Marriage Declaration": "Marriage"
+  };
+
+  let state = {
+    tab: "affidavit",
+    upper: true,
+    todayOnly: false,
+    hideDone: false,
+    autoPoll: true,
+    search: "",
+    dateFilter: "",
+    items: [],
+    knownIds: new Set(),
+    firstLoaded: false,
+    loading: false,
+    error: "",
+    lastUpdated: "",
+    doneMap: (() => { try { return JSON.parse(localStorage.getItem(DONE_KEY_STORAGE) || "{}"); } catch (_) { return {}; } })()
+  };
+
+  let activeDoc = document;
+  let pipWindow = null;
+
+  const getKey = () => { try { return (localStorage.getItem(SHOP_KEY_STORAGE) || "").trim(); } catch (_) { return ""; } };
+  const setKey = (k) => { try { localStorage.setItem(SHOP_KEY_STORAGE, String(k || "").trim()); } catch (_) {} };
+  const saveDone = () => {
+    const keys = Object.keys(state.doneMap);
+    if (keys.length > 400) {
+      const next = {};
+      keys.slice(-300).forEach(k => { next[k] = state.doneMap[k]; });
+      state.doneMap = next;
+    }
+    try { localStorage.setItem(DONE_KEY_STORAGE, JSON.stringify(state.doneMap)); } catch (_) {}
+  };
+
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const formatCase = s => state.upper ? String(s || "").trim().toUpperCase() : String(s || "").trim();
+
+  function q(id) { return activeDoc.getElementById(id) || document.getElementById(id); }
+
+  let toastTimer = null;
+  function showToast(msg, type) {
+    const el = q("toastEl");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "toast show " + (type || "info");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove("show"); }, 2200);
+  }
+
+  function playChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [587.33, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.3);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.14);
+        osc.stop(ctx.currentTime + i * 0.14 + 0.32);
+      });
+    } catch (_) {}
+  }
+
+  async function copyText(text, label) {
+    const out = formatCase(text);
+    if (!out) return;
+    try {
+      const win = activeDoc.defaultView || window;
+      if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+        await win.navigator.clipboard.writeText(out);
+      } else {
+        throw new Error("fallback");
+      }
+      showToast(`✅ ${label || "কপি"} হয়েছে: ${out.slice(0, 34)}`, "ok");
+    } catch (_) {
+      try {
+        const ta = activeDoc.createElement("textarea");
+        ta.value = out;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        activeDoc.body.appendChild(ta);
+        ta.select();
+        activeDoc.execCommand("copy");
+        ta.remove();
+        showToast(`✅ ${label || "কপি"} হয়েছে: ${out.slice(0, 34)}`, "ok");
+      } catch (__) {
+        showToast("❌ কপি করতে সমস্যা হয়েছে", "err");
+      }
+    }
+  }
+
+  function decodeCode(raw) {
+    if (!raw) return null;
+    let s = String(raw).trim();
+    const cm = s.match(/CODE:\[(.*?)\]/);
+    if (cm && cm[1]) s = cm[1].trim();
+    if (s.startsWith("AG1:")) s = s.slice(4).trim();
+    if (s.startsWith("PXB1:")) return null;
+    try { return JSON.parse(decodeURIComponent(atob(s))); } catch (_) {}
+    try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (_) {}
+    try { return JSON.parse(atob(s)); } catch (_) {}
+    return null;
+  }
+
+  function detectCategory(item, dec) {
+    const dt = String(item.docType || "").trim();
+    const cd = String(item.code || "").trim();
+    if (/^printbill/i.test(dt) || cd.startsWith("PXB1:")) return "ignore";
+    if (/^marriage/i.test(dt) || (dec && dec.docKind === "marriage")) return "marriage";
+    if (/^agreement/i.test(dt) || cd.startsWith("AG1:") || (dec && dec.docKind === "agreement")) return "agreement";
+    return "affidavit";
+  }
+
+  function parseDateInfo(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return { iso: "", disp: "—" };
+    const pad2 = n => (n < 10 ? "0" : "") + n;
+    const MONS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    let dt = null;
+    const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?)?/i.exec(s);
+    if (dmy) {
+      let hh = dmy[4] ? parseInt(dmy[4], 10) : 0;
+      const mi = dmy[5] ? parseInt(dmy[5], 10) : 0;
+      const ap = (dmy[6] || "").toLowerCase();
+      if (ap === "pm" && hh < 12) hh += 12;
+      if (ap === "am" && hh === 12) hh = 0;
+      dt = new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10), hh, mi);
+    } else {
+      const p = new Date(s);
+      if (!isNaN(p.getTime())) dt = p;
+    }
+    if (!dt || isNaN(dt.getTime())) {
+      const isoM = /^(\d{4}-\d{2}-\d{2})/.exec(s);
+      return { iso: isoM ? isoM[1] : "", disp: s.slice(0, 18) };
+    }
+    const iso = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    let h = dt.getHours();
+    const ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return { iso, disp: `${pad2(dt.getDate())} ${MONS[dt.getMonth()]}, ${pad2(h)}:${pad2(dt.getMinutes())} ${ap}` };
+  }
+
+  function todayIsoStr() {
+    const n = new Date(), p = x => (x < 10 ? "0" : "") + x;
+    return `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
+  }
+
+  function buildAddress(dec, cat) {
+    if (!dec) return "";
+    if (cat === "marriage") {
+      const q = dec.applicant === "Bride" ? "mb" : "mg";
+      return [dec[q + "_vill"], dec[q + "_po"] ? "PO-" + dec[q + "_po"] : "", dec[q + "_ps"] ? "PS-" + dec[q + "_ps"] : "", dec[q + "_dist"], dec[q + "_pin"] ? "PIN-" + dec[q + "_pin"] : ""].filter(Boolean).join(", ");
+    }
+    if (cat === "agreement") {
+      const f = dec.fields || dec;
+      return [f.p1_vill || f.p1_addr, f.p1_po ? "PO-" + f.p1_po : "", f.p1_ps ? "PS-" + f.p1_ps : "", f.p1_dist, f.p1_pin ? "PIN-" + f.p1_pin : ""].filter(Boolean).join(", ");
+    }
+    return [dec.p_vill, dec.p_po ? "PO-" + dec.p_po : "", dec.p_ps ? "PS-" + dec.p_ps : "", dec.p_dist, dec.p_pin ? "PIN-" + dec.p_pin : ""].filter(Boolean).join(", ");
+  }
+
+  function enrichItems(rawList) {
+    const seen = new Set(), out = [];
+    (rawList || []).forEach((item, idx) => {
+      const dec = decodeCode(item.code);
+      const cat = detectCategory(item, dec);
+      if (cat === "ignore") return;
+      const rawName = String(item.name || "Unnamed").trim();
+      const isRev = /\[(?:সংশোধিত|Revised)\]/i.test(rawName);
+      const cleanName = rawName.replace(/\s*\[(?:সংশোধিত|Revised)\]/ig, "").trim() || "Unnamed";
+      const muhuri = String(item.muhuriName || (dec && dec.muhuriName) || "").trim();
+      const dt = parseDateInfo(item.date);
+      const docLabel = DOC_TYPE_LABELS[String(item.docType || "").trim()] || String(item.docType || "").trim() || cat;
+
+      let primaryName = cleanName, secondName = "", guardian = "";
+      if (cat === "affidavit" && dec) {
+        if (dec.name && String(dec.name).trim()) primaryName = String(dec.name).trim();
+        guardian = String(dec.fatherName || dec.spouseName || "").trim();
+      } else if (cat === "marriage" && dec) {
+        const g = String(dec.gName || "").trim(), b = String(dec.bName || "").trim();
+        if (dec.applicant === "Bride") { primaryName = b || cleanName; secondName = g; guardian = String(dec.bFather || "").trim(); }
+        else { primaryName = g || cleanName; secondName = b; guardian = String(dec.gFather || "").trim(); }
+      } else if (cat === "agreement" && dec) {
+        const f = dec.fields || dec;
+        if (f.p1_name) primaryName = String(f.p1_name).trim();
+        if (f.p2_name) secondName = String(f.p2_name).trim();
+        guardian = String(f.p1_father || f.p1_guardian || "").trim();
+      }
+      const address = buildAddress(dec, cat);
+      const dKey = cat + "|" + cleanName.toLowerCase() + "|" + String(item.docType || "").toLowerCase() + "|" + dt.iso + "|" + String(item.code || "").slice(0, 40);
+      if (seen.has(dKey)) return;
+      seen.add(dKey);
+      const id = (item.rowId ? "r_" + item.rowId : "") || ("k_" + dt.iso + "_" + cleanName.toLowerCase().replace(/\s+/g, "_") + "_" + String(item.code || idx).slice(0, 16));
+      out.push({ id, cat, cleanName, primaryName, secondName, guardian, address, isRev, muhuri, docLabel, dateIso: dt.iso, dateDisp: dt.disp });
+    });
+    return out;
+  }
+
+  async function fetchList(silent) {
+    const key = getKey();
+    if (!key) {
+      state.error = "🔑 দোকানের Secret Key দেওয়া হয়নি। নিচে Key লিখে সেভ করুন।";
+      state.items = [];
+      render();
+      return;
+    }
+    if (!silent) {
+      state.loading = true; state.error = "";
+      const rb = q("btnRefresh"); if (rb) rb.textContent = "⏳";
+      render();
+    }
+    try {
+      const res = await fetch(SHEET_API_URL + "?key=" + encodeURIComponent(key) + "&_t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data && data.status === "unauthorized") {
+        state.error = "🔑 Secret Key ভুল হয়েছে! সঠিক Key দিন।";
+        state.items = [];
+      } else if (Array.isArray(data)) {
+        const nextItems = enrichItems(data);
+        let newCnt = 0;
+        nextItems.forEach(it => {
+          if (state.firstLoaded && !state.knownIds.has(it.id)) newCnt++;
+          state.knownIds.add(it.id);
+        });
+        state.firstLoaded = true;
+        state.items = nextItems;
+        state.error = "";
+        const n = new Date(), p = x => (x < 10 ? "0" : "") + x;
+        state.lastUpdated = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+        if (newCnt > 0) {
+          playChime();
+          showToast(`🔔 ${newCnt}টি নতুন কাজ এসেছে!`, "ok");
+        } else if (!silent) {
+          showToast(`✅ ${nextItems.length}টি রেকর্ড লোড হয়েছে`, "ok");
+        }
+      } else {
+        state.error = "❌ সার্ভার থেকে সঠিক ডেটা পাওয়া যায়নি।";
+      }
+    } catch (_) {
+      if (!silent) state.error = "❌ ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।";
+    } finally {
+      state.loading = false;
+      const rb = q("btnRefresh"); if (rb) rb.textContent = "🔄";
+      render();
+    }
+  }
+
+  function render() {
+    const needsKey = !getKey() || /Secret Key/i.test(state.error);
+    const keyBox = q("keyBox"), listBox = q("listBox"), keyMsg = q("keyMsg");
+    if (keyBox) keyBox.classList.toggle("hidden", !needsKey);
+    if (listBox) listBox.classList.toggle("hidden", needsKey);
+    if (keyMsg && state.error) keyMsg.textContent = state.error;
+
+    const tabBar = q("tabsBar");
+    if (tabBar) tabBar.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+
+    const bToday = q("btnToday"), bCase = q("btnCase"), bHide = q("btnHideDone"), bAuto = q("btnAuto");
+    if (bToday) bToday.classList.toggle("on", state.todayOnly);
+    if (bCase) { bCase.classList.toggle("on", state.upper); bCase.textContent = state.upper ? "🔠 CAPS" : "🔤 Normal"; }
+    if (bHide) bHide.classList.toggle("on", state.hideDone);
+    if (bAuto) bAuto.classList.toggle("on", state.autoPoll);
+
+    const tIso = todayIsoStr(), sq = state.search.trim().toLowerCase();
+    const filtered = state.items.filter(it => {
+      if (state.tab !== "all" && it.cat !== state.tab) return false;
+      if (state.todayOnly && it.dateIso !== tIso) return false;
+      if (state.dateFilter && it.dateIso !== state.dateFilter) return false;
+      if (state.hideDone && state.doneMap[it.id]) return false;
+      if (sq) {
+        const hay = `${it.cleanName} ${it.primaryName} ${it.secondName} ${it.guardian} ${it.muhuri} ${it.docLabel}`.toLowerCase();
+        if (!hay.includes(sq)) return false;
+      }
+      return true;
+    });
+
+    const mc = q("metaCount"), mt = q("metaTime");
+    if (mc) mc.innerHTML = `মোট: <b>${filtered.length}</b>টি · নামে ক্লিক করলেই কপি হবে`;
+    if (mt) mt.textContent = state.lastUpdated ? "🕒 " + state.lastUpdated : "";
+
+    if (needsKey || !listBox) return;
+    if (state.loading && !state.items.length) {
+      listBox.innerHTML = `<div class="empty">⏳ অনলাইন লিস্ট লোড হচ্ছে...</div>`;
+      return;
+    }
+    if (state.error && !state.items.length) {
+      listBox.innerHTML = `<div class="empty" style="color:var(--danger);">${esc(state.error)}</div>`;
+      return;
+    }
+    if (!filtered.length) {
+      listBox.innerHTML = `<div class="empty">এই ফিল্টারে কোনো রেকর্ড পাওয়া যায়নি।</div>`;
+      return;
+    }
+
+    listBox.innerHTML = "";
+    filtered.forEach(it => {
+      const isDone = !!state.doneMap[it.id];
+      const card = activeDoc.createElement("div");
+      card.className = "item" + (isDone ? " done" : "");
+      const secLabel = it.cat === "marriage" ? "২য় নাম" : "২য় পক্ষ";
+      card.innerHTML = `
+        <div class="itop">
+          <input type="checkbox" class="ichk" ${isDone ? "checked" : ""} title="স্ট্যাম্প করা হয়ে গেলে টিক দিন">
+          <div class="iname" title="ক্লিক করলে নাম কপি হবে">${esc(formatCase(it.cleanName))}${it.isRev ? '<span class="rev">Rev</span>' : ''}</div>
+        </div>
+        <div class="isub">
+          <span class="tag">${esc(it.docLabel)}</span>
+          ${it.muhuri ? `<span>👤 ${esc(it.muhuri)}</span>` : ""}
+          <span>🕒 ${esc(it.dateDisp)}</span>
+        </div>
+        <div class="iacts">
+          <button type="button" class="abtn abtn-main" data-act="name">📋 নাম কপি</button>
+          ${it.secondName ? `<button type="button" class="abtn" data-act="sec" title="${esc(it.secondName)}">👥 ${secLabel}</button>` : ""}
+          ${it.guardian ? `<button type="button" class="abtn" data-act="guard" title="${esc(it.guardian)}">👨 পিতা/স্বামী</button>` : ""}
+          ${it.address ? `<button type="button" class="abtn" data-act="addr" title="${esc(it.address)}">📍 ঠিকানা</button>` : ""}
+        </div>
+      `;
+      card.querySelector(".ichk").onchange = (e) => {
+        if (e.target.checked) state.doneMap[it.id] = Date.now();
+        else delete state.doneMap[it.id];
+        saveDone();
+        render();
+      };
+      card.querySelector(".iname").onclick = () => copyText(it.primaryName, "নাম কপি");
+      card.querySelector('[data-act="name"]').onclick = () => copyText(it.primaryName, "নাম কপি");
+      const sb = card.querySelector('[data-act="sec"]');
+      if (sb) sb.onclick = () => copyText(it.secondName, secLabel + " কপি");
+      const gb = card.querySelector('[data-act="guard"]');
+      if (gb) gb.onclick = () => copyText(it.guardian, "পিতা/স্বামী কপি");
+      const ab = card.querySelector('[data-act="addr"]');
+      if (ab) ab.onclick = () => copyText(it.address, "ঠিকানা কপি");
+      listBox.appendChild(card);
+    });
+  }
+
+  function openSidePopupWindow() {
+    const w = 365, h = Math.min(760, screen.availHeight - 40);
+    const left = Math.max(0, screen.availWidth - w - 12);
+    const win = window.open(location.href + (location.href.includes("?") ? "&" : "?") + "popup=1", "ayatOnlineSidePopup", `popup=yes,width=${w},height=${h},left=${left},top=20,resizable=yes,scrollbars=yes`);
+    if (!win) showToast("⚠️ ব্রাউজার পপআপ ব্লক করেছে — Allow দিন", "err");
+  }
+
+  async function openAlwaysOnTopPiP() {
+    if (!("documentPictureInPicture" in window)) {
+      openSidePopupWindow();
+      showToast("ℹ️ এই পেজে Always-on-Top PiP সাপোর্ট না থাকায় সাইড উইন্ডো খোলা হয়েছে", "info");
+      return;
+    }
+    try {
+      if (pipWindow && !pipWindow.closed) { pipWindow.focus(); return; }
+      const appEl = document.getElementById("appRoot");
+      const toastEl = document.getElementById("toastEl");
+      pipWindow = await window.documentPictureInPicture.requestWindow({ width: 355, height: 660 });
+      // Copy styles & dark mode class into PiP window
+      if (document.documentElement.classList.contains("dark")) pipWindow.document.documentElement.classList.add("dark");
+      document.querySelectorAll("style, link[rel='stylesheet']").forEach(node => {
+        pipWindow.document.head.appendChild(node.cloneNode(true));
+      });
+      pipWindow.document.title = "AYAT অনলাইন লিস্ট (Always on Top)";
+      pipWindow.document.body.appendChild(appEl);
+      pipWindow.document.body.appendChild(toastEl);
+      activeDoc = pipWindow.document;
+      const pb = q("pipBanner"); if (pb) pb.classList.add("hidden");
+      const fp = q("btnFloatPip"); if (fp) fp.classList.add("hidden");
+      showToast("📌 পপআপ এখন সবার উপরে ভাসবে!", "ok");
+
+      pipWindow.addEventListener("pagehide", () => {
+        document.body.appendChild(appEl);
+        document.body.appendChild(toastEl);
+        activeDoc = document;
+        pipWindow = null;
+        const pb2 = q("pipBanner"); if (pb2 && !location.search.includes("popup=1")) pb2.classList.remove("hidden");
+        const fp2 = q("btnFloatPip"); if (fp2) fp2.classList.remove("hidden");
+      });
+    } catch (_) {
+      openSidePopupWindow();
+      showToast("ℹ️ লোকাল file:// হওয়ায় সাইড উইন্ডো খোলা হয়েছে (হোস্টিংয়ে Always-on-Top চলবে)", "info");
+    }
+  }
+
+  function syncDarkBtn() {
+    const isDark = document.documentElement.classList.contains("dark");
+    const b = q("btnDark");
+    if (b) b.textContent = isDark ? "☀️" : "🌙";
+    if (pipWindow && !pipWindow.closed) pipWindow.document.documentElement.classList.toggle("dark", isDark);
+  }
+
+  function bindEvents() {
+    q("btnRefresh").onclick = () => fetchList(false);
+    q("btnFloatPip").onclick = openAlwaysOnTopPiP;
+    q("btnBannerPip").onclick = openAlwaysOnTopPiP;
+    q("btnSideWin").onclick = openSidePopupWindow;
+    q("btnKey").onclick = () => {
+      const k = prompt("🔑 দোকানের গোপন চাবি (Shop Secret Key) লিখুন:", getKey());
+      if (k !== null) { setKey(k); fetchList(false); }
+    };
+    q("btnSaveKey").onclick = () => {
+      const v = (q("keyInput").value || "").trim();
+      if (!v) return;
+      setKey(v); fetchList(false);
+    };
+    q("keyInput").onkeydown = (e) => { if (e.key === "Enter") q("btnSaveKey").click(); };
+    q("btnDark").onclick = () => {
+      const d = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("ayatDarkMode", d ? "1" : "0"); } catch (_) {}
+      syncDarkBtn();
+    };
+    q("tabsBar").querySelectorAll(".tab").forEach(b => {
+      b.onclick = () => { state.tab = b.dataset.tab; render(); };
+    });
+    q("searchInp").oninput = (e) => { state.search = e.target.value; render(); };
+    q("dateInp").onchange = (e) => {
+      state.dateFilter = e.target.value;
+      if (state.dateFilter) state.todayOnly = false;
+      render();
+    };
+    q("btnToday").onclick = () => {
+      state.todayOnly = !state.todayOnly;
+      if (state.todayOnly) { state.dateFilter = ""; q("dateInp").value = ""; }
+      render();
+    };
+    q("btnCase").onclick = () => { state.upper = !state.upper; render(); };
+    q("btnHideDone").onclick = () => { state.hideDone = !state.hideDone; render(); };
+    q("btnAuto").onclick = () => {
+      state.autoPoll = !state.autoPoll;
+      showToast(state.autoPoll ? "⏱️ Auto-Refresh চালু (৩০ সেকেন্ড)" : "⏸️ Auto-Refresh বন্ধ", "info");
+      render();
+    };
+    if (location.search.includes("popup=1")) {
+      const pb = q("pipBanner"); if (pb) pb.classList.add("hidden");
+    }
+  }
+
+  bindEvents();
+  syncDarkBtn();
+  render();
+  if (getKey()) fetchList(false);
+  setInterval(() => {
+    if (state.autoPoll && getKey()) fetchList(true);
+  }, 30000);
+})();
+</script>
+</body>
+</html>
