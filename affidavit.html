@@ -95,6 +95,7 @@ legend {
 #rorCorrSection { background:#f2faf6; border-color:#c4e6d4; border-top-color:#158056; }
 #rorNewSection { background:#f1f9f7; border-color:#bfe3d8; border-top-color:#0f766e; }
 #birthCorrSection { background:#f2f7fc; border-color:#c2daf2; border-top-color:#1b62b5; }
+#deathCorrSection { background:#faf3f1; border-color:#e8cfc8; border-top-color:#9e3c2b; }
 #ishanUdaySection { background:#fdf7ef; border-color:#edd8b8; border-top-color:#c26d18; }
 
 .type-selector {
@@ -201,6 +202,7 @@ legend {
 .corr-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; flex-wrap:wrap; padding:9px; border:1.5px dashed #9eb8df; border-radius:10px; background:#fff; }
 #rorCorrSection .corr-row { border-color:#8fd1b4; }
 #birthCorrSection .corr-row { border-color:#8cb6e8; }
+#deathCorrSection .corr-row { border-color:#d9a99c; }
 
 .muhuri-badge { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#f8f0d9,#efe0b4); color:#6e4e08; border:1px solid #d9bc6e; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:800; margin-top:3px; max-width:100%; }
 .muhuri-shop-bar { background:linear-gradient(135deg,#fcf8ec,#f7eed4); border:1.5px solid #e2ca8a; border-left:5px solid var(--gold); border-radius:12px; padding:11px 14px; margin-bottom:18px; }
@@ -590,6 +592,7 @@ html.dark #schoolCorrSection { background:#111d33; border-color:#264575; }
 html.dark #rorCorrSection { background:#0f241c; border-color:#1e5740; }
 html.dark #rorNewSection { background:#0e2421; border-color:#1c524b; }
 html.dark #birthCorrSection { background:#0f1e33; border-color:#23497a; }
+html.dark #deathCorrSection { background:#241614; border-color:#59322c; }
 html.dark #ishanUdaySection { background:#241a10; border-color:#5e3e1c; }
 html.dark .type-selector { background:#1f1c14; border-color:#4d4020; }
 html.dark .type-selector select { color:var(--ink); border-color:#594822; background-color:#131c2e; }
@@ -626,6 +629,7 @@ html.dark .sv-nocert-lbl { background:#231d11; border-color:#695424; color:#ebd0
 html.dark .corr-row { background:#172238 !important; border-color:#345080 !important; }
 html.dark #rorCorrSection .corr-row { border-color:#246349 !important; }
 html.dark #birthCorrSection .corr-row { border-color:#2c5a94 !important; }
+html.dark #deathCorrSection .corr-row { border-color:#7a4138 !important; }
 html.dark .muhuri-badge { background:#292211; color:#f3d27a; border-color:#695424; }
 html.dark .muhuri-shop-bar { background:#1f1c14; border-color:#594822; border-left-color:var(--gold); }
 html.dark .muhuri-shop-bar label { color:var(--gold); }
@@ -1760,7 +1764,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
                     <div class="aff-combo-meta">
-                        <span id="affComboCount">All 24 affidavit types</span>
+                        <span id="affComboCount">All 25 affidavit types</span>
                         <button type="button" class="aff-combo-close-mini" id="affComboCloseMini" onclick="closeAffCombo()">✕ Close</button>
                     </div>
                     <div class="aff-combo-list" id="affComboList"></div>
@@ -1771,6 +1775,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
                 <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
                 <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="DeathCorrDigital">Death Certificate Correction &amp; Digital (মৃত্যু সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
                 <option value="NonStudy">Non-Study Affidavit (নন-স্টাডি)</option>
                 <option value="OBC">Central OBC (সেন্ট্রাল ওবিসি)</option>
                 <option value="OBCNCL">OBC Non-Creamy Layer (এনসিএল)</option>
@@ -1801,6 +1806,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 <option value="DigiBirth">Digital Birth Certificate (ডিজিটাল জন্ম)</option>
                 <option value="BirthCorrDigital">Birth Certificate Correction &amp; Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
                 <option value="Death">New Death Certificate (মৃত্যু)</option>
+                <option value="DeathCorrDigital">Death Certificate Correction &amp; Digital (মৃত্যু সার্টিফিকেট সংশোধন ও ডিজিটাল)</option>
                 <option value="NonStudyBen">Non-Study Affidavit (Bengali)</option>
                 <option value="NonStudyEng">Non-Study Affidavit (English)</option>
                 <option value="NonStudyThumb">Non-Study Affidavit (Thumb)</option>
@@ -2133,6 +2139,111 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             <div class="form-group">
                 <label>Place of Death Prefix <span style="color:red;">*</span></label>
                 <input type="text" id="podPrefix" value="my own residence" placeholder="e.g. my own residence, ILS Hospital">
+            </div>
+        </fieldset>
+        <fieldset id="deathCorrSection" style="display:none;">
+            <legend>Death Certificate Correction &amp; Digital (মৃত্যু সার্টিফিকেট সংশোধন ও ডিজিটাল)</legend>
+            <div class="grid-2 form-group">
+                <div>
+                    <label>কার Death Certificate সংশোধন/ডিজিটাল হবে? (Deceased Relation) <span style="color:red;">*</span></label>
+                    <select id="dcc_for" onchange="onDccForChange()">
+                        <option value="father">Father (বাবার জন্য)</option>
+                        <option value="mother">Mother (মায়ের জন্য)</option>
+                        <option value="husband">Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)</option>
+                        <option value="wife">Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)</option>
+                        <option value="son">Son (ছেলের জন্য — বাবা/মা আবেদনকারী)</option>
+                        <option value="daughter">Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)</option>
+                        <option value="brother">Brother (ভাইয়ের জন্য)</option>
+                        <option value="sister">Sister (বোনের জন্য)</option>
+                        <option value="grandfather">Grandfather (দাদু/ঠাকুরদার জন্য)</option>
+                        <option value="grandmother">Grandmother (ঠাকুমা/দিদার জন্য)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>কাজের ধরণ (Purpose) <span style="color:red;">*</span></label>
+                    <select id="dcc_purpose" onchange="dccChanged()">
+                        <option value="both">Correction &amp; Digital Death Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)</option>
+                        <option value="corr_only">Only Correction in Death Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid-2 form-group">
+                <div>
+                    <label>Deceased's Correct Name (মৃত ব্যক্তির সঠিক নাম) <span style="color:red;">*</span></label>
+                    <input type="text" id="dcc_decName" placeholder="যাঁর Death Certificate তাঁর সঠিক নাম">
+                </div>
+                <div>
+                    <label>Actual Date of Death (মৃত্যুর সঠিক তারিখ) <span style="color:red;">*</span></label>
+                    <input type="text" id="dcc_dod" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDccDate(this)">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>মৃত্যুস্থান / Death Certificate কোথা থেকে দেওয়া হয়েছে? <span style="color:red;">*</span></label>
+                <select id="dcc_issuerPlaceType" onchange="onDccIssuerTypeChange()">
+                    <option value="Home">বাড়ীতে (Home)</option>
+                    <option value="Hospital">হাসপাতালে (Hospital)</option>
+                </select>
+            </div>
+            <div class="form-group" id="dccIssuerNameWrap">
+                <label id="dccIssuerLabel">Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে) <span style="color:red;">*</span></label>
+                <input type="text" id="dcc_issuerName" placeholder="e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital / GBP Hospital">
+            </div>
+            <div id="dccHomeDeathAddrWrap" style="display:none;">
+                <div class="checkbox-group" style="margin-bottom:10px;display:flex;">
+                    <input type="checkbox" id="dcc_sameAddr" checked onchange="toggleDccSameAddr()">
+                    <label style="margin:0;cursor:pointer;" for="dcc_sameAddr">মৃত্যুর স্থান এবং বর্তমান ঠিকানা একই</label>
+                </div>
+                <div class="form-group" id="dccCustomDeathAddrWrap" style="display:none;">
+                    <label>Place of Death Address (মৃত্যুর স্থানের পূর্ণ ঠিকানা) <span style="color:red;">*</span></label>
+                    <input type="text" id="dcc_deathAddr" placeholder="e.g. Sovapur, P.O. Rabindranagar, P.S. Sonamura, Dist. Sepahijala, Tripura, Pin-799131">
+                </div>
+            </div>
+            <div class="grid-2 form-group">
+                <div>
+                    <label id="dccPanLabel">Panchayat / Council Name (ঐচ্ছিক)</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="text" id="dcc_panchayat" placeholder="Panchayat Name" list="panchayatList" style="flex:1.5;">
+                        <select id="dcc_panchayatType" style="flex:1.5;" onchange="updateDccBlockType()">
+                            <option value="G.P.">G.P.</option>
+                            <option value="Gram Panchayat">Gram Panchayat</option>
+                            <option value="ADC Village">ADC Village</option>
+                            <option value="Nagar Panchayat">Nagar Panchayat</option>
+                            <option value="Municipal Council">Municipal Council</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label id="dccBlkLabel">Block / Sub-Division Name (ঐচ্ছিক)</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="text" id="dcc_block" placeholder="Block Name" list="blockList" style="flex:1.5;">
+                        <select id="dcc_blockType" style="flex:1.5;">
+                            <option value="R.D. Block">R.D. Block</option>
+                            <option value="Sub-Division">Sub-Division</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-2 form-group">
+                <div>
+                    <label>Death Certificate Registration No. <span style="color:red;">*</span></label>
+                    <input type="text" id="dcc_regNo" placeholder="e.g. 50 / D202416900660002564">
+                </div>
+                <div>
+                    <label>Date of Registration (রেজিস্ট্রেশন তারিখ) <span style="color:red;">*</span></label>
+                    <input type="text" id="dcc_regDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDccDate(this)">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)</label>
+                <input type="text" id="dcc_proofDoc" placeholder="e.g. Aadhaar Card / Voter ID Card / ROR / PRTC">
+            </div>
+            <div class="form-group">
+                <label>Death Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed) <span style="color:red;">*</span> <small style="font-weight:normal;">(১ বা একাধিক ভুল যোগ করা যাবে)</small></label>
+                <div id="dccItems"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" onclick="addDccItem(); dccChanged();" style="background:#9e3c2b;color:#fff;border:none;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:800;font-size:13px;">➕ আরও ভুল যোগ করুন</button>
+                    <button type="button" onclick="fillDccNameDod()" style="background:#0b1f3a;color:#f8f0d9;border:none;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:800;font-size:12.5px;">⚡ নাম + মৃত্যুর তারিখ একসাথে</button>
+                </div>
             </div>
         </fieldset>
 
@@ -2845,6 +2956,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 <option value="DigiBirth">Digital Birth (ডিজিটাল জন্ম)</option>
                 <option value="BirthCorrDigital">Birth Corr &amp; Digital (জন্ম সংশোধন ও ডিজিটাল)</option>
                 <option value="Death">New Death (মৃত্যু)</option>
+                <option value="DeathCorrDigital">Death Corr &amp; Digital (মৃত্যু সংশোধন ও ডিজিটাল)</option>
                 <option value="NonStudy">Non-Study (নন-স্টাডি)</option>
                 <option value="OBC">Central OBC (ওবিসি)</option>
                 <option value="OBCNCL">OBC NCL (এনসিএল)</option>
@@ -2935,7 +3047,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         el.dataset.bnPh = bn;
         el.placeholder = L(en, bn);
     }
-    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","New Birth Certificate (জন্ম)":"New Birth Certificate","Digital Birth Certificate (ডিজিটাল জন্ম)":"Digital Birth Certificate","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","New Death Certificate (মৃত্যু)":"New Death Certificate","Non-Study Affidavit (নন-স্টাডি)":"Non-Study Affidavit","Central OBC (সেন্ট্রাল ওবিসি)":"Central OBC","OBC Non-Creamy Layer (এনসিএল)":"OBC Non-Creamy Layer (NCL)","Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"Same Person Affidavit","Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","Lost Document Affidavit (হারানো ডকুমেন্ট)":"Lost Document Affidavit","Gap Certificate (পড়াশোনার বিরতি)":"Gap Certificate","Address Proof / Residence (ঠিকানার প্রমাণ)":"Address Proof / Residence","Income Affidavit - General (সাধারণ আয়)":"Income Affidavit - General","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","Name Change Affidavit (নাম পরিবর্তন)":"Name Change Affidavit","Unmarried / Single Status (অবিবাহিত সনদ)":"Unmarried / Single Status","Unemployment Affidavit (বেকারত্ব সনদ)":"Unemployment Affidavit","Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"Character / No Criminal Case","Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate (Legal Heirs)","NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"NOC Affidavit (Business / Meter / Address)","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship (Annexure-IV)","Survival Certificate - For Father (বাবার জন্য)":"Survival Certificate - For Father","Survival Certificate - For Mother (মায়ের জন্য)":"Survival Certificate - For Mother","Survival Certificate - Wife Applicant (স্বামীর জন্য)":"Survival Certificate - For Husband (Wife Applicant)","New Birth (জন্ম)":"New Birth","Digital Birth (ডিজিটাল জন্ম)":"Digital Birth","Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"Birth Corr & Digital","New Death (মৃত্যু)":"New Death","Non-Study (নন-স্টাডি)":"Non-Study","Central OBC (ওবিসি)":"Central OBC","OBC NCL (এনসিএল)":"OBC NCL","Same Person (এক ও অভিন্ন)":"Same Person","Ownership Transfer (গাড়ি)":"Ownership Transfer","Lost Document (হারানো ডকুমেন্ট)":"Lost Document","Gap Certificate (শিক্ষা বিরতি)":"Gap Certificate","Address Proof (ঠিকানার প্রমাণ)":"Address Proof","Income General (সাধারণ আয়)":"Income General","DOB Correction (জন্মতারিখ)":"DOB Correction","Name Change (নাম পরিবর্তন)":"Name Change","Unmarried (অবিবাহিত)":"Unmarried","Unemployment (বেকারত্ব)":"Unemployment","Character / Job (চাকরি ও চরিত্র)":"Character / Job","Survival Certificate (সারভাইভাল)":"Survival Certificate","NOC Affidavit (অনাপত্তি পত্র)":"NOC Affidavit","School Correction (স্কুল সংশোধন)":"School Correction","Panchayat ROR (পঞ্চায়েত ROR)":"Panchayat ROR","Panchayat ROR New Name (ROR-এ নতুন নাম)":"Panchayat ROR New Name","Ishan Uday Scholarship (ঈশান উদয়)":"Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *","Relative of Deceased (Optional — জানা না থাকলে ফাঁকা রাখুন)":"Relative of Deceased (Optional)","Deceased's Father's Name (Optional — মৃতার বাবার নাম)":"Deceased's Father's Name (Optional)","Deceased's Mother's Name (Optional — মৃত ব্যক্তির মায়ের নাম)":"Deceased's Mother's Name (Optional)","সঠিক নাম কোন ডকুমেন্টে আছে? / Valid Identity Documents (ঐচ্ছিক)":"Correct Name in Which Document? / Valid Identity Documents (Optional)","আমাদের ডকুমেন্ট (Our Documents)":"Our Documents","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)":"Document Holder's Name (Optional)","যেমন: Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (ঐচ্ছিক)":"e.g. Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (Optional)","১-ক্লিকে সাধারণ কেস বেছে নিন (Quick Presets)":"1-Click Common Cases (Quick Presets)","👤 নিজের নাম ভুল":"👤 My Name Wrong","👨 বাবার নাম (আমার কাগজে)":"👨 Father's Name (in My Docs)","👩 মায়ের নাম (আমার কাগজে)":"👩 Mother's Name (in My Docs)","💑 স্বামী/স্ত্রীর নাম":"💑 Spouse's Name","👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)":"👫 2 Persons: Self & Spouse (Child's Docs)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)":"👨‍🦳 2 Persons: Father & Grandfather (Father's Docs)","সঠিক নাম কার কাগজে?":"Correct in whose docs?","ভুল কার কাগজে?":"Wrong in whose docs?","তাঁর নিজের":"Their Own","আমার নিজের":"My Own","আমার কাগজে":"My Docs","বাবার কাগজে":"Father's Docs","আমাদের কাগজে":"Our Docs","অন্যের ▾":"Other ▾","➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)":"➕ Add Valid Identity Documents / Card No. (Optional)","ভুল নাম (কাগজে যেভাবে লেখা আছে) *":"Wrong Name (as written in document) *","ডকুমেন্টের নাম লিখুন বা নিচ থেকে ক্লিক করুন *":"Type document name or click a chip below *","(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)":"(Click multiple chips to select several docs — click again to unselect)","নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *":"Click 1 or more document chips below (or type) *","➕ আরেকটি ভুল নাম / ডকুমেন্ট":"➕ Add Wrong Name / Doc","➕ একই ভুল নাম (অন্যের কাগজে)":"➕ Same Wrong Name (Other's Doc)","একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন":"Click if the same wrong name is in another person's document","ফর্মের সব তথ্য ও প্রিভিউ মুছে নতুন করে শুরু করুন":"Clear all form data & preview to start fresh","ফর্ম রিসেট করবেন? (Reset Form)":"Reset Form?","ফর্মের সমস্ত ইনপুট, নির্বাচিত Affidavit Type এবং তৈরি হওয়া প্রিভিউ সম্পূর্ণ মুছে নতুন অবস্থায় ফিরে যাবে। আপনি কি নিশ্চিত?":"All form inputs, selected Affidavit Type, and the generated preview will be cleared. Are you sure?","বাতিল করুন (Cancel)":"Cancel","Lost Document & Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)":"Lost Document & Police GD Details","Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ)":"Lost Document Name / Type","Document Number (If Available — ঐচ্ছিক)":"Document Number (If Available)","e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)":"e.g. ABCDE1234F (Leave blank if unavailable)","Date of Loss (হারানোর তারিখ)":"Date of Loss","Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)":"Circumstances of Loss (Optional)","e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)":"e.g. accidentally slipped from my bag while travelling (Leave blank to omit)","🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)":"🚓 Police GD (General Diary) Lodged? (Optional)","No (না)":"No","Yes (হ্যাঁ)":"Yes","Name of Police Station (থানার নাম)":"Name of Police Station","Police Station Address / District (থানার ঠিকানা / জেলা)":"Police Station Address / District","GD Entry No. (জিডি এন্ট্রি নম্বর)":"GD Entry No.","GD Entry Date (জিডি করার তারিখ)":"GD Entry Date","GD Entry Time (Optional — জিডি করার সময়)":"GD Entry Time (Optional)","GD Entry Copy Available? (GD কপি আছে কি?)":"GD Entry Copy Available?"};
+    const BN_TO_EN = {"বা দিকের ফর্ম প্যানেল হাইড / শো করুন":"Hide / Show Left Form Panel","ডান দিকের Online List হাইড / শো করুন":"Hide / Show Right Online List","অফিশিয়াল কালার থিম বদলান":"Switch Official Color Theme","ডার্ক / লাইট মোড বদলান":"Toggle Dark / Light Mode","🌙 ডার্ক":"🌙 Dark","☀️ লাইট":"☀️ Light","ফর্ম প্যানেল আরও চওড়া / স্বাভাবিক করুন":"Widen / Reset Form Panel","↔ চওড়া":"↔ Wide","↔ আরও চওড়া":"↔ Wider","↔ স্বাভাবিক":"↔ Normal","বা দিকের ফর্ম হাইড করুন":"Hide Left Form Panel","👤 প্রেরকের নাম (Sender Name — ডকুমেন্টে প্রিন্ট হবে না)":"👤 Sender Name (Will not print on document)","অনলাইন ফর্ম থেকে এলে অটো বসবে · চাইলে নিজেও লিখতে পারেন":"Auto-filled from online form · or type manually","টেনে ফর্মের প্রস্থ কম-বেশি করুন (Double-click করলে রিসেট হবে)":"Drag to resize form width (Double-click to reset)","ফন্ট:":"Font:","লাইন:":"Line:","টপ মার্জিন:":"Top Margin:","ডান দিকের Online List হাইড করুন":"Hide Right Online List","তারিখ অনুযায়ী ফিল্টার":"Filter by Date","🔍 নাম বা প্রেরক...":"🔍 Name or Sender...","নাম বা প্রেরক খুঁজুন":"Search by Name or Sender","অনলাইন ফাইল ডিলিট অপশন দেখান / লুকান":"Show / Hide Online Delete Option","ফর্ম প্যানেল দেখান":"Show Form Panel","Online List দেখান":"Show Online List","📁 মোট রেকর্ড":"📁 Total Records","📅 আজকের কাজ":"📅 Today's Work","🌐 অনলাইন লিস্ট":"🌐 Online List","Saved Records (আপনার রেকর্ডসমূহ)":"Saved Records","একাধিক রেকর্ড সিলেক্ট করে ডিলিট করুন":"Select multiple records to delete","☑️ সিলেক্ট":"☑️ Select","তালিকার সব রেকর্ড একসাথে সিলেক্ট বা আনসিলেক্ট করুন":"Select or unselect all records in list","☑️ অল সিলেক্ট":"☑️ Select All","সিলেক্ট করা রেকর্ডগুলো একসাথে মুছে ফেলুন":"Delete all selected records","🗑️ ডিলিট (0)":"🗑️ Delete (0)","🔍 নাম, প্রেরক বা ধরণ খুঁজুন...":"🔍 Search by name, sender, or type...","📥 ব্যাকআপ":"📥 Backup","📤 রিস্টোর":"📤 Restore","সব সিলেক্ট / আনসিলেক্ট করুন":"Select / Unselect All","প্রিন্ট বা রেকর্ড সেভ করার জন্য ফর্মের লাল তারা (*) দেওয়া সব বক্স পূরণ করুন।":"Please fill in all fields marked with a red asterisk (*) to print or save.","☁️ অনলাইন লিস্টে পাঠান":"☁️ Send to Online List","আগের ফাইল ঠিক রেখে এটি নতুন আলাদা ফাইল হিসেবে অনলাইনে সেভ করুন":"Keep the existing online file and save this as a separate new file","➕ নতুন ফাইল (Online)":"➕ New File (Online)","📝 অ্যাফিডেভিট রেকর্ড":"📝 Affidavit Records","অ্যাফিডেভিটের ধরণ অনুযায়ী ফিল্টার":"Filter by Affidavit Type","📂 সব ধরণ (All)":"📂 All Types","অ্যাফিডেভিটের উপরের শিরোনাম (1st Class/Notary)":"Affidavit Top Heading (1st Class / Notary)","ধরণ (Sub-type)":"Sub-type","New Birth Certificate (জন্ম)":"New Birth Certificate","Digital Birth Certificate (ডিজিটাল জন্ম)":"Digital Birth Certificate","Birth Certificate Correction & Digital (জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Birth Certificate Correction & Digital","New Death Certificate (মৃত্যু)":"New Death Certificate","Death Certificate Correction & Digital (মৃত্যু সার্টিফিকেট সংশোধন ও ডিজিটাল)":"Death Certificate Correction & Digital","Non-Study Affidavit (নন-স্টাডি)":"Non-Study Affidavit","Central OBC (সেন্ট্রাল ওবিসি)":"Central OBC","OBC Non-Creamy Layer (এনসিএল)":"OBC Non-Creamy Layer (NCL)","Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)":"Same Person Affidavit","Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","Lost Document Affidavit (হারানো ডকুমেন্ট)":"Lost Document Affidavit","Gap Certificate (পড়াশোনার বিরতি)":"Gap Certificate","Address Proof / Residence (ঠিকানার প্রমাণ)":"Address Proof / Residence","Income Affidavit - General (সাধারণ আয়)":"Income Affidavit - General","Date of Birth Correction (জন্মতারিখ সংশোধন)":"Date of Birth Correction","Name Change Affidavit (নাম পরিবর্তন)":"Name Change Affidavit","Unmarried / Single Status (অবিবাহিত সনদ)":"Unmarried / Single Status","Unemployment Affidavit (বেকারত্ব সনদ)":"Unemployment Affidavit","Character / No Criminal Case (নতুন চাকরি ও চরিত্র)":"Character / No Criminal Case","Survival Certificate (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate (Legal Heirs)","NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)":"NOC Affidavit (Business / Meter / Address)","School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)":"School Certificate / TC / Admission Register Correction","Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction","Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)":"Panchayat ROR New Name Inclusion","Ishan Uday Scholarship (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship (Annexure-IV)","Survival Certificate - For Father (বাবার জন্য)":"Survival Certificate - For Father","Survival Certificate - For Mother (মায়ের জন্য)":"Survival Certificate - For Mother","Survival Certificate - Wife Applicant (স্বামীর জন্য)":"Survival Certificate - For Husband (Wife Applicant)","New Birth (জন্ম)":"New Birth","Digital Birth (ডিজিটাল জন্ম)":"Digital Birth","Birth Corr & Digital (জন্ম সংশোধন ও ডিজিটাল)":"Birth Corr & Digital","New Death (মৃত্যু)":"New Death","Death Corr & Digital (মৃত্যু সংশোধন ও ডিজিটাল)":"Death Corr & Digital","Non-Study (নন-স্টাডি)":"Non-Study","Central OBC (ওবিসি)":"Central OBC","OBC NCL (এনসিএল)":"OBC NCL","Same Person (এক ও অভিন্ন)":"Same Person","Ownership Transfer (গাড়ি)":"Ownership Transfer","Lost Document (হারানো ডকুমেন্ট)":"Lost Document","Gap Certificate (শিক্ষা বিরতি)":"Gap Certificate","Address Proof (ঠিকানার প্রমাণ)":"Address Proof","Income General (সাধারণ আয়)":"Income General","DOB Correction (জন্মতারিখ)":"DOB Correction","Name Change (নাম পরিবর্তন)":"Name Change","Unmarried (অবিবাহিত)":"Unmarried","Unemployment (বেকারত্ব)":"Unemployment","Character / Job (চাকরি ও চরিত্র)":"Character / Job","Survival Certificate (সারভাইভাল)":"Survival Certificate","NOC Affidavit (অনাপত্তি পত্র)":"NOC Affidavit","School Correction (স্কুল সংশোধন)":"School Correction","Panchayat ROR (পঞ্চায়েত ROR)":"Panchayat ROR","Panchayat ROR New Name (ROR-এ নতুন নাম)":"Panchayat ROR New Name","Ishan Uday Scholarship (ঈশান উদয়)":"Ishan Uday Scholarship","Self (নিজের)":"Self","For Child (সন্তানের)":"For Child","Marital Status (বৈবাহিক অবস্থা)":"Marital Status","Married (বিবাহিত)":"Married","Present Address (বর্তমান ঠিকানা)":"Present Address","বাড়ীতে (Home)":"Home","হাসপাতালে (Hospital)":"Hospital","কার Birth Certificate সংশোধন/ডিজিটাল হবে? (For Whom)":"Whose Birth Certificate to Correct / Digitize? (For Whom)","Self (নিজের জন্য — আবেদনকারী নিজেই)":"Self (Applicant)","For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"For Son (Parent Applicant)","For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"For Daughter (Parent Applicant)","For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"For Wife (Husband Applicant)","For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"For Husband (Wife Applicant)","For Brother (ভাইয়ের জন্য — ভাই/বোন আবেদনকারী)":"For Brother (Sibling Applicant)","For Sister (বোনের জন্য — ভাই/বোন আবেদনকারী)":"For Sister (Sibling Applicant)","For Father (বাবার জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Father (Child Applicant)","For Mother (মায়ের জন্য — ছেলে/মেয়ে আবেদনকারী)":"For Mother (Child Applicant)","কাজের ধরণ (Purpose)":"Purpose","Correction & Digital Birth Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Birth Certificate (5 Paragraphs)","Only Correction in Birth Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Birth Certificate (4 Paragraphs)","Certificate Holder's Correct Name (যাঁর সার্টিফিকেট তাঁর সঠিক নাম)":"Certificate Holder's Correct Name","যাঁর Birth Certificate তাঁর সঠিক নাম":"Correct name of certificate holder","Holder's Actual DOB (সঠিক জন্মতারিখ)":"Holder's Actual DOB","জন্মস্থান / Birth Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Birth / Issued From","Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","জন্মস্থান এবং বর্তমান ঠিকানা একই":"Birth place is same as Present Address","Birth Place Address (জন্মস্থানের পূর্ণ ঠিকানা)":"Birth Place Address","Panchayat / Council Name (ঐচ্ছিক)":"Panchayat / Council Name (Optional)","Block / Sub-Division Name (ঐচ্ছিক)":"Block / Sub-Division Name (Optional)","Date of Registration (রেজিস্ট্রেশন তারিখ)":"Date of Registration","Proof Document (সঠিক প্রমাণপত্র — ঐচ্ছিক)":"Proof Document (Optional)","Birth Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Birth Certificate","(১ বা একাধিক ভুল যোগ করা যাবে)":"(You can add one or more corrections)","➕ আরও ভুল যোগ করুন":"➕ Add Another Correction","⚡ নাম + জন্মতারিখ একসাথে":"⚡ Name + DOB Together","⚡ নাম + মৃত্যুর তারিখ একসাথে":"⚡ Name + Date of Death Together","কার Death Certificate সংশোধন/ডিজিটাল হবে? (Deceased Relation)":"Whose Death Certificate to Correct / Digitize? (Deceased Relation)","Correction & Digital Death Certificate (সংশোধন ও ডিজিটাল — ৫ প্যারা)":"Correction & Digital Death Certificate (5 Paragraphs)","Only Correction in Death Certificate (শুধুমাত্র সংশোধন — ৪ প্যারা)":"Only Correction in Death Certificate (4 Paragraphs)","Deceased's Correct Name (মৃত ব্যক্তির সঠিক নাম)":"Deceased's Correct Name","যাঁর Death Certificate তাঁর সঠিক নাম":"Correct name of deceased person","Actual Date of Death (মৃত্যুর সঠিক তারিখ)":"Actual Date of Death","মৃত্যুস্থান / Death Certificate কোথা থেকে দেওয়া হয়েছে?":"Place of Death / Issued From","মৃত্যুর স্থান এবং বর্তমান ঠিকানা একই":"Place of death is same as Present Address","Place of Death Address (মৃত্যুর স্থানের পূর্ণ ঠিকানা)":"Place of Death Address","Death Certificate-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in Death Certificate","মৃত ব্যক্তির নাম (Deceased's Name)":"Deceased's Name","মৃত্যুর তারিখ (Date of Death)":"Date of Death","বয়স (Age at Death)":"Age at Death","মৃত্যুর স্থান (Place of Death)":"Place of Death","স্থায়ী ঠিকানা (Permanent Address)":"Permanent Address","ভুল তথ্য (Death Certificate-এ যেমন আছে) *":"Wrong Entry (as in Death Certificate) *","Father (বাবার জন্য)":"Father","Mother (মায়ের জন্য)":"Mother","Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)":"Husband (Wife Applicant)","Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)":"Wife (Husband Applicant)","Son (ছেলের জন্য — বাবা/মা আবেদনকারী)":"Son (Parent Applicant)","Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)":"Daughter (Parent Applicant)","Brother (ভাইয়ের জন্য)":"Brother","Sister (বোনের জন্য)":"Sister","Grandfather (দাদু/ঠাকুরদার জন্য)":"Grandfather","Grandmother (ঠাকুমা/দিদার জন্য)":"Grandmother","Grandfather (দাদু/ঠাকুরদা)":"Grandfather","Grandmother (ঠাকুমা/দিদা)":"Grandmother","Vehicle Ownership Transfer (গাড়ির মালিকানা হস্তান্তর)":"Vehicle Ownership Transfer","বিক্রির কারণ (Reason for sale)":"Reason for Sale","ফাঁকা রাখলে \"my deplorable financial condition\" বসবে।":"If left blank, \"my deplorable financial condition\" will be used.","ক্রেতার নাম (Buyer Name)":"Buyer Name","সম্পর্ক":"Relation","S/o (পুত্র)":"S/o (Son of)","D/o (কন্যা)":"D/o (Daughter of)","W/o (স্ত্রী)":"W/o (Wife of)","বাবা / স্বামীর নাম":"Father's / Husband's Name","ক্রেতার ঠিকানা (Buyer Address)":"Buyer Address","গাড়ি হস্তান্তরের তারিখ (Date of handing over)":"Date of Handing Over","Same Person Details (এক ও অভিন্ন ব্যক্তি)":"Same Person Details","দ্রুত ফরম্যাট বেছে নিন (Quick Presets)":"Quick Presets","👤 ১ জন (নিজের / অন্যের)":"👤 1 Person (Self / Other)","👫 ২ জন: নিজের ও স্ত্রীর (সন্তানের সার্টিফিকেট)":"👫 2 Persons: Self & Wife (Child's Cert)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার ডকুমেন্ট)":"👨‍🦳 2 Persons: Father & Grandfather","যাঁদের নাম ভুল হয়েছে":"Persons with Name Variations","(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)":"(Add one or more persons in a single affidavit)","👥 আরেকজনের নাম যোগ করুন":"👥 Add Another Person","Lost Document Details (হারানো ডকুমেন্টের তথ্য)":"Lost Document Details","Document Name (হারানো ডকুমেন্টের নাম)":"Document Name","Document / Roll / Reg No. (ঐচ্ছিক)":"Document / Roll / Reg No. (Optional)","Approx. Date of Loss (হারানোর তারিখ)":"Approx. Date of Loss","Place of Loss (কোথায় হারিয়েছে)":"Place of Loss","GD / Missing Diary No. (ঐচ্ছিক)":"GD / Missing Diary No. (Optional)","Police Station for GD (ঐচ্ছিক)":"Police Station for GD (Optional)","Education Gap Details (পড়াশোনার বিরতির তথ্য)":"Education Gap Details","Last Passed Exam (সর্বশেষ পরীক্ষা)":"Last Passed Exam","Passing Year (পাসের সাল)":"Passing Year","School / College / Board Name (প্রতিষ্ঠান)":"School / College / Board Name","Gap From Year (বিরতি শুরু)":"Gap From Year","Gap To Year (বিরতি শেষ)":"Gap To Year","Reason for Gap (বিরতির কারণ)":"Reason for Gap","Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)":"Course / College for Admission (Optional)","Residence / Address Proof Details (বসবাসের তথ্য)":"Residence / Address Proof Details","Residing Duration (কত বছর ধরে আছেন)":"Residing Duration","Residence Status (ধরণ)":"Residence Status","Permanent Resident (স্থায়ী বাসিন্দা)":"Permanent Resident","Ordinary Resident (সাধারণ বাসিন্দা)":"Ordinary Resident","Lawful Tenant (ভাড়াটিয়া)":"Lawful Tenant","Purpose (কী কাজে লাগবে)":"Purpose","General Income Details (আয়ের তথ্য)":"General Income Details","Source of Income (আয়ের উৎস)":"Source of Income","Purpose (উদ্দেশ্য)":"Purpose","ℹ️ আপনার":"ℹ️ Enter your","সঠিক জন্মতারিখ":"correct Date of Birth","ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।":"in the Applicant DOB field above; enter the wrong DOB and documents below.","Wrong DOB (ভুল জন্মতারিখ)":"Wrong DOB","Document with Wrong DOB (ভুল ডকুমেন্ট)":"Document with Wrong DOB","Proof Document with Correct DOB (সঠিক প্রমাণপত্র)":"Proof Document with Correct DOB","Name Change Details (নাম পরিবর্তনের তথ্য)":"Name Change Details","Previous / Old Name (আগের নাম)":"Previous / Old Name","আগের নাম লিখুন":"Enter previous / old name","New Adopted Name (নতুন নাম)":"New Adopted Name","নতুন নাম লিখুন":"Enter new adopted name","Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)":"Reason for Name Change (Optional)","Unmarried / Single Status Details (অবিবাহিত ঘোষণা)":"Unmarried / Single Status Details","Unemployment Details (বেকারত্বের তথ্য)":"Unemployment Details","Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)":"Educational Qualification (Optional)","Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)":"Character / Fresh Joining Details","Declaration Scope (ঘোষণার ধরণ)":"Declaration Scope","Character, No Criminal Case & Fresh Joining (উভয়ই)":"Character, No Criminal Case & Fresh Joining (Both)","Good Character & No Criminal Case (চরিত্র ও মামলা নেই)":"Good Character & No Criminal Case","No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)":"No Previous Govt. Service","Post / Department / Organization (পদের নাম বা দপ্তর)":"Post / Department / Organization","Survival Certificate Details (সারভাইভাল / উত্তরাধিকারী)":"Survival Certificate Details","Local Authority Designation (সার্টিফিকেটে পদবি)":"Local Authority Designation","Pradhan (প্রধান)":"Pradhan","Chairman (চেয়ারম্যান)":"Chairman","Councillor (কাউন্সিলর)":"Councillor","Vice-Chairman (ভাইস-চেয়ারম্যান)":"Vice-Chairman","মৃত ব্যক্তিদের তালিকা (Deceased Persons)":"Deceased Persons List","(১ নং প্রধান মৃত ব্যক্তি; কেউ জীবিত থাকলে ✕ দিয়ে বাদ দিন, আর ভাই/বোন মারা গেলে নিচে যোগ করুন)":"(#1 is Primary Deceased; remove living persons with ✕, or add deceased sibling below)","➕ আরও মৃত ব্যক্তি যোগ করুন (যেমন: ভাই / বোন)":"➕ Add Deceased Person (e.g. Brother / Sister)","জীবিত উত্তরাধিকারীদের তালিকা (Surviving Legal Heirs)":"Surviving Legal Heirs","👤 আবেদনকারীকে ১ নং-এ বসান":"👤 Set Applicant as #1","➕ আরও ওয়ারিশ যোগ করুন":"➕ Add Legal Heir","NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)":"NOC Affidavit Details","Beneficiary Name (যাঁকে NOC দিচ্ছেন)":"Beneficiary Name","যাঁর নামে NOC হবে":"Enter beneficiary name","Relation to Applicant (সম্পর্ক)":"Relation to Applicant","Purpose of NOC (কী কাজের জন্য NOC)":"Purpose of NOC","Trade License & Business Registration (ট্রেড লাইসেন্স / ব্যবসা)":"Trade License & Business Registration","GST Registration & Commercial Use (জিএসটি রেজিস্ট্রেশন)":"GST Registration & Commercial Use","New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)":"New Electricity Connection (TSECL)","LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)":"LPG Gas Connection / Address Proof","Other (নিজে লিখুন)":"Other (Specify)","NOC-এর উদ্দেশ্য লিখুন...":"Enter purpose of NOC...","Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)":"Premises / Property Address (Leave blank to use Present Address)","ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে":"Leave blank to use Present Address automatically","আবেদনটি কার জন্য? (For Whom)":"For Whom","Self (নিজের জন্য)":"Self","Student's Name (শিক্ষার্থীর নাম)":"Student's Name","সন্তান / শিক্ষার্থীর সঠিক নাম":"Student's correct name","Document to Correct (কোন স্কুল রেকর্ড সংশোধন হবে?)":"Document to Correct","School Certificate (স্কুল সার্টিফিকেট)":"School Certificate","School Admission Register (ভর্তি রেজিস্টার)":"School Admission Register","School Certificate and School Admission Register (সার্টিফিকেট ও রেজিস্টার)":"School Certificate and School Admission Register","School Transfer Certificate (TC) and School Admission Register (TC ও রেজিস্টার)":"School Transfer Certificate (TC) and School Admission Register","ডকুমেন্টের নাম লিখুন...":"Enter document name...","School Name (স্কুলের নাম — ঐচ্ছিক)":"School Name (Optional)","e.g. Sonamura Class XII School (ঐচ্ছিক)":"e.g. Sonamura Class XII School (Optional)","Admission Register No. (ঐচ্ছিক)":"Admission Register No. (Optional)","Page No. (ঐচ্ছিক)":"Page No. (Optional)","Sl. No. (ঐচ্ছিক)":"Sl. No. (Optional)","কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed","⚡ ৪টি ঘর একসাথে (নাম, বাবা, মা, DOB)":"⚡ All 4 Fields (Name, Father, Mother, DOB)","Panchayat ROR Correction Details (পঞ্চায়েত ROR সংশোধন)":"Panchayat ROR Correction Details","আবেদনটি কার ROR-এর জন্য? (For Whom)":"Whose ROR Entry to Correct? (For Whom)","Member's Correct Name (সদস্যের সঠিক নাম)":"Member's Correct Name","যাঁর ROR তথ্য সংশোধন হবে তাঁর নাম":"Correct name of the ROR member","Family ID No. (ঐচ্ছিক)":"Family ID No. (Optional)","ROR-এ কী কী ভুল সংশোধন হবে? (Corrections Needed)":"Corrections Needed in ROR","(ইংরেজি বা বাংলা যেভাবে ভুল আছে লিখুন; বাংলা বানান ভুল থাকলে নিচের বাংলা ঘরে সঠিক বাংলা নাম দিন)":"(Enter wrong text in English or Bengali; if Bengali spelling is wrong, enter correct Bengali name below)","কার নাম ROR-এ তোলা হবে? (For Whom)":"Whose Name to Include in ROR? (For Whom)","Self (আমার নিজের নাম)":"Self (My Own Name)","For Son (আমার ছেলের নাম)":"For Son","For Daughter (আমার মেয়ের নাম)":"For Daughter","কোথায় জন্মগ্রহণ করেছে? (Place of Birth)":"Place of Birth","হাসপাতালে (Hospital — হাসপাতাল থেকে Birth Certificate)":"Hospital (Birth Certificate from Hospital)","বাড়ীতে (Home — গ্রাম পঞ্চায়েত থেকে Birth Certificate)":"Home (Birth Certificate from Gram Panchayat)","Child's Name (ছেলে / মেয়ের নাম)":"Child's Name","ছেলে বা মেয়ের সম্পূর্ণ নাম":"Child's full name","Child's Date of Birth (জন্মতারিখ)":"Child's Date of Birth","Target Panchayat / Council (যে পঞ্চায়েতের ROR-এ নাম উঠবে)":"Target Panchayat / Council (For ROR)","Birth Certificate ইস্যুকারী পঞ্চায়েত এবং ROR পঞ্চায়েত একই":"Issuing Panchayat of Birth Certificate is same as ROR Panchayat","Hospital Name (কোন হাসপাতাল থেকে Birth Certificate দেওয়া হয়েছে)":"Hospital Name (Issuing Hospital)","দেরিতে নাম তোলার কারণ (Reason for Delay)":"Reason for Delay","অসাবধানতাবশত (Inadvertence & Oversight)":"Inadvertence & Oversight","আর্থিক কারণ ও অসাবধানতাবশত (Financial Constraints & Inadvertence)":"Financial Constraints & Inadvertence","আর্থিক অসচ্ছলতা ও সচেতনতার অভাব":"Financial Hardship & Lack of Proper Awareness","দেরি হওয়ার কারণ ইংরেজিতে লিখুন...":"Enter reason for delay in English...","Existing Family ID / ROR No. (ঐচ্ছিক)":"Existing Family ID / ROR No. (Optional)","পরিবারের ROR / Family ID থাকলে লিখুন":"Enter existing Family ID / ROR No. if any","Ishan Uday Scholarship Details (ঈশান উদয় স্কলারশিপ — Annexure-IV)":"Ishan Uday Scholarship Details (Annexure-IV)","আবেদনকারী প্রার্থীর কে হন? (Applicant is)":"Applicant's Relationship to Candidate","Father (বাবা আবেদনকারী)":"Father (Applicant)","Mother (মা আবেদনকারী)":"Mother (Applicant)","Candidate Name (ছাত্র / ছাত্রীর নাম)":"Candidate Name","e.g. ANISHA K.P (প্রার্থীর নাম)":"e.g. ANISHA K.P","Father (বাবা)":"Father","Mother (মা)":"Mother","Husband (স্বামী)":"Husband","Wife (স্ত্রী)":"Wife","Son (ছেলে)":"Son","Daughter (মেয়ে)":"Daughter","Brother (ভাই)":"Brother","Sister (বোন)":"Sister","Grandfather (দাদা/ঠাকুরদা)":"Grandfather","Grandmother (দাদি/ঠাকুমা)":"Grandmother","Father-in-law (শ্বশুর)":"Father-in-law","Mother-in-law (শাশুড়ি)":"Mother-in-law","যাঁর নাম, তাঁর নিজের ডকুমেন্ট":"Same Person's Own Document","আবেদনকারীর (আমার) ডকুমেন্ট":"Applicant's (My) Document","বাবা-এর ডকুমেন্ট":"Father's Document","মা-এর ডকুমেন্ট":"Mother's Document","স্বামী-এর ডকুমেন্ট":"Husband's Document","স্ত্রী-এর ডকুমেন্ট":"Wife's Document","ছেলে-এর ডকুমেন্ট":"Son's Document","মেয়ে-এর ডকুমেন্ট":"Daughter's Document","ভাই-এর ডকুমেন্ট":"Brother's Document","বোন-এর ডকুমেন্ট":"Sister's Document","দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Grandfather's Document","দাদি/ঠাকুমা-এর ডকুমেন্ট":"Grandmother's Document","শ্বশুর-এর ডকুমেন্ট":"Father-in-law's Document","শাশুড়ি-এর ডকুমেন্ট":"Mother-in-law's Document","মৃত বাবা-এর ডকুমেন্ট":"Late Father's Document","মৃত মা-এর ডকুমেন্ট":"Late Mother's Document","মৃত স্বামী-এর ডকুমেন্ট":"Late Husband's Document","মৃত স্ত্রী-এর ডকুমেন্ট":"Late Wife's Document","মৃত ছেলে-এর ডকুমেন্ট":"Late Son's Document","মৃত মেয়ে-এর ডকুমেন্ট":"Late Daughter's Document","মৃত ভাই-এর ডকুমেন্ট":"Late Brother's Document","মৃত বোন-এর ডকুমেন্ট":"Late Sister's Document","মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট":"Late Grandfather's Document","মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট":"Late Grandmother's Document","👤 ব্যক্তি":"👤 Person","✕ বাদ দিন":"✕ Remove","কার নাম ভুল?":"Whose Name is Wrong?","জীবিত / মৃত":"Alive / Late","জীবিত (Alive)":"Alive","মৃত (Late)":"Late (Deceased)","সঠিক নাম (Correct Name)":"Correct Name","যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম":"Correct name of the person","ভুল নাম ও ডকুমেন্ট":"Wrong Name & Document","(একাধিক ডকুমেন্টে ভুল থাকলে লাইন যোগ করুন)":"(Add a row for each document with wrong name)","➕ আরেকটি ডকুমেন্ট":"➕ Add Document","১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন":"Copy Document Info from Person 1","📋 ১ম ব্যক্তির ডকুমেন্ট কপি":"📋 Copy Person 1 Docs","ভুল নাম (যেভাবে লেখা আছে) *":"Wrong Name (as written) *","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)":"Document Holder's Name (Optional, e.g. Achhma Begam)","ডকুমেন্টের নাম (e.g. School Certificate / Aadhaar Card) *":"Document Name (e.g. School Certificate / Aadhaar Card) *","মুছুন":"Remove","নিজের / সার্টিফিকেটধারীর নাম (Name)":"Holder's Name (Self / Certificate Holder)","বাবার নাম (Father's Name)":"Father's Name","মায়ের নাম (Mother's Name)":"Mother's Name","স্বামীর নাম (Husband's Name)":"Husband's Name","স্ত্রীর নাম (Wife's Name)":"Wife's Name","সন্তানের নাম (Child's Name)":"Child's Name","ভাইয়ের নাম (Brother's Name)":"Brother's Name","বোনের নাম (Sister's Name)":"Sister's Name","জন্মের তারিখ (Date of Birth)":"Date of Birth","ঠিকানা (Address)":"Address","শুধু পিন কোড (PIN Code)":"PIN Code Only","নিজের / শিক্ষার্থীর নাম (Name)":"Student's Name","নিজের / সদস্যের নাম (Name)":"Member's Name","দাদার নাম (Grandfather's Name)":"Grandfather's Name","দাদীর নাম (Grandmother's Name)":"Grandmother's Name","ভুল তথ্য (Birth Certificate-এ যেমন আছে) *":"Wrong Entry (as in Birth Certificate) *","সঠিক তথ্য *":"Correct Entry *","ভুল তথ্য (স্কুল রেকর্ডে যেমন আছে) *":"Wrong Entry (as in School Record) *","ভুল নাম (ROR-এ যেমন আছে — ইংরেজি বা বাংলা) *":"Wrong Name (as in ROR — English or Bengali) *","সঠিক নাম (ইংরেজি) *":"Correct Name (English) *","সঠিক বাংলা নাম (ঐচ্ছিক, যেমন: ফাতেমা খাতুন)":"Correct Bengali Name (Optional, e.g. ফাতেমা খাতুন)","🕊️ মৃত ব্যক্তি":"🕊️ Deceased Person","ওপরে নিন":"Move Up","নিচে নিন":"Move Down","বাদ দিন":"Remove","✕ বাদ":"✕ Remove","আবেদনকারীর সাথে সম্পর্ক":"Relation to Applicant","মৃত ব্যক্তির নাম":"Deceased's Name","নাম লিখুন":"Enter Name","মৃত্যুর তারিখ (DD/MM/YYYY)":"Date of Death (DD/MM/YYYY)","Death Certificate was not obtained (ডেথ সার্টিফিকেট নেই — অতিরিক্ত ২টি পেজ তৈরি হবে)":"Death Certificate was not obtained (generates 2 extra verification pages)","ওয়ারিশের নাম *":"Legal Heir's Name *","মৃত ব্যক্তির সাথে সম্পর্ক (Wife/Son/Daughter) *":"Relation to Deceased (Wife/Son/Daughter) *","বয়স *":"Age *","Relative of Deceased (Optional — জানা না থাকলে ফাঁকা রাখুন)":"Relative of Deceased (Optional)","Deceased's Father's Name (Optional — মৃতার বাবার নাম)":"Deceased's Father's Name (Optional)","Deceased's Mother's Name (Optional — মৃত ব্যক্তির মায়ের নাম)":"Deceased's Mother's Name (Optional)","সঠিক নাম কোন ডকুমেন্টে আছে? / Valid Identity Documents (ঐচ্ছিক)":"Correct Name in Which Document? / Valid Identity Documents (Optional)","আমাদের ডকুমেন্ট (Our Documents)":"Our Documents","যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)":"Document Holder's Name (Optional)","যেমন: Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (ঐচ্ছিক)":"e.g. Voter ID Card No: AFV0000051, PAN Card & Aadhaar Card (Optional)","১-ক্লিকে সাধারণ কেস বেছে নিন (Quick Presets)":"1-Click Common Cases (Quick Presets)","👤 নিজের নাম ভুল":"👤 My Name Wrong","👨 বাবার নাম (আমার কাগজে)":"👨 Father's Name (in My Docs)","👩 মায়ের নাম (আমার কাগজে)":"👩 Mother's Name (in My Docs)","💑 স্বামী/স্ত্রীর নাম":"💑 Spouse's Name","👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)":"👫 2 Persons: Self & Spouse (Child's Docs)","👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)":"👨‍🦳 2 Persons: Father & Grandfather (Father's Docs)","সঠিক নাম কার কাগজে?":"Correct in whose docs?","ভুল কার কাগজে?":"Wrong in whose docs?","তাঁর নিজের":"Their Own","আমার নিজের":"My Own","আমার কাগজে":"My Docs","বাবার কাগজে":"Father's Docs","আমাদের কাগজে":"Our Docs","অন্যের ▾":"Other ▾","➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)":"➕ Add Valid Identity Documents / Card No. (Optional)","ভুল নাম (কাগজে যেভাবে লেখা আছে) *":"Wrong Name (as written in document) *","ডকুমেন্টের নাম লিখুন বা নিচ থেকে ক্লিক করুন *":"Type document name or click a chip below *","(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)":"(Click multiple chips to select several docs — click again to unselect)","নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *":"Click 1 or more document chips below (or type) *","➕ আরেকটি ভুল নাম / ডকুমেন্ট":"➕ Add Wrong Name / Doc","➕ একই ভুল নাম (অন্যের কাগজে)":"➕ Same Wrong Name (Other's Doc)","একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন":"Click if the same wrong name is in another person's document","ফর্মের সব তথ্য ও প্রিভিউ মুছে নতুন করে শুরু করুন":"Clear all form data & preview to start fresh","ফর্ম রিসেট করবেন? (Reset Form)":"Reset Form?","ফর্মের সমস্ত ইনপুট, নির্বাচিত Affidavit Type এবং তৈরি হওয়া প্রিভিউ সম্পূর্ণ মুছে নতুন অবস্থায় ফিরে যাবে। আপনি কি নিশ্চিত?":"All form inputs, selected Affidavit Type, and the generated preview will be cleared. Are you sure?","বাতিল করুন (Cancel)":"Cancel","Lost Document & Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)":"Lost Document & Police GD Details","Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ)":"Lost Document Name / Type","Document Number (If Available — ঐচ্ছিক)":"Document Number (If Available)","e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)":"e.g. ABCDE1234F (Leave blank if unavailable)","Date of Loss (হারানোর তারিখ)":"Date of Loss","Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)":"Circumstances of Loss (Optional)","e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)":"e.g. accidentally slipped from my bag while travelling (Leave blank to omit)","🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)":"🚓 Police GD (General Diary) Lodged? (Optional)","No (না)":"No","Yes (হ্যাঁ)":"Yes","Name of Police Station (থানার নাম)":"Name of Police Station","Police Station Address / District (থানার ঠিকানা / জেলা)":"Police Station Address / District","GD Entry No. (জিডি এন্ট্রি নম্বর)":"GD Entry No.","GD Entry Date (জিডি করার তারিখ)":"GD Entry Date","GD Entry Time (Optional — জিডি করার সময়)":"GD Entry Time (Optional)","GD Entry Copy Available? (GD কপি আছে কি?)":"GD Entry Copy Available?"};
 
     function applyLangToNode(root) {
         if (!root) return;
@@ -3017,6 +3129,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (typeof syncAffUI === "function") syncAffUI();
         if (typeof updateSpouseRequirement === "function") updateSpouseRequirement();
         if (typeof onBcIssuerTypeChange === "function") onBcIssuerTypeChange();
+        if (typeof onDccIssuerTypeChange === "function") onDccIssuerTypeChange();
         if (typeof onRnBirthTypeChange === "function") onRnBirthTypeChange();
         if (typeof onDecGuardianTypeChange === "function") onDecGuardianTypeChange();
         if (typeof renumberSp === "function") renumberSp();
@@ -3073,6 +3186,8 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         renderRorItems();
         renderBcItems();
         onBcForChange(); onBcIssuerTypeChange();
+        renderDccItems();
+        onDccForChange(); onDccIssuerTypeChange();
         onScForChange();
         checkScDocType();
         onRorForChange();
@@ -3586,6 +3701,8 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         [
             ['bc_holderDob', { format: 'dmy', isDob: true }],
             ['bc_regDate',   { format: 'dmy', isDob: false }],
+            ['dcc_dod',      { format: 'dmy', isDob: false }],
+            ['dcc_regDate',  { format: 'dmy', isDob: false }],
             ['dc_wrongDob',  { format: 'dmy', isDob: true }],
             ['rn_childDob',  { format: 'dmy', isDob: true }],
             ['rn_regDate',   { format: 'dmy', isDob: false }],
@@ -4234,6 +4351,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     function rorChanged() { refresh(); }
     function rnChanged() { refresh(); }
     function bcChanged() { refresh(); }
+    function dccChanged() { refresh(); }
     function onIuParentRoleChange() {
         const role = document.getElementById('iu_parentRole').value;
         const gSel = document.getElementById('gender');
@@ -4452,6 +4570,212 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         return [];
     }
 
+    // === Death Certificate Correction & Digital Helpers ===
+    const DCC_FIELD_OPTS =
+        '<option value="deceased_name">মৃত ব্যক্তির নাম (Deceased\'s Name)</option>' +
+        '<option value="father_name">বাবার নাম (Father\'s Name)</option>' +
+        '<option value="mother_name">মায়ের নাম (Mother\'s Name)</option>' +
+        '<option value="husband_name">স্বামীর নাম (Husband\'s Name)</option>' +
+        '<option value="wife_name">স্ত্রীর নাম (Wife\'s Name)</option>' +
+        '<option value="dod">মৃত্যুর তারিখ (Date of Death)</option>' +
+        '<option value="age">বয়স (Age at Death)</option>' +
+        '<option value="place_of_death">মৃত্যুর স্থান (Place of Death)</option>' +
+        '<option value="address">স্থায়ী ঠিকানা (Permanent Address)</option>' +
+        '<option value="pin_code">শুধু পিন কোড (PIN Code)</option>';
+
+    function formatDccDate(inp) {
+        const d = (window._bnToEnDig ? window._bnToEnDig(inp.value) : inp.value).replace(/\D/g, '').slice(0, 8);
+        let out = d.slice(0, 2);
+        if (d.length > 2) out += '/' + d.slice(2, 4);
+        if (d.length > 4) out += '/' + d.slice(4);
+        inp.value = out;
+        dccChanged();
+    }
+    function onDccForChange() {
+        const f = document.getElementById('dcc_for').value;
+        const dn = document.getElementById('dcc_decName');
+        if (dn && !dn.value.trim()) {
+            if ((f === 'wife' || f === 'husband') && val('spouseName')) dn.value = cleanLatePrefix(val('spouseName'));
+            else if (f === 'father' && val('fatherName')) dn.value = cleanLatePrefix(val('fatherName'));
+            else if (f === 'mother' && val('motherName')) dn.value = cleanLatePrefix(val('motherName'));
+        }
+        if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
+        dccChanged();
+    }
+    function onDccIssuerTypeChange() {
+        const sel = document.getElementById('dcc_issuerPlaceType');
+        if (sel && sel.value !== 'Home' && sel.value !== 'Hospital') sel.value = 'Hospital';
+        const bp = sel ? sel.value : 'Home';
+        const isHome = bp === 'Home';
+        const issWrap = document.getElementById('dccIssuerNameWrap');
+        const lbl = document.getElementById('dccIssuerLabel');
+        const inp = document.getElementById('dcc_issuerName');
+        const homeWrap = document.getElementById('dccHomeDeathAddrWrap');
+        const panLbl = document.getElementById('dccPanLabel');
+        const blkLbl = document.getElementById('dccBlkLabel');
+        if (issWrap) issWrap.style.display = isHome ? 'none' : '';
+        if (homeWrap) homeWrap.style.display = isHome ? '' : 'none';
+        if (lbl) {
+            lbl.innerHTML = L('Hospital Name (Issuing Hospital)', 'Hospital Name (কোন হাসপাতাল থেকে দেওয়া হয়েছে)') + ' <span style="color:red;">*</span>';
+        }
+        if (inp) {
+            inp.placeholder = 'e.g. Melaghar Hospital / Sonamura Sub-Divisional Hospital / GBP Hospital';
+        }
+        if (panLbl) panLbl.innerHTML = isHome ? L('Panchayat / Council Name', 'Panchayat / Council Name (পঞ্চায়েত)') + ' <span style="color:red;">*</span>' : L('Panchayat / Council Name (Optional)', 'Panchayat / Council Name (ঐচ্ছিক)');
+        if (blkLbl) blkLbl.innerHTML = isHome ? L('Block / Sub-Division Name', 'Block / Sub-Division Name (ব্লক)') + ' <span style="color:red;">*</span>' : L('Block / Sub-Division Name (Optional)', 'Block / Sub-Division Name (ঐচ্ছিক)');
+        toggleDccSameAddr();
+        dccChanged();
+    }
+    function toggleDccSameAddr() {
+        const chk = document.getElementById('dcc_sameAddr');
+        const wrap = document.getElementById('dccCustomDeathAddrWrap');
+        if (wrap && chk) wrap.style.display = chk.checked ? 'none' : '';
+        dccChanged();
+    }
+    function updateDccBlockType() {
+        const t1 = document.getElementById('dcc_panchayatType').value;
+        const t2 = document.getElementById('dcc_blockType');
+        if (t2) t2.value = (t1 === 'G.P.' || t1 === 'Gram Panchayat' || t1 === 'ADC Village') ? 'R.D. Block' : 'Sub-Division';
+        dccChanged();
+    }
+    function dccDefaultCorrect(field) {
+        const dFor = document.getElementById('dcc_for') ? document.getElementById('dcc_for').value : 'father';
+        const g = document.getElementById('gender') ? document.getElementById('gender').value : 'Male';
+        if (field === 'deceased_name') return cleanLatePrefix(val('dcc_decName'));
+        if (field === 'dod') return val('dcc_dod');
+        if (field === 'pin_code') return val('p_pin');
+        if (field === 'address') return bcPresentAddrCompact();
+        if (field === 'place_of_death') {
+            if (val('dcc_issuerPlaceType') === 'Hospital') return val('dcc_issuerName');
+            const chk = document.getElementById('dcc_sameAddr');
+            return (!chk || chk.checked) ? bcPresentAddrCompact() : val('dcc_deathAddr');
+        }
+        if ((dFor === 'son' || dFor === 'daughter') && field === 'father_name') return g === 'Male' ? val('name') : val('spouseName');
+        if ((dFor === 'son' || dFor === 'daughter') && field === 'mother_name') return g === 'Female' ? val('name') : val('spouseName');
+        if (dFor === 'wife' && field === 'husband_name') return val('name');
+        if (dFor === 'husband' && field === 'wife_name') return val('name');
+        if (dFor === 'father' && field === 'wife_name') return val('motherName');
+        if (dFor === 'mother' && field === 'husband_name') return val('fatherName');
+        if ((dFor === 'brother' || dFor === 'sister') && field === 'father_name') return val('fatherName');
+        if ((dFor === 'brother' || dFor === 'sister') && field === 'mother_name') return val('motherName');
+        return '';
+    }
+    function fillDccNameDod() {
+        const existing = {};
+        getDccItems().forEach(it => { existing[it.field] = it; });
+        const pair = ['deceased_name', 'dod'].map(f => ({
+            field: f,
+            wrong: (existing[f] && existing[f].wrong) || '',
+            correct: (existing[f] && existing[f].correct) || dccDefaultCorrect(f)
+        }));
+        renderDccItems(pair);
+        dccChanged();
+    }
+    function addDccItem(it) {
+        const box = document.getElementById('dccItems');
+        if (!box) return;
+        it = it || {};
+        const row = document.createElement('div');
+        row.className = 'corr-row dcc-row';
+        row.innerHTML =
+            '<select class="dcc-field" style="flex:1 1 100%;" onchange="onDccFieldChange(this)">' + DCC_FIELD_OPTS + '</select>' +
+            '<input type="text" class="dcc-wrong" placeholder="ভুল তথ্য (Death Certificate-এ যেমন আছে) *" style="flex:1 1 190px;" oninput="onDccValInput(this)">' +
+            '<input type="text" class="dcc-correct" placeholder="সঠিক তথ্য *" style="flex:1 1 190px;" oninput="onDccValInput(this)">' +
+            '<button type="button" onclick="removeDccItem(this)" title="মুছুন" style="border:none;border-radius:8px;padding:8px 11px;cursor:pointer;font-weight:800;color:#fff;background:#c0392b;">✕</button>';
+        row.querySelector('.dcc-field').value = it.field || 'deceased_name';
+        row.querySelector('.dcc-wrong').value = it.wrong || '';
+        row.querySelector('.dcc-correct').value = it.correct || '';
+        updateDccRowUI(row);
+        box.appendChild(row);
+        applyLangToNode(row);
+    }
+    function updateDccRowUI(row) {
+        const fv = row.querySelector('.dcc-field').value;
+        const w = row.querySelector('.dcc-wrong');
+        const c = row.querySelector('.dcc-correct');
+        if (fv === 'dod') {
+            setPh(w, 'Wrong Date of Death (DD/MM/YYYY) *', 'ভুল মৃত্যুর তারিখ (DD/MM/YYYY) *');
+            setPh(c, 'Correct Date of Death (DD/MM/YYYY) *', 'সঠিক মৃত্যুর তারিখ (DD/MM/YYYY) *');
+            w.maxLength = 10; c.maxLength = 10;
+            w.inputMode = 'numeric'; c.inputMode = 'numeric';
+        } else if (fv === 'pin_code') {
+            setPh(w, 'Wrong PIN Code (6 digits, e.g. 799131) *', 'ভুল পিন কোড (৬ ডিজিট, যেমন: 799131) *');
+            setPh(c, 'Correct PIN Code (6 digits) *', 'সঠিক পিন কোড (৬ ডিজিট) *');
+            w.maxLength = 6; c.maxLength = 6;
+            w.inputMode = 'numeric'; c.inputMode = 'numeric';
+        } else if (fv === 'age') {
+            setPh(w, 'Wrong Age (e.g. 65 Years) *', 'ভুল বয়স (যেমন: 65 Years) *');
+            setPh(c, 'Correct Age (e.g. 68 Years) *', 'সঠিক বয়স (যেমন: 68 Years) *');
+            w.maxLength = 40; c.maxLength = 40;
+            w.inputMode = 'text'; c.inputMode = 'text';
+        } else if (fv === 'place_of_death') {
+            setPh(w, 'Wrong Place of Death (as in Death Certificate) *', 'ভুল মৃত্যুর স্থান (Death Certificate-এ যেমন আছে) *');
+            setPh(c, 'Correct Place of Death *', 'সঠিক মৃত্যুর স্থান *');
+            w.maxLength = 240; c.maxLength = 240;
+            w.inputMode = 'text'; c.inputMode = 'text';
+        } else if (fv === 'address') {
+            setPh(w, 'Wrong Address (as in Death Certificate) *', 'ভুল ঠিকানা (Death Certificate-এ যেমন আছে) *');
+            setPh(c, 'Correct Permanent Address *', 'সঠিক স্থায়ী ঠিকানা *');
+            w.maxLength = 240; c.maxLength = 240;
+            w.inputMode = 'text'; c.inputMode = 'text';
+        } else {
+            setPh(w, 'Wrong Name (as in Death Certificate) *', 'ভুল নাম (Death Certificate-এ যেমন আছে) *');
+            setPh(c, 'Correct Name *', 'সঠিক নাম *');
+            w.maxLength = 120; c.maxLength = 120;
+            w.inputMode = 'text'; c.inputMode = 'text';
+        }
+    }
+    function onDccFieldChange(sel) {
+        const row = sel.closest('.dcc-row');
+        updateDccRowUI(row);
+        const c = row.querySelector('.dcc-correct');
+        if (c && !c.value.trim()) {
+            const def = dccDefaultCorrect(sel.value);
+            if (def) c.value = def;
+        }
+        dccChanged();
+    }
+    function onDccValInput(inp) {
+        const row = inp.closest('.dcc-row');
+        const fv = row.querySelector('.dcc-field').value;
+        if (fv === 'dod') formatCorrDateIfNeeded(inp, 'dob');
+        else if (fv === 'pin_code') inp.value = (window._bnToEnDig ? window._bnToEnDig(inp.value) : inp.value).replace(/\D/g, '').slice(0, 6);
+        dccChanged();
+    }
+    function renderDccItems(arr) {
+        const box = document.getElementById('dccItems');
+        if (!box) return;
+        box.innerHTML = '';
+        (arr && arr.length ? arr : [{}]).forEach(it => addDccItem(it));
+    }
+    function removeDccItem(btn) {
+        const row = btn.closest('.dcc-row'), box = row.parentElement;
+        if (box.children.length > 1) row.remove();
+        else { row.querySelector('.dcc-wrong').value = ''; row.querySelector('.dcc-correct').value = ''; }
+        dccChanged();
+    }
+    function getDccItems() {
+        return Array.from(document.querySelectorAll('#dccItems .dcc-row')).map(r => ({
+            field: r.querySelector('.dcc-field').value,
+            wrong: r.querySelector('.dcc-wrong').value.trim(),
+            correct: r.querySelector('.dcc-correct').value.trim()
+        })).filter(it => it.wrong || it.correct);
+    }
+    function dccItemsValid() {
+        const its = getDccItems();
+        return its.length > 0 && its.every(it => {
+            if (!it.wrong || !it.correct) return false;
+            if (it.field === 'dod') return isValidDmyDate(it.wrong) && isValidDmyDate(it.correct);
+            if (it.field === 'pin_code') return /^\d{6}$/.test(it.wrong) && /^\d{6}$/.test(it.correct);
+            return true;
+        });
+    }
+    function dccFromRecord(d) {
+        try { if (d && d.dccItemsData) return JSON.parse(d.dccItemsData); } catch (_) {}
+        return [];
+    }
+
+
     // === Panchayat ROR New Name Inclusion Helpers ===
     function isValidDmyDate(s) {
         const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s || '').trim());
@@ -4616,6 +4940,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     }
     function updateAllCorrRowPlaceholders() {
         document.querySelectorAll("#bcItems .bc-row").forEach(r => updateBcRowUI(r));
+        document.querySelectorAll("#dccItems .dcc-row").forEach(r => updateDccRowUI(r));
         document.querySelectorAll("#scItems .sc-row").forEach(r => updateCorrRowPlaceholders(r, "sc"));
         document.querySelectorAll("#rorItems .ror-row").forEach(r => updateRorRowUI(r));
     }
@@ -5568,6 +5893,49 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                         if (addrStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "bc_addr" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "bc_addr", addrStr);
                     }
                 });
+            } else if (t === "DeathCorrDigital") {
+                const dccFor = val("dcc_for") || "father";
+                const dEl = document.getElementById("dcc_decName");
+                regTarget(dEl);
+                if (dccFor === "father") addMember("father", dEl, { stripLate: true });
+                else if (dccFor === "mother") addMember("mother", dEl, { stripLate: true });
+                else if (dccFor === "wife" && gender === "Male") addMember("spouse", dEl, { stripLate: true });
+                else if (dccFor === "husband" && gender === "Female") addMember("spouse", dEl, { stripLate: true });
+                else addMember("dcc_deceased", dEl, { stripLate: true });
+
+                const dodStr = val("dcc_dod");
+                const pinStr = val("p_pin");
+                const addrStr = typeof bcPresentAddrCompact === "function" ? bcPresentAddrCompact() : "";
+                document.querySelectorAll('#dccItems .dcc-row').forEach(r => {
+                    const fv = r.querySelector('.dcc-field').value;
+                    const cEl = r.querySelector('.dcc-correct');
+                    regTarget(cEl);
+                    if (fv === "deceased_name") {
+                        const rKey = dccFor === "father" ? "father" : dccFor === "mother" ? "mother" : ((dccFor === "wife" && gender === "Male") || (dccFor === "husband" && gender === "Female")) ? "spouse" : "dcc_deceased";
+                        addMember(rKey, cEl, { stripLate: true, noClearPrimary: true });
+                    } else if (fv === "father_name") {
+                        if (dccFor === "son" || dccFor === "daughter") addMember(gender === "Male" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (dccFor === "brother" || dccFor === "sister") addMember("father", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "mother_name") {
+                        if (dccFor === "son" || dccFor === "daughter") addMember(gender === "Female" ? "applicant" : "spouse", cEl, { stripLate: true, oneWay: true });
+                        else if (dccFor === "brother" || dccFor === "sister") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "husband_name") {
+                        if (dccFor === "wife") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (dccFor === "mother") addMember("father", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "wife_name") {
+                        if (dccFor === "husband") addMember("applicant", cEl, { stripLate: true, oneWay: true });
+                        else if (dccFor === "father") addMember("mother", cEl, { stripLate: true, oneWay: true });
+                    } else if (fv === "dod") {
+                        expectedRoleMap.set(cEl, { role: "dcc_dod" });
+                        if (dodStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "dcc_dod" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "dcc_dod", dodStr);
+                    } else if (fv === "pin_code") {
+                        expectedRoleMap.set(cEl, { role: "dcc_pin" });
+                        if (pinStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "dcc_pin" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "dcc_pin", pinStr);
+                    } else if (fv === "address") {
+                        expectedRoleMap.set(cEl, { role: "dcc_addr" });
+                        if (addrStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "dcc_addr" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "dcc_addr", addrStr);
+                    }
+                });
             } else if (t === "SchoolCorr") {
                 const scFor = val("sc_for") || "self";
                 const stuEl = document.getElementById("sc_studentName");
@@ -5777,7 +6145,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             clearAutoSyncMeta(document.getElementById('affForm'));
             document.querySelectorAll('#affForm input, #affForm textarea').forEach(el => {
                 if (el.type === 'checkbox') {
-                    el.checked = (el.id === 'bc_sameAddr');
+                    el.checked = (el.id === 'bc_sameAddr' || el.id === 'dcc_sameAddr');
                 } else if (el.id === 'obcCategory') {
                     el.value = 'OBC';
                 } else if (el.id === 'podPrefix') {
@@ -5828,6 +6196,11 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 bc_issuerPlaceType: 'Home',
                 bc_panchayatType: 'G.P.',
                 bc_blockType: 'R.D. Block',
+                dcc_for: 'father',
+                dcc_purpose: 'both',
+                dcc_issuerPlaceType: 'Home',
+                dcc_panchayatType: 'G.P.',
+                dcc_blockType: 'R.D. Block',
                 iu_parentRole: 'father',
                 auth1_type: 'Gram Panchayat',
                 auth2_type: 'R.D. Block',
@@ -5857,6 +6230,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             renderScItems();
             renderRorItems();
             renderBcItems();
+            renderDccItems();
             if (typeof clearActiveSheetSelection === 'function') clearActiveSheetSelection();
 
             onLdGdDoneChange();
@@ -5864,6 +6238,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             onRorForChange();
             onRnForChange(); onRnBirthTypeChange(); checkRnReason();
             onBcForChange(); onBcIssuerTypeChange();
+            onDccForChange(); onDccIssuerTypeChange();
             checkNocPurpose();
             onDecGuardianTypeChange();
             toggleAffidavitType();
@@ -5918,7 +6293,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     }
     // === Smart Searchable Affidavit Type Dropdown (Mobile Full-Sheet + Bilingual Fuzzy Search + Category Chips) ===
     const AFF_COMBO_ICONS = {
-        Birth: "👶", DigiBirth: "💻", BirthCorrDigital: "🛠️", Death: "🕊️",
+        Birth: "👶", DigiBirth: "💻", BirthCorrDigital: "🛠️", Death: "🕊️", DeathCorrDigital: "🕯️",
         NonStudy: "✍️", OBC: "📜", OBCNCL: "📑", SamePerson: "🪪",
         OwnershipTransfer: "🚗", LostDoc: "🚨", GapCert: "🎓", AddressProof: "🏠",
         IncomeGen: "💰", DobCorrection: "📅", NameChange: "✏️", Unmarried: "💍",
@@ -5930,6 +6305,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         DigiBirth: "ডিজিটাল জন্ম সার্টিফিকেট",
         BirthCorrDigital: "জন্ম সার্টিফিকেট সংশোধন ও ডিজিটাল",
         Death: "মৃত্যু সার্টিফিকেট (নতুন)",
+        DeathCorrDigital: "মৃত্যু সার্টিফিকেট সংশোধন ও ডিজিটাল",
         NonStudy: "নন-স্টাডি / নিরক্ষর সনদ",
         OBC: "সেন্ট্রাল ওবিসি (OBC)",
         OBCNCL: "ওবিসি এনসিএল (Non-Creamy Layer)",
@@ -5952,7 +6328,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         IshanUday: "ঈশান উদয় স্কলারশিপ — Annexure-IV"
     };
     const AFF_COMBO_CAT_MAP = {
-        Birth: "birth_death", DigiBirth: "birth_death", BirthCorrDigital: "correction", Death: "birth_death",
+        Birth: "birth_death", DigiBirth: "birth_death", BirthCorrDigital: "correction", Death: "birth_death", DeathCorrDigital: "correction",
         SamePerson: "name_corr", DobCorrection: "correction", NameChange: "name_corr",
         SchoolCorr: "correction", PanchayatROR: "correction", PanchayatRORNew: "birth_death",
         OBC: "caste_inc", OBCNCL: "caste_inc", IncomeGen: "caste_inc", IshanUday: "caste_inc",
@@ -5973,6 +6349,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         DigiBirth: "digital online birth certificate old manual ডিজিটাল জন্ম পুরনো",
         BirthCorrDigital: "birth certificate correction digital sansodhan name dob pin address জন্ম সার্টিফিকেট সংশোধন ডিজিটাল",
         Death: "new death certificate mrityu dead deceased মৃত্যু সার্টিফিকেট মৃত",
+        DeathCorrDigital: "death certificate correction digital mrityu sansodhan dead deceased name dod pin address মৃত্যু সার্টিফিকেট সংশোধন ডিজিটাল মৃত",
         NonStudy: "non study illiterate thumb bengali english porasona নন স্টাডি নিরক্ষর টিপসই পড়াশোনা",
         OBC: "central obc caste community income সনদ ওবিসি কাস্ট",
         OBCNCL: "obc ncl non creamy layer caste income এনসিএল ওবিসি",
@@ -6297,6 +6674,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         'ror_for','ror_memberName','ror_panchayat','ror_panchayatType','ror_block','ror_blockType','ror_familyId','ror_proofDoc',
         'rn_for','rn_birthPlaceType','rn_childName','rn_childDob','rn_panchayat','rn_panchayatType','rn_block','rn_blockType','rn_issuerName','rn_issuerType','rn_regNo','rn_regDate','rn_reasonSel','rn_reasonCustom','rn_familyId',
         'bc_for','bc_purpose','bc_holderName','bc_holderDob','bc_panchayat','bc_panchayatType','bc_block','bc_blockType','bc_issuerPlaceType','bc_issuerName','bc_birthAddr','bc_regNo','bc_regDate','bc_proofDoc',
+        'dcc_for','dcc_purpose','dcc_decName','dcc_dod','dcc_panchayat','dcc_panchayatType','dcc_block','dcc_blockType','dcc_issuerPlaceType','dcc_issuerName','dcc_deathAddr','dcc_regNo','dcc_regDate','dcc_proofDoc',
         'iu_parentRole','iu_candidateName',
         'decMotherName','decExtraFatherName',
         'affHeading'
@@ -6310,6 +6688,8 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         o.rorItemsData = JSON.stringify(getRorItems());
         o.bcItemsData = JSON.stringify(getBcItems());
         o.bc_sameAddr = document.getElementById("bc_sameAddr") ? (document.getElementById("bc_sameAddr").checked ? "1" : "0") : "1";
+        o.dccItemsData = JSON.stringify(getDccItems());
+        o.dcc_sameAddr = document.getElementById("dcc_sameAddr") ? (document.getElementById("dcc_sameAddr").checked ? "1" : "0") : "1";
         return o;
     }
     function convertGeneralIncomeToWords() {
@@ -6364,6 +6744,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         document.getElementById("rorCorrSection").style.display = (type === "PanchayatROR") ? "block" : "none";
         document.getElementById("rorNewSection").style.display = (type === "PanchayatRORNew") ? "block" : "none";
         document.getElementById("birthCorrSection").style.display = (type === "BirthCorrDigital") ? "block" : "none";
+        document.getElementById("deathCorrSection").style.display = (type === "DeathCorrDigital") ? "block" : "none";
         document.getElementById("ishanUdaySection").style.display = (type === "IshanUday") ? "block" : "none";
         const paLeg = document.getElementById("presentAddressLegend");
         if (paLeg) paLeg.textContent = (type === "OwnershipTransfer") ? L("Seller's Address", "বিক্রেতার ঠিকানা (Seller's Address)") : L("Present Address", "Present Address (বর্তমান ঠিকানা)");
@@ -6461,6 +6842,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
         if (t === "PanchayatROR" && (val("ror_for") === "son" || val("ror_for") === "daughter")) return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
+        if (t === "DeathCorrDigital" && (val("dcc_for") === "son" || val("dcc_for") === "daughter")) return true;
         if (t === "SchoolCorr" && (val("sc_for") === "son" || val("sc_for") === "daughter")) return true;
         if (t === "IshanUday") return true;
         return false;
@@ -6471,6 +6853,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (t === "Death" && val("decRelation") === "husband") return true;
         if (t === "PanchayatROR" && val("ror_for") === "husband") return true;
         if (t === "BirthCorrDigital" && val("bc_for") === "husband") return true;
+        if (t === "DeathCorrDigital" && val("dcc_for") === "husband") return true;
         return false;
     }
     function isFemaleForcedMarried() {
@@ -6486,6 +6869,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (isBirthChild()) return true;
         if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
+        if (t === "DeathCorrDigital" && (val("dcc_for") === "son" || val("dcc_for") === "daughter")) return true;
         return false;
     }
     function spouseRequired(){
@@ -6752,9 +7136,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             } else {
                 relationPart = `S/o ${parentsStr}`;
             }
-        } else if (affidavitType === "Death") {
-            const dRel = val("decRelation");
-            const dNameRaw = cleanLatePrefix(val("decName"));
+        } else if (affidavitType === "Death" || affidavitType === "DeathCorrDigital") {
+            const dRel = affidavitType === "Death" ? val("decRelation") : (val("dcc_for") || "father");
+            const dNameRaw = cleanLatePrefix(affidavitType === "Death" ? val("decName") : val("dcc_decName"));
             const fSrc = fatherVal || (dRel === "father" ? dNameRaw : "");
             const mSrc = motherVal || (dRel === "mother" ? dNameRaw : "");
             const fPart = fSrc ? fmtNameBold(fSrc, dRel === "father") : "";
@@ -7961,6 +8345,218 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                     </ol>
                 `;
             }
+        } else if (affidavitType === "DeathCorrDigital") {
+            const dccFor = val("dcc_for") || "father";
+            const dccPurpose = val("dcc_purpose") || "both";
+            const wantDigital = dccPurpose !== "corr_only";
+            const decName = esc(cleanLatePrefix(val("dcc_decName")) || "[DECEASED NAME]");
+            const actualDod = esc(val("dcc_dod") || "[DD/MM/YYYY]");
+
+            const dccRelMap = {
+                father:      { word: "father",      poss: "his" },
+                mother:      { word: "mother",      poss: "her" },
+                husband:     { word: "husband",     poss: "his" },
+                wife:        { word: "wife",        poss: "her" },
+                son:         { word: "son",         poss: "his" },
+                daughter:    { word: "daughter",    poss: "her" },
+                brother:     { word: "brother",     poss: "his" },
+                sister:      { word: "sister",      poss: "her" },
+                grandfather: { word: "grandfather", poss: "his" },
+                grandmother: { word: "grandmother", poss: "her" }
+            };
+            const mInfo = dccRelMap[dccFor] || { word: "relative", poss: "his/her" };
+
+            const dpType = val("dcc_issuerPlaceType") || "Home";
+            const isHome = dpType === "Home";
+            const issuerN = esc(val("dcc_issuerName")) || "[HOSPITAL NAME]";
+            const pan = esc(val("dcc_panchayat"));
+            const panType = esc(val("dcc_panchayatType") || "G.P.");
+            const blk = esc(val("dcc_block"));
+            const blkType = esc(val("dcc_blockType") || "R.D. Block");
+            const regNo = esc(val("dcc_regNo")) || "[REG NO]";
+            const regDate = esc(val("dcc_regDate")) || "[DD/MM/YYYY]";
+            const proof = esc(val("dcc_proofDoc"));
+
+            let panBlkClause = "";
+            if (pan && blk) panBlkClause = `<b>${pan} ${panType}</b>, <b>${blk} ${blkType}</b>`;
+            else if (pan) panBlkClause = `<b>${pan} ${panType}</b>`;
+            else if (blk) panBlkClause = `<b>${blk} ${blkType}</b>`;
+
+            let deathLocClause = "";
+            if (isHome) {
+                const sameAddrChk = document.getElementById("dcc_sameAddr");
+                const useSame = !sameAddrChk || sameAddrChk.checked;
+                const dAddr = useSame
+                    ? `${p_vill}, ${PO(p_po)}P.S. ${p_ps}, District ${p_dist}, Tripura${PIN(p_pin)}`
+                    : (esc(val("dcc_deathAddr")) || "[DEATH ADDRESS]");
+                const underStr = panBlkClause || `<b>[PANCHAYAT] ${panType}</b>, <b>[BLOCK] ${blkType}</b>`;
+                deathLocClause = `at ${dAddr}, under ${underStr}`;
+            } else {
+                deathLocClause = `at <b>${issuerN}</b>` + (panBlkClause ? ` (under ${panBlkClause})` : "");
+            }
+
+            let decIntro = "";
+            if (dccFor === "son" || dccFor === "daughter") {
+                const relPrefix = dccFor === "daughter" ? "D/o" : "S/o";
+                const spFmtD = spouseVal ? fmtNameBold(spouseVal) : "<b>[SPOUSE NAME]</b>";
+                const appFmtD = `<b>${esc(name)}</b>`;
+                const parenStr = ` (${relPrefix} ${gender === "Female" ? `${spFmtD} &amp; ${appFmtD}` : `${appFmtD} &amp; ${spFmtD}`})`;
+                decIntro = `That my late ${mInfo.word}, namely <b>${decName}</b>${parenStr}, expired on <b>${actualDod}</b> ${deathLocClause}.`;
+            } else {
+                decIntro = `That my late ${mInfo.word}, namely <b>${decName}</b>, expired on <b>${actualDod}</b> ${deathLocClause}.`;
+            }
+
+            const para1 = `${decIntro} Accordingly, a Death Certificate bearing Registration No: <b>${regNo}</b>, Date of Registration: <b>${regDate}</b>, was issued in respect of ${mInfo.poss} demise.`;
+
+            const itemsRaw = getDccItems();
+            const items = itemsRaw.length ? itemsRaw : [{ field: "deceased_name", wrong: "[WRONG ENTRY]", correct: "[CORRECT ENTRY]" }];
+            const joinOxford = a => a.length < 2 ? a.join("") : a.length === 2 ? `${a[0]}, and ${a[1]}` : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
+            const joinP5 = a => a.length < 2 ? a.join("") : a.length === 2 ? `${a[0]} and ${a[1]}` : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
+
+            const orderMap = {
+                deceased_name: 0, father_name: 1, mother_name: 2, husband_name: 3, wife_name: 4,
+                dod: 5, age: 6, place_of_death: 7, address: 8, pin_code: 9
+            };
+            const ordered = items.slice().sort((a, b) => (orderMap[a.field] ?? 20) - (orderMap[b.field] ?? 20));
+            const hasDeceased = ordered.some(it => it.field === "deceased_name");
+
+            const relMeta = {
+                father_name:  { label: "father",  poss: "his" },
+                mother_name:  { label: "mother",  poss: "her" },
+                husband_name: { label: "husband", poss: "his" },
+                wife_name:    { label: "wife",    poss: "her" }
+            };
+
+            const fieldContext = (field, idx) => {
+                const isParentAppForChild = (dccFor === "son" || dccFor === "daughter");
+                const isMotherApp = isParentAppForChild && gender === "Female";
+                const isFatherApp = isParentAppForChild && gender === "Male";
+                const mPoss = mInfo.poss;
+                const mLead = idx === 0 ? `my late ${mInfo.word}’s` : mPoss;
+
+                if (field === "deceased_name") {
+                    return { p2Subj: `my late ${mInfo.word}’s actual and correct name`, p2Verb: "is", p3Subj: `my late ${mInfo.word}’s name`, p3Instead: `${mPoss} actual correct name`, p4Ref: `my late ${mInfo.word}’s correctly recorded name`, p5Subj: `my late ${mInfo.word}’s name`, ownerType: "member" };
+                }
+                if (field === "dod") {
+                    const lead = hasDeceased ? mPoss : `my late ${mInfo.word}’s`;
+                    return { p2Subj: `${lead} actual and correct Date of Death`, p2Verb: "is", p3Subj: `${mPoss} Date of Death`, p3Instead: `${mPoss} actual correct Date of Death`, p4Ref: `${mPoss} correctly recorded Date of Death`, p5Subj: `${mLead} Date of Death`, ownerType: "member" };
+                }
+                if (field === "age") {
+                    const lead = hasDeceased ? mPoss : `my late ${mInfo.word}’s`;
+                    return { p2Subj: `${lead} actual and correct age at the time of death`, p2Verb: "was", p3Subj: `${mPoss} age`, p3Instead: `${mPoss} actual correct age`, p4Ref: `${mPoss} correctly recorded age`, p5Subj: `${mLead} age`, ownerType: "member" };
+                }
+                if (field === "place_of_death") {
+                    const lead = hasDeceased ? mPoss : `my late ${mInfo.word}’s`;
+                    return { p2Subj: `${lead} actual and correct Place of Death`, p2Verb: "is", p3Subj: `${mPoss} Place of Death`, p3Instead: `${mPoss} actual correct Place of Death`, p4Ref: `${mPoss} correctly recorded Place of Death`, p5Subj: `the Place of Death`, ownerType: "member" };
+                }
+                if (field === "address") {
+                    return { p2Subj: `our actual and correct permanent residential address`, p2Verb: "is", p3Subj: `${mPoss} permanent residential address`, p3Instead: `our actual correct permanent residential address`, p4Ref: `our correctly recorded permanent residential address`, p5Subj: `the permanent residential address`, ownerType: "self" };
+                }
+                if (field === "pin_code") {
+                    return { p2Subj: `the actual and correct PIN Code of our residential address`, p2Verb: "is", p3Subj: `the PIN Code in ${mPoss} residential address`, p3Instead: `the actual correct PIN Code`, p4Ref: `the correctly recorded PIN Code`, p5Subj: `the PIN Code`, ownerType: "self" };
+                }
+                if (isFatherApp && field === "father_name") {
+                    return { p2Subj: `my actual and correct name`, p2Verb: "is", p3Subj: `my name`, p3Instead: `my actual correct name`, p4Ref: `my correctly recorded name`, p5Subj: `my name`, ownerType: "self" };
+                }
+                const dccLateSp = hasLatePrefix(spouseVal) ? "late " : "";
+                if (isFatherApp && field === "mother_name") {
+                    return { p2Subj: `my ${dccLateSp}wife’s actual and correct name`, p2Verb: "is", p3Subj: `my ${dccLateSp}wife’s name`, p3Instead: `her actual correct name`, p4Ref: `my ${dccLateSp}wife’s correctly recorded name`, p5Subj: `my ${dccLateSp}wife’s name`, ownerType: "her" };
+                }
+                if (isMotherApp && field === "mother_name") {
+                    return { p2Subj: `my actual and correct name`, p2Verb: "is", p3Subj: `my name`, p3Instead: `my actual correct name`, p4Ref: `my correctly recorded name`, p5Subj: `my name`, ownerType: "self" };
+                }
+                if (isMotherApp && field === "father_name") {
+                    return { p2Subj: `my ${dccLateSp}husband’s actual and correct name`, p2Verb: "is", p3Subj: `my ${dccLateSp}husband’s name`, p3Instead: `his actual correct name`, p4Ref: `my ${dccLateSp}husband’s correctly recorded name`, p5Subj: `my ${dccLateSp}husband’s name`, ownerType: "his" };
+                }
+                if (dccFor === "wife" && field === "husband_name") {
+                    return { p2Subj: `my actual and correct name`, p2Verb: "is", p3Subj: `my name`, p3Instead: `my actual correct name`, p4Ref: `my correctly recorded name`, p5Subj: `my name`, ownerType: "self" };
+                }
+                if (dccFor === "husband" && field === "wife_name") {
+                    return { p2Subj: `my actual and correct name`, p2Verb: "is", p3Subj: `my name`, p3Instead: `my actual correct name`, p4Ref: `my correctly recorded name`, p5Subj: `my name`, ownerType: "self" };
+                }
+                if (dccFor === "father" && field === "wife_name") {
+                    const lm = hasLatePrefix(motherVal) ? "late " : "";
+                    return { p2Subj: `my ${lm}mother’s actual and correct name`, p2Verb: "is", p3Subj: `my ${lm}mother’s name`, p3Instead: `her actual correct name`, p4Ref: `my ${lm}mother’s correctly recorded name`, p5Subj: `my ${lm}mother’s name`, ownerType: "her" };
+                }
+                if (dccFor === "mother" && field === "husband_name") {
+                    const lf = hasLatePrefix(fatherVal) ? "late " : "";
+                    return { p2Subj: `my ${lf}father’s actual and correct name`, p2Verb: "is", p3Subj: `my ${lf}father’s name`, p3Instead: `his actual correct name`, p4Ref: `my ${lf}father’s correctly recorded name`, p5Subj: `my ${lf}father’s name`, ownerType: "his" };
+                }
+                const rm = relMeta[field] || { label: "relative", poss: "his/her" };
+                return {
+                    p2Subj: `${mPoss} ${rm.label}’s actual and correct name`,
+                    p2Verb: "is",
+                    p3Subj: `${mPoss} ${rm.label}’s name`,
+                    p3Instead: `${rm.poss} actual correct name`,
+                    p4Ref: `${mPoss} ${rm.label}’s correctly recorded name`,
+                    p5Subj: `${mLead} ${rm.label}’s name`,
+                    ownerType: rm.poss
+                };
+            };
+
+            const p2Parts = [];
+            const p3Parts = [];
+            const p4Refs = [];
+            const p5Parts = [];
+            const ownerTypes = new Set();
+
+            ordered.forEach((it, idx) => {
+                const fc = fieldContext(it.field, idx);
+                ownerTypes.add(fc.ownerType);
+                const w = esc(it.wrong || "[WRONG]");
+                const c = esc(it.correct || "[CORRECT]");
+                const verb = (it.field === "dod" || it.field === "age") ? "erroneously" : "incorrectly";
+                p2Parts.push(`${fc.p2Subj} ${fc.p2Verb} <b>${c}</b>`);
+                p3Parts.push(`${fc.p3Subj} has been ${verb} recorded as "<b>${w}</b>" (instead of ${fc.p3Instead}, "<b>${c}</b>")`);
+                p4Refs.push(fc.p4Ref);
+                p5Parts.push(`${fc.p5Subj} to "<b>${c}</b>"`);
+            });
+
+            let idDocsPhrase = "our respective valid identity documents";
+            if (ownerTypes.size === 1) {
+                const only = Array.from(ownerTypes)[0];
+                if (only === "self") idDocsPhrase = "my valid identity documents";
+                else if (only === "member") idDocsPhrase = `${mInfo.poss} valid identity documents`;
+                else if (only === "his") idDocsPhrase = "his valid identity documents";
+                else if (only === "her") idDocsPhrase = "her valid identity documents";
+            }
+            const proofTail = proof ? ` (including <b>${proof}</b>)` : "";
+            const p2RelTail = ordered.length === 1
+                ? `, which is properly recorded in ${idDocsPhrase}${proofTail}.`
+                : `, ${ordered.length === 2 ? "both" : "all"} of which are properly recorded in ${idDocsPhrase}${proofTail}.`;
+
+            const para2 = `That ${joinOxford(p2Parts)}${p2RelTail}`;
+
+            const certOwnerPhrase = `my late ${mInfo.word}’s`;
+            const errVerb = ordered.length > 1 ? "inadvertent clerical errors have" : "an inadvertent clerical error has";
+            const para3 = `That, however, ${errVerb} occurred in ${certOwnerPhrase} said Death Certificate, wherein ${joinOxford(p3Parts)}.`;
+
+            if (wantDigital) {
+                const refPhrase = ordered.length === 1 ? p4Refs[0] : "the correctly recorded details";
+                const para4 = `That ${certOwnerPhrase} existing Death Certificate is a manually issued (offline) certificate, and I now require a Digitized (Online) Death Certificate reflecting ${refPhrase} for all official purposes.`;
+                const para5 = `That I am swearing this affidavit for the explicit purpose of legally correcting ${joinP5(p5Parts)} in ${certOwnerPhrase} said Death Certificate records, and to obtain ${mInfo.poss} updated Digitized (Online) Death Certificate from the competent Registrar of Births &amp; Deaths and registration authorities based on this declaration.`;
+                verifyNum = "5";
+                affidavitBody = `
+                    <ol style="text-align: justify;">
+                        <li>${para1}</li>
+                        <li>${para2}</li>
+                        <li>${para3}</li>
+                        <li>${para4}</li>
+                        <li>${para5}</li>
+                    </ol>
+                `;
+            } else {
+                const para4 = `That I am swearing this affidavit for the explicit purpose of legally correcting ${joinP5(p5Parts)} in ${certOwnerPhrase} said Death Certificate records, and to obtain ${mInfo.poss} updated Death Certificate from the competent Registrar of Births &amp; Deaths and registration authorities based on this declaration.`;
+                verifyNum = "4";
+                affidavitBody = `
+                    <ol style="text-align: justify;">
+                        <li>${para1}</li>
+                        <li>${para2}</li>
+                        <li>${para3}</li>
+                        <li>${para4}</li>
+                    </ol>
+                `;
+            }
         } else if (affidavitType === "PanchayatRORNew") {
             const rnFor = val("rn_for") || "self";
             const isSelf = rnFor === "self";
@@ -8342,6 +8938,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (affidavitType === "PanchayatRORNew" && ((val("rn_for") !== "self" && (!val("rn_childName") || !isValidDmyDate(val("rn_childDob")))) || !val("rn_panchayat") || !val("rn_block") || !val("rn_issuerName") || !val("rn_regNo") || !isValidDmyDate(val("rn_regDate")) || !rnReasonVal())) miss.push(L("Panchayat ROR new name details (child / panchayat / block / issuer / reg no & date)", "পঞ্চায়েত ROR নতুন নামের তথ্য (সন্তানের তথ্য / পঞ্চায়েত / ব্লক / ইস্যুকারী / রেজিস্ট্রেশন নম্বর ও তারিখ)"));
         if (affidavitType === "IshanUday" && !val("iu_candidateName")) miss.push(L("Candidate Name", "প্রার্থীর নাম (Candidate Name)"));
         if (affidavitType === "BirthCorrDigital" && ((val("bc_for") !== "self" && (!val("bc_holderName") || !isValidDmyDate(val("bc_holderDob")))) || (val("bc_issuerPlaceType") === "Home" ? (!val("bc_panchayat") || !val("bc_block") || (!document.getElementById("bc_sameAddr").checked && !val("bc_birthAddr"))) : !val("bc_issuerName")) || !val("bc_regNo") || !isValidDmyDate(val("bc_regDate")) || !bcItemsValid())) miss.push(L("Birth Certificate correction & digital details (holder / hospital or panchayat-block / reg no & date / corrections)", "Birth Certificate সংশোধন ও ডিজিটালের তথ্য (নাম/জন্মতারিখ / হাসপাতাল বা পঞ্চায়েত-ব্লক / রেজিস্ট্রেশন নম্বর ও তারিখ / ভুল ও সঠিক তথ্য)"));
+        if (affidavitType === "DeathCorrDigital" && (!val("dcc_decName") || !isValidDmyDate(val("dcc_dod")) || (val("dcc_issuerPlaceType") === "Home" ? (!val("dcc_panchayat") || !val("dcc_block") || (!document.getElementById("dcc_sameAddr").checked && !val("dcc_deathAddr"))) : !val("dcc_issuerName")) || !val("dcc_regNo") || !isValidDmyDate(val("dcc_regDate")) || !dccItemsValid())) miss.push(L("Death Certificate correction & digital details (deceased name/DOD / hospital or panchayat-block / reg no & date / corrections)", "Death Certificate সংশোধন ও ডিজিটালের তথ্য (মৃত ব্যক্তির নাম/মৃত্যুর তারিখ / হাসপাতাল বা পঞ্চায়েত-ব্লক / রেজিস্ট্রেশন নম্বর ও তারিখ / ভুল ও সঠিক তথ্য)"));
 
         const isValid = miss.length === 0;
         document.getElementById("actionButtons").style.display = isValid ? "flex" : "none";
@@ -8399,6 +8996,8 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             subjectTitle = val("rn_for") === "self" ? `${name} (ROR New Name)` : `${val("rn_childName")} (ROR New Name, Rep: ${name})`;
         } else if (affidavitType === "BirthCorrDigital") {
             subjectTitle = val("bc_for") === "self" ? `${name} (Birth Corr & Digital)` : `${val("bc_holderName")} (Birth Corr & Digital, Rep: ${name})`;
+        } else if (affidavitType === "DeathCorrDigital") {
+            subjectTitle = `${cleanLatePrefix(val("dcc_decName")) || name} (Death Corr & Digital, Rep: ${name})`;
         } else if (affidavitType === "IshanUday") {
             subjectTitle = `${val("iu_candidateName").toUpperCase()} (Ishan Uday, Rep: ${name})`;
         } else if (affidavitType === "SamePerson") {
@@ -8494,6 +9093,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         renderBcItems();
         onBcForChange();
         onBcIssuerTypeChange();
+        const _dccSame = document.getElementById('dcc_sameAddr'); if (_dccSame) _dccSame.checked = true;
+        renderDccItems();
+        onDccForChange();
+        onDccIssuerTypeChange();
         checkNocPurpose();
         onLdGdDoneChange();
         onDecGuardianTypeChange();
@@ -8558,7 +9161,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             renderRorItems(rorFromRecord(data));
             renderBcItems(bcFromRecord(data));
             const _bcS = document.getElementById('bc_sameAddr'); if (_bcS) _bcS.checked = (data.bc_sameAddr !== '0');
-            onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange();
+            renderDccItems(dccFromRecord(data));
+            const _dccS = document.getElementById('dcc_sameAddr'); if (_dccS) _dccS.checked = (data.dcc_sameAddr !== '0');
+            onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); onDccForChange(); onDccIssuerTypeChange();
             const _ldDoneEl = document.getElementById('ld_gdDone');
             if (_ldDoneEl) {
                 if (data.ld_gdDone === 'Yes' || data.ld_gdDone === 'No') _ldDoneEl.value = data.ld_gdDone;
@@ -8604,6 +9209,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const nm = (r && r.name) ? r.name : '';
         if (/Ishan Uday/i.test(nm)) return 'IshanUday';
         if (/Birth Corr/i.test(nm)) return 'BirthCorrDigital';
+        if (/Death Corr/i.test(nm)) return 'DeathCorrDigital';
         if (/Digi Birth/i.test(nm)) return 'DigiBirth';
         if (/\(Death/i.test(nm)) return 'Death';
         if (/NonStudy/i.test(nm)) return 'NonStudy';
@@ -8866,9 +9472,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['affComboInput', 'lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'ld_circumstances', 'ld_gdTime', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate']);
-    const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'iu_candidateName']);
-    const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'lockPass', 'importBox', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'recordSearch', 'sheetSenderSearch', 'ld_docNo', 'ld_gdNo', 'ld_circumstances', 'ld_gdTime', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate', 'dcc_dod', 'dcc_regDate']);
+    const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'dcc_regNo', 'iu_candidateName']);
+    const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc', 'dcc_issuerName', 'dcc_proofDoc']);
     const TC_ACRONYMS = new Set([
         'PRTC','PAN','ROR','EPIC','OBC','NCL','EWS','BPL','APL','AAY','SC','ST',
         'TBSE','CBSE','ICSE','NCERT','SCERT','TSECL','TTAADC','TGB','SBI','UCO','PNB','BOB','BOI','HDFC','ICICI','LIC',
@@ -8925,14 +9531,19 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             const fv = r ? r.querySelector('.bc-field').value : '';
             if (fv === 'dob' || fv === 'pin_code') return true;
         }
+        if (el.classList && (el.classList.contains('dcc-wrong') || el.classList.contains('dcc-correct'))) {
+            const r = el.closest('.dcc-row');
+            const fv = r ? r.querySelector('.dcc-field').value : '';
+            if (fv === 'dod' || fv === 'pin_code') return true;
+        }
         return false;
     }
 
-    const LATE_NORM_IDS = new Set(['fatherName','motherName','spouseName','decGuardianName','decMotherName','decExtraFatherName','decName','ot_buyerRelName','bc_holderName','ror_memberName']);
+    const LATE_NORM_IDS = new Set(['fatherName','motherName','spouseName','decGuardianName','decMotherName','decExtraFatherName','decName','ot_buyerRelName','bc_holderName','dcc_decName','ror_memberName']);
     function isLateNormalizableEl(el) {
         if (!el) return false;
         if (LATE_NORM_IDS.has(el.id)) return true;
-        if (el.classList && (el.classList.contains('sv-gname') || el.classList.contains('sv-name') || el.classList.contains('sp-correct') || el.classList.contains('sp-owner-name') || el.classList.contains('sp-valid-owner-name') || el.classList.contains('bc-correct') || el.classList.contains('sc-correct') || el.classList.contains('ror-correct'))) return true;
+        if (el.classList && (el.classList.contains('sv-gname') || el.classList.contains('sv-name') || el.classList.contains('sp-correct') || el.classList.contains('sp-owner-name') || el.classList.contains('sp-valid-owner-name') || el.classList.contains('bc-correct') || el.classList.contains('dcc-correct') || el.classList.contains('sc-correct') || el.classList.contains('ror-correct'))) return true;
         return false;
     }
     function applyCaseFormat(el) {
@@ -9232,7 +9843,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         try {
             const clone = Object.assign({}, dataObj);
             delete clone.muhuriName;
-            ["spPersonsData","spRowsData","svDeceasedData","svHeirsData","scItemsData","rorItemsData","bcItemsData"].forEach(k => {
+            ["spPersonsData","spRowsData","svDeceasedData","svHeirsData","scItemsData","rorItemsData","bcItemsData","dccItemsData"].forEach(k => {
                 if (typeof clone[k] === "string" && clone[k].trim()) {
                     try { clone[k] = JSON.parse(clone[k]); } catch (_) {}
                 }
@@ -9676,6 +10287,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         DigiBirthParents: "Digital Birth",
         BirthCorrDigital: "Birth Corr & Digital",
         Death: "New Death",
+        DeathCorrDigital: "Death Corr & Digital",
         NonStudyBen: "Non-Study (Bengali)",
         NonStudyEng: "Non-Study (English)",
         NonStudyThumb: "Non-Study (Thumb)",
@@ -10081,6 +10693,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         renderBcItems();
         onBcForChange();
         onBcIssuerTypeChange();
+        const _dccSame = document.getElementById('dcc_sameAddr'); if (_dccSame) _dccSame.checked = true;
+        renderDccItems();
+        onDccForChange();
+        onDccIssuerTypeChange();
         onLdGdDoneChange();
         checkNocPurpose();
         clearActiveSheetSelection();
