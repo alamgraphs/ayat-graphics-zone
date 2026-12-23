@@ -69,17 +69,10 @@ legend {
 #digitalBirthSection { background:#f1f7fc; border-color:#cde0ef; border-top-color:var(--navy3); }
 #samePersonSection { background:#fdfaf2; border-color:#e8d9b0; border-top-color:var(--gold); }
 #ownershipSection { background:#f2f8f8; border-color:#c6dfdf; border-top-color:#1f7a7a; }
-#lostDocSection { background:#fcf4f4; border-color:#ebcccc; border-top-color:#c93a45; }
-#gapCertSection { background:#f5f3fc; border-color:#d8d0f0; border-top-color:#6b4fbb; }
-#addressProofSection { background:#f2f9f5; border-color:#c7e5d6; border-top-color:#1b8a5a; }
-#incomeGenSection { background:#fdf9ef; border-color:#ead9b0; border-top-color:#b8860b; }
 #dobCorrSection { background:#f1f6fc; border-color:#c9ddf2; border-top-color:#1d4a85; }
+#dobDeclSection { background:#f0f8fb; border-color:#c3e1ec; border-top-color:#0e6b8a; }
 #nameChangeSection { background:#fdf5f9; border-color:#eccbe0; border-top-color:#a63474; }
-#unmarriedSection { background:#f2f8fb; border-color:#c7dfeb; border-top-color:#1a759f; }
-#unemploymentSection { background:#faf7f2; border-color:#e8dbc8; border-top-color:#9c6644; }
-#firstJobSection { background:#f2f7f5; border-color:#c9e0d7; border-top-color:#2b6e58; }
 #survivalSection { background:#f8f5fc; border-color:#dfd2f0; border-top-color:#5e3d9c; }
-#rentNocSection { background:#f3f9f9; border-color:#c5e0e0; border-top-color:#14746f; }
 #schoolCorrSection { background:#f2f6fc; border-color:#c8daf2; border-top-color:#2357a6; }
 #rorCorrSection { background:#f2faf6; border-color:#c4e6d4; border-top-color:#158056; }
 #rorNewSection { background:#f1f9f7; border-color:#bfe3d8; border-top-color:#0f766e; }
@@ -529,18 +522,11 @@ html.dark #deathSection { background:#241a14; border-color:#523a29; }
 html.dark #digitalBirthSection { background:#112030; border-color:#244363; }
 html.dark #samePersonSection { background:#211d13; border-color:#544626; }
 html.dark #ownershipSection { background:#102324; border-color:#204c4e; }
-html.dark #lostDocSection { background:#261417; border-color:#592730; }
-html.dark #gapCertSection { background:#1b162e; border-color:#3f326b; }
-html.dark #addressProofSection { background:#10241b; border-color:#20543e; }
-html.dark #incomeGenSection { background:#231e11; border-color:#594a20; }
-html.dark #dobCorrSection { background:#111f33; border-color:#254670; }
+html.dark html.dark html.dark html.dark html.dark #dobCorrSection { background:#111f33; border-color:#254670; }
+html.dark #dobDeclSection { background:#0f2029; border-color:#1f4c63; }
 html.dark #nameChangeSection { background:#261421; border-color:#5c284a; }
-html.dark #unmarriedSection { background:#11212b; border-color:#214a63; }
-html.dark #unemploymentSection { background:#241c13; border-color:#543f28; }
-html.dark #firstJobSection { background:#11231d; border-color:#234f40; }
-html.dark #survivalSection { background:#1c152b; border-color:#44306e; }
-html.dark #rentNocSection { background:#102424; border-color:#1f4f4d; }
-html.dark #schoolCorrSection { background:#111d33; border-color:#264575; }
+html.dark html.dark html.dark html.dark #survivalSection { background:#1c152b; border-color:#44306e; }
+html.dark html.dark #schoolCorrSection { background:#111d33; border-color:#264575; }
 html.dark #rorCorrSection { background:#0f241c; border-color:#1e5740; }
 html.dark #rorNewSection { background:#0e2421; border-color:#1c524b; }
 html.dark #birthCorrSection { background:#0f1e33; border-color:#23497a; }
@@ -1684,7 +1670,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 </div>
                 <div class="aff-combo-panel" id="affComboPanel" role="listbox">
                     <div class="aff-combo-meta">
-                        <span id="affComboCount">মোট 25টি অ্যাফিডেভিট</span>
+                        <span id="affComboCount">মোট 18টি অ্যাফিডেভিট</span>
                         <button type="button" class="aff-combo-close-mini" onclick="closeAffCombo()">✕ বন্ধ</button>
                     </div>
                     <div class="aff-combo-list" id="affComboList"></div>
@@ -1701,17 +1687,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 <option value="OBCNCL">OBC Non-Creamy Layer (এনসিএল)</option>
                 <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
                 <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
                 <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="DobDeclaration">Actual Date of Birth Declaration (সঠিক জন্মতারিখ ঘোষণা — নিজের / পরিবারের)</option>
                 <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
                 <option value="Survival">Survival Certificate (সারভাইভাল / উত্তরাধিকারী)</option>
-                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
                 <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
                 <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
                 <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
@@ -1736,19 +1715,12 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 <option value="OBCNCLParents">OBC Non-Creamy Layer (Child)</option>
                 <option value="SamePerson">Same Person Affidavit (এক ও অভিন্ন ব্যক্তি)</option>
                 <option value="OwnershipTransfer">Ownership Transfer (গাড়ি বিক্রি / মালিকানা হস্তান্তর)</option>
-                <option value="LostDoc">Lost Document Affidavit (হারানো ডকুমেন্ট)</option>
-                <option value="GapCert">Gap Certificate (পড়াশোনার বিরতি)</option>
-                <option value="AddressProof">Address Proof / Residence (ঠিকানার প্রমাণ)</option>
-                <option value="IncomeGen">Income Affidavit - General (সাধারণ আয়)</option>
                 <option value="DobCorrection">Date of Birth Correction (জন্মতারিখ সংশোধন)</option>
+                <option value="DobDeclaration">Actual Date of Birth Declaration (সঠিক জন্মতারিখ ঘোষণা — নিজের / পরিবারের)</option>
                 <option value="NameChange">Name Change Affidavit (নাম পরিবর্তন)</option>
-                <option value="Unmarried">Unmarried / Single Status (অবিবাহিত সনদ)</option>
-                <option value="Unemployment">Unemployment Affidavit (বেকারত্ব সনদ)</option>
-                <option value="FirstJob">Character / No Criminal Case (নতুন চাকরি ও চরিত্র)</option>
                 <option value="SurvivalFather">Survival Certificate - For Father (বাবার জন্য)</option>
                 <option value="SurvivalMother">Survival Certificate - For Mother (মায়ের জন্য)</option>
                 <option value="SurvivalWife">Survival Certificate - Wife Applicant (স্বামীর জন্য)</option>
-                <option value="RentNOC">NOC Affidavit (অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা)</option>
                 <option value="SchoolCorr">School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</option>
                 <option value="PanchayatROR">Panchayat ROR Correction (পঞ্চায়েত ROR সংশোধন)</option>
                 <option value="PanchayatRORNew">Panchayat ROR New Name Inclusion (পঞ্চায়েত ROR-এ নতুন নাম তোলা)</option>
@@ -2263,113 +2235,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             <button type="button" onclick="addSpPerson(); spChanged();" style="background:var(--navy,#0b1f3a);color:#fff;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:800;">👥 আরেকজনের নাম যোগ করুন</button>
         </div>
     </fieldset>
-    <fieldset id="lostDocSection" style="display:none;">
-        <legend>Lost Document &amp; Police GD Details (হারানো ডকুমেন্ট ও জিডি তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div><label>Lost Document Name / Type (হারানো ডকুমেন্টের নাম/ধরণ) <span style="color:red;">*</span></label><input type="text" id="ld_docName" placeholder="e.g. PAN Card / Aadhaar / Voter ID / Marksheet"></div>
-            <div><label>Document Number (If Available — ঐচ্ছিক)</label><input type="text" id="ld_docNo" placeholder="e.g. ABCDE1234F (না থাকলে ফাঁকা রাখুন)"></div>
-        </div>
-        <div class="grid-2 form-group">
-            <div><label>Date of Loss (হারানোর তারিখ) <span style="color:red;">*</span></label><input type="date" id="ld_date" min="1900-01-01" max="2099-12-31"></div>
-            <div><label>Place of Loss (কোথায় হারিয়েছে) <span style="color:red;">*</span></label><input type="text" id="ld_place" placeholder="e.g. Sonamura Market / en route from Melaghar to Sonamura"></div>
-        </div>
-        <div class="form-group">
-            <label>Circumstances of Loss (কীভাবে হারিয়েছে — ঐচ্ছিক)</label>
-            <textarea id="ld_circumstances" rows="2" placeholder="e.g. accidentally slipped from my bag while travelling by auto-rickshaw (ফাঁকা রাখলে বাদ যাবে)"></textarea>
-        </div>
-        <div class="ld-gd-box">
-            <div class="ld-gd-head">
-                <label>🚓 থানায় GD (General Diary) করা হয়েছে কি? (Police GD Entry — Optional)</label>
-                <div class="ld-yn-pills" role="group" aria-label="GD Entry Lodged">
-                    <button type="button" class="ld-yn-btn active" id="btnLdGdNo" onclick="setLdGdDone('No')">No (না)</button>
-                    <button type="button" class="ld-yn-btn" id="btnLdGdYes" onclick="setLdGdDone('Yes')">Yes (হ্যাঁ)</button>
-                </div>
-                <select id="ld_gdDone" onchange="onLdGdDoneChange()" style="display:none;">
-                    <option value="No" selected>No</option>
-                    <option value="Yes">Yes</option>
-                </select>
-            </div>
-            <div id="ldGdFieldsWrap" class="ld-gd-fields" style="display:none;">
-                <div class="grid-2 form-group">
-                    <div><label>Name of Police Station (থানার নাম)</label><input type="text" id="ld_gdPs" placeholder="e.g. Sonamura Police Station"></div>
-                    <div><label>Police Station Address / District (থানার ঠিকানা / জেলা)</label><input type="text" id="ld_gdPsAddr" placeholder="e.g. Sonamura, Dist. Sepahijala, Tripura"></div>
-                </div>
-                <div class="grid-2 form-group">
-                    <div><label>GD Entry No. (জিডি এন্ট্রি নম্বর)</label><input type="text" id="ld_gdNo" placeholder="e.g. GDE No. 124/2026"></div>
-                    <div><label>GD Entry Date (জিডি করার তারিখ)</label><input type="date" id="ld_gdDate" min="1900-01-01" max="2099-12-31"></div>
-                </div>
-                <div class="grid-2 form-group">
-                    <div><label>GD Entry Time (Optional — জিডি করার সময়)</label><input type="time" id="ld_gdTime"></div>
-                    <div>
-                        <label>GD Entry Copy Available? (GD কপি আছে কি?)</label>
-                        <select id="ld_gdCopy" onchange="onLdGdCopyChange()">
-                            <option value="No" selected>No (না)</option>
-                            <option value="Yes">Yes (হ্যাঁ)</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </fieldset>
-
-    <fieldset id="gapCertSection" style="display:none;">
-        <legend>Education Gap Details (পড়াশোনার বিরতির তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div><label>Last Passed Exam (সর্বশেষ পরীক্ষা) <span style="color:red;">*</span></label><input type="text" id="gc_lastExam" placeholder="e.g. Higher Secondary (12th)"></div>
-            <div><label>Passing Year (পাসের সাল) <span style="color:red;">*</span></label><input type="number" id="gc_passYear" placeholder="e.g. 2023"></div>
-        </div>
-        <div class="form-group">
-            <label>School / College / Board Name (প্রতিষ্ঠান) <span style="color:red;">*</span></label>
-            <input type="text" id="gc_institution" placeholder="e.g. Sonamura Class XII School (TBSE)">
-        </div>
-        <div class="grid-2 form-group">
-            <div><label>Gap From Year (বিরতি শুরু) <span style="color:red;">*</span></label><input type="number" id="gc_fromYear" placeholder="e.g. 2023"></div>
-            <div><label>Gap To Year (বিরতি শেষ) <span style="color:red;">*</span></label><input type="number" id="gc_toYear" placeholder="e.g. 2026"></div>
-        </div>
-        <div class="form-group">
-            <label>Reason for Gap (বিরতির কারণ) <span style="color:red;">*</span></label>
-            <input type="text" id="gc_reason" placeholder="e.g. preparation for competitive exams / financial crisis">
-        </div>
-        <div class="form-group">
-            <label>Course / College for Admission (নতুন ভর্তি - ঐচ্ছিক)</label>
-            <input type="text" id="gc_nextCourse" placeholder="e.g. B.A. 1st Semester / Nursing Course">
-        </div>
-    </fieldset>
-
-    <fieldset id="addressProofSection" style="display:none;">
-        <legend>Residence / Address Proof Details (বসবাসের তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div>
-                <label>Residing Duration (কত বছর ধরে আছেন) <span style="color:red;">*</span></label>
-                <input type="text" id="ap_years" placeholder="e.g. 15 years / since birth">
-            </div>
-            <div>
-                <label>Residence Status (ধরণ) <span style="color:red;">*</span></label>
-                <select id="ap_resType">
-                    <option value="Permanent Resident">Permanent Resident (স্থায়ী বাসিন্দা)</option>
-                    <option value="Ordinary Resident">Ordinary Resident (সাধারণ বাসিন্দা)</option>
-                    <option value="Lawful Tenant">Lawful Tenant (ভাড়াটিয়া)</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-group">
-            <label>Purpose (কী কাজে লাগবে) <span style="color:red;">*</span></label>
-            <input type="text" id="ap_purpose" placeholder="e.g. Bank Account / Gas Connection / Passport Verification">
-        </div>
-    </fieldset>
-
-    <fieldset id="incomeGenSection" style="display:none;">
-        <legend>General Income Details (আয়ের তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div><label>Annual Family Income (Rs.) <span style="color:red;">*</span></label><input type="number" id="ig_amount" placeholder="e.g. 96000" oninput="convertGeneralIncomeToWords()"></div>
-            <div><label>Income in Words <span style="color:red;">*</span></label><input type="text" id="ig_words" placeholder="Auto in words"></div>
-        </div>
-        <div class="grid-2 form-group">
-            <div><label>Source of Income (আয়ের উৎস) <span style="color:red;">*</span></label><input type="text" id="ig_source" placeholder="e.g. Cultivation / Business / Day Labour"></div>
-            <div><label>Purpose (উদ্দেশ্য) <span style="color:red;">*</span></label><input type="text" id="ig_purpose" placeholder="e.g. Scholarship / Ration Card / Official Use"></div>
-        </div>
-    </fieldset>
-
     <fieldset id="dobCorrSection" style="display:none;">
         <legend>Date of Birth Correction (জন্মতারিখ সংশোধন)</legend>
         <div style="font-size:12px;color:var(--ink2);margin-bottom:10px;">ℹ️ আপনার <b>সঠিক জন্মতারিখ</b> ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।</div>
@@ -2383,47 +2248,48 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         </div>
     </fieldset>
 
+    <fieldset id="dobDeclSection" style="display:none;">
+        <legend>Actual Date of Birth Declaration (সঠিক জন্মতারিখ ঘোষণা — নিজের / পরিবারের)</legend>
+        <div class="form-group">
+            <label>কার জন্মতারিখ ঘোষণা হবে? (For Whom) <span style="color:red;">*</span></label>
+            <select id="dd_for" onchange="onDdForChange()">
+                <option value="self">Self (নিজের জন্য — আবেদনকারী নিজেই)</option>
+                <option value="brother">For Brother (ভাইয়ের জন্য)</option>
+                <option value="sister">For Sister (বোনের জন্য)</option>
+                <option value="son">For Son (ছেলের জন্য — বাবা/মা আবেদনকারী)</option>
+                <option value="daughter">For Daughter (মেয়ের জন্য — বাবা/মা আবেদনকারী)</option>
+                <option value="wife">For Wife (স্ত্রীর জন্য — স্বামী আবেদনকারী)</option>
+                <option value="husband">For Husband (স্বামীর জন্য — স্ত্রী আবেদনকারী)</option>
+                <option value="father">For Father (বাবার জন্য)</option>
+                <option value="mother">For Mother (মায়ের জন্য)</option>
+            </select>
+        </div>
+        <div id="ddSelfHint" style="font-size:12px;color:var(--ink2);margin-bottom:10px;">ℹ️ আপনার <b>সঠিক জন্মতারিখ</b> ওপরে Applicant DOB ঘরে দিন; নিচে ভুল জন্মতারিখ ও ডকুমেন্ট লিখুন।</div>
+        <div class="grid-2 form-group" id="ddPersonWrap" style="display:none;">
+            <div>
+                <label>Person's Name (যাঁর জন্মতারিখ ঘোষণা হবে তাঁর নাম) <span style="color:red;">*</span></label>
+                <input type="text" id="dd_personName" placeholder="যাঁর জন্মতারিখ ঘোষণা হবে তাঁর নাম">
+            </div>
+            <div>
+                <label>Actual / Correct DOB (সঠিক জন্মতারিখ) <span style="color:red;">*</span></label>
+                <input type="text" id="dd_correctDob" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY">
+            </div>
+        </div>
+        <div class="grid-2 form-group">
+            <div><label>Wrong DOB (ভুল জন্মতারিখ) <span style="color:red;">*</span></label><input type="text" id="dd_wrongDob" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY"></div>
+            <div><label>Document with Wrong DOB (ভুল ডকুমেন্ট) <span style="color:red;">*</span></label><input type="text" id="dd_wrongDoc" placeholder="e.g. School Certificate / Aadhaar Card / Voter ID"></div>
+        </div>
+        <div class="form-group">
+            <label>Proof Document with Correct DOB (সঠিক প্রমাণপত্র — ঐচ্ছিক)</label>
+            <input type="text" id="dd_proofDoc" placeholder="e.g. Birth Certificate / Aadhaar Card (ঐচ্ছিক)">
+        </div>
+    </fieldset>
+
     <fieldset id="nameChangeSection" style="display:none;">
         <legend>Name Change Details (নাম পরিবর্তনের তথ্য)</legend>
         <div class="grid-2 form-group">
             <div><label>Previous / Old Name (আগের নাম) <span style="color:red;">*</span></label><input type="text" id="nc_oldName" placeholder="আগের নাম লিখুন"></div>
-            <div><label>New Adopted Name (নতুন নাম) <span style="color:red;">*</span></label><input type="text" id="nc_newName" placeholder="নতুন নাম লিখুন"></div>
-        </div>
-        <div class="form-group">
-            <label>Reason for Name Change (নাম পরিবর্তনের কারণ - ঐচ্ছিক)</label>
-            <input type="text" id="nc_reason" placeholder="personal and official reasons">
-        </div>
-    </fieldset>
-
-    <fieldset id="unmarriedSection" style="display:none;">
-        <legend>Unmarried / Single Status Details (অবিবাহিত ঘোষণা)</legend>
-        <div class="form-group">
-            <label>Purpose (কী কাজে লাগবে) <span style="color:red;">*</span></label>
-            <input type="text" id="um_purpose" placeholder="e.g. Govt. Job / Passport / Visa / Marriage Registration / Scholarship">
-        </div>
-    </fieldset>
-
-    <fieldset id="unemploymentSection" style="display:none;">
-        <legend>Unemployment Details (বেকারত্বের তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div><label>Educational Qualification (শিক্ষাগত যোগ্যতা - ঐচ্ছিক)</label><input type="text" id="ue_qual" placeholder="e.g. Higher Secondary / Graduate"></div>
-            <div><label>Purpose (উদ্দেশ্য) <span style="color:red;">*</span></label><input type="text" id="ue_purpose" placeholder="e.g. PMMY Loan / Swavalamban / Govt. Scheme"></div>
-        </div>
-    </fieldset>
-
-    <fieldset id="firstJobSection" style="display:none;">
-        <legend>Character / Fresh Joining Details (নতুন চাকরি ও চরিত্র)</legend>
-        <div class="form-group">
-            <label>Declaration Scope (ঘোষণার ধরণ) <span style="color:red;">*</span></label>
-            <select id="fj_type">
-                <option value="both">Character, No Criminal Case &amp; Fresh Joining (উভয়ই)</option>
-                <option value="character">Good Character &amp; No Criminal Case (চরিত্র ও মামলা নেই)</option>
-                <option value="fresh">No Previous Govt. Service (আগে সরকারি চাকরি ছিল না)</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Post / Department / Organization (পদের নাম বা দপ্তর) <span style="color:red;">*</span></label>
-            <input type="text" id="fj_dept" placeholder="e.g. Education Department / Tripura Police / Banking Service">
+            <div><label>New / Correct Name (নতুন / সঠিক নাম) <span style="color:red;">*</span></label><input type="text" id="nc_newName" placeholder="নতুন / সঠিক নাম লিখুন"></div>
         </div>
     </fieldset>
 
@@ -2459,28 +2325,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         </datalist>
     </fieldset>
 
-    <fieldset id="rentNocSection" style="display:none;">
-        <legend>NOC Affidavit Details (অনাপত্তি পত্রের তথ্য)</legend>
-        <div class="grid-2 form-group">
-            <div><label>Beneficiary Name (যাঁকে NOC দিচ্ছেন) <span style="color:red;">*</span></label><input type="text" id="noc_benName" placeholder="যাঁর নামে NOC হবে"></div>
-            <div><label>Relation to Applicant (সম্পর্ক) <span style="color:red;">*</span></label><input type="text" id="noc_benRel" placeholder="e.g. Son / Wife / Brother / Tenant"></div>
-        </div>
-        <div class="form-group">
-            <label>Purpose of NOC (কী কাজের জন্য NOC) <span style="color:red;">*</span></label>
-            <select id="noc_purposeSel" onchange="checkNocPurpose()">
-                <option value="Trade License & Business Registration">Trade License &amp; Business Registration (ট্রেড লাইসেন্স / ব্যবসা)</option>
-                <option value="GST Registration & Commercial Use">GST Registration &amp; Commercial Use (জিএসটি রেজিস্ট্রেশন)</option>
-                <option value="New Electricity Connection (TSECL)">New Electricity Connection - TSECL (বিদ্যুৎ সংযোগ)</option>
-                <option value="LPG Gas Connection / Address Proof">LPG Gas Connection / Address Proof (গ্যাস ও ঠিকানা)</option>
-                <option value="Other">Other (নিজে লিখুন)</option>
-            </select>
-            <input type="text" id="noc_purposeCustom" placeholder="NOC-এর উদ্দেশ্য লিখুন..." style="display:none;margin-top:6px;">
-        </div>
-        <div class="form-group">
-            <label>Premises / Property Address (জমি বা দোকানের ঠিকানা — ফাঁকা রাখলে বর্তমান ঠিকানাই বসবে)</label>
-            <input type="text" id="noc_addr" placeholder="ফাঁকা রাখলে বর্তমান ঠিকানাই অটোমেটিক বসবে">
-        </div>
-    </fieldset>
     <fieldset id="schoolCorrSection" style="display:none;">
         <legend>School Certificate / TC / Admission Register Correction (স্কুল সংশোধন)</legend>
         <div class="grid-2 form-group">
@@ -3048,7 +2892,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         renderDccItems();
         onDccForChange(); onDccIssuerTypeChange();
         onRnForChange(); onRnBirthTypeChange(); checkRnReason();
-        onLdGdDoneChange();
+        onDdForChange();
         onDecGuardianTypeChange();
         const _now = new Date();
         const _MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -3557,11 +3401,11 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             ['dcc_dod',      { format: 'dmy', isDob: false }],
             ['dcc_regDate',  { format: 'dmy', isDob: false }],
             ['dc_wrongDob',  { format: 'dmy', isDob: true }],
+            ['dd_correctDob',{ format: 'dmy', isDob: true }],
+            ['dd_wrongDob',  { format: 'dmy', isDob: true }],
             ['rn_childDob',  { format: 'dmy', isDob: true }],
             ['rn_regDate',   { format: 'dmy', isDob: false }],
-            ['ot_date',      { format: 'iso', isDob: false }],
-            ['ld_date',      { format: 'iso', isDob: false }],
-            ['ld_gdDate',    { format: 'iso', isDob: false }]
+            ['ot_date',      { format: 'iso', isDob: false }]
         ].forEach(([fid, fopts]) => {
             const fel = document.getElementById(fid);
             if (fel) window.enhanceSmartSingleDate(fel, fopts);
@@ -4162,6 +4006,23 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     function rnChanged() { saveCustomerDraft(); updateProgress(); }
     function bcChanged() { saveCustomerDraft(); updateProgress(); }
     function dccChanged() { saveCustomerDraft(); updateProgress(); }
+    function onDdForChange() {
+        const f = document.getElementById('dd_for') ? document.getElementById('dd_for').value : 'self';
+        const isSelf = f === 'self';
+        const pw = document.getElementById('ddPersonWrap');
+        const sh = document.getElementById('ddSelfHint');
+        if (pw) pw.style.display = isSelf ? 'none' : '';
+        if (sh) sh.style.display = isSelf ? '' : 'none';
+        const pn = document.getElementById('dd_personName');
+        if (pn && !isSelf && !pn.value.trim()) {
+            if ((f === 'wife' || f === 'husband') && val('spouseName')) pn.value = cleanLatePrefix(val('spouseName'));
+            else if (f === 'father' && val('fatherName')) pn.value = cleanLatePrefix(val('fatherName'));
+            else if (f === 'mother' && val('motherName')) pn.value = cleanLatePrefix(val('motherName'));
+        }
+        if (typeof updateSpouseRequirement === 'function') updateSpouseRequirement();
+        saveCustomerDraft();
+        updateProgress();
+    }
     function onIuParentRoleChange() {
         const role = document.getElementById('iu_parentRole').value;
         const gSel = document.getElementById('gender');
@@ -5753,25 +5614,18 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                         if (dobStr && (cEl.value.trim() === "" || (cEl.dataset.autoRole === "ror_dob" && cEl.value.trim() === (cEl.dataset.autoVal || "")))) _syncApply(cEl, "ror_dob", dobStr);
                     }
                 });
-            } else if (t === "RentNOC") {
-                const relLow = val("noc_benRel").toLowerCase();
-                const benEl = document.getElementById("noc_benName");
-                regTarget(benEl);
-                if (relLow === "father") addMember("father", benEl, { stripLate: true, oneWay: true });
-                else if (relLow === "mother") addMember("mother", benEl, { stripLate: true, oneWay: true });
-                else if ((relLow === "wife" && gender === "Male") || (relLow === "husband" && gender === "Female") || relLow === "spouse") addMember("spouse", benEl, { stripLate: true, oneWay: true });
-            } else if (t === "GapCert") {
-                const pyEl = document.getElementById("gc_passYear");
-                const fyEl = document.getElementById("gc_fromYear");
-                if (pyEl && fyEl && /^\d{4}$/.test(pyEl.value.trim())) {
-                    if (sourceEl === pyEl || fyEl.value.trim() === "") {
-                        const prevPy = (pyEl.dataset.lastSyncVal || "").trim();
-                        if (fyEl.value.trim() === "" || fyEl.value.trim() === prevPy || (fyEl.dataset.autoRole === "gc_from" && fyEl.value.trim() === (fyEl.dataset.autoVal || ""))) {
-                            _syncApply(fyEl, "gc_from", pyEl.value.trim());
-                        }
-                    }
-                    pyEl.dataset.lastSyncVal = pyEl.value.trim();
-                }
+            } else if (t === "DobDeclaration") {
+                const ddFor = val("dd_for") || "self";
+                const pEl = document.getElementById("dd_personName");
+                regTarget(pEl);
+                if (ddFor === "father") addMember("father", pEl, { stripLate: true });
+                else if (ddFor === "mother") addMember("mother", pEl, { stripLate: true });
+                else if (ddFor === "wife" && gender === "Male") addMember("spouse", pEl, { stripLate: true });
+                else if (ddFor === "husband" && gender === "Female") addMember("spouse", pEl, { stripLate: true });
+            } else if (t === "NameChange") {
+                const oldEl = document.getElementById("nc_oldName");
+                regTarget(oldEl);
+                addMember("applicant", oldEl, { stripLate: true });
             }
 
             // Step A: Clear stale auto-filled values whose role changed after a dropdown switch
@@ -5845,52 +5699,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     }
 
 
-    function checkNocPurpose() {
-        const sel = document.getElementById('noc_purposeSel');
-        const inp = document.getElementById('noc_purposeCustom');
-        if (sel && inp) inp.style.display = (sel.value === 'Other') ? 'block' : 'none';
-    }
-    function nocPurposeVal() {
-        const sel = document.getElementById('noc_purposeSel');
-        if (!sel) return '';
-        return sel.value === 'Other' ? val('noc_purposeCustom') : sel.value;
-    }
-    function setLdGdDone(v) {
-        const sel = document.getElementById('ld_gdDone');
-        if (sel) sel.value = (v === 'Yes') ? 'Yes' : 'No';
-        onLdGdDoneChange();
-    }
-    function onLdGdDoneChange() {
-        const sel = document.getElementById('ld_gdDone');
-        const isYes = sel && sel.value === 'Yes';
-        const wrap = document.getElementById('ldGdFieldsWrap');
-        if (wrap) wrap.style.display = isYes ? 'block' : 'none';
-        const bY = document.getElementById('btnLdGdYes');
-        const bN = document.getElementById('btnLdGdNo');
-        if (bY) bY.classList.toggle('active', isYes);
-        if (bN) bN.classList.toggle('active', !isYes);
-        if (typeof refresh === 'function') refresh();
-        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
-        if (typeof updateProgress === 'function') updateProgress();
-    }
-    function onLdGdCopyChange() {
-        if (typeof refresh === 'function') refresh();
-        if (typeof saveCustomerDraft === 'function') saveCustomerDraft();
-        if (typeof updateProgress === 'function') updateProgress();
-    }
-    function fmtTime12(t) {
-        const m = /^(\d{2}):(\d{2})$/.exec(String(t || '').trim());
-        if (!m) return '';
-        let h = parseInt(m[1], 10);
-        const min = m[2];
-        const ap = h >= 12 ? 'PM' : 'AM';
-        h = h % 12 || 12;
-        return `${h < 10 ? '0' + h : h}:${min} ${ap}`;
-    }
-
-
-
-
     // === AFFIDAVIT ===
     // === AFFIDAVIT TYPE GROUPS ===
     const AFF_GROUPS = {
@@ -5914,9 +5722,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     const AFF_COMBO_ICONS = {
         Birth: "👶", DigiBirth: "💻", BirthCorrDigital: "🛠️", Death: "🕊️", DeathCorrDigital: "🕯️",
         NonStudy: "✍️", OBC: "📜", OBCNCL: "📑", SamePerson: "🪪",
-        OwnershipTransfer: "🚗", LostDoc: "🚨", GapCert: "🎓", AddressProof: "🏠",
-        IncomeGen: "💰", DobCorrection: "📅", NameChange: "✏️", Unmarried: "💍",
-        Unemployment: "💼", FirstJob: "🛡️", Survival: "👨‍👩‍👧", RentNOC: "🏪",
+        OwnershipTransfer: "🚗", DobCorrection: "📅", DobDeclaration: "🗓️", NameChange: "✏️", Survival: "👨‍👩‍👧",
         SchoolCorr: "🏫", PanchayatROR: "🗂️", PanchayatRORNew: "➕", IshanUday: "🏅"
     };
     const AFF_COMBO_BN_SUB = {
@@ -5930,17 +5736,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         OBCNCL: "ওবিসি এনসিএল (Non-Creamy Layer)",
         SamePerson: "এক ও অভিন্ন ব্যক্তি (নাম ভুল)",
         OwnershipTransfer: "গাড়ি বিক্রি / মালিকানা হস্তান্তর",
-        LostDoc: "হারানো ডকুমেন্ট ও পুলিশ জিডি",
-        GapCert: "পড়াশোনার বিরতি সনদ",
-        AddressProof: "ঠিকানার প্রমাণ / বসবাস সনদ",
-        IncomeGen: "সাধারণ আয় সনদ",
         DobCorrection: "জন্মতারিখ সংশোধন",
+        DobDeclaration: "সঠিক জন্মতারিখ ঘোষণা (নিজের / পরিবারের)",
         NameChange: "নাম পরিবর্তন",
-        Unmarried: "অবিবাহিত সনদ",
-        Unemployment: "বেকারত্ব সনদ",
-        FirstJob: "নতুন চাকরি ও চরিত্র সনদ",
         Survival: "সারভাইভাল / উত্তরাধিকারী / ওয়ারিশ",
-        RentNOC: "অনাপত্তি পত্র — ব্যবসা/মিটার/ঠিকানা",
         SchoolCorr: "স্কুল সার্টিফিকেট / TC / রেজিস্টার সংশোধন",
         PanchayatROR: "পঞ্চায়েত ROR সংশোধন",
         PanchayatRORNew: "পঞ্চায়েত ROR-এ নতুন নাম তোলা",
@@ -5948,12 +5747,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     };
     const AFF_COMBO_CAT_MAP = {
         Birth: "birth_death", DigiBirth: "birth_death", BirthCorrDigital: "correction", Death: "birth_death", DeathCorrDigital: "correction",
-        SamePerson: "name_corr", DobCorrection: "correction", NameChange: "name_corr",
+        SamePerson: "name_corr", DobCorrection: "correction", DobDeclaration: "correction", NameChange: "name_corr",
         SchoolCorr: "correction", PanchayatROR: "correction", PanchayatRORNew: "birth_death",
-        OBC: "caste_inc", OBCNCL: "caste_inc", IncomeGen: "caste_inc", IshanUday: "caste_inc",
-        LostDoc: "other", OwnershipTransfer: "other", Survival: "other", RentNOC: "other",
-        AddressProof: "other", GapCert: "other", NonStudy: "other", Unmarried: "other",
-        Unemployment: "other", FirstJob: "other"
+        OBC: "caste_inc", OBCNCL: "caste_inc", IshanUday: "caste_inc",
+        OwnershipTransfer: "other", Survival: "other", NonStudy: "other"
     };
     const AFF_COMBO_CATS = [
         { id: "all",         en: "All",            bn: "সব" },
@@ -5974,17 +5771,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         OBCNCL: "obc ncl non creamy layer caste income এনসিএল ওবিসি",
         SamePerson: "same person one and same identical name spelling mistake error eki byakti এক ও অভিন্ন ব্যক্তি নাম ভুল বানান",
         OwnershipTransfer: "ownership transfer vehicle car bike sale rto dto gari bikri গাড়ি বিক্রি মালিকানা হস্তান্তর বাইক",
-        LostDoc: "lost document missing gd general diary police station fir pan aadhaar marksheet harano হারানো ডকুমেন্ট থানা জিডি পুলিশ",
-        GapCert: "gap certificate education study college school admission বিরতি পড়াশোনা গ্যাপ",
-        AddressProof: "address proof residence permanent tenant thikana ঠিকানার প্রমাণ বসবাস স্থায়ী",
-        IncomeGen: "income affidavit general annual family salary aay সাধারণ আয় বার্ষিক",
         DobCorrection: "dob date of birth correction jonmotarikh জন্মতারিখ সংশোধন",
-        NameChange: "name change old new adopted naam poriborton নাম পরিবর্তন নতুন নাম",
-        Unmarried: "unmarried single bachelor status obibahito অবিবাহিত সনদ",
-        Unemployment: "unemployment jobless bekar loan pmmy swavalamban বেকারত্ব সনদ বেকার লোন",
-        FirstJob: "character no criminal case fresh joining police job chakri নতুন চাকরি চরিত্র মামলা",
+        DobDeclaration: "actual dob date of birth declaration brother sister son daughter school certificate jonmotarikh সঠিক জন্মতারিখ ঘোষণা ভাই বোন সন্তান",
+        NameChange: "name change old new correct naam poriborton নাম পরিবর্তন নতুন নাম",
         Survival: "survival certificate legal heir warish father mother wife husband uttoradhikari সারভাইভাল উত্তরাধিকারী ওয়ারিশ",
-        RentNOC: "noc no objection trade license gst electricity tsecl meter gas rent অনাপত্তি পত্র ব্যবসা মিটার ঠিকানা ভাড়া",
         SchoolCorr: "school certificate tc transfer admission register marksheet correction স্কুল সংশোধন সার্টিফিকেট",
         PanchayatROR: "panchayat ror correction family id sansodhan পঞ্চায়েত সংশোধন পরিবার",
         PanchayatRORNew: "panchayat ror new name inclusion child notun naam পঞ্চায়েত নতুন নাম তোলা অন্তর্ভুক্তি",
@@ -6268,17 +6058,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     }
     const OT_IDS = ['ot_vehicleNo','ot_engineNo','ot_chassisNo','ot_reason','ot_buyerName','ot_buyerRelType','ot_buyerRelName','ot_vill','ot_po','ot_ps','ot_dist','ot_pin','ot_date'];
     const V9_EXTRA_IDS = [
-        'ld_docName','ld_docNo','ld_date','ld_place','ld_circumstances','ld_gdDone','ld_gdNo','ld_gdPs','ld_gdPsAddr','ld_gdDate','ld_gdTime','ld_gdCopy',
-        'gc_lastExam','gc_passYear','gc_institution','gc_fromYear','gc_toYear','gc_reason','gc_nextCourse',
-        'ap_years','ap_resType','ap_purpose',
-        'ig_amount','ig_words','ig_source','ig_purpose',
         'dc_wrongDob','dc_wrongDoc','dc_proofDoc',
-        'nc_oldName','nc_newName','nc_reason',
-        'um_purpose',
-        'ue_qual','ue_purpose',
-        'fj_type','fj_dept',
+        'dd_for','dd_personName','dd_correctDob','dd_wrongDob','dd_wrongDoc','dd_proofDoc',
+        'nc_oldName','nc_newName',
         'sv_authority',
-        'noc_benName','noc_benRel','noc_purposeSel','noc_purposeCustom','noc_addr',
         'sc_for','sc_studentName','sc_docType','sc_docTypeCustom','sc_schoolName','sc_regNo','sc_pageNo','sc_slNo','sc_proofDoc',
         'ror_for','ror_memberName','ror_panchayat','ror_panchayatType','ror_block','ror_blockType','ror_familyId','ror_proofDoc',
         'rn_for','rn_birthPlaceType','rn_childName','rn_childDob','rn_panchayat','rn_panchayatType','rn_block','rn_blockType','rn_issuerName','rn_issuerType','rn_regNo','rn_regDate','rn_reasonSel','rn_reasonCustom','rn_familyId',
@@ -6300,10 +6083,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         o.dccItemsData = JSON.stringify(getDccItems());
         o.dcc_sameAddr = document.getElementById("dcc_sameAddr") ? (document.getElementById("dcc_sameAddr").checked ? "1" : "0") : "1";
         return o;
-    }
-    function convertGeneralIncomeToWords() {
-        const s = document.getElementById("ig_amount").value;
-        document.getElementById("ig_words").value = (!s || isNaN(s)) ? "" : numberToWords(parseInt(s));
     }
     function fmtIsoDate(d) { return d ? d.split("-").reverse().join("/") : ""; }
     function isValidIsoDate4(v) { return /^(19|20)\d{2}-\d{2}-\d{2}$/.test(String(v || '').trim()); }
@@ -6327,18 +6106,11 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         document.getElementById("digitalBirthSection").style.display = "none";
         document.getElementById("samePersonSection").style.display = (type === "SamePerson") ? "block" : "none";
         document.getElementById("ownershipSection").style.display = (type === "OwnershipTransfer") ? "block" : "none";
-        document.getElementById("lostDocSection").style.display = (type === "LostDoc") ? "block" : "none";
-        document.getElementById("gapCertSection").style.display = (type === "GapCert") ? "block" : "none";
-        document.getElementById("addressProofSection").style.display = (type === "AddressProof") ? "block" : "none";
-        document.getElementById("incomeGenSection").style.display = (type === "IncomeGen") ? "block" : "none";
         document.getElementById("dobCorrSection").style.display = (type === "DobCorrection") ? "block" : "none";
+        document.getElementById("dobDeclSection").style.display = (type === "DobDeclaration") ? "block" : "none";
         document.getElementById("nameChangeSection").style.display = (type === "NameChange") ? "block" : "none";
-        document.getElementById("unmarriedSection").style.display = (type === "Unmarried") ? "block" : "none";
-        document.getElementById("unemploymentSection").style.display = (type === "Unemployment") ? "block" : "none";
-        document.getElementById("firstJobSection").style.display = (type === "FirstJob") ? "block" : "none";
         document.getElementById("survivalSection").style.display = isSurvivalType(type) ? "block" : "none";
         syncSurvivalPreset(type);
-        document.getElementById("rentNocSection").style.display = (type === "RentNOC") ? "block" : "none";
         document.getElementById("schoolCorrSection").style.display = (type === "SchoolCorr") ? "block" : "none";
         if (type === "SchoolCorr" && val("sc_for") !== "self" && document.getElementById("gender").value === "Female") {
             const _mSc = document.getElementById("maritalStatus");
@@ -6358,7 +6130,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         updateSpouseRequirement();
         const _dobLbl = dobWrapper ? dobWrapper.querySelector("label") : null;
         if (_dobLbl) {
-            const _dobOpt = type.includes("OBC") || type === "IshanUday";
+            const _dobOpt = type.includes("OBC") || type === "IshanUday" || type === "NameChange";
             _dobLbl.innerHTML = _dobOpt
                 ? "Applicant's Date of Birth (ঐচ্ছিক — দিলে বয়স অটো হবে)"
                 : "Applicant's Date of Birth <span style=\"color:red;\">*</span>";
@@ -6393,11 +6165,13 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             document.getElementById("obcSection").style.display = "block";
             dobWrapper.style.display = "block";
             ageInput.readOnly = false; ageInput.style.backgroundColor = "#fff"; ageInput.placeholder = "জন্মতারিখ দিলে অটো হবে বা বয়স লিখুন";
-        } else if (type === "IshanUday") {
+        } else if (type === "IshanUday" || type === "NameChange") {
             dobWrapper.style.display = "block";
             ageInput.readOnly = false; ageInput.style.backgroundColor = "#fff"; ageInput.placeholder = "ঐচ্ছিক (জন্মতারিখ দিলে অটো)";
-            const iuSel = document.getElementById("iu_parentRole");
-            if (iuSel) iuSel.value = (document.getElementById("gender").value === "Female") ? "mother" : "father";
+            if (type === "IshanUday") {
+                const iuSel = document.getElementById("iu_parentRole");
+                if (iuSel) iuSel.value = (document.getElementById("gender").value === "Female") ? "mother" : "father";
+            }
         } else {
             dobWrapper.style.display = "block";
             ageInput.readOnly = true; ageInput.style.backgroundColor = "#e9ecef";
@@ -6429,12 +6203,12 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     function isBirthSelf(){ const t = document.getElementById("affidavitType").value; return (t === "Birth" || t === "DigiBirth") && document.getElementById("appType").value === "Self"; }
     function isBirthChild(){ const t = document.getElementById("affidavitType").value; return (t === "Birth" || t === "DigiBirth") && document.getElementById("appType").value === "Child"; }
     function isNonStudy(){ return document.getElementById("affidavitType").value.indexOf("NonStudy") === 0; }
-    function poPinRequired(){ const t = document.getElementById("affidavitType").value; return t === "Birth" || t.indexOf("DigiBirth") === 0 || t === "Death" || t === "AddressProof" || t === "RentNOC" || t === "IshanUday"; }
+    function poPinRequired(){ const t = document.getElementById("affidavitType").value; return t === "Birth" || t.indexOf("DigiBirth") === 0 || t === "Death" || t === "IshanUday"; }
     function updatePoPinUI(){
         const m = poPinRequired() ? " *" : " (ঐচ্ছিক)";
         ["p","ot"].forEach(q => { const a = document.getElementById(q+"_po"), b = document.getElementById(q+"_pin"); if(a) a.placeholder = "P.O." + m; if(b) b.placeholder = "PIN Code" + m; });
     }
-    function isUnmarriedAff(){ return document.getElementById("affidavitType").value === "Unmarried"; }
+    function isUnmarriedAff(){ return false; }
     function isParentApplyingForChild() {
         const t = document.getElementById("affidavitType").value;
         if (isBirthChild()) return true;
@@ -6443,6 +6217,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (t === "PanchayatROR" && (val("ror_for") === "son" || val("ror_for") === "daughter")) return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
         if (t === "DeathCorrDigital" && (val("dcc_for") === "son" || val("dcc_for") === "daughter")) return true;
+        if (t === "DobDeclaration" && (val("dd_for") === "son" || val("dd_for") === "daughter")) return true;
         if (t === "SchoolCorr" && (val("sc_for") === "son" || val("sc_for") === "daughter")) return true;
         if (t === "IshanUday") return true;
         return false;
@@ -6454,6 +6229,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (t === "PanchayatROR" && val("ror_for") === "husband") return true;
         if (t === "BirthCorrDigital" && val("bc_for") === "husband") return true;
         if (t === "DeathCorrDigital" && val("dcc_for") === "husband") return true;
+        if (t === "DobDeclaration" && val("dd_for") === "husband") return true;
         return false;
     }
     function isFemaleForcedMarried() {
@@ -6470,6 +6246,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (t === "PanchayatRORNew" && val("rn_for") !== "self") return true;
         if (t === "BirthCorrDigital" && (val("bc_for") === "son" || val("bc_for") === "daughter")) return true;
         if (t === "DeathCorrDigital" && (val("dcc_for") === "son" || val("dcc_for") === "daughter")) return true;
+        if (t === "DobDeclaration" && (val("dd_for") === "son" || val("dd_for") === "daughter")) return true;
         return false;
     }
     function spouseRequired(){
@@ -6668,9 +6445,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const addBad = (id, msg) => { const el = findErrorTarget(id); if (el) badEls.push({ el, msg }); };
 
         if (!name) addBad("name", "আবেদনকারীর নাম");
-        if (!affidavitType.includes("OBC") && affidavitType !== "IshanUday" && (!dobDay || !dobMonth || !dobYear)) addBad("dobDay", "আবেদনকারীর জন্মতারিখ");
-        if (affidavitType !== "IshanUday" && (!age || parseInt(age) < 18)) addBad(affidavitType.includes("OBC") ? "age" : "dobDay", "বয়স ১৮+ হতে হবে");
-        if (!profession) addBad(document.getElementById("professionSelect").value === "Other" ? "customProfession" : "professionSelect", "পেশা");
+        if (!affidavitType.includes("OBC") && affidavitType !== "IshanUday" && affidavitType !== "NameChange" && (!dobDay || !dobMonth || !dobYear)) addBad("dobDay", "আবেদনকারীর জন্মতারিখ");
+        if (affidavitType !== "IshanUday" && affidavitType !== "NameChange" && (!age || parseInt(age) < 18)) addBad(affidavitType.includes("OBC") ? "age" : "dobDay", "বয়স ১৮+ হতে হবে");
+        if (affidavitType !== "NameChange" && !profession) addBad(document.getElementById("professionSelect").value === "Other" ? "customProfession" : "professionSelect", "পেশা");
         if (fatherRequired() && !father) addBad("fatherName", "বাবার নাম");
         if (motherRequired() && !mother) addBad("motherName", "মায়ের নাম");
         if (spouseRequired() && !spouse) addBad("spouseName", "স্বামী/স্ত্রীর নাম");
@@ -6779,28 +6556,20 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             });
             if (!isValidIsoDate4(val('ot_date'))) addBad('ot_date', 'হস্তান্তরের সঠিক তারিখ (৪ সংখ্যার সাল)');
         }
-        if (affidavitType === "LostDoc") {
-            [['ld_docName','হারানো ডকুমেন্টের নাম'],['ld_place','হারানোর স্থান']].forEach(([id, lbl]) => { if (!val(id)) addBad(id, lbl); });
-            if (!isValidIsoDate4(val('ld_date'))) addBad('ld_date', 'হারানোর সঠিক তারিখ (৪ সংখ্যার সাল)');
-        } else if (affidavitType === "GapCert") {
-            [['gc_lastExam','সর্বশেষ পরীক্ষা'],['gc_passYear','পাসের সাল'],['gc_institution','প্রতিষ্ঠানের নাম'],['gc_fromYear','বিরতি শুরু'],['gc_toYear','বিরতি শেষ'],['gc_reason','বিরতির কারণ']].forEach(([id, lbl]) => { if (!val(id)) addBad(id, lbl); });
-        } else if (affidavitType === "AddressProof") {
-            [['ap_years','বসবাসের সময়কাল'],['ap_purpose','উদ্দেশ্য']].forEach(([id, lbl]) => { if (!val(id)) addBad(id, lbl); });
-        } else if (affidavitType === "IncomeGen") {
-            [['ig_amount','বার্ষিক আয়'],['ig_words','আয় কথায়'],['ig_source','আয়ের উৎস'],['ig_purpose','উদ্দেশ্য']].forEach(([id, lbl]) => { if (!val(id)) addBad(id, lbl); });
-        } else if (affidavitType === "DobCorrection") {
+        if (affidavitType === "DobCorrection") {
             if (!/^\d{2}\/\d{2}\/\d{4}$/.test(val('dc_wrongDob'))) addBad('dc_wrongDob', 'ভুল জন্মতারিখ (DD/MM/YYYY)');
             if (!val('dc_wrongDoc')) addBad('dc_wrongDoc', 'ভুল ডকুমেন্টের নাম');
             if (!val('dc_proofDoc')) addBad('dc_proofDoc', 'সঠিক প্রমাণপত্র');
+        } else if (affidavitType === "DobDeclaration") {
+            if (val('dd_for') !== 'self') {
+                if (!val('dd_personName')) addBad('dd_personName', 'যাঁর জন্মতারিখ ঘোষণা হবে তাঁর নাম');
+                if (!isValidDmyDate(val('dd_correctDob'))) addBad('dd_correctDob', 'সঠিক জন্মতারিখ (DD/MM/YYYY)');
+            }
+            if (!isValidDmyDate(val('dd_wrongDob'))) addBad('dd_wrongDob', 'ভুল জন্মতারিখ (DD/MM/YYYY)');
+            if (!val('dd_wrongDoc')) addBad('dd_wrongDoc', 'ভুল ডকুমেন্টের নাম');
         } else if (affidavitType === "NameChange") {
             if (!val('nc_oldName')) addBad('nc_oldName', 'আগের নাম');
             if (!val('nc_newName')) addBad('nc_newName', 'নতুন নাম');
-        } else if (affidavitType === "Unmarried") {
-            if (!val('um_purpose')) addBad('um_purpose', 'অবিবাহিত সনদের উদ্দেশ্য');
-        } else if (affidavitType === "Unemployment") {
-            if (!val('ue_purpose')) addBad('ue_purpose', 'বেকারত্ব সনদের উদ্দেশ্য');
-        } else if (affidavitType === "FirstJob") {
-            if (!val('fj_dept')) addBad('fj_dept', 'দপ্তর / প্রতিষ্ঠানের নাম');
         } else if (isSurvivalType(affidavitType)) {
             if (!svDeceasedValid()) {
                 const svBad = Array.from(document.querySelectorAll('#svDeceasedList .sv-card input[type="text"]')).find(i => !i.value.trim()) || document.getElementById('survivalSection');
@@ -6810,10 +6579,6 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 const hBad = Array.from(document.querySelectorAll('#svHeirsList input')).find(i => !i.value.trim()) || document.getElementById('survivalSection');
                 badEls.push({ el: hBad, msg: 'জীবিত ওয়ারিশদের নাম, সম্পর্ক ও বয়স' });
             }
-        } else if (affidavitType === "RentNOC") {
-            if (!val('noc_benName')) addBad('noc_benName', 'যাঁকে NOC দিচ্ছেন তাঁর নাম');
-            if (!val('noc_benRel')) addBad('noc_benRel', 'সম্পর্ক');
-            if (!nocPurposeVal()) addBad('noc_purposeCustom', 'NOC-এর উদ্দেশ্য');
         } else if (affidavitType === "SchoolCorr") {
             if (val('sc_for') !== 'self' && !hasScStudentNameRow() && !val('sc_studentName')) addBad('sc_studentName', 'শিক্ষার্থীর নাম');
             if (!scDocTypeVal()) addBad('sc_docTypeCustom', 'স্কুল ডকুমেন্টের নাম');
@@ -6951,38 +6716,13 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             if (ov("ot_reason")) formattedText += `*Reason:* ${ov("ot_reason")}\n`;
             formattedText += `*Buyer:* ${ov("ot_buyerName")}, ${document.getElementById("ot_buyerRelType").value} ${ov("ot_buyerRelName")}\n*Buyer Address:* Vill: ${ov("ot_vill")}, ${ov("ot_po") ? 'PO: ' + ov("ot_po") + ', ' : ''}PS: ${ov("ot_ps")}, Dist: ${document.getElementById("ot_dist").value}${ov("ot_pin") ? ", PIN: " + ov("ot_pin") : ""}\n*Handover Date:* ${otDateStr()}\n\n`;
         }
-        if (affidavitType === "LostDoc") {
-            const _gdYes = val('ld_gdDone') === 'Yes';
-            let _ldTxt = `*-- Lost Document Details --*\n*Document:* ${val('ld_docName')}`;
-            if (val('ld_docNo')) _ldTxt += `\n*Doc No:* ${val('ld_docNo')}`;
-            _ldTxt += `\n*Loss Date:* ${fmtIsoDate(val('ld_date'))}\n*Loss Place:* ${val('ld_place')}`;
-            if (val('ld_circumstances')) _ldTxt += `\n*Circumstances:* ${val('ld_circumstances')}`;
-            if (_gdYes) {
-                _ldTxt += `\n*Police GD Lodged:* Yes`;
-                if (val('ld_gdPs')) _ldTxt += `\n*Police Station:* ${val('ld_gdPs')}`;
-                if (val('ld_gdPsAddr')) _ldTxt += `\n*PS Address/Dist:* ${val('ld_gdPsAddr')}`;
-                if (val('ld_gdNo')) _ldTxt += `\n*GD Entry No:* ${val('ld_gdNo')}`;
-                if (val('ld_gdDate')) _ldTxt += `\n*GD Date:* ${fmtIsoDate(val('ld_gdDate'))}`;
-                if (val('ld_gdTime')) _ldTxt += `\n*GD Time:* ${fmtTime12(val('ld_gdTime'))}`;
-                _ldTxt += `\n*GD Copy Available:* ${val('ld_gdCopy') || 'No'}`;
-            }
-            formattedText += _ldTxt + `\n\n`;
-        } else if (affidavitType === "GapCert") {
-            formattedText += `*-- Gap Certificate Details --*\n*Last Exam:* ${val('gc_lastExam')} (${val('gc_passYear')})\n*Institution:* ${val('gc_institution')}\n*Gap Period:* ${val('gc_fromYear')} to ${val('gc_toYear')}\n*Reason:* ${val('gc_reason')}${val('gc_nextCourse') ? '\n*Admission:* ' + val('gc_nextCourse') : ''}\n\n`;
-        } else if (affidavitType === "AddressProof") {
-            formattedText += `*-- Residence Details --*\n*Status:* ${val('ap_resType')}\n*Duration:* ${val('ap_years')}\n*Purpose:* ${val('ap_purpose')}\n\n`;
-        } else if (affidavitType === "IncomeGen") {
-            formattedText += `*-- Income Details --*\n*Income:* Rs. ${val('ig_amount')} (${val('ig_words')})\n*Source:* ${val('ig_source')}\n*Purpose:* ${val('ig_purpose')}\n\n`;
-        } else if (affidavitType === "DobCorrection") {
+        if (affidavitType === "DobCorrection") {
             formattedText += `*-- DOB Correction Details --*\n*Correct DOB:* ${dobDay}/${dobMonth}/${dobYear} (${val('dc_proofDoc')})\n*Wrong DOB:* ${val('dc_wrongDob')} (${val('dc_wrongDoc')})\n\n`;
+        } else if (affidavitType === "DobDeclaration") {
+            const ddCorr = val('dd_for') === 'self' ? `${dobDay}/${dobMonth}/${dobYear}` : val('dd_correctDob');
+            formattedText += `*-- Actual DOB Declaration Details --*\n*For:* ${val('dd_for')}${val('dd_for') !== 'self' ? ' (' + val('dd_personName') + ')' : ''}\n*Correct DOB:* ${ddCorr}${val('dd_proofDoc') ? ' (' + val('dd_proofDoc') + ')' : ''}\n*Wrong DOB:* ${val('dd_wrongDob')} (${val('dd_wrongDoc')})\n\n`;
         } else if (affidavitType === "NameChange") {
-            formattedText += `*-- Name Change Details --*\n*Old Name:* ${val('nc_oldName')}\n*New Name:* ${val('nc_newName')}${val('nc_reason') ? '\n*Reason:* ' + val('nc_reason') : ''}\n\n`;
-        } else if (affidavitType === "Unmarried") {
-            formattedText += `*-- Unmarried Details --*\n*Purpose:* ${val('um_purpose')}\n\n`;
-        } else if (affidavitType === "Unemployment") {
-            formattedText += `*-- Unemployment Details --*\n${val('ue_qual') ? '*Qualification:* ' + val('ue_qual') + '\n' : ''}*Purpose:* ${val('ue_purpose')}\n\n`;
-        } else if (affidavitType === "FirstJob") {
-            formattedText += `*-- Character / Job Details --*\n*Scope:* ${val('fj_type')}\n*Department:* ${val('fj_dept')}\n\n`;
+            formattedText += `*-- Name Change Details --*\n*Old Name:* ${val('nc_oldName')}\n*New Name:* ${val('nc_newName')}\n\n`;
         } else if (isSurvivalType(affidavitType)) {
             formattedText += `*-- Survival Details (${val('sv_authority')}) --*\n`;
             getSvDeceasedFilled().forEach((d, idx) => {
@@ -6992,8 +6732,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 formattedText += `*Heir ${idx+1}:* ${h.name} (${h.rel}, Age: ${h.age})\n`;
             });
             formattedText += `\n`;
-        } else if (affidavitType === "RentNOC") {
-            formattedText += `*-- NOC Details --*\n*Beneficiary:* ${val('noc_benName')} (${val('noc_benRel')})\n*Purpose:* ${nocPurposeVal()}${val('noc_addr') ? '\n*Premises:* ' + val('noc_addr') : ''}\n\n`;
+
         } else if (affidavitType === "SchoolCorr") {
             formattedText += `*-- School Correction Details --*\n*For:* ${val('sc_for')}${val('sc_for') !== 'self' ? ' (' + getEffectiveScStudentName() + ')' : ''}\n*Document:* ${scDocTypeVal()}${val('sc_schoolName') ? '\n*School:* ' + val('sc_schoolName') : ''}${val('sc_regNo') ? '\n*Reg No:* ' + val('sc_regNo') : ''}${val('sc_pageNo') ? ', Page: ' + val('sc_pageNo') : ''}${val('sc_slNo') ? ', Sl: ' + val('sc_slNo') : ''}\n`;
             getScItems().forEach((it, idx) => { formattedText += `*Error ${idx+1} (${it.field}):* ${it.wrong} → ${it.correct}\n`; });
@@ -7239,13 +6978,13 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             const app = document.getElementById('appType').value;
             const pob = document.getElementById('pobType').value;
             chk(val('name'));
-            if (!t.includes('OBC') && t !== 'IshanUday') chk(val('dobDay') && val('dobMonth') && val('dobYear'));
-            if (t !== 'IshanUday') chk(parseInt(val('age')) >= 18);
+            if (!t.includes('OBC') && t !== 'IshanUday' && t !== 'NameChange') chk(val('dobDay') && val('dobMonth') && val('dobYear'));
+            if (t !== 'IshanUday' && t !== 'NameChange') chk(parseInt(val('age')) >= 18);
             if (fatherRequired()) chk(val('fatherName'));
             if (motherRequired()) chk(val('motherName'));
             if (spouseRequired()) chk(val('spouseName'));
             const prof = document.getElementById('professionSelect').value === 'Other' ? val('customProfession') : document.getElementById('professionSelect').value;
-            chk(prof);
+            if (t !== 'NameChange') chk(prof);
             chk(val('p_vill')); chk(val('p_ps'));
             if (poPinRequired()) { chk(val('p_po')); chk(val('p_pin')); }
             if (t === 'Birth' || t.includes('DigiBirth')) {
@@ -7264,28 +7003,15 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 chk(spPersonsValid());
             } else if (t === 'OwnershipTransfer') {
                 ['ot_vehicleNo','ot_engineNo','ot_chassisNo','ot_buyerName','ot_buyerRelName','ot_vill','ot_ps','ot_date'].forEach(id => chk(val(id)));
-            } else if (t === 'LostDoc') {
-                ['ld_docName','ld_date','ld_place'].forEach(id => chk(val(id)));
-            } else if (t === 'GapCert') {
-                ['gc_lastExam','gc_passYear','gc_institution','gc_fromYear','gc_toYear','gc_reason'].forEach(id => chk(val(id)));
-            } else if (t === 'AddressProof') {
-                ['ap_years','ap_purpose'].forEach(id => chk(val(id)));
-            } else if (t === 'IncomeGen') {
-                ['ig_amount','ig_words','ig_source','ig_purpose'].forEach(id => chk(val(id)));
             } else if (t === 'DobCorrection') {
                 chk(/^\d{2}\/\d{2}\/\d{4}$/.test(val('dc_wrongDob'))); chk(val('dc_wrongDoc')); chk(val('dc_proofDoc'));
+            } else if (t === 'DobDeclaration') {
+                if (val('dd_for') !== 'self') { chk(val('dd_personName')); chk(isValidDmyDate(val('dd_correctDob'))); }
+                chk(isValidDmyDate(val('dd_wrongDob'))); chk(val('dd_wrongDoc'));
             } else if (t === 'NameChange') {
                 chk(val('nc_oldName')); chk(val('nc_newName'));
-            } else if (t === 'Unmarried') {
-                chk(val('um_purpose'));
-            } else if (t === 'Unemployment') {
-                chk(val('ue_purpose'));
-            } else if (t === 'FirstJob') {
-                chk(val('fj_dept'));
             } else if (isSurvivalType(t)) {
                 chk(svDeceasedValid()); chk(svHeirsValid());
-            } else if (t === 'RentNOC') {
-                chk(val('noc_benName')); chk(val('noc_benRel')); chk(nocPurposeVal());
             } else if (t === 'SchoolCorr') {
                 if (val('sc_for') !== 'self' && !hasScStudentNameRow()) chk(val('sc_studentName'));
                 chk(scDocTypeVal()); chk(scItemsValid());
@@ -7417,23 +7143,10 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             if (t === 'Death') addR("মৃত ব্যক্তি ও তারিখ", `${val('decName')} (${val('dodDay')}/${val('dodMonth')}/${val('dodYear')})`);
             if (t === 'SamePerson') { const sp = getSpPersons(); addR("Same Person", sp.map(p => `${p.rel === "self" ? val("name") : p.correct} → ${p.rows.map(r => r.wrong).join("/")}`).join(" · ")); }
             if (t === 'OwnershipTransfer') addR("গাড়ি ও ক্রেতা", `${val('ot_vehicleNo').toUpperCase()} → ${val('ot_buyerName')}`);
-            if (t === 'LostDoc') {
-                addR("হারানো ডকুমেন্ট", `${val('ld_docName')}${val('ld_docNo') ? ' (' + val('ld_docNo') + ')' : ''} · ${fmtIsoDate(val('ld_date'))}`);
-                if (val('ld_gdDone') === 'Yes') {
-                    const gdParts = [val('ld_gdNo'), val('ld_gdPs'), fmtIsoDate(val('ld_gdDate'))].filter(Boolean);
-                    addR("পুলিশ GD তথ্য", gdParts.length ? gdParts.join(' · ') : 'হ্যাঁ (GD করা হয়েছে)');
-                }
-            }
-            if (t === 'GapCert') addR("শিক্ষা বিরতি", `${val('gc_lastExam')} (${val('gc_passYear')}) · Gap ${val('gc_fromYear')}–${val('gc_toYear')}`);
-            if (t === 'AddressProof') addR("বসবাসের তথ্য", `${val('ap_resType')} · ${val('ap_years')} · ${val('ap_purpose')}`);
-            if (t === 'IncomeGen') addR("বার্ষিক আয়", `Rs. ${val('ig_amount')} (${val('ig_source')})`);
             if (t === 'DobCorrection') addR("ভুল → সঠিক DOB", `${val('dc_wrongDob')} (${val('dc_wrongDoc')}) → ${val('dobDay')}/${val('dobMonth')}/${val('dobYear')}`);
+            if (t === 'DobDeclaration') addR("সঠিক জন্মতারিখ ঘোষণা", `${val('dd_for') !== 'self' ? val('dd_personName') + ' · ' : ''}${val('dd_wrongDob')} (${val('dd_wrongDoc')}) → ${val('dd_for') === 'self' ? val('dobDay') + '/' + val('dobMonth') + '/' + val('dobYear') : val('dd_correctDob')}`);
             if (t === 'NameChange') addR("আগের → নতুন নাম", `${val('nc_oldName')} → ${val('nc_newName')}`);
-            if (t === 'Unmarried') addR("অবিবাহিত সনদের উদ্দেশ্য", val('um_purpose'));
-            if (t === 'Unemployment') addR("বেকারত্ব সনদের উদ্দেশ্য", val('ue_purpose'));
-            if (t === 'FirstJob') addR("দপ্তর / প্রতিষ্ঠান", val('fj_dept'));
             if (isSurvivalType(t)) { const ds = getSvDeceasedFilled(); addR("মৃত ব্যক্তি ও ওয়ারিশ", `${ds[0] ? ds[0].name : ""} (+আরও ${Math.max(0, ds.length-1)} জন মৃত) · ${getSvHeirs().length} জন ওয়ারিশ`); }
-            if (t === 'RentNOC') addR("NOC প্রাপক ও উদ্দেশ্য", `${val('noc_benName')} (${val('noc_benRel')}) · ${nocPurposeVal()}`);
             if (t === 'SchoolCorr') addR("স্কুল সংশোধন", `${scDocTypeVal()}${val("sc_schoolName") ? " · " + val("sc_schoolName") : ""} · ${getScItems().map(it => it.wrong + " → " + it.correct).join(", ")}`);
             if (t === 'PanchayatROR') addR("পঞ্চায়েত ROR", `${val("ror_panchayat") ? val("ror_panchayat") + " (" + val("ror_block") + ") · " : ""}${getRorItems().map(it => it.wrong + " → " + it.correct + (it.correctBn ? " (" + it.correctBn + ")" : "")).join(", ")}`);
             if (t === 'PanchayatRORNew') addR("ROR-এ নতুন নাম", `${val("rn_for") === "self" ? val("name") : val("rn_childName")} · Reg: ${val("rn_regNo")} (${val("rn_regDate")}) · ${val("rn_panchayat")}`);
@@ -7554,9 +7267,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
 
 
     // === Auto Capitalize Each Word (Smart Title Case + Acronyms) ===
-    const TC_SKIP_IDS = new Set(['affComboInput', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'ld_docNo', 'ld_gdNo', 'ld_circumstances', 'ld_gdTime', 'gc_reason', 'ap_years', 'dc_wrongDob', 'nc_reason', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate', 'dcc_dod', 'dcc_regDate']);
-    const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'ld_docNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'dcc_regNo', 'iu_candidateName']);
-    const TC_DOC_IDS = new Set(['ld_docName', 'dc_wrongDoc', 'dc_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'gc_lastExam', 'gc_institution', 'gc_nextCourse', 'ap_purpose', 'ig_purpose', 'um_purpose', 'ue_qual', 'ue_purpose', 'fj_dept', 'noc_purposeCustom', 'noc_addr', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc', 'dcc_issuerName', 'dcc_proofDoc']);
+    const TC_SKIP_IDS = new Set(['affComboInput', 'ot_reason', 'podPrefix', 'obcCategory', 'oldRegNo', 'sentHistSearch', 'dc_wrongDob', 'dd_correctDob', 'dd_wrongDob', 'sc_pageNo', 'sc_slNo', 'rn_childDob', 'rn_regDate', 'rn_reasonCustom', 'bc_holderDob', 'bc_regDate', 'dcc_dod', 'dcc_regDate']);
+    const TC_UPPER_IDS = new Set(['ot_vehicleNo', 'ot_engineNo', 'ot_chassisNo', 'sc_regNo', 'ror_familyId', 'rn_regNo', 'rn_familyId', 'bc_regNo', 'dcc_regNo', 'iu_candidateName']);
+    const TC_DOC_IDS = new Set(['dc_wrongDoc', 'dc_proofDoc', 'dd_wrongDoc', 'dd_proofDoc', 'sc_docTypeCustom', 'sc_schoolName', 'sc_proofDoc', 'ror_proofDoc', 'rn_issuerName', 'bc_issuerName', 'bc_proofDoc', 'dcc_issuerName', 'dcc_proofDoc']);
     const TC_ACRONYMS = new Set([
         'PRTC','PAN','ROR','EPIC','OBC','NCL','EWS','BPL','APL','AAY','SC','ST',
         'TBSE','CBSE','ICSE','NCERT','SCERT','TSECL','TTAADC','TGB','SBI','UCO','PNB','BOB','BOI','HDFC','ICICI','LIC',
@@ -7627,7 +7340,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!m) return raw;
         return m[1] + 'Late ' + m[2];
     }
-    const LATE_NORM_IDS = new Set(['fatherName','motherName','spouseName','decGuardianName','decMotherName','decExtraFatherName','decName','ot_buyerRelName','bc_holderName','dcc_decName','ror_memberName']);
+    const LATE_NORM_IDS = new Set(['fatherName','motherName','spouseName','decGuardianName','decMotherName','decExtraFatherName','decName','ot_buyerRelName','bc_holderName','dcc_decName','dd_personName','ror_memberName']);
     function isLateNormalizableEl(el) {
         if (!el) return false;
         if (LATE_NORM_IDS.has(el.id)) return true;
@@ -7772,14 +7485,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (Array.isArray(state.rorItems) && state.rorItems.length) renderRorItems(state.rorItems);
         if (Array.isArray(state.bcItems) && state.bcItems.length) renderBcItems(state.bcItems);
         if (Array.isArray(state.dccItems) && state.dccItems.length) renderDccItems(state.dccItems);
+        if (!state.fields || !state.fields.dd_for) { const _ddfSt = document.getElementById('dd_for'); if (_ddfSt) _ddfSt.value = 'self'; }
+        onDdForChange();
         onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); onDccForChange(); onDccIssuerTypeChange();
-        const _ldDnSt = document.getElementById('ld_gdDone');
-        if (_ldDnSt && state.fields) {
-            if (state.fields.ld_gdDone === 'Yes' || state.fields.ld_gdDone === 'No') _ldDnSt.value = state.fields.ld_gdDone;
-            else _ldDnSt.value = (state.fields.ld_gdNo || state.fields.ld_gdPs || state.fields.ld_gdDate || state.fields.ld_gdPsAddr) ? 'Yes' : 'No';
-        }
-        onLdGdDoneChange();
-        checkNocPurpose();
         onDecGuardianTypeChange();
 
         toggleAffidavitType();
@@ -8086,7 +7794,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         renderBcItems();
         renderDccItems();
         const _dccSNws = document.getElementById('dcc_sameAddr'); if (_dccSNws) _dccSNws.checked = true;
-        onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); onDccForChange(); onDccIssuerTypeChange(); const _ldDnNws = document.getElementById('ld_gdDone'); if (_ldDnNws) _ldDnNws.value = 'No'; const _ldCpNws = document.getElementById('ld_gdCopy'); if (_ldCpNws) _ldCpNws.value = 'No'; onLdGdDoneChange(); checkNocPurpose(); onDecGuardianTypeChange();
+        const _ddfNw = document.getElementById('dd_for'); if (_ddfNw) _ddfNw.value = 'self'; onDdForChange(); onScForChange(); checkScDocType(); onRorForChange(); onRnForChange(); onRnBirthTypeChange(); checkRnReason(); onBcForChange(); onBcIssuerTypeChange(); onDccForChange(); onDccIssuerTypeChange(); onDecGuardianTypeChange();
 
         // Copy reusable applicant profile & address
         const setV = (eid, v) => { const el = document.getElementById(eid); if (el && v !== undefined && v !== null) el.value = v; };
@@ -8163,8 +7871,8 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     document.addEventListener('change', function(e) {
         if (e.target && (e.target.id === 'docMode' || e.target.closest('#affForm, #marriageForm'))) saveCustomerDraft();
     });
-    (function(){
-        const el = document.getElementById('dc_wrongDob');
+    ['dc_wrongDob', 'dd_correctDob', 'dd_wrongDob'].forEach(fid => {
+        const el = document.getElementById(fid);
         if (!el) return;
         el.addEventListener('input', function() {
             const d = (window._bnToEnDig ? window._bnToEnDig(el.value) : el.value).replace(/\D/g, '').slice(0, 8);
@@ -8173,7 +7881,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             if (d.length > 4) out += '/' + d.slice(4);
             el.value = out;
         });
-    })();
+    });
 function copyData() {
         const text = collectData();
         if (text) {

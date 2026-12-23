@@ -1625,9 +1625,9 @@ const DEFAULT_TOOLS = [
   {
     id:"affidavit", icon:"📑", grad:"g-blue",
     title:"Notary Affidavit Pro", titleBn:"Notary Affidavit Pro",
-    desc:"24 Notary & 1st Class Magistrate affidavit formats (Birth, Death, ROR, Survival, OBC), Online auto-fill, A4 print & Word.",
-    descBn:"২৪ রকমের Notary / 1st Class অ্যাফিডেভিট (জন্ম, মৃত্যু, ROR, Survival, OBC), অনলাইন লিস্ট অটো-ফিল, A4 প্রিন্ট ও Word।",
-    url:"affidavit.html", tags:["24 Formats","Online Receive","A4 / Word"]
+    desc:"18 Notary & 1st Class Magistrate affidavit formats (Birth/Death Corr & Digital, ROR, DOB Correction & Declaration, Name Change, Survival, OBC, Ishan Uday), Online auto-fill, A4 print & Word.",
+    descBn:"১৮ রকমের Notary / 1st Class অ্যাফিডেভিট (জন্ম/মৃত্যু সংশোধন ও ডিজিটাল, ROR, জন্মতারিখ সংশোধন ও ঘোষণা, নাম পরিবর্তন, Survival, OBC, ঈশান উদয়), অনলাইন অটো-ফিল, A4 প্রিন্ট ও Word।",
+    url:"affidavit.html", tags:["18 Formats","Online Receive","A4 / Word"]
   },
   {
     id:"marriage", icon:"💍", grad:"g-rose",
@@ -2019,6 +2019,17 @@ function getTools() {
             }
           }
           try { localStorage.setItem("ayatHubMigratedPrintBill_v1", "1"); } catch (_) {}
+        }
+        if (!localStorage.getItem("ayatHubMigratedAff18_v1")) {
+          const defAff = DEFAULT_TOOLS.find(x => x.id === "affidavit");
+          const curAff = arr.find(x => x && (x.id === "affidavit" || x.url === "affidavit.html"));
+          if (defAff && curAff) {
+            curAff.desc = defAff.desc;
+            curAff.descBn = defAff.descBn;
+            curAff.tags = defAff.tags.slice();
+            try { localStorage.setItem(TOOLS_KEY, JSON.stringify(arr)); } catch (_) {}
+          }
+          try { localStorage.setItem("ayatHubMigratedAff18_v1", "1"); } catch (_) {}
         }
         return arr;
       }
