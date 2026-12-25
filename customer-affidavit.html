@@ -167,6 +167,31 @@ legend {
 .sp-live-summary-item { margin-bottom:4px; }
 .sp-live-summary-item:last-child { margin-bottom:0; }
 .sp-live-miss { color:#b45309; font-style:italic; }
+.sp-step-lbl { font-size:11.5px; font-weight:800; color:#5a481f; margin:2px 0 5px; display:block; }
+.sp-rel-pills { margin-bottom:7px; }
+.sp-correct-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.sp-correct-row input { flex:1 1 200px; min-width:0; }
+.sp-late-chk-lbl { display:inline-flex !important; align-items:center; gap:6px; margin:0 !important; padding:7px 11px; border-radius:9px; background:#fdf4e3; border:1.5px solid #e2c57e; color:#7a5110 !important; font-size:12.5px !important; font-weight:800; cursor:pointer; white-space:nowrap; user-select:none; }
+.sp-late-chk-lbl input { width:16px !important; height:16px !important; margin:0; accent-color:#b45309; flex:none; }
+.sp-same-doc-wrap { margin:2px 0 8px; }
+.sp-same-doc-lbl { display:flex !important; align-items:center; gap:8px; margin:0 !important; padding:8px 11px; border-radius:9px; background:#ecfdf5; border:1.5px solid #86efac; color:#065f46 !important; font-size:12.5px !important; font-weight:800; cursor:pointer; }
+.sp-same-doc-lbl input { width:17px !important; height:17px !important; margin:0; accent-color:#047857; flex:none; }
+.sp-same-doc-note { margin-top:6px; padding:7px 10px; border-radius:8px; background:#f0fdf4; border:1px dashed #4ade80; color:#14532d; font-size:12px; font-weight:700; line-height:1.45; }
+.sp-doc-items, .sp-vd-items { display:flex; flex-direction:column; gap:6px; }
+.sp-doc-item { display:flex; flex-wrap:wrap; gap:5px; align-items:center; background:#f8fafc; border:1px solid #dce4ef; border-radius:8px; padding:6px; }
+.sp-doc-name { flex:2 1 155px; min-width:130px; padding:6px 9px !important; font-size:13px !important; }
+.sp-doc-no { flex:1.15 1 102px; min-width:92px; padding:6px 8px !important; font-size:12.5px !important; }
+.sp-doc-date { flex:1 1 98px; min-width:92px; padding:6px 8px !important; font-size:12.5px !important; text-align:center; }
+.sp-doc-del { flex:none; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:7px; padding:6px 9px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:none; line-height:1.1; }
+.sp-doc-del:hover { background:#dc2626; color:#fff; border-color:#dc2626; transform:none; }
+.sp-add-doc-btn { align-self:flex-start; background:#eef2fa; color:#1d4ed8; border:1px dashed #93c5fd; border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:none; }
+.sp-add-doc-btn:hover { background:#dbeafe; border-color:#3b82f6; transform:none; }
+.sp-row-doc-editor { display:flex; flex-direction:column; gap:7px; }
+.sp-row-doc-editor.is-linked { display:none !important; }
+@media screen and (max-width:600px) {
+  .sp-doc-name { flex:1 1 100% !important; }
+  .sp-doc-no, .sp-doc-date { flex:1 1 40% !important; min-width:0 !important; }
+}
 
 .sv-card { border:1.5px dashed #a88fd8; border-radius:12px; padding:11px; margin-bottom:10px; background:#fff; }
 .sv-card.primary { border-style:solid; border-color:#5e3d9c; background:#fbf9ff; }
@@ -566,6 +591,13 @@ html.dark .sp-vd-toggle.has-val { background:#0f261b; color:#86efac; border-colo
 html.dark .sp-live-summary { background:#0f261b; border-color:#166534; border-left-color:#22c55e; color:#dcfce7; }
 html.dark .sp-live-summary-title { color:#4ade80; }
 html.dark .sp-live-miss { color:#fcd34d; }
+html.dark .sp-step-lbl { color:#e2ca8a; }
+html.dark .sp-late-chk-lbl { background:#2a2010; border-color:#78571a; color:#fcd34d !important; }
+html.dark .sp-same-doc-lbl { background:#0f261b; border-color:#166534; color:#86efac !important; }
+html.dark .sp-same-doc-note { background:#0d2117; border-color:#22c55e; color:#dcfce7; }
+html.dark .sp-doc-item { background:#162238; border-color:#2a3c5e; }
+html.dark .sp-doc-del { background:#35151a; color:#fca5a5; border-color:#7f1d1d; }
+html.dark .sp-add-doc-btn { background:#162542; color:#93c5fd; border-color:#2d4c85; }
 html.dark .sv-card, html.dark .sv-heir-row { background:#172238 !important; border-color:#4b3878 !important; }
 html.dark .sv-card.primary { background:#1d1936 !important; border-color:#8c6ed6 !important; }
 html.dark .sv-card-title { color:#cbb6fa; }
@@ -2224,10 +2256,13 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             <div class="sp-presets">
                 <button type="button" class="sp-preset-btn" data-preset="self_only" onclick="applySpPreset('self_only')">👤 নিজের নাম ভুল</button>
                 <button type="button" class="sp-preset-btn" data-preset="father_selfdoc" onclick="applySpPreset('father_selfdoc')">👨 বাবার নাম (আমার কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="father_owndoc" onclick="applySpPreset('father_owndoc')">👨 বাবার নাম (বাবার কাগজে)</button>
                 <button type="button" class="sp-preset-btn" data-preset="mother_selfdoc" onclick="applySpPreset('mother_selfdoc')">👩 মায়ের নাম (আমার কাগজে)</button>
-                <button type="button" class="sp-preset-btn" data-preset="spouse_doc" onclick="applySpPreset('spouse_doc')">💑 স্বামী/স্ত্রীর নাম</button>
-                <button type="button" class="sp-preset-btn" data-preset="self_wife" onclick="applySpPreset('self_wife')">👫 ২ জন: নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)</button>
-                <button type="button" class="sp-preset-btn" data-preset="father_gf" onclick="applySpPreset('father_gf')">👨‍🦳 ২ জন: বাবা ও দাদার (বাবার কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="mother_owndoc" onclick="applySpPreset('mother_owndoc')">👩 মায়ের নাম (মায়ের কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="father_mother_selfdoc" onclick="applySpPreset('father_mother_selfdoc')">👨‍👩‍👦 বাবা ও মা (আমার কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="child_owndoc" onclick="applySpPreset('child_owndoc')">👦👧 সন্তানের নাম (সন্তানের কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="self_wife" onclick="applySpPreset('self_wife')">👫 নিজের ও স্বামী/স্ত্রীর (সন্তানের কাগজে)</button>
+                <button type="button" class="sp-preset-btn" data-preset="father_gf" onclick="applySpPreset('father_gf')">👨‍🦳 বাবা ও দাদার (বাবার কাগজে)</button>
             </div>
             <label>যাঁদের নাম ভুল হয়েছে <span style="color:red;">*</span> <small style="font-weight:normal;">(একটি অ্যাফিডেভিটে এক বা একাধিক ব্যক্তি যোগ করা যায়)</small></label>
             <div id="spPersons"></div>
@@ -3440,23 +3475,42 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     const SP_OWNER_OPTS = '<option value="same">যাঁর নাম, তাঁর নিজের ডকুমেন্ট</option><option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option><option value="father">বাবা-এর ডকুমেন্ট</option><option value="mother">মা-এর ডকুমেন্ট</option><option value="husband">স্বামী-এর ডকুমেন্ট</option><option value="wife">স্ত্রী-এর ডকুমেন্ট</option><option value="son">ছেলে-এর ডকুমেন্ট</option><option value="daughter">মেয়ে-এর ডকুমেন্ট</option><option value="brother">ভাই-এর ডকুমেন্ট</option><option value="sister">বোন-এর ডকুমেন্ট</option><option value="grandfather">দাদা/ঠাকুরদা-এর ডকুমেন্ট</option><option value="grandmother">দাদি/ঠাকুমা-এর ডকুমেন্ট</option><option value="father-in-law">শ্বশুর-এর ডকুমেন্ট</option><option value="mother-in-law">শাশুড়ি-এর ডকুমেন্ট</option><option value="late_father">মৃত বাবা-এর ডকুমেন্ট</option><option value="late_mother">মৃত মা-এর ডকুমেন্ট</option><option value="late_husband">মৃত স্বামী-এর ডকুমেন্ট</option><option value="late_wife">মৃত স্ত্রী-এর ডকুমেন্ট</option><option value="late_son">মৃত ছেলে-এর ডকুমেন্ট</option><option value="late_daughter">মৃত মেয়ে-এর ডকুমেন্ট</option><option value="late_brother">মৃত ভাই-এর ডকুমেন্ট</option><option value="late_sister">মৃত বোন-এর ডকুমেন্ট</option><option value="late_grandfather">মৃত দাদা/ঠাকুরদা-এর ডকুমেন্ট</option><option value="late_grandmother">মৃত দাদি/ঠাকুমা-এর ডকুমেন্ট</option>';
     const SP_VALID_OWNER_OPTS = SP_OWNER_OPTS.replace('<option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option>', '<option value="self">আবেদনকারীর (আমার) ডকুমেন্ট</option><option value="our">আমাদের ডকুমেন্ট (Our Documents)</option>');
     const SP_DOC_CHIPS = ['Aadhaar Card', 'Voter ID Card', 'PAN Card', 'Birth Certificate', 'School Certificate', 'PRTC', 'ROR', 'Ration Card', 'Bank Passbook', 'Khatian / Land Deed'];
+    const SP_QUICK_RELS = ['self', 'father', 'mother', 'husband', 'wife', 'son', 'daughter'];
     const SP_REL_BN = {
         self: 'নিজের', father: 'বাবার', mother: 'মায়ের', husband: 'স্বামীর', wife: 'স্ত্রীর',
         son: 'ছেলের', daughter: 'মেয়ের', brother: 'ভাইয়ের', sister: 'বোনের',
         grandfather: 'দাদার', grandmother: 'দাদির', 'father-in-law': 'শ্বশুরের', 'mother-in-law': 'শাশুড়ির'
     };
+    const SP_REL_EN = {
+        self: 'my own', father: "father's", mother: "mother's", husband: "husband's", wife: "wife's",
+        son: "son's", daughter: "daughter's", brother: "brother's", sister: "sister's",
+        grandfather: "grandfather's", grandmother: "grandmother's", 'father-in-law': "father-in-law's", 'mother-in-law': "mother-in-law's"
+    };
     const SP_BTN = 'border:none;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:800;color:#fff;';
     const _spEsc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const _spL = (en, bn) => bn;
+
     function spChipsHtml(fnName) {
         return '<div class="sp-chips">' + SP_DOC_CHIPS.map(d => '<button type="button" class="sp-chip" data-doc="' + d + '" onclick="' + fnName + '(this,this.dataset.doc)">' + d + '</button>').join('') + '</div>';
+    }
+    function spSelfOwnPillLabel(pRel, pLate) {
+        if (pRel === 'self') return _spL('My Own Docs', 'আমার নিজের কাগজে');
+        const bn = (pLate ? 'মৃত ' : '') + (SP_REL_BN[pRel] || pRel) + ' নিজের কাগজে';
+        const en = (pLate ? 'Late ' : '') + (SP_REL_EN[pRel] || pRel) + ' Own Docs';
+        return _spL(en, bn);
+    }
+    function spFatherIsLateHint() {
+        if (hasLatePrefix(val('fatherName'))) return true;
+        const first = document.querySelector('#spPersons .sp-person');
+        if (first && first.querySelector('.sp-rel').value === 'father' && first.querySelector('.sp-status').value === 'Yes') return true;
+        return false;
     }
     function spOwnerBnLabel(o, personRel, personLate, oName) {
         let base = '';
         if (!o || o === 'same') {
-            base = (personRel === 'self') ? 'নিজের' : ((personLate ? 'মৃত ' : '') + (SP_REL_BN[personRel] || personRel));
+            base = (personRel === 'self') ? 'আমার নিজের' : ((personLate ? 'মৃত ' : '') + (SP_REL_BN[personRel] || personRel) + ' নিজের');
         } else if (o === 'self') {
-            base = 'আমার';
+            base = 'আমার নিজের';
         } else if (o === 'our') {
             base = 'আমাদের';
         } else {
@@ -3466,6 +3520,166 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         }
         return oName ? (base + ' (' + oName + ')') : base;
     }
+    function spOwnerEnLabel(o, personRel, personLate, oName) {
+        let base = '';
+        if (!o || o === 'same') {
+            base = (personRel === 'self') ? 'my own' : ('my ' + (personLate ? 'late ' : '') + (SP_REL_EN[personRel] || personRel));
+        } else if (o === 'self') {
+            base = 'my own';
+        } else if (o === 'our') {
+            base = 'our';
+        } else {
+            const isLateO = o.indexOf('late_') === 0;
+            const rk = isLateO ? o.slice(5) : o;
+            base = 'my ' + (isLateO ? 'late ' : '') + (SP_REL_EN[rk] || rk);
+        }
+        return oName ? (base + ' (' + oName + ')') : base;
+    }
+
+    // === Structured Document Item Helpers (Name + Optional No. + Optional Date) ===
+    function spSplitDocList(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return [];
+        return s.split(/\s*&\s*|\s+and\s+|,(?!\s*(?:no\.?|number|reg\.?|dated?|dt\.?|plot|khatian|page|sl\.?|vol\.?|book|issued?|on|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4})\b)\s*/i)
+            .map(x => x.trim()).filter(Boolean);
+    }
+    function spFormatDocItem(it) {
+        const name = String((it && it.name) || '').trim();
+        if (!name) return '';
+        const no = String((it && it.no) || '').trim();
+        const date = String((it && it.date) || '').trim();
+        let out = name;
+        if (no) {
+            out += /^(?:no\.?|number|reg\.?|id|sl\.?|khatian|plot|card|bearing)/i.test(no) ? (' ' + no) : (' No. ' + no);
+        }
+        if (date) {
+            out += /^(?:dated|date|dt\.?)/i.test(date) ? (', ' + date) : (', dated ' + date);
+        }
+        return out;
+    }
+    function spFormatDocItems(items, sepLast) {
+        const arr = (items || []).map(spFormatDocItem).filter(Boolean);
+        if (!arr.length) return '';
+        if (arr.length === 1) return arr[0];
+        const lastJoin = sepLast || ' and ';
+        return arr.slice(0, -1).join(', ') + lastJoin + arr[arr.length - 1];
+    }
+    function spParseSingleDocItem(str) {
+        let s = String(str || '').trim();
+        if (!s) return { name: '', no: '', date: '' };
+        let date = '', no = '';
+        const dm = s.match(/(?:,\s*|\s+)(?:dated|date|dt\.?)\s*[:\-]?\s*([0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4})\s*$/i);
+        if (dm) {
+            date = dm[1].trim();
+            s = s.slice(0, dm.index).trim().replace(/,\s*$/, '').trim();
+        }
+        const nm = s.match(/(?:,\s*|\s+)(?:no\.?|number)\s*[:\-]?\s*([^,]+?)\s*$/i);
+        if (nm) {
+            no = nm[1].trim();
+            s = s.slice(0, nm.index).trim().replace(/,\s*$/, '').trim();
+        }
+        return { name: s, no: no, date: date };
+    }
+    function spParseDocsToItems(docStr, docsArr) {
+        if (Array.isArray(docsArr) && docsArr.length) {
+            return docsArr.map(d => ({
+                name: String((d && d.name) || '').trim(),
+                no: String((d && d.no) || '').trim(),
+                date: String((d && d.date) || '').trim()
+            })).filter(d => d.name || d.no || d.date);
+        }
+        return spSplitDocList(docStr).map(spParseSingleDocItem).filter(d => d.name || d.no || d.date);
+    }
+    function spFormatDocDateInput(inp) {
+        const raw = window._bnToEnDig ? window._bnToEnDig(inp.value) : inp.value;
+        const d = raw.replace(/\D/g, '').slice(0, 8);
+        let out = d.slice(0, 2);
+        if (d.length > 2) out += '/' + d.slice(2, 4);
+        if (d.length > 4) out += '/' + d.slice(4);
+        inp.value = out;
+        spDocItemInput(inp);
+    }
+    function addSpDocItem(container, item, isValid) {
+        if (!container) return null;
+        item = item || {};
+        const div = document.createElement('div');
+        div.className = 'sp-doc-item';
+        const namePh = isValid
+            ? _spL('Document Name (e.g. Voter ID Card)', 'ডকুমেন্টের নাম (যেমন: Voter ID Card)')
+            : _spL('Document Name (e.g. Birth Certificate) *', 'ডকুমেন্টের নাম (যেমন: Birth Certificate) *');
+        div.innerHTML =
+            '<input type="text" class="sp-doc-name" placeholder="' + _spEsc(namePh) + '" oninput="spDocItemInput(this)">' +
+            '<input type="text" class="sp-doc-no" placeholder="' + _spEsc(_spL('No. (Optional)', 'নম্বর (ঐচ্ছিক)')) + '" oninput="spDocItemInput(this)">' +
+            '<input type="text" class="sp-doc-date" inputmode="numeric" maxlength="10" placeholder="' + _spEsc(_spL('Date (DD/MM/YYYY)', 'তারিখ (ঐচ্ছিক)')) + '" oninput="spFormatDocDateInput(this)">' +
+            '<button type="button" class="sp-doc-del" onclick="removeSpDocItem(this)" title="' + _spEsc(_spL('Remove', 'মুছুন')) + '">✕</button>';
+        div.querySelector('.sp-doc-name').value = item.name || '';
+        div.querySelector('.sp-doc-no').value = item.no || '';
+        div.querySelector('.sp-doc-date').value = item.date || '';
+        container.appendChild(div);
+        return div;
+    }
+    function removeSpDocItem(btn) {
+        const item = btn.closest('.sp-doc-item');
+        const box = item ? item.parentElement : null;
+        if (!item || !box) return;
+        const row = item.closest('.sp-row');
+        const personEl = item.closest('.sp-person');
+        if (box.children.length > 1) {
+            item.remove();
+        } else {
+            item.querySelector('.sp-doc-name').value = '';
+            item.querySelector('.sp-doc-no').value = '';
+            item.querySelector('.sp-doc-date').value = '';
+        }
+        if (row) syncSpRowChips(row);
+        if (personEl) { syncSpValidChips(personEl); syncSpValidToggleText(personEl); }
+        spChanged();
+    }
+    function getSpDocItemsFrom(container) {
+        if (!container) return [];
+        return Array.from(container.querySelectorAll('.sp-doc-item')).map(it => ({
+            name: it.querySelector('.sp-doc-name').value.trim(),
+            no: it.querySelector('.sp-doc-no').value.trim(),
+            date: it.querySelector('.sp-doc-date').value.trim()
+        })).filter(d => d.name || d.no || d.date);
+    }
+    function spDocItemInput(inp) {
+        const row = inp.closest('.sp-row');
+        const personEl = inp.closest('.sp-person');
+        if (row) syncSpRowChips(row);
+        if (personEl) { syncSpValidChips(personEl); syncSpValidToggleText(personEl); }
+        spChanged();
+    }
+    function spToggleDocItemChip(container, docName, isValid) {
+        if (!container) return;
+        const low = docName.toLowerCase();
+        const items = Array.from(container.querySelectorAll('.sp-doc-item'));
+        const existing = items.find(it => it.querySelector('.sp-doc-name').value.trim().toLowerCase() === low);
+        if (existing) {
+            if (items.length > 1) {
+                existing.remove();
+            } else {
+                existing.querySelector('.sp-doc-name').value = '';
+                existing.querySelector('.sp-doc-no').value = '';
+                existing.querySelector('.sp-doc-date').value = '';
+            }
+            return;
+        }
+        const emptySlot = items.find(it => !it.querySelector('.sp-doc-name').value.trim() && !it.querySelector('.sp-doc-no').value.trim() && !it.querySelector('.sp-doc-date').value.trim());
+        if (emptySlot) {
+            emptySlot.querySelector('.sp-doc-name').value = docName;
+            const noInp = emptySlot.querySelector('.sp-doc-no');
+            if (noInp) noInp.focus();
+        } else {
+            const added = addSpDocItem(container, { name: docName, no: '', date: '' }, isValid);
+            if (added) {
+                const noInp = added.querySelector('.sp-doc-no');
+                if (noInp) noInp.focus();
+            }
+        }
+    }
+
+    // === Person Card Builder ===
     function addSpPerson(p) {
         const box = document.getElementById('spPersons');
         if (!box) return;
@@ -3478,35 +3692,57 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 '<b class="sp-title">👤 ব্যক্তি</b>' +
                 '<button type="button" class="sp-del" onclick="removeSpPerson(this)" style="' + SP_BTN + 'background:#c0392b;padding:6px 11px;">✕ বাদ দিন</button>' +
             '</div>' +
-            '<div class="grid-2 form-group">' +
-                '<div><label>কার নাম ভুল? <span style="color:red;">*</span></label><select class="sp-rel" onchange="spRelChanged(this)">' + SP_REL_OPTS + '</select></div>' +
-                '<div class="sp-status-wrap"><label>জীবিত / মৃত</label><select class="sp-status" onchange="spStatusChanged(this)"><option value="No">জীবিত (Alive)</option><option value="Yes">মৃত (Late)</option></select></div>' +
+            '<div class="form-group" style="margin-bottom:10px;">' +
+                '<span class="sp-step-lbl">১. কার নাম ভুল হয়েছে? <span style="color:red;">*</span></span>' +
+                '<div class="sp-quick-row sp-rel-pills">' +
+                    '<button type="button" class="sp-pill" data-rel="self" onclick="spPickRel(this,\'self\')">👤 নিজের</button>' +
+                    '<button type="button" class="sp-pill" data-rel="father" onclick="spPickRel(this,\'father\')">👨 বাবা</button>' +
+                    '<button type="button" class="sp-pill" data-rel="mother" onclick="spPickRel(this,\'mother\')">👩 মা</button>' +
+                    '<button type="button" class="sp-pill" data-rel="husband" onclick="spPickRel(this,\'husband\')">💑 স্বামী</button>' +
+                    '<button type="button" class="sp-pill" data-rel="wife" onclick="spPickRel(this,\'wife\')">💑 স্ত্রী</button>' +
+                    '<button type="button" class="sp-pill" data-rel="son" onclick="spPickRel(this,\'son\')">👦 ছেলে</button>' +
+                    '<button type="button" class="sp-pill" data-rel="daughter" onclick="spPickRel(this,\'daughter\')">👧 মেয়ে</button>' +
+                    '<button type="button" class="sp-pill" data-rel="__other__" onclick="spToggleOtherRel(this)">অন্যান্য ▾</button>' +
+                '</div>' +
+                '<select class="sp-rel" style="display:none;" onchange="spRelChanged(this)">' + SP_REL_OPTS + '</select>' +
+                '<select class="sp-status" style="display:none;" onchange="spStatusChanged(this)"><option value="No">জীবিত (Alive)</option><option value="Yes">মৃত (Late)</option></select>' +
             '</div>' +
-            '<div class="form-group sp-correct-wrap"><label>সঠিক নাম (Correct Name) <span style="color:red;">*</span></label><input type="text" class="sp-correct" placeholder="যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম" oninput="spChanged(this)"></div>' +
+            '<div class="form-group sp-correct-wrap">' +
+                '<label>সঠিক নাম (Correct Name) <span style="color:red;">*</span></label>' +
+                '<div class="sp-correct-row">' +
+                    '<input type="text" class="sp-correct" placeholder="যাঁর নাম ভুল হয়েছে তাঁর সঠিক নাম" oninput="spChanged(this)">' +
+                    '<label class="sp-late-chk-lbl sp-status-wrap"><input type="checkbox" class="sp-late-chk" onchange="spLateChkChanged(this)"> 🕊️ মৃত (Late)</label>' +
+                '</div>' +
+            '</div>' +
             '<div class="form-group sp-valid-docs-wrap">' +
                 '<button type="button" class="sp-vd-toggle" onclick="toggleSpValidDocs(this)">' +
-                    '<span class="sp-vd-toggle-txt">➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)</span>' +
+                    '<span class="sp-vd-toggle-txt">➕ সঠিক প্রমাণপত্র / নম্বর ও তারিখ যোগ করুন (ঐচ্ছিক)</span>' +
                     '<span class="sp-vd-caret">▾</span>' +
                 '</button>' +
                 '<div class="sp-vd-body collapsed">' +
                     '<div class="sp-quick-row sp-vd-pills">' +
                         '<span class="sp-quick-lbl">সঠিক নাম কার কাগজে?</span>' +
-                        '<button type="button" class="sp-pill" data-ow="same" onclick="spPickValidOwner(this,\'same\')">তাঁর নিজের</button>' +
+                        '<button type="button" class="sp-pill" data-ow="same" onclick="spPickValidOwner(this,\'same\')">আমার নিজের কাগজে</button>' +
                         '<button type="button" class="sp-pill" data-ow="self" onclick="spPickValidOwner(this,\'self\')">আমার কাগজে</button>' +
                         '<button type="button" class="sp-pill" data-ow="father" onclick="spPickValidOwner(this,\'father\')">বাবার কাগজে</button>' +
                         '<button type="button" class="sp-pill" data-ow="our" onclick="spPickValidOwner(this,\'our\')">আমাদের কাগজে</button>' +
-                        '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherValidOwner(this)">অন্যের ▾</button>' +
+                        '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherValidOwner(this)">অন্য কারও ▾</button>' +
                     '</div>' +
                     '<select class="sp-valid-owner" style="display:none;" onchange="spValidOwnerChanged(this)">' + SP_VALID_OWNER_OPTS + '</select>' +
                     '<input type="text" class="sp-valid-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক)" style="display:none;" oninput="spChanged(this)">' +
-                    '<input type="text" class="sp-valid-docs" placeholder="যেমন: Voter ID Card No: AFV0000051, PAN Card &amp; Aadhaar Card (ঐচ্ছিক)" oninput="spValidDocsInput(this)">' +
+                    '<div class="sp-vd-items"></div>' +
                     spChipsHtml('spPickValidDocChip') +
+                    '<button type="button" class="sp-add-doc-btn" onclick="addSpDocItem(this.closest(\'.sp-vd-body\').querySelector(\'.sp-vd-items\'), null, true); spChanged();">➕ আরেকটি সঠিক প্রমাণপত্র</button>' +
                 '</div>' +
             '</div>' +
-            '<label>ভুল নাম ও ডকুমেন্ট <span style="color:red;">*</span> <small style="font-weight:normal;">(একাধিক কাগজ বেছে নিতে চিপস-এ পরপর ক্লিক করুন — বাদ দিতে আবার ক্লিক করুন)</small></label>' +
+            '<div class="sp-same-doc-wrap" style="display:none;">' +
+                '<label class="sp-same-doc-lbl"><input type="checkbox" class="sp-same-doc-chk" onchange="spSameDocToggle(this)"> 📋 ১ম ব্যক্তির একই কাগজেই ভুল (শুধু ভুল নাম লিখলেই হবে)</label>' +
+                '<div class="sp-same-doc-note" style="display:none;"></div>' +
+            '</div>' +
+            '<span class="sp-step-lbl">২. ভুল নাম ও কোন কাগজে ভুল আছে <span style="color:red;">*</span> <small style="font-weight:normal;">(নম্বর ও তারিখ থাকলে পাশের ঘরে দিন)</small></span>' +
             '<div class="sp-rows"></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                '<button type="button" onclick="addSpRow(this.closest(\'.sp-person\')); spChanged();" style="' + SP_BTN + 'background:#34495e;">➕ আরেকটি ভুল নাম / ডকুমেন্ট</button>' +
+                '<button type="button" onclick="addSpRowFromPrev(this.closest(\'.sp-person\'))" style="' + SP_BTN + 'background:#34495e;">➕ আরেকটি ভুল নাম / ডকুমেন্ট</button>' +
                 '<button type="button" onclick="addSpRowSameWrong(this.closest(\'.sp-person\'))" style="' + SP_BTN + 'background:#1d4ed8;" title="একই ভুল নাম অন্য কারও কাগজে থাকলে ক্লিক করুন">➕ একই ভুল নাম (অন্যের কাগজে)</button>' +
                 '<button type="button" class="sp-copy-doc" onclick="copySpDocsFromFirst(this.closest(\'.sp-person\'))" style="' + SP_BTN + 'background:#1b8a5a;display:none;" title="১ম ব্যক্তির ডকুমেন্টের তথ্য এখানে কপি করুন">📋 ১ম ব্যক্তির ডকুমেন্ট কপি</button>' +
             '</div>';
@@ -3514,6 +3750,9 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         el.querySelector('.sp-rel').value = p.rel || 'self';
         el.querySelector('.sp-status').value = p.status || 'No';
         el.querySelector('.sp-correct').value = p.correct || '';
+        const sameChk = el.querySelector('.sp-same-doc-chk');
+        if (sameChk) sameChk.checked = !!p.sameDocAsFirst;
+
         const vdSel = el.querySelector('.sp-valid-owner');
         if (vdSel) {
             vdSel.value = p.validOwner || 'same';
@@ -3521,21 +3760,23 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             if (vdName) vdName.value = p.validOwnerName || '';
             spValidOwnerChanged(vdSel, true);
         }
-        const vdInp = el.querySelector('.sp-valid-docs');
-        if (vdInp) {
-            vdInp.value = p.validDocs || '';
-            syncSpValidChips(el);
-        }
-        if (p.validDocs && p.validDocs.trim()) {
+        const vdBox = el.querySelector('.sp-vd-items');
+        const vItems = spParseDocsToItems(p.validDocs, p.validDocItems);
+        (vItems.length ? vItems : [{}]).forEach(vi => addSpDocItem(vdBox, vi, true));
+        syncSpValidChips(el);
+        if (vItems.length) {
             const body = el.querySelector('.sp-vd-body');
             if (body) body.classList.remove('collapsed');
         }
-        (p.rows && p.rows.length ? p.rows : [{}]).forEach(r => addSpRow(el, r.wrong, r.doc, r.owner, r.ownerName));
+
+        (p.rows && p.rows.length ? p.rows : [{}]).forEach(r => addSpRow(el, r.wrong, r.doc, r.owner, r.ownerName, r.docs));
         spRelChanged(el.querySelector('.sp-rel'), true);
         syncSpPersonUI(el);
         renumberSp();
+        syncSpSameDocPersons();
     }
-    function addSpRow(person, wrong, doc, owner, ownerName) {
+
+    function addSpRow(person, wrong, doc, owner, ownerName, docsArr) {
         const box = person.querySelector('.sp-rows');
         const row = document.createElement('div');
         row.className = 'sp-row';
@@ -3544,25 +3785,97 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 '<input type="text" class="sp-wrong" placeholder="ভুল নাম (কাগজে যেভাবে লেখা আছে) *" style="flex:1;" oninput="spChanged()">' +
                 '<button type="button" onclick="removeSpRow(this)" title="মুছুন" style="' + SP_BTN + 'background:#c0392b;padding:7px 10px;flex:none;">✕</button>' +
             '</div>' +
-            '<div class="sp-quick-row sp-row-pills">' +
-                '<span class="sp-quick-lbl">ভুল কার কাগজে?</span>' +
-                '<button type="button" class="sp-pill" data-ow="same" onclick="spPickRowOwner(this,\'same\')">তাঁর নিজের</button>' +
-                '<button type="button" class="sp-pill" data-ow="self" onclick="spPickRowOwner(this,\'self\')">আমার কাগজে</button>' +
-                '<button type="button" class="sp-pill" data-ow="father" onclick="spPickRowOwner(this,\'father\')">বাবার কাগজে</button>' +
-                '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherRowOwner(this)">অন্যের ▾</button>' +
-            '</div>' +
-            '<select class="sp-owner" style="display:none;" onchange="spOwnerChanged(this)">' + SP_OWNER_OPTS + '</select>' +
-            '<input type="text" class="sp-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)" style="display:none;" oninput="spChanged(this)">' +
-            '<input type="text" class="sp-doc" placeholder="নিচ থেকে ১ বা একাধিক ডকুমেন্টে ক্লিক করুন (বা লিখুন) *" oninput="spRowDocInput(this)">' +
-            spChipsHtml('spPickDocChip');
+            '<div class="sp-row-doc-editor">' +
+                '<div class="sp-quick-row sp-row-pills">' +
+                    '<span class="sp-quick-lbl">ভুল কার কাগজে?</span>' +
+                    '<button type="button" class="sp-pill" data-ow="same" onclick="spPickRowOwner(this,\'same\')">আমার নিজের কাগজে</button>' +
+                    '<button type="button" class="sp-pill" data-ow="self" onclick="spPickRowOwner(this,\'self\')">আমার কাগজে</button>' +
+                    '<button type="button" class="sp-pill" data-ow="father" onclick="spPickRowOwner(this,\'father\')">বাবার কাগজে</button>' +
+                    '<button type="button" class="sp-pill" data-ow="son" onclick="spPickRowOwner(this,\'son\')">ছেলের কাগজে</button>' +
+                    '<button type="button" class="sp-pill" data-ow="daughter" onclick="spPickRowOwner(this,\'daughter\')">মেয়ের কাগজে</button>' +
+                    '<button type="button" class="sp-pill" data-ow="__other__" onclick="spToggleOtherRowOwner(this)">অন্য কারও ▾</button>' +
+                '</div>' +
+                '<select class="sp-owner" style="display:none;" onchange="spOwnerChanged(this)">' + SP_OWNER_OPTS + '</select>' +
+                '<input type="text" class="sp-owner-name" placeholder="যাঁর ডকুমেন্ট তাঁর নাম (ঐচ্ছিক, যেমন: Achhma Begam)" style="display:none;" oninput="spChanged(this)">' +
+                '<div class="sp-doc-items"></div>' +
+                spChipsHtml('spPickDocChip') +
+                '<button type="button" class="sp-add-doc-btn" onclick="addSpDocItem(this.closest(\'.sp-row\').querySelector(\'.sp-doc-items\'), null, false); spChanged();">➕ আরেকটি ডকুমেন্ট (নম্বর/তারিখসহ)</button>' +
+            '</div>';
         row.querySelector('.sp-wrong').value = wrong || '';
-        row.querySelector('.sp-doc').value = doc || '';
         row.querySelector('.sp-owner').value = owner || 'same';
         row.querySelector('.sp-owner-name').value = ownerName || '';
+        const dBox = row.querySelector('.sp-doc-items');
+        const parsedDocs = spParseDocsToItems(doc, docsArr);
+        (parsedDocs.length ? parsedDocs : [{}]).forEach(di => addSpDocItem(dBox, di, false));
         box.appendChild(row);
         spOwnerChanged(row.querySelector('.sp-owner'), true);
         syncSpRowChips(row);
     }
+
+    function addSpRowFromPrev(person) {
+        if (!person) return;
+        const rows = person.querySelectorAll('.sp-row');
+        const lastRow = rows.length ? rows[rows.length - 1] : null;
+        const prevOwner = lastRow ? lastRow.querySelector('.sp-owner').value : 'same';
+        const prevOwnerName = lastRow ? lastRow.querySelector('.sp-owner-name').value.trim() : '';
+        addSpRow(person, '', '', prevOwner, prevOwnerName, []);
+        const newRows = person.querySelectorAll('.sp-row');
+        const nr = newRows[newRows.length - 1];
+        if (nr) {
+            const wInp = nr.querySelector('.sp-wrong');
+            if (wInp) wInp.focus();
+        }
+        spChanged();
+    }
+
+    function spPickRel(btn, relVal) {
+        const personEl = btn.closest('.sp-person');
+        const sel = personEl ? personEl.querySelector('.sp-rel') : null;
+        if (!sel) return;
+        personEl.dataset.otherRelOpen = '0';
+        sel.value = relVal;
+        spRelChanged(sel);
+    }
+    function spToggleOtherRel(btn) {
+        const personEl = btn.closest('.sp-person');
+        const sel = personEl ? personEl.querySelector('.sp-rel') : null;
+        if (!sel) return;
+        personEl.dataset.otherRelOpen = (personEl.dataset.otherRelOpen === '1') ? '0' : '1';
+        syncSpRelPills(personEl);
+        if (sel.style.display !== 'none') sel.focus();
+    }
+    function syncSpRelPills(personEl) {
+        if (!personEl) return;
+        const sel = personEl.querySelector('.sp-rel');
+        if (!sel) return;
+        const v = sel.value || 'self';
+        const isQuick = SP_QUICK_RELS.includes(v);
+        const forceOpen = personEl.dataset.otherRelOpen === '1';
+        const relLabels = {
+            self: _spL('👤 Self', '👤 নিজের'),
+            father: _spL('👨 Father', '👨 বাবা'),
+            mother: _spL('👩 Mother', '👩 মা'),
+            husband: _spL('💑 Husband', '💑 স্বামী'),
+            wife: _spL('💑 Wife', '💑 স্ত্রী'),
+            son: _spL('👦 Son', '👦 ছেলে'),
+            daughter: _spL('👧 Daughter', '👧 মেয়ে'),
+            __other__: _spL('Other ▾', 'অন্যান্য ▾')
+        };
+        personEl.querySelectorAll('.sp-rel-pills .sp-pill').forEach(b => {
+            const rv = b.dataset.rel;
+            if (relLabels[rv]) b.textContent = relLabels[rv];
+            b.classList.toggle('active', rv === '__other__' ? (!isQuick || forceOpen) : (rv === v && !forceOpen));
+        });
+        sel.style.display = (!isQuick || forceOpen) ? '' : 'none';
+    }
+    function spLateChkChanged(chk) {
+        const personEl = chk.closest('.sp-person');
+        const sel = personEl ? personEl.querySelector('.sp-status') : null;
+        if (!sel) return;
+        sel.value = chk.checked ? 'Yes' : 'No';
+        spStatusChanged(sel);
+    }
+
     function toggleSpValidDocs(btn) {
         const wrap = btn.closest('.sp-valid-docs-wrap');
         const body = wrap ? wrap.querySelector('.sp-vd-body') : null;
@@ -3582,22 +3895,26 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const late = rel !== 'self' && personEl.querySelector('.sp-status').value === 'Yes';
         const vOw = personEl.querySelector('.sp-valid-owner').value || 'same';
         const vOwName = (personEl.querySelector('.sp-valid-owner-name') ? personEl.querySelector('.sp-valid-owner-name').value.trim() : '');
-        const vDocs = (personEl.querySelector('.sp-valid-docs') ? personEl.querySelector('.sp-valid-docs').value.trim() : '');
+        const vDocs = spFormatDocItems(getSpDocItemsFrom(personEl.querySelector('.sp-vd-items')));
         const hasCustom = (vOw !== 'same') || !!vDocs;
         btn.classList.toggle('has-val', hasCustom);
         if (caret) caret.textContent = isOpen ? '▴' : '▾';
         if (hasCustom) {
-            const owTxt = spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে';
-            const shortDocs = vDocs ? (' · ' + (vDocs.length > 34 ? vDocs.slice(0, 34) + '…' : vDocs)) : '';
+            const owTxt = _spL(spOwnerEnLabel(vOw, rel, late, vOwName) + ' docs', spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে');
+            const shortDocs = vDocs ? (' · ' + (vDocs.length > 36 ? vDocs.slice(0, 36) + '…' : vDocs)) : '';
             txt.textContent = '✅ ' + _spL('Valid Docs: ', 'সঠিক কাগজ: ') + owTxt + shortDocs;
         } else {
             txt.textContent = isOpen
-                ? _spL('▾ Valid Identity Documents (Optional — Hide)', '▾ সঠিক প্রমাণপত্র / নম্বর (লুকাতে ক্লিক করুন)')
-                : _spL('➕ Add Valid Identity Documents / Card No. (Optional)', '➕ সঠিক প্রমাণপত্র / নম্বর যোগ করুন (ঐচ্ছিক)');
+                ? _spL('▾ Valid Identity Documents (Optional — Hide)', '▾ সঠিক প্রমাণপত্র / নম্বর ও তারিখ (লুকাতে ক্লিক করুন)')
+                : _spL('➕ Add Valid Identity Documents / No. & Date (Optional)', '➕ সঠিক প্রমাণপত্র / নম্বর ও তারিখ যোগ করুন (ঐচ্ছিক)');
         }
     }
     function syncSpPersonUI(personEl) {
         if (!personEl) return;
+        syncSpRelPills(personEl);
+        const stSel = personEl.querySelector('.sp-status');
+        const lChk = personEl.querySelector('.sp-late-chk');
+        if (stSel && lChk) lChk.checked = (stSel.value === 'Yes');
         syncSpValidOwnerPills(personEl);
         personEl.querySelectorAll('.sp-row').forEach(r => syncSpRowOwnerPills(r));
         syncSpValidToggleText(personEl);
@@ -3606,50 +3923,89 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!row) return;
         const personEl = row.closest('.sp-person');
         const pRel = personEl ? personEl.querySelector('.sp-rel').value : 'self';
+        const pLate = pRel !== 'self' && personEl && personEl.querySelector('.sp-status').value === 'Yes';
         const sel = row.querySelector('.sp-owner');
         if (!sel) return;
         const v = sel.value || 'same';
         const forceOpen = row.dataset.otherOpen === '1';
+
+        const ownOpt = sel.querySelector('option[value="same"]');
+        if (ownOpt) ownOpt.textContent = spSelfOwnPillLabel(pRel, pLate);
+
         const pSame = row.querySelector('.sp-row-pills .sp-pill[data-ow="same"]');
         const pSelf = row.querySelector('.sp-row-pills .sp-pill[data-ow="self"]');
         const pFather = row.querySelector('.sp-row-pills .sp-pill[data-ow="father"]');
+        const pSon = row.querySelector('.sp-row-pills .sp-pill[data-ow="son"]');
+        const pDaughter = row.querySelector('.sp-row-pills .sp-pill[data-ow="daughter"]');
         const pOther = row.querySelector('.sp-row-pills .sp-pill[data-ow="__other__"]');
-        if (pSame) pSame.textContent = pRel === 'self' ? _spL('My Own', 'আমার নিজের') : _spL('Their Own', 'তাঁর নিজের');
-        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার কাগজে'); pSelf.style.display = (pRel === 'self') ? 'none' : ''; }
-        if (pFather) { pFather.textContent = _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = (pRel === 'father') ? 'none' : ''; }
+
+        const showSelf = (pRel !== 'self');
+        const showSonDau = (pRel === 'self' || pRel === 'wife' || pRel === 'husband');
+        const showFather = (!showSonDau && pRel !== 'father' && pRel !== 'mother');
+        const fLate = spFatherIsLateHint();
+
+        if (pSame) pSame.textContent = spSelfOwnPillLabel(pRel, pLate);
+        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার (আবেদনকারীর) কাগজে'); pSelf.style.display = showSelf ? '' : 'none'; }
+        if (pFather) { pFather.textContent = fLate ? _spL("Late Father's Docs", 'মৃত বাবার কাগজে') : _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = showFather ? '' : 'none'; }
+        if (pSon) { pSon.textContent = _spL("Son's Docs", 'ছেলের কাগজে'); pSon.style.display = showSonDau ? '' : 'none'; }
+        if (pDaughter) { pDaughter.textContent = _spL("Daughter's Docs", 'মেয়ের কাগজে'); pDaughter.style.display = showSonDau ? '' : 'none'; }
+        if (pOther) pOther.textContent = _spL('Other ▾', 'অন্য কারও ▾');
+
         const quickSet = new Set(['same']);
-        if (pRel !== 'self') quickSet.add('self');
-        if (pRel !== 'father') quickSet.add('father');
+        if (showSelf) quickSet.add('self');
+        if (showFather) { quickSet.add('father'); quickSet.add('late_father'); }
+        if (showSonDau) { quickSet.add('son'); quickSet.add('daughter'); }
         const isQuick = quickSet.has(v);
+
         row.querySelectorAll('.sp-row-pills .sp-pill').forEach(b => {
             const ow = b.dataset.ow;
-            b.classList.toggle('active', ow === '__other__' ? (!isQuick || forceOpen) : (ow === v && !forceOpen));
+            let active = false;
+            if (ow === '__other__') active = !isQuick || forceOpen;
+            else if (ow === 'father') active = !forceOpen && (v === 'father' || v === 'late_father');
+            else active = !forceOpen && (ow === v);
+            b.classList.toggle('active', active);
         });
         sel.style.display = (!isQuick || forceOpen) ? '' : 'none';
     }
     function syncSpValidOwnerPills(personEl) {
         if (!personEl) return;
         const pRel = personEl.querySelector('.sp-rel').value;
+        const pLate = pRel !== 'self' && personEl.querySelector('.sp-status').value === 'Yes';
         const wrap = personEl.querySelector('.sp-valid-docs-wrap');
         const sel = wrap ? wrap.querySelector('.sp-valid-owner') : null;
         if (!sel) return;
         const v = sel.value || 'same';
         const forceOpen = wrap.dataset.otherOpen === '1';
+
+        const ownOpt = sel.querySelector('option[value="same"]');
+        if (ownOpt) ownOpt.textContent = spSelfOwnPillLabel(pRel, pLate);
+
         const pSame = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="same"]');
         const pSelf = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="self"]');
         const pFather = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="father"]');
         const pOur = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="our"]');
-        if (pSame) pSame.textContent = pRel === 'self' ? _spL('My Own', 'আমার নিজের') : _spL('Their Own', 'তাঁর নিজের');
-        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার কাগজে'); pSelf.style.display = (pRel === 'self') ? 'none' : ''; }
-        if (pFather) { pFather.textContent = _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = (pRel === 'father') ? 'none' : ''; }
+        const pOther = wrap.querySelector('.sp-vd-pills .sp-pill[data-ow="__other__"]');
+        const showSelf = (pRel !== 'self');
+        const showFather = (pRel !== 'father' && pRel !== 'self' && pRel !== 'mother');
+        const fLate = spFatherIsLateHint();
+
+        if (pSame) pSame.textContent = spSelfOwnPillLabel(pRel, pLate);
+        if (pSelf) { pSelf.textContent = _spL('My Docs', 'আমার কাগজে'); pSelf.style.display = showSelf ? '' : 'none'; }
+        if (pFather) { pFather.textContent = fLate ? _spL("Late Father's Docs", 'মৃত বাবার কাগজে') : _spL("Father's Docs", 'বাবার কাগজে'); pFather.style.display = showFather ? '' : 'none'; }
         if (pOur) pOur.textContent = _spL('Our Docs', 'আমাদের কাগজে');
+        if (pOther) pOther.textContent = _spL('Other ▾', 'অন্য কারও ▾');
+
         const quickSet = new Set(['same', 'our']);
-        if (pRel !== 'self') quickSet.add('self');
-        if (pRel !== 'father') quickSet.add('father');
+        if (showSelf) quickSet.add('self');
+        if (showFather) { quickSet.add('father'); quickSet.add('late_father'); }
         const isQuick = quickSet.has(v);
         wrap.querySelectorAll('.sp-vd-pills .sp-pill').forEach(b => {
             const ow = b.dataset.ow;
-            b.classList.toggle('active', ow === '__other__' ? (!isQuick || forceOpen) : (ow === v && !forceOpen));
+            let active = false;
+            if (ow === '__other__') active = !isQuick || forceOpen;
+            else if (ow === 'father') active = !forceOpen && (v === 'father' || v === 'late_father');
+            else active = !forceOpen && (ow === v);
+            b.classList.toggle('active', active);
         });
         sel.style.display = (!isQuick || forceOpen) ? '' : 'none';
     }
@@ -3658,7 +4014,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const sel = row ? row.querySelector('.sp-owner') : null;
         if (!sel) return;
         row.dataset.otherOpen = '0';
-        sel.value = ow;
+        sel.value = (ow === 'father' && spFatherIsLateHint()) ? 'late_father' : ow;
         spOwnerChanged(sel);
     }
     function spToggleOtherRowOwner(btn) {
@@ -3674,7 +4030,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const sel = wrap ? wrap.querySelector('.sp-valid-owner') : null;
         if (!sel) return;
         wrap.dataset.otherOpen = '0';
-        sel.value = ow;
+        sel.value = (ow === 'father' && spFatherIsLateHint()) ? 'late_father' : ow;
         spValidOwnerChanged(sel);
     }
     function spToggleOtherValidOwner(btn) {
@@ -3685,76 +4041,27 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         syncSpValidOwnerPills(btn.closest('.sp-person'));
         if (sel.style.display !== 'none') sel.focus();
     }
-    function spSplitDocList(raw) {
-        const s = String(raw || '').trim();
-        if (!s) return [];
-        return s.split(/\s*&\s*|\s+and\s+|,(?!\s*(?:no\.?|reg\.?|dated?|dt\.?|plot|khatian|page|sl\.?)\b)\s*/i).map(x => x.trim()).filter(Boolean);
-    }
-    function spJoinDocList(parts) {
-        if (!parts.length) return '';
-        if (parts.length === 1) return parts[0];
-        if (parts.length === 2) return parts[0] + ' & ' + parts[1];
-        return parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1];
-    }
-    function spToggleDocValue(inp, docName) {
-        const parts = spSplitDocList(inp.value);
-        const low = docName.toLowerCase();
-        const exactIdx = parts.findIndex(p => p.toLowerCase() === low);
-        if (exactIdx !== -1) {
-            parts.splice(exactIdx, 1);
-        } else if (!parts.some(p => p.toLowerCase().indexOf(low) !== -1)) {
-            parts.push(docName);
-        }
-        inp.value = spJoinDocList(parts);
-    }
     function spPickDocChip(btn, docName) {
         const row = btn.closest('.sp-row');
-        const inp = row ? row.querySelector('.sp-doc') : null;
-        if (!inp) return;
-        spToggleDocValue(inp, docName);
+        const box = row ? row.querySelector('.sp-doc-items') : null;
+        if (!box) return;
+        spToggleDocItemChip(box, docName, false);
         syncSpRowChips(row);
-        inp.focus();
-        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
-        spChanged();
-    }
-    function spRowDocInput(inp) {
-        syncSpRowChips(inp.closest('.sp-row'));
         spChanged();
     }
     function syncSpRowChips(row) {
         if (!row) return;
-        const cur = (row.querySelector('.sp-doc') ? row.querySelector('.sp-doc').value.trim().toLowerCase() : '');
+        const names = getSpDocItemsFrom(row.querySelector('.sp-doc-items')).map(d => d.name.toLowerCase());
         row.querySelectorAll('.sp-chip').forEach(c => {
             const d = (c.dataset.doc || '').toLowerCase();
-            c.classList.toggle('active', cur !== '' && cur.indexOf(d) !== -1);
+            c.classList.toggle('active', names.some(n => n === d || n.indexOf(d) !== -1));
         });
     }
     function spPickValidDocChip(btn, docName) {
         const personEl = btn.closest('.sp-person');
-        const inp = personEl ? personEl.querySelector('.sp-valid-docs') : null;
-        if (!inp) return;
-        spToggleDocValue(inp, docName);
-        syncSpValidChips(personEl);
-        syncSpValidToggleText(personEl);
-        inp.focus();
-        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
-        spChanged();
-    }
-    function addSpRowSameWrong(person) {
-        if (!person) return;
-        const rows = person.querySelectorAll('.sp-row');
-        const lastWrong = rows.length ? rows[rows.length - 1].querySelector('.sp-wrong').value.trim() : '';
-        addSpRow(person, lastWrong, '', 'same', '');
-        const newRows = person.querySelectorAll('.sp-row');
-        const nr = newRows[newRows.length - 1];
-        if (nr) {
-            const docInp = nr.querySelector('.sp-doc');
-            if (docInp) docInp.focus();
-        }
-        spChanged();
-    }
-    function spValidDocsInput(inp) {
-        const personEl = inp.closest('.sp-person');
+        const box = personEl ? personEl.querySelector('.sp-vd-items') : null;
+        if (!box) return;
+        spToggleDocItemChip(box, docName, true);
         syncSpValidChips(personEl);
         syncSpValidToggleText(personEl);
         spChanged();
@@ -3763,11 +4070,28 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!personEl) return;
         const wrap = personEl.querySelector('.sp-valid-docs-wrap');
         if (!wrap) return;
-        const cur = (wrap.querySelector('.sp-valid-docs') ? wrap.querySelector('.sp-valid-docs').value.toLowerCase() : '');
+        const names = getSpDocItemsFrom(wrap.querySelector('.sp-vd-items')).map(d => d.name.toLowerCase());
         wrap.querySelectorAll('.sp-chip').forEach(c => {
             const d = (c.dataset.doc || '').toLowerCase();
-            c.classList.toggle('active', cur !== '' && cur.indexOf(d) !== -1);
+            c.classList.toggle('active', names.some(n => n === d || n.indexOf(d) !== -1));
         });
+    }
+    function addSpRowSameWrong(person) {
+        if (!person) return;
+        const pRel = person.querySelector('.sp-rel').value;
+        const rows = person.querySelectorAll('.sp-row');
+        const lastRow = rows.length ? rows[rows.length - 1] : null;
+        const lastWrong = lastRow ? lastRow.querySelector('.sp-wrong').value.trim() : '';
+        const prevOw = lastRow ? lastRow.querySelector('.sp-owner').value : 'same';
+        const nextOw = (prevOw === 'same' && pRel !== 'self') ? 'self' : 'same';
+        addSpRow(person, lastWrong, '', nextOw, '', []);
+        const newRows = person.querySelectorAll('.sp-row');
+        const nr = newRows[newRows.length - 1];
+        if (nr) {
+            const docInp = nr.querySelector('.sp-doc-name');
+            if (docInp) docInp.focus();
+        }
+        spChanged();
     }
     function spEnsureFemaleMarriedIfHusband(relKey) {
         const base = String(relKey || '').replace(/^late_/, '');
@@ -3821,27 +4145,90 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         syncSpValidToggleText(personEl);
         if (!silent) spChanged();
     }
-    function copySpDocsFromFirst(targetPerson) {
+
+    function getFirstSpResolvedRows() {
         const first = document.querySelector('#spPersons .sp-person');
-        if (!first || first === targetPerson) return;
+        if (!first) return [];
         const firstRel = first.querySelector('.sp-rel').value;
         const firstStatus = first.querySelector('.sp-status').value;
-        const existingWrong = (targetPerson.querySelector('.sp-wrong') || {}).value || '';
-        const firstRows = Array.from(first.querySelectorAll('.sp-row')).map(r => {
+        return Array.from(first.querySelectorAll('.sp-row')).map(r => {
             let ow = r.querySelector('.sp-owner').value;
             if (ow === 'same') ow = (firstRel === 'self') ? 'self' : ((firstStatus === 'Yes' ? 'late_' : '') + firstRel);
+            const docs = getSpDocItemsFrom(r.querySelector('.sp-doc-items'));
             return {
                 owner: ow,
                 ownerName: r.querySelector('.sp-owner-name').value.trim(),
-                doc: r.querySelector('.sp-doc').value.trim()
+                docs: docs,
+                doc: spFormatDocItems(docs)
             };
         });
+    }
+    function spSameDocToggle(chk) {
+        syncSpSameDocPersons();
+        spChanged();
+    }
+    function syncSpSameDocPersons() {
+        const cards = Array.from(document.querySelectorAll('#spPersons .sp-person'));
+        if (cards.length < 2) return;
+        const first = cards[0];
+        const firstRel = first.querySelector('.sp-rel').value;
+        const firstLate = firstRel !== 'self' && first.querySelector('.sp-status').value === 'Yes';
+        const firstRows = getFirstSpResolvedRows();
+        const firstSummary = firstRows.map(fr => {
+            const owTxt = _spL(spOwnerEnLabel(fr.owner, firstRel, firstLate, fr.ownerName) + ' docs', spOwnerBnLabel(fr.owner, firstRel, firstLate, fr.ownerName) + ' কাগজে');
+            return owTxt + (fr.doc ? (': ' + fr.doc) : '');
+        }).join(' · ');
+
+        cards.slice(1).forEach(card => {
+            const chk = card.querySelector('.sp-same-doc-chk');
+            const note = card.querySelector('.sp-same-doc-note');
+            const linked = !!(chk && chk.checked);
+            const rows = Array.from(card.querySelectorAll('.sp-row'));
+            if (linked && firstRows.length) {
+                const fr = firstRows[0];
+                rows.forEach(r => {
+                    const owSel = r.querySelector('.sp-owner');
+                    const owName = r.querySelector('.sp-owner-name');
+                    const dBox = r.querySelector('.sp-doc-items');
+                    if (owSel) owSel.value = fr.owner || 'same';
+                    if (owName) owName.value = fr.ownerName || '';
+                    if (dBox) {
+                        dBox.innerHTML = '';
+                        (fr.docs.length ? fr.docs : [{}]).forEach(di => addSpDocItem(dBox, di, false));
+                    }
+                    spOwnerChanged(owSel, true);
+                    syncSpRowChips(r);
+                    const ed = r.querySelector('.sp-row-doc-editor');
+                    if (ed) ed.classList.add('is-linked');
+                });
+                if (note) {
+                    note.innerHTML = '📌 ' + _spEsc(_spL('Synced with Person 1 docs: ', '১ম ব্যক্তির কাগজ থেকেই নেওয়া হচ্ছে: ')) + '<b>' + _spEsc(firstSummary || _spL('Select document in Person 1', '১ম ব্যক্তির ঘরে ডকুমেন্ট দিন')) + '</b>';
+                    note.style.display = '';
+                }
+            } else {
+                rows.forEach(r => {
+                    const ed = r.querySelector('.sp-row-doc-editor');
+                    if (ed) ed.classList.remove('is-linked');
+                });
+                if (note) note.style.display = 'none';
+            }
+        });
+    }
+    function copySpDocsFromFirst(targetPerson) {
+        const first = document.querySelector('#spPersons .sp-person');
+        if (!first || first === targetPerson) return;
+        const existingWrong = (targetPerson.querySelector('.sp-wrong') || {}).value || '';
+        const firstRows = getFirstSpResolvedRows();
+        const chk = targetPerson.querySelector('.sp-same-doc-chk');
+        if (chk) chk.checked = false;
         const box = targetPerson.querySelector('.sp-rows');
         box.innerHTML = '';
-        (firstRows.length ? firstRows : [{}]).forEach(fr => addSpRow(targetPerson, existingWrong, fr.doc, fr.owner, fr.ownerName));
+        (firstRows.length ? firstRows : [{}]).forEach(fr => addSpRow(targetPerson, existingWrong, fr.doc, fr.owner, fr.ownerName, fr.docs));
+        syncSpSameDocPersons();
         if (typeof syncRelatedFields === 'function') syncRelatedFields(null);
         spChanged();
     }
+
     function applySpPreset(preset) {
         const g = document.getElementById('gender') ? document.getElementById('gender').value : 'Male';
         const spouseRel = (g === 'Female') ? 'husband' : 'wife';
@@ -3854,27 +4241,38 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         const sLate = hasLatePrefix(sVal) ? 'Yes' : 'No';
         const fOwner = fLate === 'Yes' ? 'late_father' : 'father';
         if (preset === 'father_selfdoc') {
-            renderSpPersons([{ rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'self', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', doc: '' }] }]);
+            renderSpPersons([{ rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', docs: [] }] }]);
+        } else if (preset === 'father_owndoc') {
+            renderSpPersons([{ rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', docs: [] }] }]);
         } else if (preset === 'mother_selfdoc') {
-            renderSpPersons([{ rel: 'mother', status: mLate, correct: cleanLatePrefix(mVal), validOwner: 'self', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', doc: '' }] }]);
+            renderSpPersons([{ rel: 'mother', status: mLate, correct: cleanLatePrefix(mVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', docs: [] }] }]);
+        } else if (preset === 'mother_owndoc') {
+            renderSpPersons([{ rel: 'mother', status: mLate, correct: cleanLatePrefix(mVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', docs: [] }] }]);
+        } else if (preset === 'father_mother_selfdoc') {
+            renderSpPersons([
+                { rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'self', ownerName: '', docs: [] }] },
+                { rel: 'mother', status: mLate, correct: cleanLatePrefix(mVal), validOwner: 'same', validDocs: '', sameDocAsFirst: true, rows: [{ wrong: '', owner: 'self', ownerName: '', docs: [] }] }
+            ]);
+        } else if (preset === 'child_owndoc') {
+            renderSpPersons([{ rel: 'son', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', docs: [] }] }]);
         } else if (preset === 'spouse_doc') {
-            renderSpPersons([{ rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', doc: '' }] }]);
+            renderSpPersons([{ rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', docs: [] }] }]);
         } else if (preset === 'self_wife') {
             renderSpPersons([
-                { rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] },
-                { rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', doc: 'School Certificate' }] }
+                { rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'daughter', ownerName: '', docs: [{ name: 'School Certificate', no: '', date: '' }] }] },
+                { rel: spouseRel, status: sLate, correct: cleanLatePrefix(sVal), validOwner: 'same', validDocs: '', sameDocAsFirst: true, rows: [{ wrong: '', owner: 'daughter', ownerName: '', docs: [{ name: 'School Certificate', no: '', date: '' }] }] }
             ]);
         } else if (preset === 'father_gf') {
             renderSpPersons([
                 { rel: 'father', status: fLate, correct: cleanLatePrefix(fVal), validOwner: 'same', validDocs: '', rows: [
-                    { wrong: '', owner: 'same', ownerName: '', doc: 'Aadhaar Card & Voter ID Card' }
+                    { wrong: '', owner: 'same', ownerName: '', docs: [{ name: 'Aadhaar Card', no: '', date: '' }, { name: 'Voter ID Card', no: '', date: '' }] }
                 ] },
-                { rel: 'grandfather', status: 'No', correct: '', validOwner: fOwner, validDocs: '', rows: [
-                    { wrong: '', owner: fOwner, ownerName: '', doc: 'Aadhaar Card & Voter ID Card' }
+                { rel: 'grandfather', status: 'No', correct: '', validOwner: fOwner, validDocs: '', sameDocAsFirst: true, rows: [
+                    { wrong: '', owner: fOwner, ownerName: '', docs: [{ name: 'Aadhaar Card', no: '', date: '' }, { name: 'Voter ID Card', no: '', date: '' }] }
                 ] }
             ]);
         } else {
-            renderSpPersons([{ rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', doc: '' }] }]);
+            renderSpPersons([{ rel: 'self', status: 'No', correct: '', validOwner: 'same', validDocs: '', rows: [{ wrong: '', owner: 'same', ownerName: '', docs: [] }] }]);
         }
         document.querySelectorAll('#samePersonSection .sp-preset-btn').forEach(b => {
             b.classList.toggle('active', b.dataset.preset === preset || (preset === 'single' && b.dataset.preset === 'self_only'));
@@ -3890,18 +4288,25 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         box.innerHTML = '';
         (arr && arr.length ? arr : [{}]).forEach(p => addSpPerson(p));
         renumberSp();
+        syncSpSameDocPersons();
         updateSpLiveSummary();
     }
     function removeSpRow(btn) {
         const row = btn.closest('.sp-row'), box = row.parentElement;
         if (box.children.length > 1) row.remove();
-        else { row.querySelector('.sp-wrong').value = ''; row.querySelector('.sp-doc').value = ''; row.querySelector('.sp-owner-name').value = ''; syncSpRowChips(row); }
+        else {
+            row.querySelector('.sp-wrong').value = '';
+            row.querySelector('.sp-owner-name').value = '';
+            const dBox = row.querySelector('.sp-doc-items');
+            if (dBox) { dBox.innerHTML = ''; addSpDocItem(dBox, null, false); }
+            syncSpRowChips(row);
+        }
         spChanged();
     }
     function removeSpPerson(btn) {
         const el = btn.closest('.sp-person');
         if (document.querySelectorAll('#spPersons .sp-person').length > 1) el.remove();
-        renumberSp(); spChanged();
+        renumberSp(); syncSpSameDocPersons(); spChanged();
     }
     function renumberSp() {
         const all = document.querySelectorAll('#spPersons .sp-person');
@@ -3910,6 +4315,14 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
             el.querySelector('.sp-del').style.display = all.length > 1 ? '' : 'none';
             const cpBtn = el.querySelector('.sp-copy-doc');
             if (cpBtn) cpBtn.style.display = i > 0 ? '' : 'none';
+            const sdWrap = el.querySelector('.sp-same-doc-wrap');
+            if (sdWrap) {
+                sdWrap.style.display = i > 0 ? '' : 'none';
+                if (i === 0) {
+                    const chk = sdWrap.querySelector('.sp-same-doc-chk');
+                    if (chk) chk.checked = false;
+                }
+            }
             syncSpPersonUI(el);
         });
     }
@@ -3934,24 +4347,38 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         }
     }
     function getSpPersons() {
-        return Array.from(document.querySelectorAll('#spPersons .sp-person')).map(el => ({
-            rel: el.querySelector('.sp-rel').value,
-            status: el.querySelector('.sp-status').value,
-            correct: el.querySelector('.sp-correct').value.trim(),
-            validOwner: (el.querySelector('.sp-valid-owner') ? el.querySelector('.sp-valid-owner').value : 'same'),
-            validOwnerName: (el.querySelector('.sp-valid-owner-name') ? el.querySelector('.sp-valid-owner-name').value.trim() : ''),
-            validDocs: (el.querySelector('.sp-valid-docs') ? el.querySelector('.sp-valid-docs').value.trim() : ''),
-            rows: Array.from(el.querySelectorAll('.sp-row')).map(r => ({
-                wrong: r.querySelector('.sp-wrong').value.trim(),
-                owner: r.querySelector('.sp-owner').value,
-                ownerName: (r.querySelector('.sp-owner-name') ? r.querySelector('.sp-owner-name').value.trim() : ''),
-                doc: r.querySelector('.sp-doc').value.trim()
-            })).filter(r => r.wrong || r.doc)
-        }));
+        return Array.from(document.querySelectorAll('#spPersons .sp-person')).map(el => {
+            const vItems = getSpDocItemsFrom(el.querySelector('.sp-vd-items'));
+            const sameChk = el.querySelector('.sp-same-doc-chk');
+            return {
+                rel: el.querySelector('.sp-rel').value,
+                status: el.querySelector('.sp-status').value,
+                correct: el.querySelector('.sp-correct').value.trim(),
+                validOwner: (el.querySelector('.sp-valid-owner') ? el.querySelector('.sp-valid-owner').value : 'same'),
+                validOwnerName: (el.querySelector('.sp-valid-owner-name') ? el.querySelector('.sp-valid-owner-name').value.trim() : ''),
+                validDocs: spFormatDocItems(vItems),
+                validDocItems: vItems,
+                sameDocAsFirst: !!(sameChk && sameChk.checked),
+                rows: Array.from(el.querySelectorAll('.sp-row')).map(r => {
+                    const docs = getSpDocItemsFrom(r.querySelector('.sp-doc-items'));
+                    return {
+                        wrong: r.querySelector('.sp-wrong').value.trim(),
+                        owner: r.querySelector('.sp-owner').value,
+                        ownerName: (r.querySelector('.sp-owner-name') ? r.querySelector('.sp-owner-name').value.trim() : ''),
+                        docs: docs,
+                        doc: spFormatDocItems(docs)
+                    };
+                }).filter(r => r.wrong || r.doc)
+            };
+        });
     }
     function spPersonsValid() {
         const ps = getSpPersons();
-        return ps.length > 0 && ps.every(p => (p.rel === 'self' || p.correct) && p.rows.length > 0 && p.rows.every(r => r.wrong && r.doc));
+        return ps.length > 0 && ps.every(p =>
+            (p.rel === 'self' || p.correct) &&
+            p.rows.length > 0 &&
+            p.rows.every(r => r.wrong && r.docs && r.docs.length > 0 && r.docs.every(d => d.name))
+        );
     }
     function updateSpLiveSummary() {
         const box = document.getElementById('spLiveSummary');
@@ -3962,43 +4389,75 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!cards.length) { box.style.display = 'none'; return; }
         const bnDigits = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
         const appName = val('name');
+        const appHtml = appName ? '<b>' + _spEsc(appName) + '</b>' : '<span class="sp-live-miss">' + _spEsc(_spL('[Applicant Name]', '[আবেদনকারীর নাম]')) + '</span>';
+        const isEn = _spL('1', '0') === '1';
+
         const lines = cards.map((el, idx) => {
             const rel = el.querySelector('.sp-rel').value;
             const isSelf = rel === 'self';
             const late = !isSelf && (el.querySelector('.sp-status').value === 'Yes' || hasLatePrefix(el.querySelector('.sp-correct').value));
-            const relBn = isSelf ? 'নিজের' : ((late ? 'মৃত ' : '') + (SP_REL_BN[rel] || rel));
+            const relBn = isSelf ? 'নিজের' : ('আমার ' + (late ? 'মৃত ' : '') + (SP_REL_BN[rel] || rel));
+            const relEn = isSelf ? 'my' : ('my ' + (late ? 'late ' : '') + (SP_REL_EN[rel] || rel));
             const corrRaw = isSelf ? appName : cleanLatePrefix(el.querySelector('.sp-correct').value.trim());
-            const corrHtml = corrRaw ? '<b>' + _spEsc(corrRaw) + '</b>' : '<span class="sp-live-miss">[সঠিক নাম লিখুন]</span>';
+            const corrHtml = corrRaw ? '<b>' + _spEsc(corrRaw) + '</b>' : '<span class="sp-live-miss">' + _spEsc(_spL('[Correct Name]', '[সঠিক নাম লিখুন]')) + '</span>';
+
             const vOw = el.querySelector('.sp-valid-owner') ? el.querySelector('.sp-valid-owner').value : 'same';
             const vOwName = el.querySelector('.sp-valid-owner-name') ? el.querySelector('.sp-valid-owner-name').value.trim() : '';
-            const vDocs = el.querySelector('.sp-valid-docs') ? el.querySelector('.sp-valid-docs').value.trim() : '';
-            let validNote = '';
-            if (vOw !== 'same' || vDocs) {
-                const vOwBn = spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে';
-                validNote = ' <small>(' + _spEsc(vOwBn) + (vDocs ? ': ' + _spEsc(vDocs) : '') + ')</small>';
+            const vItems = getSpDocItemsFrom(el.querySelector('.sp-vd-items'));
+            const vDocsTxt = spFormatDocItems(vItems, isEn ? ' and ' : ' ও ');
+            let validClause = '';
+            if (vOw !== 'same' || vDocsTxt) {
+                if (isEn) {
+                    const owEn = spOwnerEnLabel(vOw, rel, late, vOwName);
+                    validClause = ' <small>(recorded in ' + _spEsc(owEn) + ' docs' + (vDocsTxt ? ': ' + _spEsc(vDocsTxt) : '') + ')</small>';
+                } else {
+                    const owBn = spOwnerBnLabel(vOw, rel, late, vOwName) + ' কাগজে';
+                    validClause = ' <small>(যা ' + _spEsc(owBn) + (vDocsTxt ? ' — ' + _spEsc(vDocsTxt) + '-এ' : '') + ' সঠিকভাবে আছে)</small>';
+                }
             }
-            const rowStrs = Array.from(el.querySelectorAll('.sp-row')).map(r => {
+
+            const rowClauses = Array.from(el.querySelectorAll('.sp-row')).map(r => {
                 const w = r.querySelector('.sp-wrong').value.trim();
-                const d = r.querySelector('.sp-doc').value.trim();
+                const dItems = getSpDocItemsFrom(r.querySelector('.sp-doc-items'));
+                const dTxt = spFormatDocItems(dItems, isEn ? ' and ' : ' ও ');
                 const ow = r.querySelector('.sp-owner').value;
                 const owName = r.querySelector('.sp-owner-name') ? r.querySelector('.sp-owner-name').value.trim() : '';
-                const owBn = spOwnerBnLabel(ow, rel, late, owName);
-                const wHtml = w ? '<b>' + _spEsc(w) + '</b>' : '<span class="sp-live-miss">[ভুল নাম]</span>';
-                const dHtml = d ? _spEsc(owBn + ' ' + d + '-এ') : '<span class="sp-live-miss">[ডকুমেন্ট বাছুন]</span>';
-                return wHtml + ' (' + dHtml + ')';
+                const wHtml = w ? '<b>' + _spEsc(w) + '</b>' : '<span class="sp-live-miss">' + _spEsc(_spL('[Wrong Name]', '[ভুল নাম লিখুন]')) + '</span>';
+                if (isEn) {
+                    const owEn = spOwnerEnLabel(ow, rel, late, owName);
+                    const dHtml = dTxt ? '<b>' + _spEsc(dTxt) + '</b>' : '<span class="sp-live-miss">[Select Document]</span>';
+                    return 'in ' + _spEsc(owEn) + ' docs (' + dHtml + ') as ' + wHtml;
+                } else {
+                    const owBn = spOwnerBnLabel(ow, rel, late, owName) + ' কাগজে';
+                    const dHtml = dTxt ? '<b>' + _spEsc(dTxt) + '</b>' : '<span class="sp-live-miss">[ডকুমেন্ট বাছুন]</span>';
+                    return '<b>' + _spEsc(owBn) + '</b> (' + dHtml + ')-এ ভুল করে ' + wHtml + ' লেখা আছে';
+                }
             });
-            const prefix = cards.length > 1 ? (bnDigits(idx + 1) + ') ') : '';
-            return '<div class="sp-live-summary-item">' + prefix + _spEsc(relBn) + ' সঠিক নাম: ' + corrHtml + validNote + ' | ভুল নাম: ' + rowStrs.join(', ') + '</div>';
+
+            const prefix = cards.length > 1 ? (isEn ? ((idx + 1) + ') ') : (bnDigits(idx + 1) + ') ')) : '';
+            if (isEn) {
+                const intro = (idx === 0) ? ('I (' + appHtml + ') declare that ') : '';
+                return '<div class="sp-live-summary-item">' + prefix + intro + _spEsc(relEn) + ' correct name is ' + corrHtml + validClause + '; however, it is wrongly recorded ' + rowClauses.join(', and ') + '.</div>';
+            } else {
+                const intro = (idx === 0) ? ('আমি (' + appHtml + ') ঘোষণা করছি যে, ') : '';
+                return '<div class="sp-live-summary-item">' + prefix + intro + _spEsc(relBn) + ' সঠিক নাম ' + corrHtml + validClause + '; কিন্তু ' + rowClauses.join(' এবং ') + '।</div>';
+            }
         });
-        box.innerHTML = '<div class="sp-live-summary-title">📋 বাংলা সারাংশ (মিলিয়ে নিন):</div>' + lines.join('');
+        box.innerHTML = '<div class="sp-live-summary-title">✅ ' + _spEsc(_spL('Verify Summary (Check Relationships & Docs):', 'মিলিয়ে নিন (সম্পর্ক ও কাগজ সঠিক কি না দেখুন):')) + '</div>' + lines.join('');
         box.style.display = 'block';
     }
     function spStatusChanged(el) {
         if (el) el.dataset.manualStatus = '1';
         syncSpPersonUI(el ? el.closest('.sp-person') : null);
+        syncSpSameDocPersons();
         spChanged();
     }
-    function spChanged(el) { if (typeof syncRelatedFields === 'function' && el && el.tagName === 'INPUT') syncRelatedFields(el); updateSpLiveSummary(); saveCustomerDraft(); updateProgress(); }
+    function spChanged(el) {
+        if (typeof syncRelatedFields === 'function' && el && el.tagName === 'INPUT') syncRelatedFields(el);
+        syncSpSameDocPersons();
+        updateSpLiveSummary();
+        saveCustomerDraft(); updateProgress();
+    }
     function svChanged(el) { if (typeof syncRelatedFields === 'function') syncRelatedFields(el && el.tagName === 'INPUT' ? el : null); saveCustomerDraft(); updateProgress(); }
     function onSvGtypeChange(sel) { if (sel) sel.dataset.manualGtype = '1'; svChanged(null); }
     function scChanged() { saveCustomerDraft(); updateProgress(); }
@@ -5690,7 +6149,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
                 }
             });
             if (t === "SamePerson") {
-                document.querySelectorAll('#spPersons .sp-person').forEach(pEl => syncSpValidToggleText(pEl));
+                document.querySelectorAll('#spPersons .sp-person').forEach(pEl => syncSpPersonUI(pEl));
                 if (typeof updateSpLiveSummary === 'function') updateSpLiveSummary();
             }
         } finally {
@@ -6543,7 +7002,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         let spPersonsData = "";
         if (affidavitType === "SamePerson") {
             if (!spPersonsValid()) {
-                const spBad = Array.from(document.querySelectorAll('#spPersons .sp-correct, #spPersons .sp-wrong, #spPersons .sp-doc')).find(i => !i.value.trim() && i.offsetParent !== null) || document.querySelector('#spPersons .sp-wrong');
+                const spBad = Array.from(document.querySelectorAll('#spPersons .sp-correct, #spPersons .sp-wrong, #spPersons .sp-doc-name')).find(i => !i.value.trim() && i.offsetParent !== null) || document.querySelector('#spPersons .sp-wrong');
                 if (spBad) badEls.push({ el: spBad, msg: "Same Person-এর সঠিক ও ভুল নাম/ডকুমেন্ট" });
                 else badEls.push({ el: document.getElementById("samePersonSection"), msg: "Same Person তথ্য" });
             }
@@ -7284,7 +7743,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
     function isDocFieldEl(el) {
         if (!el) return false;
         if (TC_DOC_IDS.has(el.id)) return true;
-        if (el.classList && (el.classList.contains('sp-doc') || el.classList.contains('sp-valid-docs'))) return true;
+        if (el.classList && (el.classList.contains('sp-doc') || el.classList.contains('sp-doc-name') || el.classList.contains('sp-valid-docs'))) return true;
         return false;
     }
 
@@ -7312,7 +7771,7 @@ html.dark .aff-combo.open .aff-combo-panel { background:var(--bg, #080c14) !impo
         if (!el || el.tagName !== 'INPUT') return true;
         if (el.type !== 'text' || el.readOnly || el.disabled) return true;
         if (TC_SKIP_IDS.has(el.id)) return true;
-        if (el.closest('.easy-date') || (el.classList && (el.classList.contains('sv-dod') || el.classList.contains('ror-correct-bn')))) return true;
+        if (el.closest('.easy-date') || (el.classList && (el.classList.contains('sv-dod') || el.classList.contains('ror-correct-bn') || el.classList.contains('sp-doc-no') || el.classList.contains('sp-doc-date')))) return true;
         if (el.classList && (el.classList.contains('sc-wrong') || el.classList.contains('sc-correct'))) {
             const r = el.closest('.sc-row');
             if (r && r.querySelector('.sc-field').value === 'dob') return true;
